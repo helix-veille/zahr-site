@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Application Jungle Padel</title>
+<meta property="og:title" content="Application Jungle Padel">
+<meta property="og:description" content="Réalisé par ZAHR — zahr.fr">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" id="ati" href="icon.svg">
+<meta name="theme-color" content="#0B0F1A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jungle Padel">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 0%,#18213A,#0B0F1A 70%);color:#F2F4F8;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:24px}
+main{max-width:420px}
+img{border-radius:32px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+h1{margin:18px 0 4px;font-size:26px;letter-spacing:.02em}
+.bar{height:6px;width:160px;margin:14px auto;border-radius:3px;background:linear-gradient(90deg,#D9402A 0 25%,#F59A2C 25% 50%,#F8C93F 50% 75%,#3A8BC9 75%);background-size:200% 100%;animation:run 1.2s linear infinite}
+p{color:#B8C0D2;margin:0}
+a.b{display:inline-block;margin-top:18px;background:#F59A2C;color:#1A0E04;border-radius:99px;padding:13px 28px;font-weight:700;text-decoration:none}
+a.b:focus-visible{outline:3px solid #F8C93F;outline-offset:3px}
+footer{margin-top:28px;font-size:12px;color:#7D869B}
+footer a{color:#B8C0D2}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes run{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){img,.bar{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<img src="icon.svg" width="120" height="120" alt="Logo Jungle Padel">
+<h1>Application Jungle Padel</h1>
+<div class="bar" aria-hidden="true"></div>
+<p id="t" role="status">Ouverture de l'application…</p>
+<a class="b" href="https://claude.ai/artifact/AoFWyETYJPVCYmCJ9ftWDm">Ouvrir de l'application</a>
+<footer>Réalisé par <a href="https://zahr.fr">ZAHR</a> · <a href="https://zahr.fr/#legal">Mentions légales</a></footer>
+</main>
+<script>
+const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=180;c.getContext('2d').drawImage(im,0,0,180,180);try{document.getElementById('ati').href=c.toDataURL('image/png')}catch(e){}};im.src='icon.svg';
+setTimeout(()=>location.replace('https://claude.ai/artifact/AoFWyETYJPVCYmCJ9ftWDm'),900);
+</script>
+</body>
+</html>
