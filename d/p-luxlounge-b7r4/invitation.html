@@ -54,7 +54,7 @@ body{background:radial-gradient(120% 80% at 50% 30%,#2a0a0e,var(--base) 70%);col
 .r{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
 .inv.on .r{opacity:1;transform:none}
 .kick{font-family:Tinos,serif;font-style:italic;font-size:22px;color:var(--gold2);margin-top:22px}
-.title{font-family:Tinos,serif;font-weight:700;font-size:clamp(34px,10vw,46px);line-height:1;margin:8px 0 6px;background:linear-gradient(180deg,#fff7e6,#f3dcae 45%,#c99a55);-webkit-background-clip:text;background-clip:text;color:transparent;text-transform:uppercase}
+.title{font-family:Tinos,serif;font-weight:700;font-size:clamp(26px,7.6vw,44px);line-height:1.05;overflow-wrap:anywhere;text-wrap:balance;margin:8px 0 6px;background:linear-gradient(180deg,#fff7e6,#f3dcae 45%,#c99a55);-webkit-background-clip:text;background-clip:text;color:transparent;text-transform:uppercase}
 .sub{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
 .details{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(216,182,124,.3);border:1px solid rgba(216,182,124,.3);margin:22px 0 16px}
 .details div{background:rgba(14,6,7,.94);padding:12px 6px}
@@ -114,6 +114,11 @@ const EV={
   marrakech:{t:"One Night in Marrakech",date:"2026-12-05",img:"ev3",prog:["Décor lanternes & velours","Danse orientale","DJ jusqu’à 1h"]},
   christmas:{t:"Christmas Party",date:"2026-12-12",img:"ev2",prog:["Tables de fête","Coupes de champagne","DJ jusqu’à 1h","Dress code rouge & or"]},
   last:{t:"Last Christmas",date:"2026-12-19",img:"ev1",prog:["Ambiance féerique","Service bouteille","DJ jusqu’à 1h","Dress code blanc & argent"]},
+  anniversaire:{host:true,t:"L’anniversaire de {n}",img:"092",prog:["Au LUX, à Brignoles","Bouteilles & DJ","On fête ça ensemble"]},
+  bapteme:{host:true,t:"Baptême & communion",img:"009",prog:["Au LUX, à Brignoles","En famille","Menu de fête"]},
+  fiancailles:{host:true,t:"Fiançailles",img:"002",prog:["Au LUX, à Brignoles","Champagne","Soirée dansante"]},
+  evjf:{host:true,t:"EVJF / EVG",img:"127",prog:["Au LUX, à Brignoles","Dîner, show & cocktails","Dernière nuit avant le grand jour"]},
+  entreprise:{host:true,t:"Soirée d’équipe",img:"091",prog:["Au LUX, à Brignoles","Cocktail & dîner","Ambiance lounge"]},
   reveillon:{t:"Réveillon du Nouvel An",date:"2026-12-31",h:"19h00 – 03h00",img:"th-reveillon",bistrot:true,prog:["Menu festif","DJ set & show","19h → 3h","LUX × Le Bistrot Italien"],
     note:"<b>95 € par personne · acompte obligatoire</b> pour valider votre table. Notre équipe vous recontacte pour le régler."},
 };
@@ -126,21 +131,24 @@ const heure=q.get("h")||"";
 const pers=q.get("p")||"";
 const MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
 const dt=iso?new Date(iso+"T12:00"):null;
-$("wn").textContent=name||"vous";
-$("kick").textContent=name?name+", vous êtes attendu(e)":"Vous êtes attendu(e)";
-$("title").textContent=ev.t;
+const host=!!ev.host;
+$("wn").textContent=host?(name||"vos proches"):(name||"vous");
+if(host)document.querySelector(".who .k").textContent="Une invitation de";
+$("kick").textContent=host?(name?name+" vous invite":"Vous êtes invité(e)"):(name?name+", vous êtes attendu(e)":"Vous êtes attendu(e)");
+$("title").textContent=ev.t.replace("{n}",name||"…");
 $("dd").textContent=dt?JOURS[dt.getDay()]+" "+dt.getDate()+" "+MOIS[dt.getMonth()]:"—";
 $("hh").textContent=heure?heure.replace(":","h"):(ev.h||"dès 19h");
 $("pp").textContent=pers||"—";
+if(host){$("pp").previousElementSibling.textContent="Lieu";$("pp").textContent="LUX Brignoles";$("note").textContent="Rendez-vous au LUX, 77 boulevard Bonaval à Brignoles. Pensez à confirmer votre venue"+(name?" à "+name:"")+".";}
 $("bg").style.backgroundImage=`url(img/${ev.img}.webp)`;
 if(ev.bistrot){$("x").hidden=false;$("bis").hidden=false}
 ev.prog.forEach(p=>{const s=document.createElement("span");s.textContent=p;$("prog").appendChild(s)});
 if(ev.note)$("note").innerHTML=ev.note;
-document.title=(name?name+", votre":"Votre")+" invitation · "+ev.t+" · LUX";
+document.title=host?("Invitation · "+ev.t.replace("{n}",name||"")+" · LUX"):((name?name+", votre":"Votre")+" invitation · "+ev.t+" · LUX");
 
 // Agenda (.ics)
 $("cal").onclick=()=>{if(!dt)return;const d=iso.replace(/-/g,"");const h=(heure||"19:00").replace(":","")+"00";
-  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//LUX Brignoles//Invitation//FR","BEGIN:VEVENT","UID:"+d+"-lux@lux-lounge-bar.fr","DTSTART;TZID=Europe/Paris:"+d+"T"+h,"DURATION:PT3H","SUMMARY:"+ev.t+" · LUX Brignoles","LOCATION:LUX\\, 77 boulevard Bonaval\\, 83170 Brignoles","DESCRIPTION:Tenue correcte exigée. 04 26 62 29 79","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//LUX Brignoles//Invitation//FR","BEGIN:VEVENT","UID:"+d+"-lux@lux-lounge-bar.fr","DTSTART;TZID=Europe/Paris:"+d+"T"+h,"DURATION:PT3H","SUMMARY:"+ev.t.replace("{n}",name)+" · LUX Brignoles","LOCATION:LUX\\, 77 boulevard Bonaval\\, 83170 Brignoles","DESCRIPTION:Tenue correcte exigée. 04 26 62 29 79","END:VEVENT","END:VCALENDAR"].join("\r\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="invitation-lux.ics";document.body.appendChild(a);a.click();a.remove()};
 
 // Étincelles dorées à l'ouverture

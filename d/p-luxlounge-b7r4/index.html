@@ -451,6 +451,25 @@ footer{border-top:1px solid var(--faint);padding-block:44px calc(44px + env(safe
 .pill.day b{font-family:var(--f-display);font-size:30px;font-weight:500}
 .pill.day .th{position:absolute;left:6px;right:6px;bottom:-9px;padding:2px 4px;background:var(--neon);color:#fff;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .days.pills{padding-bottom:16px}
+.evts{padding:110px 0 70px}
+.evt-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:28px 0 18px;padding-bottom:4px}.evt-tabs::-webkit-scrollbar{display:none}
+.evt-tab{flex:none;min-height:44px;padding:0 18px;border:1px solid var(--faint);border-radius:99px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:transparent;cursor:pointer}
+.evt-tab[aria-selected=true]{background:var(--gold);color:var(--base);border-color:var(--gold)}
+.evt-pane{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;animation:evtIn .5s cubic-bezier(.16,1,.3,1)}
+.evt-img{aspect-ratio:4/3;overflow:hidden;border:1px solid var(--faint)}.evt-img img{width:100%;height:100%;object-fit:cover}
+.evt-copy h3{font-family:var(--f-display);font-weight:500;font-size:clamp(30px,3.4vw,46px);line-height:1.05}
+.evt-copy p{color:var(--muted);margin:12px 0 16px;max-width:52ch}
+.evt-copy ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px}.evt-copy li{padding-left:22px;position:relative}.evt-copy li::before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:12px;top:3px}
+.evt-copy .row{display:flex;flex-wrap:wrap;gap:10px}
+.evt-all{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:30px;padding:16px 18px;border:1px solid var(--faint);background:var(--panel)}
+.evt-all b{font-family:var(--f-display);font-weight:500;font-size:20px;color:var(--gold);margin-right:8px}.evt-all span{font-size:13px;padding:5px 10px;border:1px solid var(--faint)}
+.evt-inv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center;margin-top:30px;padding:24px;border:1px solid var(--gold);background:linear-gradient(135deg,rgba(207,174,120,.12),rgba(23,12,10,.6))}
+.evt-inv h3{font-family:var(--f-display);font-weight:500;font-size:30px;line-height:1.1;margin:6px 0}.evt-inv .muted{color:var(--muted);font-size:14px}
+.evt-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.evt-form input,.evt-form select{min-height:46px;border:1px solid var(--faint);background:rgba(23,12,10,.7);color:var(--fg);padding:0 14px;font:inherit;color-scheme:dark;min-width:0}
+.evt-form>.btn{grid-column:1/-1}
+.evt-out{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+@keyframes evtIn{from{opacity:0;transform:translateY(10px)}}
+@media (max-width:860px){.evt-pane,.evt-inv{grid-template-columns:1fr}.evt-form{grid-template-columns:1fr}}
 .pill.day:has(.th){border-color:var(--gold);background:linear-gradient(180deg,rgba(216,182,124,.22),rgba(23,12,10,.7));box-shadow:0 0 0 1px var(--gold) inset,0 0 22px rgba(216,182,124,.28)}
 .t-ev{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start;margin:14px 0 4px;padding:12px;border:1px solid var(--acc,var(--gold));background:linear-gradient(135deg,rgba(216,182,124,.16),rgba(14,7,6,.4));animation:tev .5s cubic-bezier(.16,1,.3,1)}
 .t-ev img{width:84px;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--faint)}
@@ -580,7 +599,7 @@ footer{border-top:1px solid var(--faint);padding-block:44px calc(44px + env(safe
 
 <header class="sitebar" id="sitebar">
   <a class="lg" href="#top"><img class="lxl lx-bar" src="img/logo-lux.webp" alt="LUX Restaurant Lounge Bar"></a>
-  <nav><a class="ul" href="#soirees">Soirées</a><a class="ul" href="#drinks">Drinks</a><a class="ul" href="#carte">La carte</a><a class="ul" href="#infos">Infos</a></nav>
+  <nav><a class="ul" href="#soirees">Soirées</a><a class="ul" href="#evenements">Événements</a><a class="ul" href="#drinks">Drinks</a><a class="ul" href="#carte">La carte</a><a class="ul" href="#infos">Infos</a></nav>
   <a class="btn" href="#reserver">Réserver</a>
 </header>
 
@@ -717,6 +736,26 @@ footer{border-top:1px solid var(--faint);padding-block:44px calc(44px + env(safe
     </div>
   </div>
 </section>
+
+<section id="evenements" class="evts"><div class="wrap">
+  <p class="eyebrow">Vos événements</p>
+  <h2>Votre fête, <em>tout sur place.</em></h2>
+  <p class="lead">Anniversaire, baptême, fiançailles, EVJF ou repas d’entreprise : à Brignoles, le LUX s’occupe de tout. Vous venez, vous profitez.</p>
+  <div class="evt-tabs" role="tablist" aria-label="Type d’événement"><button class="evt-tab" type="button" role="tab" aria-selected="true" data-evt="anniversaire">Anniversaire</button><button class="evt-tab" type="button" role="tab" aria-selected="false" data-evt="bapteme">Baptême & communion</button><button class="evt-tab" type="button" role="tab" aria-selected="false" data-evt="fiancailles">Fiançailles & mariage</button><button class="evt-tab" type="button" role="tab" aria-selected="false" data-evt="evjf">EVJF / EVG</button><button class="evt-tab" type="button" role="tab" aria-selected="false" data-evt="entreprise">Entreprise & séminaire</button></div>
+  <div class="evt-pane" data-pane="anniversaire"><div class="evt-img"><img src="img/092.webp" alt="Anniversaire au LUX" loading="lazy"></div><div class="evt-copy"><h3>Anniversaire</h3><p>Vos 18, 30 ou 50 ans, avec bouteille sous cierges magiques, DJ et toute la bande autour de la table.</p><ul><li>Table ou salon réservé</li><li>Bouteille servie sous cierges magiques</li><li>Gâteau et bougies sur demande</li><li>DJ et playlist de la soirée</li></ul><div class="row"><a class="btn" href="#reserver" data-occ-only="Anniversaire">Organiser ma fête</a><a class="btn ghost" href="#evt-inv" data-inv-type="anniversaire">Créer l’invitation</a></div></div></div>
+  <div class="evt-pane" data-pane="bapteme" hidden><div class="evt-img"><img src="img/009.webp" alt="Baptême & communion au LUX" loading="lazy"></div><div class="evt-copy"><h3>Baptême & communion</h3><p>Un déjeuner ou un dîner en famille, dans un salon rien qu’à vous, au calme.</p><ul><li>Salon privatisé pour la famille</li><li>Menu sur mesure, enfants compris</li><li>Décoration aux couleurs de la fête</li><li>Gâteau et dragées sur demande</li></ul><div class="row"><a class="btn" href="#reserver" data-occ-only="Baptême & communion">Organiser ma fête</a><a class="btn ghost" href="#evt-inv" data-inv-type="bapteme">Créer l’invitation</a></div></div></div>
+  <div class="evt-pane" data-pane="fiancailles" hidden><div class="evt-img"><img src="img/002.webp" alt="Fiançailles & mariage au LUX" loading="lazy"></div><div class="evt-copy"><h3>Fiançailles & mariage</h3><p>Fiançailles, vin d’honneur ou dîner de mariage : le champagne coule, la soirée continue sur la piste.</p><ul><li>Coupes et champagne d’accueil</li><li>Menu de fête sur mesure</li><li>DJ jusqu’au bout de la nuit</li><li>Lieu entier privatisé</li></ul><div class="row"><a class="btn" href="#reserver" data-occ-only="Fiançailles & mariage">Organiser ma fête</a><a class="btn ghost" href="#evt-inv" data-inv-type="fiancailles">Créer l’invitation</a></div></div></div>
+  <div class="evt-pane" data-pane="evjf" hidden><div class="evt-img"><img src="img/127.webp" alt="EVJF / EVG au LUX" loading="lazy"></div><div class="evt-copy"><h3>EVJF / EVG</h3><p>La dernière soirée avant le grand jour : dîner, show, cocktails et piste de danse.</p><ul><li>Table VIP et bouteilles</li><li>Cocktails signatures</li><li>Soirée à thème ou show</li><li>Surprise pour la future mariée ou le futur marié</li></ul><div class="row"><a class="btn" href="#reserver" data-occ-only="EVJF / EVG">Organiser ma fête</a><a class="btn ghost" href="#evt-inv" data-inv-type="evjf">Créer l’invitation</a></div></div></div>
+  <div class="evt-pane" data-pane="entreprise" hidden><div class="evt-img"><img src="img/091.webp" alt="Entreprise & séminaire au LUX" loading="lazy"></div><div class="evt-copy"><h3>Entreprise & séminaire</h3><p>Repas d’équipe, fin d’année, soirée client ou séminaire : on reçoit votre équipe, vous profitez.</p><ul><li>Salon ou lieu entier</li><li>Menu de groupe sur devis</li><li>Cocktail d’accueil</li><li>DJ ou ambiance lounge</li></ul><div class="row"><a class="btn" href="#reserver" data-occ-only="Entreprise & séminaire">Organiser ma fête</a><a class="btn ghost" href="#evt-inv" data-inv-type="entreprise">Créer l’invitation</a></div></div></div>
+  <div class="evt-all"><b>Tout sur place</b><span>Salon ou lieu entier</span><span>Menu sur mesure</span><span>Décoration</span><span>Gâteau sur demande</span><span>DJ</span><span>Champagne &amp; service bouteille</span></div>
+  <div class="evt-inv" id="evt-inv"><div><p class="eyebrow">Invitez vos proches</p><h3>Créez l’invitation de votre fête</h3><p class="muted">Une invitation animée à envoyer à vos invités sur WhatsApp ou par SMS.</p></div>
+   <form class="evt-form" id="evtForm"><input id="ivName" placeholder="Votre prénom" autocomplete="given-name" aria-label="Votre prénom">
+   <select id="ivType" aria-label="Type de fête"><option value="anniversaire">Anniversaire</option><option value="bapteme">Baptême & communion</option><option value="fiancailles">Fiançailles & mariage</option><option value="evjf">EVJF / EVG</option><option value="entreprise">Entreprise & séminaire</option></select>
+   <input id="ivDate" type="date" aria-label="Date"><input id="ivTime" type="time" value="20:00" aria-label="Heure">
+   <button class="btn" type="submit">Créer mon invitation ✨</button>
+   <div class="evt-out" id="evtOut" hidden><a class="btn" id="ivOpen" target="_blank" rel="noopener">Voir l’invitation</a><a class="btn ghost" id="ivWa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a><button class="btn ghost" type="button" id="ivCopy">Copier le lien</button></div></form>
+  </div>
+</div></section>
 
 <section id="reserver" class="resa">
   <div class="wrap">
@@ -1055,7 +1094,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const mk=(el,items)=>{el.innerHTML=items.map(v=>`<button class="pill" type="button" aria-pressed="false" data-v="${esc(v)}">${esc(v)}</button>`).join('')};
   mk($('rz-pers'),['2','3','4','5','6','8','10+']);
   mk($('rz-heure'),['19:00','19:30','20:00','20:30','21:00','21:30','22:00']);
-  mk($('rz-occ'),['Dîner','Soirée à thème','Anniversaire','Entre amis','En amoureux','Séminaire','Privatisation']);
+  mk($('rz-occ'),['Dîner','Soirée à thème','Anniversaire','Baptême & communion','Fiançailles & mariage','EVJF / EVG','Entreprise & séminaire','Entre amis','En amoureux','Privatisation']);
   const days=$('rz-days');let html='';
   for(let d=new Date(today),n=0;n<40;d.setDate(d.getDate()+1),n++){
     if(d.getDay()===1||d.getDay()===2)continue;
@@ -1385,5 +1424,18 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 </script>
 
 <script src="consent.js"></script>
+<script>
+(function(){const tabs=[...document.querySelectorAll(".evt-tab")],panes=[...document.querySelectorAll(".evt-pane")],ty=document.getElementById("ivType");
+ tabs.forEach(t=>t.addEventListener("click",()=>{tabs.forEach(x=>x.setAttribute("aria-selected",x===t));panes.forEach(p=>p.hidden=p.dataset.pane!==t.dataset.evt);ty.value=t.dataset.evt}));
+ document.querySelectorAll("[data-inv-type]").forEach(a=>a.addEventListener("click",()=>{ty.value=a.dataset.invType;setTimeout(()=>document.getElementById("ivName").focus(),400)}));
+ const f=document.getElementById("evtForm"),out=document.getElementById("evtOut"),d=document.getElementById("ivDate");
+ const t0=new Date();t0.setDate(t0.getDate()+7);d.value=t0.toISOString().slice(0,10);d.min=new Date().toISOString().slice(0,10);
+ let url="";f.addEventListener("submit",e=>{e.preventDefault();const nm=document.getElementById("ivName"),n=nm.value.trim();if(!n){nm.focus();nm.classList.add("err");return}nm.classList.remove("err");
+  const q=new URLSearchParams({e:ty.value,n:n,d:d.value,h:document.getElementById("ivTime").value});
+  url=new URL("invitation.html?"+q,location.href).href;document.getElementById("ivOpen").href=url;
+  document.getElementById("ivWa").href="https://wa.me/?text="+encodeURIComponent("Tu es invité(e) ! Ouvre ton invitation : "+url);out.hidden=false});
+ document.getElementById("ivCopy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(url);e.target.textContent="Lien copié ✓"}catch(err){e.target.textContent=url}});
+})();
+</script>
 </body>
 </html>
