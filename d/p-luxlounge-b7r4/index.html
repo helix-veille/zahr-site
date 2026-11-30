@@ -102,6 +102,17 @@ img,video{max-width:100%;display:block}
 .sitebar.on{transform:none}
 .sitebar .lg{font-family:var(--f-display);font-size:26px;letter-spacing:.08em;color:var(--gold);line-height:1}
 .sitebar nav{display:flex;gap:28px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.rv{padding:110px 0;background:radial-gradient(70% 60% at 30% 40%,rgba(227,184,102,.14),transparent 70%),var(--base);border-top:1px solid var(--faint)}
+.rv-in{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:64px;align-items:center}
+.rv-film{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid rgba(227,184,102,.55);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(227,184,102,.18);background:#000}
+.rv-film video{width:100%;height:100%;object-fit:cover}
+.rv-snd{position:absolute;left:14px;bottom:14px;height:38px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:rgba(10,4,2,.6);color:#fff;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px)}
+.rv-snd[aria-pressed="true"]{background:#e3b866;color:#140708;border-color:#e3b866}
+.rv-copy h2 em{color:#e3b866}
+.rv-logos{display:flex;align-items:center;gap:16px;margin:22px 0 18px}.rv-logos img{height:56px;width:auto}.rv-logos img.rv-b{height:76px;border-radius:50%;box-shadow:0 0 0 2px #e3b866}.rv-logos span{font-family:var(--f-display);font-size:30px;color:#e3b866}
+.rv-list{list-style:none;margin:22px 0 28px;display:grid;gap:8px}.rv-list li{padding-left:22px;position:relative}.rv-list li::before{content:"✦";position:absolute;left:0;color:#e3b866}
+.rv-list b{font-family:var(--f-display);font-size:22px;color:#e3b866}
+@media (max-width:860px){.rv{padding:72px 0}.rv-in{grid-template-columns:1fr;gap:34px}.rv-film{max-width:380px;width:100%;margin:0 auto}}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:99px;background:var(--fg);color:var(--base);font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:transform .25s,background .25s}
 .btn:hover{transform:translateY(-1px);background:var(--gold)}
 .btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--faint)}
@@ -631,7 +642,7 @@ html[data-soiree]{background:var(--base)}
 
 <header class="sitebar" id="sitebar">
   <a class="lg" href="#top"><img class="lxl lx-bar" src="img/logo-lux.webp" alt="LUX Restaurant Lounge Bar"></a>
-  <nav><a class="ul" href="#soirees">Soirées</a><a class="ul" href="#evenements">Événements</a><a class="ul" href="#drinks">Drinks</a><a class="ul" href="#carte">La carte</a><a class="ul" href="#infos">Infos</a></nav>
+  <nav><a class="ul" href="#reveillon">Réveillon</a><a class="ul" href="#soirees">Soirées</a><a class="ul" href="#evenements">Événements</a><a class="ul" href="#drinks">Drinks</a><a class="ul" href="#carte">La carte</a><a class="ul" href="#infos">Infos</a></nav>
   <a class="btn" href="#reserver">Réserver</a>
 </header>
 
@@ -707,6 +718,23 @@ html[data-soiree]{background:var(--base)}
     </div>
   </div>
 </div>
+
+<section id="reveillon" class="rv">
+  <div class="wrap rv-in">
+    <div class="rv-film">
+      <video id="rvVid" src="img/reveillon-reel.mp4" poster="img/reveillon-reel-poster.webp" muted loop playsinline preload="metadata" aria-label="Le film du réveillon de Brignoles"></video>
+      <button class="rv-snd" id="rvSnd" type="button" aria-pressed="false">Activer le son</button>
+    </div>
+    <div class="rv-copy">
+      <p class="eyebrow">Jeudi 31 décembre · 19h → 3h</p>
+      <h2>Le réveillon <em>de Brignoles.</em></h2>
+      <div class="rv-logos"><img src="img/logo-lux.webp" alt="LUX Restaurant Lounge Bar"><span>×</span><img class="rv-b" src="img/logo-bistrot.png" alt="Le Bistrot Italien"></div>
+      <p class="lead">Deux restaurants, un réveillon : le LUX invite le Bistrot Italien pour la nuit du 31. Menu festif, DJ set &amp; show, et le compte à rebours de minuit, tous ensemble, à Brignoles.</p>
+      <ul class="rv-list"><li><b>95 €</b> par personne, soirée complète</li><li>Menu festif · DJ set · Show</li><li>90 places · acompte obligatoire</li><li>Tenue correcte exigée</li></ul>
+      <div class="row"><a class="btn" href="#reserver" id="rvBook">Réserver pour le 31</a><a class="btn ghost" href="invitation.html?e=reveillon" target="_blank" rel="noopener">Voir l’invitation</a></div>
+    </div>
+  </div>
+</section>
 
 <section id="drinks" class="drinks">
   <div class="wrap">
@@ -1472,6 +1500,13 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   url=new URL("invitation.html?"+q,location.href).href;document.getElementById("ivOpen").href=url;
   document.getElementById("ivWa").href="https://wa.me/?text="+encodeURIComponent("Tu es invité(e) ! Ouvre ton invitation : "+url);out.hidden=false});
  document.getElementById("ivCopy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(url);e.target.textContent="Lien copié ✓"}catch(err){e.target.textContent=url}});
+})();
+</script>
+<script>
+(()=>{const v=document.getElementById('rvVid'),b=document.getElementById('rvSnd');if(!v)return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.35});io.observe(v);
+ b.addEventListener('click',()=>{v.muted=!v.muted;b.setAttribute('aria-pressed',String(!v.muted));b.textContent=v.muted?'Activer le son':'Couper le son';if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}});
+ document.getElementById('rvBook').addEventListener('click',()=>{setTimeout(()=>{const p=document.querySelector('.pill.day[data-v="2026-12-31"]');if(p)p.click()},450)});
 })();
 </script>
 </body>
