@@ -15,16 +15,16 @@
 :root{--base:#0b0505;--wine:#3a0d14;--wine2:#5a1520;--fg:#f4ead9;--muted:rgba(244,234,217,.72);--gold:#d8b67c;--gold2:#f3dcae;--acc:#d8b67c;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
-body{background:radial-gradient(120% 80% at 50% 30%,#2a0a0e,var(--base) 70%);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(120% 80% at 50% 30%,var(--glow,#2a0a0e),var(--base) 70%);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 .serif{font-family:Tinos,"Times New Roman",serif}
-#fx{position:fixed;inset:0;pointer-events:none;z-index:5}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:5}
 .stage{min-height:100svh;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));perspective:1400px}
 /* enveloppe */
 .env{position:relative;width:min(88vw,420px);aspect-ratio:1.45;cursor:pointer;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s;outline:none}
 .env:focus-visible{filter:drop-shadow(0 0 0 2px var(--gold))}
 .env .back{position:absolute;inset:0;background:linear-gradient(160deg,var(--wine2),var(--wine));border-radius:6px;box-shadow:0 40px 90px rgba(0,0,0,.65),inset 0 0 0 1px rgba(216,182,124,.35)}
-.env .front{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#4a1119,#2c0a10);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);z-index:3;box-shadow:inset 0 0 0 1px rgba(216,182,124,.3)}
-.env .flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(180deg,#5c1622,#41101a);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .8s cubic-bezier(.5,0,.2,1) .15s;z-index:4;backface-visibility:hidden}
+.env .front{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,var(--f1,#4a1119),var(--f2,#2c0a10));clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);z-index:3;box-shadow:inset 0 0 0 1px rgba(216,182,124,.3)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(180deg,var(--l1,#5c1622),var(--l2,#41101a));clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .8s cubic-bezier(.5,0,.2,1) .15s;z-index:4;backface-visibility:hidden}
 .env .lining{position:absolute;inset:6%;background:repeating-linear-gradient(45deg,rgba(216,182,124,.12) 0 6px,transparent 6px 14px);border-radius:4px}
 .seal{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-38%);border-radius:50%;z-index:6;background:radial-gradient(circle at 35% 30%,#f6dfae,#c9974f 50%,#7e5524);box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 -4px 8px rgba(0,0,0,.25);display:grid;place-items:center;transition:transform .5s cubic-bezier(.5,-.6,.6,1),opacity .4s}
 .seal img{width:72%;filter:brightness(.25) sepia(1) saturate(3) hue-rotate(-20deg)}
@@ -69,6 +69,16 @@ body{background:radial-gradient(120% 80% at 50% 30%,#2a0a0e,var(--base) 70%);col
 .addr{margin-top:16px;font-size:12px;color:var(--muted)}
 .tel{font-family:Tinos,serif;font-size:18px;color:var(--fg);user-select:all}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ——— thème One Night in Marrakech ——— */
+body.t-maroc{--base:#160805;--glow:#5a2410;--wine:#7a2e14;--wine2:#a4471d;--f1:#8e3a17;--f2:#5a210c;--l1:#b5521f;--l2:#7f3313;--gold:#e8b65a;--gold2:#ffe2a6}
+body.t-maroc::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23e8b65a' stroke-width='1.2'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3C/g%3E%3C/svg%3E");background-size:64px}
+body.t-maroc::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(18% 12% at 18% 14%,rgba(255,170,70,.35),transparent 70%),radial-gradient(16% 11% at 82% 22%,rgba(255,150,60,.3),transparent 70%),radial-gradient(14% 10% at 50% 92%,rgba(255,140,50,.22),transparent 70%);animation:lant 3.2s ease-in-out infinite alternate}
+@keyframes lant{to{opacity:.65}}
+body.t-maroc .env .lining{background:repeating-linear-gradient(45deg,rgba(232,182,90,.2) 0 5px,transparent 5px 12px),repeating-linear-gradient(-45deg,rgba(232,182,90,.14) 0 5px,transparent 5px 12px)}
+body.t-maroc .card{border-color:#e8b65a;background:rgba(30,10,5,.93)}
+body.t-maroc .card::before{border-color:rgba(232,182,90,.4);border-radius:140px 140px 0 0}
+body.t-maroc .title{background:linear-gradient(180deg,#fff3d4,#ffd27a 45%,#c9792a);-webkit-background-clip:text;background-clip:text}
+body.t-maroc .who .k,body.t-maroc .kick{color:#ffd59a}
 </style>
 </head>
 <body>
@@ -111,7 +121,7 @@ body{background:radial-gradient(120% 80% at 50% 30%,#2a0a0e,var(--base) 70%);col
 // Données des soirées (mêmes que le site). Une invitation = un lien : invitation.html?e=marrakech&d=2026-12-05&h=20:00&p=4&n=Marie
 const EV={
   diner:{t:"Dîner au LUX",img:"009",prog:["Cuisine maison","Cocktails signatures","Salon lounge"]},
-  marrakech:{t:"One Night in Marrakech",date:"2026-12-05",img:"ev3",prog:["Décor lanternes & velours","Danse orientale","DJ jusqu’à 1h"]},
+  marrakech:{theme:"t-maroc",t:"One Night in Marrakech",h:"19h00 – 01h00",date:"2026-12-05",img:"ev3",prog:["Décor lanternes & velours","Danse orientale","DJ jusqu’à 1h"]},
   christmas:{t:"Christmas Party",date:"2026-12-12",img:"ev2",prog:["Tables de fête","Coupes de champagne","DJ jusqu’à 1h","Dress code rouge & or"]},
   last:{t:"Last Christmas",date:"2026-12-19",img:"ev1",prog:["Ambiance féerique","Service bouteille","DJ jusqu’à 1h","Dress code blanc & argent"]},
   anniversaire:{host:true,t:"L’anniversaire de {n}",img:"092",prog:["Au LUX, à Brignoles","Bouteilles & DJ","On fête ça ensemble"]},
@@ -140,6 +150,7 @@ $("dd").textContent=dt?JOURS[dt.getDay()]+" "+dt.getDate()+" "+MOIS[dt.getMonth(
 $("hh").textContent=heure?heure.replace(":","h"):(ev.h||"dès 19h");
 $("pp").textContent=pers||"—";
 if(host){$("pp").previousElementSibling.textContent="Lieu";$("pp").textContent="LUX Brignoles";$("note").textContent="Rendez-vous au LUX, 77 boulevard Bonaval à Brignoles. Pensez à confirmer votre venue"+(name?" à "+name:"")+".";}
+if(ev.theme)document.body.classList.add(ev.theme);
 $("bg").style.backgroundImage=`url(img/${ev.img}.webp)`;
 if(ev.bistrot){$("x").hidden=false;$("bis").hidden=false}
 ev.prog.forEach(p=>{const s=document.createElement("span");s.textContent=p;$("prog").appendChild(s)});
