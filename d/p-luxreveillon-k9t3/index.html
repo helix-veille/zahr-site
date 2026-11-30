@@ -2,102 +2,120 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Réveillon LUX × Le Bistrot Italien</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Plan LUX · Décembre</title>
+<meta name="description" content="Plan LUX × Bistrot Italien : réveillon, calendrier Instagram, site, invitations et base clients.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0505;--panel:#150909;--line:rgba(216,182,124,.28);--gold:#d8b67c;--gold2:#f3dcae;--fg:#f4ead9;--mute:rgba(244,234,217,.62)}
+:root{--bg:#0b0505;--panel:#150909;--line:rgba(216,182,124,.28);--gold:#d8b67c;--gold2:#f3dcae;--fg:#f4ead9;--mute:rgba(244,234,217,.66);color-scheme:dark}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
-body{background:var(--bg);color:var(--fg);font-family:Montserrat,system-ui,sans-serif}
-nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:6px;padding:14px 28px;background:linear-gradient(180deg,rgba(11,5,5,.96),rgba(11,5,5,.75));backdrop-filter:blur(8px);border-bottom:1px solid var(--line);flex-wrap:wrap}
-nav .logo{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;letter-spacing:.12em;margin-right:18px}
-nav a{color:var(--mute);text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;padding:9px 14px;border:1px solid transparent;border-radius:99px}
-nav a:hover{color:var(--fg)}
-nav a.on{color:#140708;background:var(--gold)}
-nav .hint{margin-left:auto;font-size:11px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
-section{min-height:100vh;scroll-snap-align:start;padding:96px 48px 48px;display:flex;flex-direction:column;justify-content:center}
-.head{display:flex;align-items:baseline;gap:18px;margin-bottom:26px}
-.n{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:30px;color:var(--gold)}
-h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(34px,4vw,54px);line-height:1}
-.sub{color:var(--mute);font-size:14px;letter-spacing:.06em;margin-top:6px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,440px);gap:40px;align-items:start}
-.media{display:flex;gap:16px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
-.media img,.media video{border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#000;max-width:100%}
-video{cursor:auto!important}
-.h-reel{height:min(76vh,860px)}
-.h-car{height:min(40vh,420px)}
-.h-post{height:min(76vh,860px)}
-.h-story{height:min(76vh,860px)}
-.cap{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px 24px;max-height:76vh;overflow:auto}
-.cap h3{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.cap pre{white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.6;color:var(--fg)}
-.copy{font:inherit;font-size:10px;letter-spacing:.2em;padding:7px 12px;border-radius:99px;border:1px solid var(--gold);background:transparent;color:var(--gold2);cursor:pointer}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}code{font-size:.9em;color:var(--gold2)}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:4px;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:rgba(11,5,5,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav img{height:34px;margin-right:10px;flex:none}
+nav a{flex:none;color:var(--mute);text-decoration:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:8px 12px;border-radius:99px;white-space:nowrap}
+nav a:hover,nav a.on{color:#140708;background:var(--gold)}
+section{padding:72px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px));max-width:1180px;margin:0 auto;border-bottom:1px solid rgba(216,182,124,.12)}
+.head{display:flex;align-items:baseline;gap:16px;margin-bottom:24px}
+.n{font-family:Tinos,serif;font-style:italic;font-size:28px;color:var(--gold)}
+h1,h2{font-family:Tinos,serif;font-weight:700;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,48px)}
+h3{font-size:15px}
+.sub{color:var(--mute);font-size:14px;margin-top:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:36px;align-items:start}
+.media{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.media img,.media video{border:1px solid var(--line);border-radius:6px;background:#000;max-width:100%}
+.media img{cursor:zoom-in}
+.h-reel{height:min(78vh,820px);aspect-ratio:9/16}
+.h-car{width:calc(50% - 7px);height:auto}
+.h-post,.h-story{height:min(70vh,760px)}
+.cap{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-top:12px}
+.cap h3{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cap pre{white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.6;max-height:420px;overflow:auto}
+.copy{font:inherit;font-size:10px;letter-spacing:.18em;padding:8px 14px;min-height:36px;border-radius:99px;border:1px solid var(--gold);background:transparent;color:var(--gold2);cursor:pointer;text-transform:uppercase}
 .copy:hover{background:var(--gold);color:#140708}
-.tip{margin-top:14px;font-size:12.5px;color:var(--mute);line-height:1.5}
-.site{align-items:center;text-align:center}
-.site h2{font-size:clamp(44px,6vw,84px)}
-.big{display:inline-flex;align-items:center;gap:14px;margin-top:34px;padding:26px 46px;border-radius:99px;background:var(--gold);color:#140708;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:.24em;text-transform:uppercase;box-shadow:0 20px 60px rgba(216,182,124,.25);transition:transform .2s}
-.big:hover{transform:scale(1.04)}
-.url{margin-top:18px;font-size:14px;color:var(--mute);letter-spacing:.08em;user-select:all}
-.tri{display:inline-flex;vertical-align:middle;margin:0 10px}.tri i{width:16px;height:3px;display:block}
-.tri i:nth-child(1){background:#2f7a4a}.tri i:nth-child(2){background:#f4ead9}.tri i:nth-child(3){background:#b3262c}
+.tip{margin-top:12px;font-size:13px;color:var(--mute)}
+.hero{text-align:center;padding-top:64px;padding-bottom:72px}
+.hero .logos{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin:24px 0}
+.hero .logos img.l{width:min(260px,52vw)}.hero .logos img.b{width:min(140px,30vw);border-radius:50%;box-shadow:0 0 0 3px var(--gold),0 10px 34px rgba(0,0,0,.55)}
+.hero h1{font-size:clamp(40px,8vw,76px)}
+.kicker{font-family:Tinos,serif;font-style:italic;font-size:22px;color:var(--gold)}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:34px;text-align:left}
+.toc a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg);background:var(--panel)}
+.toc a b{display:block;font-family:Tinos,serif;font-size:18px;color:var(--gold2)}.toc a span{font-size:12.5px;color:var(--mute)}
+.big{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 32px;border-radius:99px;background:var(--gold);color:#140708;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin:8px 8px 0 0}
+.big.ghost{background:transparent;color:var(--fg);border:1px solid var(--gold)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.card h3{font-family:Tinos,serif;font-size:21px;color:var(--gold2);margin-bottom:8px}
+.card p,.card li{font-size:14.5px;color:var(--fg)}.card ul{padding-left:18px}.card li{margin:4px 0}
+.price{font-family:Tinos,serif;font-size:30px;color:var(--gold2)}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin-top:10px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.dh{display:flex;flex-direction:column;gap:2px}.dd{font-family:Tinos,serif;font-weight:700;font-size:20px;color:var(--gold2)}.dt{font-size:14px}
+.dn{font-size:13px;color:var(--mute);margin-top:8px}
+.day .cap{margin-top:10px;padding:12px 14px}.day .cap pre{font-size:13px;max-height:260px}
+.tbl{overflow-x:auto;margin-top:8px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid rgba(216,182,124,.2);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--gold)}
+.check li{list-style:none;padding:10px 0 10px 34px;position:relative;border-bottom:1px solid rgba(216,182,124,.12);font-size:15px}
+.check li::before{content:"";position:absolute;left:0;top:12px;width:20px;height:20px;border:1.5px solid var(--gold);border-radius:4px}
+.check{max-width:820px}
+.law{border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin-top:14px;color:var(--fg);font-size:14.5px}
+footer{text-align:center;padding:34px 16px calc(34px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:13px}
 #lb{position:fixed;inset:0;z-index:50;background:rgba(5,2,2,.94);display:none;align-items:center;justify-content:center;cursor:zoom-out}
-#lb.on{display:flex}
-#lb img{max-width:94vw;max-height:94vh;border-radius:6px}
-#lb .nav{position:absolute;top:50%;transform:translateY(-50%);font-size:46px;color:var(--gold2);background:none;border:0;cursor:pointer;padding:20px}
-#lb .p{left:14px}#lb .x{right:14px}
-@media (max-width:900px){html{scroll-snap-type:none}section{min-height:auto}.row{grid-template-columns:1fr}section{padding:78px 16px 40px}nav{flex-wrap:nowrap;overflow-x:auto;padding:10px 14px;gap:2px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav .logo{font-size:22px;margin-right:6px}nav a{white-space:nowrap;padding:8px 10px;font-size:11px}nav .hint{display:none}.h-car{height:auto;width:calc(50% - 8px)}.media{gap:10px}}
+#lb.on{display:flex}#lb img{max-width:94vw;max-height:94vh;border-radius:6px}
+@media (max-width:900px){.row{grid-template-columns:1fr}.h-reel{height:auto;width:100%;max-width:420px}.h-post,.h-story{height:auto;width:calc(50% - 7px)}.h-post{width:100%;max-width:420px}section{padding-top:56px}}
 </style>
 </head>
 <body>
-<nav id="nav">
- <span class="logo">LUX</span>
- <a href="#s1">1 · Reel</a><a href="#s2">2 · Carrousel</a><a href="#s3">3 · Menu</a><a href="#s4">4 · Stories</a><a href="#s5">5 · Le site</a>
- <span class="hint">← → pour avancer</span>
-</nav>
+<nav id="nav"><img src="publications/logo-lux.png" alt="LUX"><a href="#reel">Réveillon</a><a href="#calendrier">Calendrier</a><a href="#site">Le site</a><a href="#invitations">Invitations</a><a href="#clients">Base clients</a><a href="#besoins">À nous fournir</a></nav>
 
-<section id="s0" class="site">
- <div class="n">Proposition ZAHR Digital</div>
- <h2 style="margin-top:14px">Réveillon du Nouvel An</h2>
- <div class="sub" style="font-size:16px;margin-top:16px;letter-spacing:.24em;text-transform:uppercase">LUX <span class="tri"><i></i><i></i><i></i></span> Le Bistrot Italien · Jeudi 31 décembre</div>
- <a class="big" href="#s1" style="margin-top:40px">Commencer →</a>
+<section class="hero" id="top">
+ <div class="kicker">Proposition ZAHR Digital · décembre 2026</div>
+ <div class="logos"><img class="l" src="publications/logo-lux.png" alt="LUX Restaurant Lounge Bar"><span style="font-family:Tinos,serif;font-size:40px;color:var(--gold2)">×</span><img class="b" src="publications/logo-bistrot.png" alt="Le Bistrot Italien"></div>
+ <h1>Le plan de décembre</h1>
+ <p class="sub" style="font-size:16px;margin-top:12px">Réveillon du 31 · Instagram jour par jour · le site · les invitations · la base clients</p>
+ <div class="toc">
+  <a href="#reel"><b>01 · Le réveillon</b><span>Reel, carrousel, menu, stories</span></a>
+  <a href="#calendrier"><b>02 · Le calendrier</b><span>Chaque publication, avec sa légende</span></a>
+  <a href="#site"><b>03 · Le site</b><span>Réservation, soirées, pages légales</span></a>
+  <a href="#invitations"><b>04 · Les invitations</b><span>E-mail, SMS, invitation animée</span></a>
+  <a href="#clients"><b>05 · La base clients</b><span>Brevo, prix, règles à respecter</span></a>
+  <a href="#besoins"><b>06 · À nous fournir</b><span>Ce qu'il nous manque de votre côté</span></a>
+ </div>
 </section>
 
-<section id="s1">
- <div class="head"><span class="n">01</span><div><h2>Le reel</h2><div class="sub">Vidéo de 40 s · à publier en Reel et en story</div></div></div>
+<section id="reel">
+ <div class="head"><span class="n">01</span><div><h2>Le Reel du réveillon</h2><p class="sub">Monté sur la musique, coupe par coupe · à publier le 1er décembre à 18h30, en Reel et en story</p></div></div>
  <div class="row">
-  <div class="media"><video class="h-reel" src="publications/1-reel-video.mp4" poster="publications/reel-couverture.jpg" controls playsinline preload="auto"></video></div>
-  <div class="cap"><h3>Légende <button class="copy" data-c="c1">Copier</button></h3><pre id="c1">✨ 31.12 — DEUX RESTAURANTS, UN RÉVEILLON ✨
+  <div class="media"><video class="h-reel" src="publications/1-reel-video.mp4" poster="publications/reel-couverture.jpg" controls playsinline preload="metadata"></video></div>
+  <div><div class="cap"><h3>Légende <button class="copy" data-c="c12">Copier</button></h3><pre id="c12">🎆 31.12 — LE RÉVEILLON DE BRIGNOLES 🎆
 
-Cette année, le LUX invite le Bistrot Italien 🇮🇹 pour une nuit de fête unique à Brignoles.
+Deux restaurants, un réveillon : cette année, le LUX invite le Bistrot Italien 🇮🇹 pour LA nuit de fête de Brignoles.
 
 🍽️ Menu festif
-🎧 DJ set & show
+🎧 DJ set &amp; show
 🥂 De 19h00 jusqu'à 03h00
 
 💶 95 € par personne
 📞 Réservations : 04 26 62 29 79 ou sur lux-lounge-bar.fr (lien en bio)
-⚠️ Acompte obligatoire — places limitées
+⚠️ Acompte obligatoire — seulement 90 places
+👔 Tenue correcte exigée
 
 📍 LUX, 77 bd Bonaval, Brignoles
 
-#reveillon #nouvelan #reveillon2026 #brignoles #provenceverte #var #nouvelan2027 #soireenouvelan #dj #lounge #restaurantbrignoles #lux #bistrotitalien #fete #31decembre</pre>
-   <div class="tip">Identifier @luxrestaurant_brignoles et le compte du Bistrot Italien.</div></div>
+#reveillon #nouvelan #reveillon2026 #brignoles #provenceverte #var #nouvelan2027 #soireenouvelan #dj #lounge #restaurantbrignoles #lux #bistrotitalien #fete #31decembre</pre></div><p class="tip">Identifier @luxrestaurant_brignoles et le compte du Bistrot Italien (en collab).</p></div>
  </div>
 </section>
 
-<section id="s2">
- <div class="head"><span class="n">02</span><div><h2>Le carrousel d'annonce</h2><div class="sub">4 visuels à faire glisser · cliquez pour agrandir</div></div></div>
+<section id="carrousel">
+ <div class="head"><span class="n">01b</span><div><h2>Le carrousel d'annonce</h2><p class="sub">4 visuels · le 3 décembre · touchez pour agrandir</p></div></div>
  <div class="row">
-  <div class="media">
-   <img class="h-car z" src="publications/2-carrousel-annonce-01.webp" alt="Carrousel 1">
-   <img class="h-car z" src="publications/2-carrousel-annonce-02.webp" alt="Carrousel 2">
-   <img class="h-car z" src="publications/2-carrousel-annonce-03.webp" alt="Carrousel 3">
-   <img class="h-car z" src="publications/2-carrousel-annonce-04.webp" alt="Carrousel 4">
-  </div>
-  <div class="cap"><h3>Légende <button class="copy" data-c="c2">Copier</button></h3><pre id="c2">31 décembre : on change d'année ensemble ✨
+  <div class="media"><img class="h-car z" src="publications/2-carrousel-annonce-01.webp" alt="Carrousel 1" loading="lazy"><img class="h-car z" src="publications/2-carrousel-annonce-02.webp" alt="Carrousel 2" loading="lazy"><img class="h-car z" src="publications/2-carrousel-annonce-03.webp" alt="Carrousel 3" loading="lazy"><img class="h-car z" src="publications/2-carrousel-annonce-04.webp" alt="Carrousel 4" loading="lazy"></div>
+  <div><div class="cap"><h3>Légende <button class="copy" data-c="c13">Copier</button></h3><pre id="c13">31 décembre : on change d'année ensemble, à Brignoles ✨
 
 Le LUX et le Bistrot Italien s'associent pour un réveillon d'exception : deux maisons de Brignoles, une même fête.
 
@@ -107,17 +125,17 @@ Le LUX et le Bistrot Italien s'associent pour un réveillon d'exception : deux m
 🍽️ Menu festif · 🎧 DJ set · 💃 Show
 💶 95 € / personne
 📞 04 26 62 29 79 · lux-lounge-bar.fr
-⚠️ Acompte obligatoire
+⚠️ Acompte obligatoire · 👔 Tenue correcte exigée
 
-#reveillon #nouvelan #brignoles #var #provenceverte #31decembre #soiree #restaurant #lounge #dj</pre></div>
+#reveillon #nouvelan #brignoles #var #provenceverte #31decembre #soiree #restaurant #lounge #dj</pre></div></div>
  </div>
 </section>
 
-<section id="s3">
- <div class="head"><span class="n">03</span><div><h2>Le post menu</h2><div class="sub">Publication à part, vers le 8 décembre</div></div></div>
+<section id="menu">
+ <div class="head"><span class="n">01c</span><div><h2>Le menu de Nouvel An</h2><p class="sub">Post + story · le 8 décembre</p></div></div>
  <div class="row">
-  <div class="media"><img class="h-post z" src="publications/3-post-menu.webp" alt="Post menu"></div>
-  <div class="cap"><h3>Légende <button class="copy" data-c="c3">Copier</button></h3><pre id="c3">🍽️ LE MENU DE NOUVEL AN 🍽️
+  <div class="media"><img class="h-post z" src="publications/3-post-menu.webp" alt="Post menu" loading="lazy"></div>
+  <div><div class="cap"><h3>Légende <button class="copy" data-c="c14">Copier</button></h3><pre id="c14">🍽️ LE MENU DE NOUVEL AN 🍽️
 
 Entrées
 • Délice de foie gras en terrine, chutney de figues et pain à la truffe
@@ -137,63 +155,227 @@ Dessert
 Vin
 • Une bouteille de vin de notre sélection pour quatre personnes
 
-💶 95 € par personne · DJ set & show inclus · 19h00 – 03h00
-📞 04 26 62 29 79 · lux-lounge-bar.fr · Acompte obligatoire
+💶 95 € par personne · DJ set &amp; show inclus · 19h00 – 03h00
+📞 04 26 62 29 79 · lux-lounge-bar.fr · Acompte obligatoire · Tenue correcte exigée
 
-#menunouvelan #reveillon #brignoles #gastronomie #foiegras #saintjacques #var #restaurantbrignoles</pre></div>
+#menunouvelan #reveillon #brignoles #gastronomie #foiegras #saintjacques #var #restaurantbrignoles</pre></div></div>
  </div>
 </section>
 
-<section id="s4">
- <div class="head"><span class="n">04</span><div><h2>Les stories</h2><div class="sub">Menu et réservation · cliquez pour agrandir</div></div></div>
+<section id="stories">
+ <div class="head"><span class="n">01d</span><div><h2>Les stories</h2><p class="sub">Menu et réservation · touchez pour agrandir</p></div></div>
  <div class="row">
-  <div class="media">
-   <img class="h-story z" src="publications/4-story-menu.webp" alt="Story menu">
-   <img class="h-story z" src="publications/5-story-reservation.webp" alt="Story réservation">
-  </div>
-  <div class="cap"><h3>À ajouter dans Instagram</h3><pre>Story menu
+  <div class="media"><img class="h-story z" src="publications/4-story-menu.webp" alt="Story menu" loading="lazy"><img class="h-story z" src="publications/5-story-reservation.webp" alt="Story réservation" loading="lazy"></div>
+  <div class="cap"><h3>À ajouter dans Instagram <button class="copy" data-c="c15">Copier</button></h3><pre id="c15">Story menu
 • Sticker Lien → lux-lounge-bar.fr/#reservation
-• Sticker Compte à rebours « Réveillon LUX — 31 déc. 19h00 »
+• Sticker Compte à rebours « Réveillon de Brignoles — 31 déc. 19h00 »
 
 Story réservation
 • Sticker Lien → lux-lounge-bar.fr/#reservation
-• À reposter chaque semaine, puis tous les 2 jours du 24 au 30 décembre
-
-Le reel se partage aussi en story le jour de sa sortie et le 31 au matin (« C'est ce soir ! »).</pre></div>
+• À reposter chaque semaine, puis tous les 2 jours du 22 au 30 décembre
+• Mettre à jour « plus que X places sur 90 »</pre></div>
  </div>
 </section>
 
-<section id="s5" class="site">
- <div class="n">05</div>
- <h2 style="margin-top:10px">Le site du LUX</h2>
- <div class="sub" style="font-size:16px;margin-top:14px">Le site imaginé par ZAHR Digital, avec la réservation en ligne</div>
- <a class="big" href="https://zahr.fr/d/p-luxlounge-b7r4/" target="_blank" rel="noopener">Ouvrir le site ↗</a>
- <div class="url">zahr.fr/d/p-luxlounge-b7r4</div>
- <div style="margin-top:70px;font-size:14px;letter-spacing:.08em;color:var(--mute);line-height:1.9">Une proposition de <b style="color:var(--gold2)">Redha · ZAHR Digital</b><br><a href="mailto:contact.zahrdigital@gmail.com" style="color:var(--gold2)">contact.zahrdigital@gmail.com</a> · <a href="https://zahr.fr" target="_blank" rel="noopener" style="color:var(--gold2)">zahr.fr</a></div>
+<section id="calendrier">
+ <div class="head"><span class="n">02</span><div><h2>Le calendrier de décembre</h2><p class="sub">Objectif : samedis pleins, plus de monde en semaine (mercredi, jeudi, dimanche) et le réveillon complet. Reels vers 18h30, stories vers 17-18h.</p></div></div>
+ <div class="days"><article class="day"><div class="dh"><span class="dd">Mardi 1er décembre</span><span class="dt">🎆 REEL D'ANNONCE (<code>1-reel-video.mp4</code>, 18h30)</span></div><p class="dn">Collab avec le compte du Bistrot Italien. Stories du jour : repartage du Reel + sticker <b>Compte à rebours</b> « Réveillon de Brignoles » + sticker <b>Lien</b> vers la réservation.</p><div class="cap"><h3>Légende <button class="copy" data-c="c1">Copier</button></h3><pre id="c1">🎆 31.12 — LE RÉVEILLON DE BRIGNOLES 🎆
+
+Deux restaurants, un réveillon : cette année, le LUX invite le Bistrot Italien 🇮🇹 pour LA nuit de fête de Brignoles.
+
+🍽️ Menu festif
+🎧 DJ set &amp; show
+🥂 De 19h00 jusqu'à 03h00
+
+💶 95 € par personne
+📞 Réservations : 04 26 62 29 79 ou sur lux-lounge-bar.fr (lien en bio)
+⚠️ Acompte obligatoire — seulement 90 places
+👔 Tenue correcte exigée
+
+📍 LUX, 77 bd Bonaval, Brignoles
+
+#reveillon #nouvelan #brignoles #provenceverte #var #nouvelan2027 #31decembre #soireenouvelan #dj #lounge #restaurantbrignoles #bistrotitalien</pre></div></article>
+<article class="day"><div class="dh"><span class="dd">Mercredi 2 décembre</span><span class="dt">🎉 Reel One Night in Marrakech (rushs de la vidéaste, 18h30)</span></div><div class="cap"><h3>Légende <button class="copy" data-c="c2">Copier</button></h3><pre id="c2">Samedi, le LUX part pour Marrakech 🌙✨
+Lanternes, velours, saveurs d'Orient et danse orientale entre les plats. DJ jusqu'à 1h.
+
+📅 Samedi 5 décembre · dès 19h
+📍 LUX, 77 bd Bonaval, Brignoles
+📞 04 26 62 29 79 · réservation en bio
+
+#brignoles #marrakech #soireeorientale #lux #restaurantbrignoles #var #samedisoir</pre></div></article>
+<article class="day"><div class="dh"><span class="dd">Jeudi 3 décembre</span><span class="dt">🎆 Carrousel (<code>2-carrousel-annonce-01</code> à <code>04</code>)</span></div><p class="dn">Story du jour : sondage « Vous fêtez le Nouvel An où ? », puis réponse « Au LUX, à Brignoles 😉 ».</p><div class="cap"><h3>Légende <button class="copy" data-c="c3">Copier</button></h3><pre id="c3">31 décembre : on change d'année ensemble, à Brignoles ✨
+
+Le LUX et le Bistrot Italien s'associent pour un réveillon d'exception : deux maisons de Brignoles, une même fête.
+
+👉 Glissez pour tout découvrir.
+
+🗓️ Jeudi 31 décembre · 19h00 – 03h00
+🍽️ Menu festif · 🎧 DJ set · 💃 Show
+💶 95 € / personne · 90 places
+📞 04 26 62 29 79 · lux-lounge-bar.fr
+⚠️ Acompte obligatoire · 👔 Tenue correcte exigée
+
+#reveillon #nouvelan #brignoles #var #provenceverte #31decembre #restaurant #lounge #dj</pre></div></article>
+<article class="day"><div class="dh"><span class="dd">Vendredi 4 décembre</span><span class="dt">🎉 stories « Demain : One Night in Marrakech » (compte à rebours + téléphone)</span></div></article>
+<article class="day"><div class="dh"><span class="dd">Samedi 5 décembre</span><span class="dt">🎉 stories en direct</span></div><p class="dn">Salle pleine, plats, show, DJ. La vidéaste filme pour les prochains Reels.</p></article>
+<article class="day"><div class="dh"><span class="dd">Dimanche 6 décembre</span><span class="dt">stories des meilleurs moments + « Prochain rendez-vous : le réveillon » (sticker lien)</span></div></article>
+<article class="day"><div class="dh"><span class="dd">Lundi 7 décembre</span><span class="dt">🎉 Reel aftermovie Marrakech</span></div><div class="cap"><h3>Légende <button class="copy" data-c="c4">Copier</button></h3><pre id="c4">Merci Brignoles pour cette nuit à Marrakech 🌙
+Prochain voyage : samedi 12, Christmas Party 🎄
+Et le 31… le réveillon avec le Bistrot Italien. Plus que quelques places 🎆
+
+#brignoles #lux #soiree #var #restaurantbrignoles</pre></div></article>
+<article class="day"><div class="dh"><span class="dd">Mardi 8 décembre</span><span class="dt">🎆 Post menu (<code>3-post-menu.png</code>) + story menu (<code>4-story-menu.png</code>, stickers lien + compte à rebours)</span></div><div class="cap"><h3>Légende <button class="copy" data-c="c5">Copier</button></h3><pre id="c5">🍽️ LE MENU DE NOUVEL AN 🍽️
+
+Entrées : délice de foie gras, saumon Label Rouge mariné, mini feuilleté
+Plat : médaillon de bœuf aux morilles ou risotto aux Saint-Jacques
+Plateau de fromages · Mignardises du chef pâtissier
+Une bouteille de vin pour quatre
+
+💶 95 € · DJ set &amp; show inclus · 19h00 – 03h00
+📞 04 26 62 29 79 · lux-lounge-bar.fr
+⚠️ Acompte obligatoire · 👔 Tenue correcte exigée
+
+#menunouvelan #reveillon #brignoles #gastronomie #foiegras #saintjacques #var</pre></div></article>
+<article class="day"><div class="dh"><span class="dd">Mercredi 9 décembre</span><span class="dt">🍽️ Reel « Votre repas de fin d'année à Brignoles » (salle, plats, groupes)</span></div><div class="cap"><h3>Légende <button class="copy" data-c="c6">Copier</button></h3><pre id="c6">Repas d'équipe, fin d'année entre collègues ou entre amis ? 🥂
+Le LUX vous reçoit du mercredi au dimanche soir, à Brignoles, et se privatise pour vos groupes.
+
+📞 04 26 62 29 79 · DM ouverts
+📍 77 bd Bonaval, Brignoles
+
+#repasdentreprise #findannee #brignoles #restaurantbrignoles #var #privatisation</pre></div></article>
+<article class="day"><div class="dh"><span class="dd">Jeudi 10 décembre</span><span class="dt">🎆 stories « Le réveillon en 5 questions » (horaires, acompte, menu, DJ, tenue)</span></div></article>
+<article class="day"><div class="dh"><span class="dd">Vendredi 11 décembre</span><span class="dt">🎉 stories « Demain : Christmas Party » (sapin, lumières, dress code rouge et or)</span></div></article>
+<article class="day"><div class="dh"><span class="dd">Samedi 12 décembre</span><span class="dt">🎉 Christmas Party en direct + rappel du réveillon</span></div></article>
+<article class="day"><div class="dh"><span class="dd">Dimanche 13 décembre</span><span class="dt">🎆 story réservation (<code>5-story-reservation.png</code>), « Plus que X places sur 90 »</span></div></article>
+<article class="day"><div class="dh"><span class="dd">Lundi 14 décembre</span><span class="dt">🎆 Reel Bistrot Italien (en collab)</span></div><div class="cap"><h3>Légende <button class="copy" data-c="c7">Copier</button></h3><pre id="c7">🇮🇹 Le 31, le Bistrot Italien de la Place Saint-Louis s'invite au LUX.
+Deux maisons de Brignoles, une même nuit, et le compte à rebours ensemble 🎆
+
+💶 95 € · 90 places · acompte obligatoire
+📞 04 26 62 29 79
+
+#bistrotitalien #brignoles #reveillon #nouvelan #var</pre></div></article>
+<article class="day"><div class="dh"><span class="dd">Mercredi 16 décembre</span><span class="dt">🎆 Reel « DJ set &amp; show » + 🍽️ stories « Mercredi au LUX » (cocktails signatures)</span></div><div class="cap"><h3>Légende <button class="copy" data-c="c8">Copier</button></h3><pre id="c8">Et la nuit s'allume 🎧💃
+Le 31, DJ set et show jusqu'à 3h du matin, à Brignoles.
+
+💶 95 € tout compris · 👔 Tenue correcte exigée
+📞 04 26 62 29 79
+
+#dj #show #reveillon #brignoles #nightlife #var</pre></div></article>
+<article class="day"><div class="dh"><span class="dd">Vendredi 18 décembre</span><span class="dt">🎉 stories « Demain : Last Christmas » (paillettes, boule à facettes, dress code blanc et argent)</span></div></article>
+<article class="day"><div class="dh"><span class="dd">Samedi 19 décembre</span><span class="dt">🎉 Last Christmas en direct + rappel du réveillon</span></div></article>
+<article class="day"><div class="dh"><span class="dd">Dimanche 20 décembre</span><span class="dt">🎆 story « Plus que X places sur 90 »</span></div></article>
+<article class="day"><div class="dh"><span class="dd">Lundi 21 décembre</span><span class="dt">🎆 Reel court J-10 (15 s, extrait du Reel)</span></div><div class="cap"><h3>Légende <button class="copy" data-c="c9">Copier</button></h3><pre id="c9">J-10 ⏳ Le réveillon de Brignoles approche.
+Plus que X places sur 90 👉 lien en bio
+
+#j10 #reveillon #brignoles</pre></div></article>
+<article class="day"><div class="dh"><span class="dd">Du mardi 22 au mercredi 30 décembre</span><span class="dt">🎆 story réservation un jour sur deux</span></div></article>
+<article class="day"><div class="dh"><span class="dd">Jeudi 24 décembre</span><span class="dt">story « Joyeux Noël » de la part du LUX et du Bistrot Italien</span></div><p class="dn">Vérifier avant si le LUX est ouvert les 24 et 25.</p></article>
+<article class="day"><div class="dh"><span class="dd">Samedi 26 décembre</span><span class="dt">🎉 soirée du samedi (thème à confirmer) + « Le prochain, c'est le 31 »</span></div></article>
+<article class="day"><div class="dh"><span class="dd">Dimanche 27 décembre</span><span class="dt">🎆 Reel « Dernières places »</span></div><div class="cap"><h3>Légende <button class="copy" data-c="c10">Copier</button></h3><pre id="c10">🎆 Dernières places pour le réveillon de Brignoles.
+31.12 · LUX × Bistrot Italien · 19h → 3h · 95 €
+📞 04 26 62 29 79 · lien en bio
+
+#dernieresplaces #reveillon #brignoles</pre></div></article>
+<article class="day"><div class="dh"><span class="dd">Mardi 29 et mercredi 30 décembre</span><span class="dt">🎆 stories « Plus que 2 jours » / « Demain soir » + compte à rebours</span></div></article>
+<article class="day"><div class="dh"><span class="dd">Jeudi 31 décembre</span><span class="dt">JOUR J</span></div><div class="tbl"><table><tr><th>Heure</th><th>Story</th></tr><tr><td>11h</td><td>« C'est ce soir ! » + repartage du Reel</td></tr><tr><td>17h</td><td>Coulisses : mise en place, tables, cuisine</td></tr><tr><td>19h-23h</td><td>Accueil, plats, DJ, show, en direct</td></tr><tr><td>00h00</td><td>Le compte à rebours + « Bonne année 2027 depuis Brignoles »</td></tr></table></div></article>
+<article class="day"><div class="dh"><span class="dd">Vendredi 1er janvier</span><span class="dt">Reel « Merci » (aftermovie de la vidéaste)</span></div><div class="cap"><h3>Légende <button class="copy" data-c="c11">Copier</button></h3><pre id="c11">Merci Brignoles pour ce réveillon 🎆
+Bonne année 2027 de la part du LUX et du Bistrot Italien 🥂
+
+#bonneannee #2027 #brignoles #lux</pre></div></article></div>
 </section>
 
-<div id="lb"><button class="nav p" aria-label="Précédent">‹</button><img alt=""><button class="nav x" aria-label="Suivant">›</button></div>
+<section id="site">
+ <div class="head"><span class="n">03</span><div><h2>Le site du LUX</h2><p class="sub">Version de démonstration, avant la mise en ligne sur lux-lounge-bar.fr</p></div></div>
+ <a class="big" href="https://zahr.fr/d/p-luxlounge-b7r4/" target="_blank" rel="noopener">Ouvrir le site ↗</a><a class="big ghost" href="https://zahr.fr/d/p-luxlounge-b7r4/#reserver" target="_blank" rel="noopener">Tester la réservation ↗</a>
+ <div class="grid2">
+  <div class="card"><h3>Ce qui est prêt</h3><ul>
+   <li>Le vrai logo du LUX (celui du mur) et sa typo, partout</li>
+   <li>La carte, les cocktails, la galerie, la privatisation</li>
+   <li>« En cuisine » : chaque photo ouvre votre story Instagram Cuisine</li>
+   <li>Les soirées à thème mises en avant (Marrakech, Christmas Party, Last Christmas, réveillon)</li>
+   <li>Réservation : les soirs d'événement en doré + la fiche de la soirée</li>
+   <li>Téléphone + e-mail + accord pour recevoir les offres</li>
+   <li>Tenue correcte exigée</li>
+  </ul></div>
+  <div class="card"><h3>Un site « carré »</h3><ul>
+   <li><a href="https://zahr.fr/d/p-luxlounge-b7r4/mentions-legales.html" target="_blank" rel="noopener">Mentions légales</a></li>
+   <li><a href="https://zahr.fr/d/p-luxlounge-b7r4/confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a> (RGPD)</li>
+   <li><a href="https://zahr.fr/d/p-luxlounge-b7r4/cookies.html" target="_blank" rel="noopener">Cookies</a> + bandeau Accepter / Refuser / Personnaliser</li>
+   <li><a href="https://zahr.fr/d/p-luxlounge-b7r4/cgu.html" target="_blank" rel="noopener">CGU & conditions de réservation</a> (table gardée 15 min, groupes dès 10, acompte remboursé si annulation plus de 7 jours avant)</li>
+   <li><a href="https://zahr.fr/d/p-luxlounge-b7r4/faq.html" target="_blank" rel="noopener">FAQ</a></li>
+   <li>Les infos en <mark style="background:#ffd66b;color:#140708;padding:0 4px">jaune</mark> dans ces pages sont à compléter avec vous</li>
+  </ul></div>
+ </div>
+</section>
 
+<section id="invitations">
+ <div class="head"><span class="n">04</span><div><h2>Les invitations</h2><p class="sub">Après chaque réservation, et pour chaque soirée</p></div></div>
+ <a class="big" href="https://zahr.fr/d/p-luxlounge-b7r4/invitation.html?e=reveillon&amp;h=20:00&amp;p=4" target="_blank" rel="noopener">✨ Voir une invitation ↗</a>
+ <div class="grid2">
+  <div class="card"><h3>1 · Le client réserve</h3><p>Il laisse son nom, son téléphone, son e-mail, et coche s'il veut recevoir vos offres.</p></div>
+  <div class="card"><h3>2 · Il reçoit son invitation</h3><p>Tout de suite : un <b>e-mail</b> aux couleurs du LUX (et si vous le voulez un <b>SMS</b>) avec un bouton « Ouvrir mon invitation ».</p></div>
+  <div class="card"><h3>3 · L'invitation animée</h3><p>Une enveloppe avec le sceau LUX s'ouvre, la carte sort avec des étincelles : son prénom, la soirée, la date, l'heure, le nombre de personnes, la tenue, et un bouton pour l'ajouter à son agenda.</p></div>
+  <div class="card"><h3>4 · Vous confirmez</h3><p>La personne qui gère les réservations reçoit la demande par e-mail et confirme la table au client (appel ou SMS). Pour le 31 : demande de l'acompte.</p></div>
+ </div>
+</section>
+
+<section id="clients">
+ <div class="head"><span class="n">05</span><div><h2>La base clients (Brevo)</h2><p class="sub">Garder les e-mails et numéros pour vous fidéliser, dans les règles</p></div></div>
+ <div class="grid2">
+  <div class="card"><h3>Comment ça marche</h3><ul>
+   <li>Chaque réservation ajoute le client à <b>votre</b> liste de contacts Brevo : nom, e-mail, téléphone, date de visite, soirées.</li>
+   <li>Pour chaque soirée, vous envoyez en quelques clics un e-mail ou un SMS « Vous êtes invité(e) », avec l'invitation animée de la soirée.</li>
+   <li>Vous voyez qui ouvre et qui clique.</li>
+  </ul></div>
+  <div class="card"><h3>Combien ça coûte</h3>
+   <p><span class="price">0 €</span> · jusqu'à 300 e-mails par jour (environ 9 000 par mois), avec la mention « Envoyé avec Brevo »</p>
+   <p style="margin-top:8px"><span class="price">≈ 7-9 €</span> / mois · formule Starter, sans limite par jour</p>
+   <p style="margin-top:8px"><span class="price">≈ 4,5 cts</span> / SMS vers la France (crédits payés à part, ≈ 45 € les 1 000)</p>
+   <p class="tip">Prix indicatifs relevés fin novembre 2026 : à vérifier sur brevo.com avant de souscrire.</p></div>
+  <div class="card"><h3>Les règles à respecter (RGPD)</h3><ul>
+   <li>Envoyer des offres <b>seulement</b> aux clients qui ont coché la case (jamais pré-cochée).</li>
+   <li>Un <b>lien de désinscription</b> dans chaque e-mail, et « <b>STOP</b> » dans chaque SMS commercial.</li>
+   <li>Pas de SMS commercial le <b>dimanche</b>, les <b>jours fériés</b>, ni avant 8h ou après 20h.</li>
+   <li>Pas d'emoji dans les SMS (sinon un SMS coûte le prix de deux).</li>
+   <li>Garder les contacts <b>3 ans</b> maximum après la dernière visite ou le dernier échange, puis les supprimer.</li>
+   <li>Si un client demande l'effacement de ses données, le faire sous un mois.</li>
+  </ul></div>
+  <div class="card"><h3>Ce que vous devez faire</h3><ul>
+   <li>Créer votre compte Brevo <b>à votre nom</b> (nous ne pouvons pas le créer pour vous).</li>
+   <li>Choisir l'adresse d'envoi (ex. reservations@lux-lounge-bar.fr) et la personne qui reçoit les réservations.</li>
+   <li>Décider : SMS oui ou non.</li>
+   <li>Nous donner l'accès : nous branchons le site et faisons un test complet (environ 1 heure).</li>
+  </ul></div>
+ </div>
+ <p class="law">Les e-mails de confirmation de réservation n'ont pas besoin d'accord : ils sont liés à la réservation. Les offres et invitations aux soirées, elles, demandent l'accord du client.</p>
+</section>
+
+<section id="besoins">
+ <div class="head"><span class="n">06</span><div><h2>Ce qu'il nous faut de votre côté</h2><p class="sub">Pour finir le site et lancer les invitations</p></div></div>
+ <ul class="check">
+  <li><b>Réveillon :</b> le nombre de places déjà réservées sur les 90 (chaque lundi), et le montant de l'acompte (30 € par personne conseillé). Arrhes ou acompte : à choisir (ce n'est pas la même chose légalement).</li>
+  <li><b>Le compte Instagram du Bistrot Italien</b>, pour les publications en collab.</li>
+  <li><b>Samedi 26 décembre :</b> le thème de la soirée. <b>24 et 25 décembre :</b> ouvert ou fermé ?</li>
+  <li><b>Une offre pour les soirs calmes</b> (mercredi, jeudi, dimanche) : cocktail offert, menu à prix doux…</li>
+  <li><b>Les infos légales :</b> raison sociale, forme et capital, SIRET / RCS, n° de TVA, nom du gérant, licence, e-mail de contact.</li>
+  <li><b>Les infos pratiques :</b> moyens de paiement, parking, enfants, accès PMR, plats végétariens, médiateur de la consommation.</li>
+  <li><b>Brevo :</b> le compte à votre nom + l'adresse e-mail des réservations.</li>
+  <li><b>La carte :</b> qui la met à jour ? Nous pouvons la relier à un Google Sheet que vous modifiez vous-même depuis votre téléphone.</li>
+ </ul>
+</section>
+
+<footer>Une proposition de Redha · ZAHR Digital · contact.zahrdigital@gmail.com · zahr.fr</footer>
+<div id="lb"><img alt=""></div>
 <script>
-// agrandir les visuels
-const imgs=[...document.querySelectorAll('img.z')],lb=document.getElementById('lb'),lbi=lb.querySelector('img');let cur=-1;
-const show=i=>{cur=(i+imgs.length)%imgs.length;lbi.src=imgs[cur].src;lb.classList.add('on')};
-imgs.forEach((im,i)=>im.addEventListener('click',()=>show(i)));
-lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbi){lb.classList.remove('on');cur=-1}});
-lb.querySelector('.p').onclick=e=>{e.stopPropagation();show(cur-1)};lb.querySelector('.x').onclick=e=>{e.stopPropagation();show(cur+1)};
-// copier les légendes
-document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=document.getElementById(b.dataset.c).innerText;
- try{await navigator.clipboard.writeText(t);b.textContent='Copié ✓'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.c));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Sélectionné'}
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('img.z').forEach(im=>im.addEventListener('click',()=>{lbi.src=im.src;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const el=document.getElementById(b.dataset.c);
+ try{await navigator.clipboard.writeText(el.innerText);b.textContent='Copié ✓'}catch(e){const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Sélectionné'}
  setTimeout(()=>b.textContent='Copier',1800)}));
-// navigation au clavier entre les étapes
-const secs=[...document.querySelectorAll('section')],links=[...document.querySelectorAll('nav a')];
-const idx=()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)k=i});return k};
-addEventListener('keydown',e=>{
- if(lb.classList.contains('on')){if(e.key==='ArrowRight')show(cur+1);else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='Escape')lb.classList.remove('on');e.preventDefault();return}
- if(e.target.tagName==='VIDEO')return;
- if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();secs[Math.min(idx()+1,secs.length-1)].scrollIntoView()}
- if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();secs[Math.max(idx()-1,0)].scrollIntoView()}});
-addEventListener('scroll',()=>{const k=idx();links.forEach((a,i)=>a.classList.toggle('on',i===k-1))},{passive:true});
+const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+addEventListener('scroll',()=>{let k=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.35)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))},{passive:true});
 </script>
 </body>
 </html>

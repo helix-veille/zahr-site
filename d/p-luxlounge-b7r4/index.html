@@ -3,21 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <meta name="robots" content="noindex,nofollow">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}.lxl{display:block;height:auto;max-width:100%}
+.lx-mark{width:max(78px,7.2vw)}.lx-bar{width:74px}.lx-priv{width:clamp(240px,40vw,600px);margin:10px auto 6px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
+.lx-tk{width:120px;margin-bottom:6px}.lx-foot{width:clamp(200px,30vw,460px)}.lx-pp{width:min(40cqw,30cqh)}
+.faq-s{padding:90px 0 40px}.faq-s h2{margin-bottom:28px}
+.fq{border:1px solid var(--faint);background:var(--panel);margin:10px 0;padding:0 18px;max-width:820px}
+.fq summary{cursor:pointer;list-style:none;padding:16px 0;font-family:var(--f-display);font-size:21px}.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"+";float:right;color:var(--gold)}.fq[open] summary::after{content:"−"}.fq p{margin:0 0 16px;color:var(--muted)}
+.fq-more{margin-top:18px}
+footer .legal{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+footer .legal a{color:var(--muted)}footer .legal a:hover{color:var(--gold)}
+</style>
 <title>Lux Lounge Bar</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="LUX, restaurant lounge bar à Brignoles : cuisine, cocktails signatures, champagne et soirées à thème. 77 boulevard Bonaval.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Layout: Movento "VEKTOR LAB" curved WebGL strip + glass rim as a scroll-pinned hero (the page scroll walks the strip), then a wine-black editorial site. */
 :root{
   --base:#0e0706; --panel:#170c0a; --panel-2:#1f1110;
   --fg:#f1e6d6; --muted:rgba(241,230,214,.62); --faint:rgba(241,230,214,.16);
   --gold:#cfae78; --neon:#e0473a;
-  --f-display:"Cormorant Garamond","Cormorant",Garamond,Georgia,serif;
+  --f-display:"Tinos","Times New Roman",Times,serif;
   --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   color-scheme:dark;
@@ -177,6 +187,11 @@ h2 em{font-style:italic;font-weight:400;color:var(--gold)}
 .rail.kit .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,7,6,.8),transparent 40%),linear-gradient(to bottom,rgba(14,7,6,.5),transparent 22%)}
 .rail.kit .who{position:absolute;z-index:3;top:22px;left:12px;display:flex;align-items:center;gap:8px;font-size:11.5px;color:#fff}
 .rail.kit .who i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#0e0706;border:1px solid var(--gold);font-style:normal;font-family:var(--f-display);color:var(--gold);font-size:12px}
+.rail.kit a.shot{display:block;color:inherit;text-decoration:none}
+.rail.kit .who .av{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid #d62976;box-shadow:0 0 0 1.5px #0e0706;pointer-events:none}
+.rail.kit .play{position:absolute;z-index:3;right:10px;top:20px;padding:4px 8px;border-radius:99px;background:rgba(14,7,6,.6);border:1px solid rgba(255,255,255,.3);font-family:var(--f-mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .25s}
+.rail.kit .shot:hover .play,.rail.kit .shot:focus-visible .play{opacity:1}
+@media (hover:none){.rail.kit .play{opacity:1}}
 .rail.kit .cap{position:absolute;z-index:3;left:12px;right:12px;bottom:14px;font-family:var(--f-display);font-size:20px;line-height:1.1;color:#fff}
 .panel .intro-t{grid-column:1/-1;color:var(--muted);max-width:62ch;margin-bottom:18px;font-style:italic;font-family:var(--f-display);font-size:21px}
 .grp{grid-column:1/-1;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:28px 0 4px}
@@ -436,9 +451,23 @@ footer{border-top:1px solid var(--faint);padding-block:44px calc(44px + env(safe
 .pill.day b{font-family:var(--f-display);font-size:30px;font-weight:500}
 .pill.day .th{position:absolute;left:6px;right:6px;bottom:-9px;padding:2px 4px;background:var(--neon);color:#fff;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .days.pills{padding-bottom:16px}
+.pill.day:has(.th){border-color:var(--gold);background:linear-gradient(180deg,rgba(216,182,124,.22),rgba(23,12,10,.7));box-shadow:0 0 0 1px var(--gold) inset,0 0 22px rgba(216,182,124,.28)}
+.t-ev{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start;margin:14px 0 4px;padding:12px;border:1px solid var(--acc,var(--gold));background:linear-gradient(135deg,rgba(216,182,124,.16),rgba(14,7,6,.4));animation:tev .5s cubic-bezier(.16,1,.3,1)}
+.t-ev img{width:84px;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--faint)}
+.t-ev small{display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc,var(--gold))}
+.t-ev b{display:block;font-family:var(--f-display);font-weight:500;font-size:24px;line-height:1.05;margin:4px 0 8px}
+.t-ev ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:5px}.t-ev li{font-size:11px;padding:3px 7px;border:1px solid var(--faint)}
+.t-ev .t-price{display:block;margin-top:8px;font-family:var(--f-display);font-size:18px;color:var(--gold)}
+.t-dress{margin:10px 0 0;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+@keyframes tev{from{opacity:0;transform:translateY(8px)}}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .fields input{border:1px solid var(--faint);background:rgba(23,12,10,.6);padding:14px 16px}
 .fields input:focus{border-color:var(--gold)}
+.fields .full{grid-column:1/-1}
+.optin{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-size:14px;color:var(--fg);cursor:pointer}.optin input{width:20px;height:20px;margin-top:2px;accent-color:var(--gold);flex:none}
+.optin,.optin span{font-family:var(--f-body)!important;text-transform:none!important;letter-spacing:0!important;font-size:14px!important;line-height:1.5}
+.fine-legal{margin-top:8px;font-size:12px;color:var(--muted)}
+.inv-btn{width:100%;margin-top:10px}
 .ticket{position:sticky;top:90px;background:linear-gradient(165deg,#2a1210,#140807);border:1px solid var(--gold);border-radius:14px;padding:30px 26px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .ticket::before,.ticket::after{content:"";position:absolute;top:58%;width:26px;height:26px;border-radius:50%;background:var(--panel);border:1px solid var(--gold)}
 .ticket::before{left:-14px;clip-path:inset(0 0 0 50%)}.ticket::after{right:-14px;clip-path:inset(0 50% 0 0)}
@@ -525,7 +554,7 @@ footer{border-top:1px solid var(--faint);padding-block:44px calc(44px + env(safe
     <div class="hud">
       <a class="at n1 ul" href="#carte">La carte</a>
       <a class="at n2 ul" href="#soirees">Soirées</a>
-      <a class="at mark" href="#top" aria-label="LUX, retour en haut"><b>LUX</b><i></i><span>Restaurant · Lounge Bar</span></a>
+      <a class="at mark" href="#top" aria-label="LUX, retour en haut"><img class="lxl lx-mark" src="img/logo-lux.webp" alt="LUX Restaurant Lounge Bar"></a>
       <a class="at n3 ul" href="#drinks">Drinks</a>
       <a class="at n4 ul" href="#reserver">Réserver</a>
 
@@ -550,7 +579,7 @@ footer{border-top:1px solid var(--faint);padding-block:44px calc(44px + env(safe
 </div>
 
 <header class="sitebar" id="sitebar">
-  <a class="lg" href="#top">LUX</a>
+  <a class="lg" href="#top"><img class="lxl lx-bar" src="img/logo-lux.webp" alt="LUX Restaurant Lounge Bar"></a>
   <nav><a class="ul" href="#soirees">Soirées</a><a class="ul" href="#drinks">Drinks</a><a class="ul" href="#carte">La carte</a><a class="ul" href="#infos">Infos</a></nav>
   <a class="btn" href="#reserver">Réserver</a>
 </header>
@@ -684,7 +713,7 @@ footer{border-top:1px solid var(--faint);padding-block:44px calc(44px + env(safe
       </div>
       <div class="curtain l" aria-hidden="true"></div><div class="curtain r" aria-hidden="true"></div>
       <div class="valance" aria-hidden="true"></div>
-      <div class="priv-title" aria-hidden="true"><small>Soirée privée · Anniversaire · Séminaire</small><b>LUX</b><em>rien que pour vous</em><span>Faites défiler, le rideau s'ouvre</span></div>
+      <div class="priv-title" aria-hidden="true"><small>Soirée privée · Anniversaire · Séminaire</small><img class="lxl lx-priv" src="img/logo-lux.webp" alt="LUX Restaurant Lounge Bar"><em>rien que pour vous</em><span>Faites défiler, le rideau s'ouvre</span></div>
     </div>
   </div>
 </section>
@@ -700,10 +729,12 @@ footer{border-top:1px solid var(--faint);padding-block:44px calc(44px + env(safe
         <div class="qblock"><h4><i>02</i>Quel soir ?</h4><div class="pills days" data-k="date" id="rz-days"></div></div>
         <div class="qblock"><h4><i>03</i>À quelle heure ?</h4><div class="pills" data-k="heure" id="rz-heure"></div></div>
         <div class="qblock"><h4><i>04</i>L'occasion</h4><div class="pills" data-k="occ" id="rz-occ"></div></div>
-        <div class="qblock"><h4><i>05</i>À quel nom ?</h4><div class="fields"><input id="fname" placeholder="Prénom et nom" autocomplete="name" aria-label="Prénom et nom"><input id="fphone" type="tel" placeholder="Votre téléphone" autocomplete="tel" aria-label="Téléphone"></div></div>
+        <div class="qblock"><h4><i>05</i>Vos coordonnées</h4><div class="fields"><input id="fname" placeholder="Prénom et nom" autocomplete="name" aria-label="Prénom et nom"><input id="fphone" type="tel" placeholder="Votre téléphone" autocomplete="tel" inputmode="tel" aria-label="Téléphone"><input id="femail" class="full" type="email" placeholder="Votre e-mail (pour recevoir votre invitation)" autocomplete="email" inputmode="email" aria-label="E-mail"></div>
+          <label class="optin"><input type="checkbox" id="foptin"> <span>J'accepte de recevoir les invitations et offres du LUX par e-mail et SMS. Désinscription possible à tout moment.</span></label>
+          <p class="fine-legal">Vos coordonnées servent à gérer votre réservation et à vous envoyer votre invitation. <a class="ul" href="confidentialite.html">Confidentialité</a></p></div>
       </div>
       <aside class="ticket" aria-live="polite" aria-label="Récapitulatif de la demande">
-        <div class="head"><b>LUX</b><small>Demande de réservation</small></div>
+        <div class="head"><img class="lxl lx-tk" src="img/logo-lux.webp" alt="LUX Restaurant Lounge Bar"><small>Demande de réservation</small></div>
         <dl>
           <dt>Personnes</dt><dd id="t-pers" class="empty">—</dd>
           <dt>Soir</dt><dd id="t-date" class="empty">—</dd>
@@ -711,10 +742,13 @@ footer{border-top:1px solid var(--faint);padding-block:44px calc(44px + env(safe
           <dt>Occasion</dt><dd id="t-occ" class="empty">—</dd>
           <dt>Nom</dt><dd id="t-name" class="empty">—</dd>
         </dl>
+        <div class="t-ev" id="t-ev" hidden></div>
+        <p class="t-dress">Tenue correcte exigée</p>
         <div class="actions">
           <a class="btn" id="igdm" href="https://ig.me/m/luxrestaurant_brignoles" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Envoyer en DM Instagram</a>
           <button class="btn ghost" id="rzCopy" type="button">Copier la demande</button>
         </div>
+        <a class="btn ghost inv-btn" id="rzInv" href="invitation.html" target="_blank" rel="noopener" hidden>✨ Aperçu de mon invitation</a>
         <p class="fine" id="rzHint">Instagram : la demande est copiée, il suffit de la coller dans la conversation.</p>
         <p class="fine">Ou appelez directement</p><span class="callno">04 26 62 29 79</span>
       </aside>
@@ -724,6 +758,7 @@ footer{border-top:1px solid var(--faint);padding-block:44px calc(44px + env(safe
       <div><dt>Ouvert</dt><dd>Mercredi → dimanche<br>dès 19h00<br>Jusqu'à 1h le vendredi et le samedi</dd></div>
       <div><dt>Adresse</dt><dd>77 boulevard Bonaval<br>83170 Brignoles</dd></div>
       <div><dt>Réservations</dt><dd>DM Instagram · 04 26 62 29 79</dd></div>
+      <div><dt>Tenue</dt><dd>Tenue correcte exigée</dd></div>
       <div><dt>Instagram</dt><dd><a class="ul" href="https://www.instagram.com/luxrestaurant_brignoles/" target="_blank" rel="noopener">@luxrestaurant_brignoles</a></dd></div>
     </dl>
     <div class="mapcard">
@@ -743,13 +778,21 @@ footer{border-top:1px solid var(--faint);padding-block:44px calc(44px + env(safe
 </section>
 </main>
 
+<section id="faq" class="faq-s"><div class="wrap"><p class="eyebrow">Questions fréquentes</p><h2>Avant de <em>venir.</em></h2>
+<details class="fq"><summary>Quels sont vos horaires ?</summary><p>Du mercredi au dimanche, dès 19h00. Jusqu’à 1h le vendredi et le samedi.</p></details>
+<details class="fq"><summary>Comment réserver ?</summary><p>Par téléphone au 04 26 62 29 79, par message Instagram ou avec le formulaire ci-dessus. Notre équipe confirme votre table.</p></details>
+<details class="fq"><summary>Y a-t-il un dress code ?</summary><p>Oui : tenue correcte exigée. Certaines soirées à thème ont en plus leur propre dress code.</p></details>
+<details class="fq"><summary>Comment se passe le réveillon du 31 décembre ?</summary><p>Le LUX invite le Bistrot Italien : menu festif, DJ set & show, de 19h00 à 03h00, 95 € par personne. 90 places, acompte obligatoire, tenue correcte exigée.</p></details>
+<details class="fq"><summary>Peut-on privatiser le LUX ?</summary><p>Oui, pour un anniversaire, un repas d’entreprise ou un séminaire. Appelez-nous pour un devis.</p></details>
+<p class="fq-more"><a class="ul" href="faq.html">Toutes les questions →</a></p></div></section>
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div class="big">LUX</div>
+      <div class="big"><img class="lxl lx-foot" src="img/logo-lux.webp" alt="LUX Restaurant Lounge Bar"></div>
       <small>Restaurant · Lounge bar<br>77 bd Bonaval · 83170 Brignoles<br>04 26 62 29 79</small>
     </div>
-    <p class="loi">L'abus d'alcool est dangereux pour la santé, à consommer avec modération. Merci de signaler toute allergie à notre équipe lors de votre commande.</p>
+    <p class="loi">L'abus d'alcool est dangereux pour la santé, à consommer avec modération. Merci de signaler toute allergie à notre équipe lors de votre commande. Tenue correcte exigée.</p>
+    <nav class="legal" aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cookies.html">Cookies</a><a href="cgu.html">CGU &amp; réservations</a><a href="faq.html">FAQ</a><a href="#" data-cookies>Gérer les cookies</a></nav>
   </div>
 </footer>
 
@@ -777,9 +820,6 @@ const SIG=[
   ['Beso Prohibido',15,'Vodka, purée de fraise, purée de passion, vanille, citron, ananas.']
 ];
 const THEMES=[
-  {id:'coyote',t:'Coyote',em:'Girls',date:'2026-11-28',acc:'#e0763a',img:'th-coyote',detail:'ev-coyote',poster:'ev-coyote',
-   d:"Le LUX passe en mode Coyote : bottes, chapeaux et énergie à fond. DJ Yelo aux platines en open format et West Coast, le show de Lina M Compagnie, et un Menu Saveur Unique créé pour l'occasion.",
-   prog:['DJ Yelo · open format','Show Lina M Compagnie','Menu Saveur Unique','Bottes & chapeau bienvenus'],sig:['El Diablo','15 €']},
   {id:'marrakech',t:'One Night',em:'in Marrakech',date:'2026-12-05',acc:'#d98b3a',img:'th-marrakech',detail:'td-marrakech',poster:'ev3',
    d:"Le LUX vous emmène au cœur des mille et une nuits. Lanternes ciselées, velours carmin, saveurs d'Orient à table et danse orientale entre les plats.",
    prog:['Décor lanternes & velours','Danse orientale','DJ jusqu’à 1h','Touche dorée conseillée'],sig:['El Patrón','15 €']},
@@ -789,6 +829,12 @@ const THEMES=[
   {id:'last',t:'Last',em:'Christmas',date:'2026-12-19',acc:'#c9d4e4',img:'th-last',detail:'td-last',poster:'ev1',
    d:"Une dernière nuit pour faire briller Noël : paillettes, boule à facettes, fourrures blanches et bouteilles servies sous les cierges magiques.",
    prog:['Ambiance féerique','Service bouteille','DJ jusqu’à 1h','Dress code blanc & argent'],sig:['Belvedere Magnum','270 €']},
+  {id:'reveillon',t:'Réveillon',em:'du Nouvel An',date:'2026-12-31',jour:'Jeu',h:'19h – 3h',acc:'#e3b866',img:'th-reveillon',detail:'td-reveillon',poster:'ev-reveillon',
+   d:"Deux restaurants, un réveillon : le LUX invite le Bistrot Italien pour la nuit du 31 à Brignoles. Menu festif, DJ set & show, et le compte à rebours de minuit ensemble. 95 € par personne, acompte obligatoire, tenue correcte exigée.",
+   prog:['Menu festif','DJ set & show','19h → 3h','Tenue correcte exigée'],sig:['Menu + soirée','95 €']},
+  {id:'coyote',t:'Coyote',em:'Girls',date:'2026-11-28',acc:'#e0763a',img:'th-coyote',detail:'ev-coyote',poster:'ev-coyote',
+   d:"Le LUX passe en mode Coyote : bottes, chapeaux et énergie à fond. DJ Yelo aux platines en open format et West Coast, le show de Lina M Compagnie, et un Menu Saveur Unique créé pour l'occasion.",
+   prog:['DJ Yelo · open format','Show Lina M Compagnie','Menu Saveur Unique','Bottes & chapeau bienvenus'],sig:['El Diablo','15 €']},
   {id:'havana',t:'One Night',em:'in Havana',date:'2026-11-21',acc:'#4f9b74',img:'th-havana',detail:'ig-havana-danse',poster:null,reel:'https://www.instagram.com/reel/Dfz3LT7jgyj/',
    d:"La soirée qui a donné son nom à nos cocktails signatures : musique cubaine, danseuses en robes à volants, DJ Glo Gang aux platines, rhum et cigares jusqu'à 1h.",
    prog:['Musique cubaine','Danseuses','DJ Glo Gang','Rhums & cigares'],sig:['El Diablo','15 €']},
@@ -877,7 +923,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const longDate=s=>{const d=new Date(s+'T12:00');return `${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()].replace('.','')}`};
   const themeOn=s=>THEMES.find(t=>t.date===s);
   /* affiche LUX dessinée pour chaque soirée (photo d'ambiance + typographie) */
-  const POSTER_BG={havana:'ig-havana-danse',marrakech:'dz-marrakech',cabaret:'dz-cabaret',coyote:'dz-coyote'};const POSTER_POS={marrakech:'60% 30%',cabaret:'50% 22%',coyote:'50% 18%',havana:'50% 30%'};
+  const POSTER_BG={reveillon:'th-reveillon',havana:'ig-havana-danse',marrakech:'dz-marrakech',cabaret:'dz-cabaret',coyote:'dz-coyote'};const POSTER_POS={marrakech:'60% 30%',cabaret:'50% 22%',coyote:'50% 18%',havana:'50% 30%'};
   function posterHTML(t){
     const today0=new Date();today0.setHours(0,0,0,0);
     const past=t.date&&new Date(t.date+'T23:59')<today0;
@@ -888,7 +934,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
       <span class="pp-c a"></span><span class="pp-c b"></span><span class="pp-c c"></span><span class="pp-c d"></span>
       ${past?'<span class="pp-past">Soirée passée</span>':''}
       <div class="pp-in">
-        <div class="pp-logo"><b>LUX</b><i></i><small>Restaurant · Lounge Bar</small></div>
+        <div class="pp-logo"><img class="lxl lx-pp" src="img/logo-lux.webp" alt="LUX Restaurant Lounge Bar"></div>
         <div class="pp-mid">
           <span class="pp-kick">Le LUX présente</span>
           <h4>${esc(t.t)}<em>${esc(t.em)}</em></h4>
@@ -905,7 +951,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const tabsEl=$('thTabs'),bgs=$('thBgs'),inEl=$('thIn'),sec=$('soirees');
   const today=new Date();today.setHours(0,0,0,0);
   tabsEl.innerHTML=THEMES.map((t,i)=>{
-    const when=t.date?(()=>{const d=new Date(t.date+'T12:00');return d<today?`Sam ${d.getDate()} ${MOIS[d.getMonth()]} · passée`:`<b>Sam ${d.getDate()} ${MOIS[d.getMonth()]}</b>`})():'<b>Bientôt</b>';
+    const when=t.date?(()=>{const d=new Date(t.date+'T12:00');return d<today?`${t.jour||'Sam'} ${d.getDate()} ${MOIS[d.getMonth()]} · passée`:`<b>${t.jour||'Sam'} ${d.getDate()} ${MOIS[d.getMonth()]}</b>`})():'<b>Bientôt</b>';
     return `<button class="th-tab" role="tab" id="tt-${t.id}" aria-controls="thIn" aria-selected="${i===0}" data-i="${i}" style="--acc-t:${t.acc}"><span class="bar"><i></i></span><span class="d">${when}</span><span class="n">${esc(t.t)} ${esc(t.em)}</span></button>`}).join('');
   bgs.innerHTML=THEMES.map((t,i)=>`<div class="th-bg${i===0?' on':''}"><img src="img/${t.img}.webp" alt="" ${i?'loading="lazy"':''}></div>`).join('');
   let cur=0,auto=!calm,elapsed=0,inView=false;
@@ -919,7 +965,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
     [...bgs.children].forEach((b,j)=>b.classList.toggle('on',j===i));
     inEl.setAttribute('aria-labelledby','tt-'+t.id);
     const past=t.date&&new Date(t.date+'T23:59')<today;
-    const tag=past?`<span class="tag soon">Déjà vécue · ${longDate(t.date)}</span><span>Elle reviendra</span>`:t.date?`<span class="tag">${longDate(t.date)}</span><span>19h – 1h</span>`:`<span class="tag soon">Prochainement</span><span>Date annoncée sur Instagram</span>`;
+    const tag=past?`<span class="tag soon">Déjà vécue · ${longDate(t.date)}</span><span>Elle reviendra</span>`:t.date?`<span class="tag">${longDate(t.date)}</span><span>${t.h||'19h – 1h'}</span>`:`<span class="tag soon">Prochainement</span><span>Date annoncée sur Instagram</span>`;
     const cta=past
       ?`<a class="btn acc" href="${t.reel}" target="_blank" rel="noopener">Revoir la soirée</a><button class="btn ghost" data-invite="${i}">Ouvrir l'invitation</button>`
       :t.date
@@ -1005,7 +1051,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   });
 
   /* ── Réservation : parcours + ticket ── */
-  const state={pers:'',date:'',dateIso:'',heure:'',occ:'',name:''};
+  const state={pers:'',date:'',dateIso:'',heure:'',occ:'',name:'',email:''};
   const mk=(el,items)=>{el.innerHTML=items.map(v=>`<button class="pill" type="button" aria-pressed="false" data-v="${esc(v)}">${esc(v)}</button>`).join('')};
   mk($('rz-pers'),['2','3','4','5','6','8','10+']);
   mk($('rz-heure'),['19:00','19:30','20:00','20:30','21:00','21:30','22:00']);
@@ -1017,8 +1063,13 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
     html+=`<button class="pill day" type="button" aria-pressed="false" data-v="${s}" aria-label="${longDate(s)}${th?', soirée '+esc(th.t+' '+th.em):''}"><small>${n===0?'Ce soir':J3[d.getDay()]}</small><b>${d.getDate()}</b><small>${MOIS[d.getMonth()]}</small>${th?`<span class="th">${esc((th.t+' '+th.em).replace(/^One Night in /,''))}</span>`:''}</button>`;
   }
   days.innerHTML=html;
-  const msg=()=>`Bonjour le LUX, je souhaite réserver une table pour ${state.pers||'?'} personnes, ${state.date||'?'} à ${state.heure||'?'}${state.occ?' ('+state.occ+(themeOn(state.dateIso)&&state.occ==='Soirée à thème'?' : '+themeOn(state.dateIso).t+' '+themeOn(state.dateIso).em:'')+')':''}. Nom : ${state.name||'?'}${$('fphone').value.trim()?' · Tél : '+$('fphone').value.trim():''}.`;
-  function paint(){
+  const msg=()=>`Bonjour le LUX, je souhaite réserver une table pour ${state.pers||'?'} personnes, ${state.date||'?'} à ${state.heure||'?'}${state.occ?' ('+state.occ+(themeOn(state.dateIso)&&state.occ==='Soirée à thème'?' : '+themeOn(state.dateIso).t+' '+themeOn(state.dateIso).em:'')+')':''}. Nom : ${state.name||'?'}${$('fphone').value.trim()?' · Tél : '+$('fphone').value.trim():''}${state.email?' · E-mail : '+state.email:''}${$('foptin').checked?' · OK pour recevoir les invitations':''}.`;
+  function evBanner(v){const th=themeOn(v),el=$('t-ev');if(!th){el.hidden=true;return}
+    el.hidden=false;el.style.setProperty('--acc',th.acc);
+    el.innerHTML=`<img src="img/${th.poster||th.img}.webp" alt=""><div><small>Ce soir-là au LUX</small><b>${esc(th.t)} <em>${esc(th.em)}</em></b><ul>${(th.prog||[]).map(p=>'<li>'+esc(p)+'</li>').join('')}</ul>${th.sig&&th.id==='reveillon'?'<span class="t-price">'+esc(th.sig[1])+' / pers. · acompte obligatoire</span>':''}</div>`;
+    if(state.occ!=='Soirée à thème'&&!state.occ)pick('rz-occ','Soirée à thème')}
+  function invUrl(){const th=themeOn(state.dateIso);const q=new URLSearchParams({e:th?th.id:'diner',d:state.dateIso,h:state.heure,p:state.pers,n:(state.name.split(' ')[0]||'')});return 'invitation.html?'+q}
+  function paint(){const iv=$('rzInv');if(iv){iv.hidden=!(state.dateIso&&state.name);iv.href=invUrl()}
     const show={pers:state.pers?state.pers+' pers.':'',date:state.date,heure:state.heure,occ:state.occ,name:state.name};
     Object.entries(show).forEach(([k,v])=>{const dd=$('t-'+k);dd.textContent=v||'—';dd.classList.toggle('empty',!v)});
   }
@@ -1026,13 +1077,13 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
     const g=$(group);const b=[...g.children].find(x=>x.dataset.v===v);if(!b)return;
     [...g.children].forEach(x=>x.setAttribute('aria-pressed',x===b));
     const k=g.dataset.k;
-    if(k==='date'){state.dateIso=v;state.date=longDate(v);b.scrollIntoView({block:'nearest',inline:'center',behavior:calm?'auto':'smooth'})}else state[k]=v;
+    if(k==='date'){state.dateIso=v;state.date=longDate(v);evBanner(v);b.scrollIntoView({block:'nearest',inline:'center',behavior:calm?'auto':'smooth'})}else state[k]=v;
     paint();
   }
   document.querySelectorAll('.rz-grid .pills').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.pill');if(b)pick(g.id,b.dataset.v)}));
   $('fname').addEventListener('input',e=>{state.name=e.target.value.trim();paint()});
-  $('fphone').addEventListener('input',paint);
-  const missing=()=>{const m=[];if(!state.pers)m.push('le nombre de personnes');if(!state.date)m.push('le soir');if(!state.heure)m.push("l'heure");if(!state.name)m.push('votre nom');return m};
+  $('fphone').addEventListener('input',paint);$('femail').addEventListener('input',e=>{state.email=e.target.value.trim();paint()});
+  const missing=()=>{const m=[];if(!state.pers)m.push('le nombre de personnes');if(!state.date)m.push('le soir');if(!state.heure)m.push("l'heure");if(!state.name)m.push('votre nom');if(!/^[+0-9 .()-]{9,}$/.test($('fphone').value.trim()))m.push('votre téléphone');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.email))m.push('votre e-mail');return m};
   const hint=$('rzHint');
   async function copyMsg(){const m=msg();try{await navigator.clipboard.writeText(m);return true}catch(e){return false}}
   $('rzCopy').onclick=async()=>{const ms=missing();
@@ -1061,7 +1112,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const COVER={vins:['002',1,'La cave'],cigares:['003',1,'Le bar'],boissons:['003',1,'Le bar'],desserts:['060',1,'En cuisine']};
   const KIT=[['ig-montagnard1','Le montagnard au four'],['055','Dressage'],['051','Planche du Lux'],['ig-luxburger1','LUX Burger'],['060','Assiette signée LUX'],
     ['ig-frites','Frites coupées maison'],['042','Assiette du moment'],['059','Au passe'],['129','Planche de la Mer'],['ig-legumes2','Dressage'],['063','Cuisson lente'],['064','Produits frais'],['066',"Souris d'agneau"]];
-  $('rail-kit').innerHTML=KIT.map(([f,c])=>`<figure class="shot"><img src="img/${f}.webp" alt="${esc(c)}" loading="lazy" draggable="false"><span class="who"><i>L</i>luxrestaurant_brignoles</span><figcaption class="cap">${esc(c)}</figcaption></figure>`).join('');
+  $('rail-kit').innerHTML=KIT.map(([f,c])=>`<a class="shot" href="https://www.instagram.com/stories/highlights/18095533883104385/" target="_blank" rel="noopener" aria-label="${esc(c)} : voir la story Cuisine sur Instagram" draggable="false"><img src="img/${f}.webp" alt="${esc(c)}" loading="lazy" draggable="false"><span class="who"><img class="av" src="img/ig-avatar.jpg" alt="" draggable="false">luxrestaurant_brignoles</span><span class="cap">${esc(c)}</span><span class="play" aria-hidden="true">Voir la story ↗</span></a>`).join('');
   Object.assign(PH,{'Planche de Tapas':['d-tapas',1],"Salade d'hiver":['d-salade',1],'Camembert cœur coulant':['d-camembert',1],
     'Grandi Mezzelune aux cèpes et truffe d’été':['d-mezzelune',1],'Pièce de bœuf, sauce aux morilles':['d-boeuf',1],'La Gaufre du Lux':['d-gaufre',1],
     'Brioche perdue':['d-brioche',1],'Fromage blanc':['d-fblanc',1],'Assiette de fromage':['d-fromages',1],
@@ -1333,5 +1384,6 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 })();
 </script>
 
+<script src="consent.js"></script>
 </body>
 </html>
