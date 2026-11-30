@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Plan semaine LUX</title>
+<meta name="description" content="Plan d'action pour remplir le LUX le mercredi, le jeudi et le dimanche, à Brignoles.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0505;--panel:#150909;--line:rgba(216,182,124,.28);--gold:#d8b67c;--gold2:#f3dcae;--fg:#f4ead9;--mute:rgba(244,234,217,.66);--wed:#c8455a;--thu:#d9963a;--sun:#6f9a8a;color-scheme:dark}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:4px;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:rgba(11,5,5,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav img{height:34px;margin-right:10px;flex:none}
+nav a{flex:none;color:var(--mute);text-decoration:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:8px 12px;border-radius:99px;white-space:nowrap}
+nav a:hover,nav a.on{color:#140708;background:var(--gold)}
+section{padding:72px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px));max-width:1180px;margin:0 auto;border-bottom:1px solid rgba(216,182,124,.12)}
+.head{display:flex;align-items:baseline;gap:16px;margin-bottom:24px}
+.n{font-family:Tinos,serif;font-style:italic;font-size:28px;color:var(--gold)}
+h1,h2{font-family:Tinos,serif;font-weight:700;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,48px)}
+.sub{color:var(--mute);font-size:14px;margin-top:6px}
+.hero{text-align:center;padding-top:64px;padding-bottom:72px}
+.hero img.l{width:min(260px,56vw);margin:24px 0}
+.hero h1{font-size:clamp(40px,8vw,76px)}
+.kicker{font-family:Tinos,serif;font-style:italic;font-size:22px;color:var(--gold)}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:34px;text-align:left}
+.toc a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg);background:var(--panel)}
+.toc a b{display:block;font-family:Tinos,serif;font-size:18px;color:var(--gold2)}.toc a span{font-size:12.5px;color:var(--mute)}
+.law{border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin-top:14px;font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.card h3{font-family:Tinos,serif;font-size:21px;color:var(--gold2);margin-bottom:8px;line-height:1.2}
+.card p,.card li{font-size:14.5px}.card ul{padding-left:18px}.card li{margin:4px 0}
+.card .why{font-size:13px;color:var(--mute);margin-top:8px}
+.prop{display:inline-block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#140708;background:var(--gold);padding:3px 9px;border-radius:99px;margin-bottom:10px}
+/* la semaine type */
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0 30px}
+.wd{border:1px solid var(--line);border-radius:10px;padding:14px 12px;background:var(--panel);text-align:center;min-width:0}
+.wd small{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.wd b{display:block;font-family:Tinos,serif;font-size:19px;line-height:1.15;margin-top:4px}
+.wd.on{border-width:2px}.wd.mer{border-color:var(--wed)}.wd.jeu{border-color:var(--thu)}.wd.dim{border-color:var(--sun)}
+.wd.mer b{color:#f08597}.wd.jeu b{color:#f2b766}.wd.dim b{color:#9cc7b6}.wd.off b{color:var(--mute);font-weight:400}
+/* les 3 rendez-vous */
+.rdv{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:center;padding:28px 0;border-bottom:1px solid rgba(216,182,124,.12)}
+.rdv img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.rdv .dy{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.rdv h3{font-family:Tinos,serif;font-size:clamp(28px,3.6vw,40px);line-height:1.05;margin:4px 0 12px}
+.rdv.mer .dy{color:#f08597}.rdv.jeu .dy{color:#f2b766}.rdv.dim .dy{color:#9cc7b6}
+.rdv ul{list-style:none}.rdv li{padding:7px 0 7px 26px;position:relative;font-size:15px;border-bottom:1px dashed rgba(216,182,124,.14)}
+.rdv li::before{content:"✦";position:absolute;left:0;top:7px;color:var(--gold);font-size:13px}
+.rdv li b{color:var(--gold2)}
+/* planning à poster */
+.pd{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid rgba(216,182,124,.12)}
+.pdd{display:flex;flex-direction:column;align-items:center;padding:12px 4px;border:1px solid var(--line);border-radius:10px;background:var(--panel);height:max-content;text-align:center}
+.pdd b{font-family:Tinos,serif;font-size:22px;color:var(--gold2);line-height:1.1}.pdd span{font-size:12px;color:var(--mute);margin-top:4px}
+.pd.mer .pdd{border-color:var(--wed)}.pd.jeu .pdd{border-color:var(--thu)}.pd.dim .pdd{border-color:var(--sun)}
+.pd.today .pdd{background:var(--gold)}.pd.today .pdd b,.pd.today .pdd span{color:#140708}
+.ln{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin:4px 0 8px}.ln p{flex:1 1 260px;min-width:0;font-size:15px}
+.tag{flex:none;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:4px 10px;border-radius:4px;min-width:96px;text-align:center}
+.tag.reel{background:#7a1f2b;color:#fff}.tag.story{border:1px solid rgba(244,234,217,.25);color:var(--mute)}.tag.post{background:#3a2a12;color:var(--gold2);border:1px solid var(--line)}.tag.sms{background:#24403a;color:#cfe9df}
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.cap{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:10px;min-width:0}
+.cap h4{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cap pre{white-space:pre-wrap;font-family:inherit;font-size:13.5px;line-height:1.6}
+.copy{font:inherit;font-size:10px;letter-spacing:.18em;padding:8px 14px;min-height:36px;border-radius:99px;border:1px solid var(--gold);background:transparent;color:var(--gold2);cursor:pointer;text-transform:uppercase;flex:none}
+.copy:hover{background:var(--gold);color:#140708}
+.tip{margin-top:10px;font-size:13px;color:var(--mute)}
+mark{background:rgba(255,214,107,.18);color:#ffd66b;padding:0 3px;border-radius:3px}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid rgba(216,182,124,.18);padding:10px 12px;text-align:left;vertical-align:top}th{background:#3a0d14;color:var(--gold2);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.check li{list-style:none;padding:12px 0 12px 36px;position:relative;border-bottom:1px solid rgba(216,182,124,.12);font-size:15.5px}
+.check li::before{content:"";position:absolute;left:0;top:14px;width:20px;height:20px;border:1.5px solid var(--gold);border-radius:4px}
+.check{max-width:820px}
+footer{text-align:center;padding:34px 16px calc(34px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:13px}
+@media (max-width:800px){.rdv{grid-template-columns:1fr;gap:16px}.week{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.wd{padding:10px 4px}.wd b{font-size:13px}.wd small{font-size:9px;letter-spacing:.06em}.pd{grid-template-columns:66px minmax(0,1fr);gap:12px}.pdd b{font-size:17px}.tag{min-width:0}section{padding-top:56px}}
+</style>
+</head>
+<body>
+<nav id="nav"><img src="img/logo-lux.png" alt="LUX"><a href="#idee">L'idée</a><a href="#rdv">Les 3 soirs</a><a href="#poster">À poster</a><a href="#speciales">Soirées spéciales</a><a href="#groupes">Groupes</a><a href="#fidelite">Fidélité</a><a href="#google">Être trouvé</a><a href="#decider">À décider</a></nav>
+
+<section class="hero" id="top">
+ <div class="kicker">Plan d’action · ZAHR Digital</div>
+ <img class="l" src="img/logo-lux.png" alt="LUX Restaurant Lounge Bar">
+ <h1>Remplir le LUX en semaine</h1>
+ <p class="sub" style="font-size:16px;margin-top:12px">Mercredi, jeudi, dimanche : une raison précise de venir, chaque semaine, à Brignoles</p>
+ <div class="toc">
+  <a href="#idee"><b>01 · L’idée</b><span>Le constat et la semaine type</span></a>
+  <a href="#rdv"><b>02 · Les 3 soirs</b><span>Mercredi Cocktail, Afterwork, Dimanche</span></a>
+  <a href="#poster"><b>03 · À poster</b><span>Chaque jour, à quelle heure, le texte prêt</span></a>
+  <a href="#speciales"><b>04 · Soirées spéciales</b><span>Une fois par mois en semaine</span></a>
+  <a href="#groupes"><b>05 · Groupes & entreprises</b><span>Le plus rentable en semaine</span></a>
+  <a href="#fidelite"><b>06 · Fidélité</b><span>Avec la base clients Brevo</span></a>
+  <a href="#google"><b>07 · Être trouvé</b><span>Google, partenaires, mesure</span></a>
+  <a href="#decider"><b>08 · À décider</b><span>Ce qu’on valide ensemble</span></a>
+ </div>
+</section>
+
+<section id="idee">
+ <div class="head"><span class="n">01</span><div><h2>Le constat, et l’idée</h2></div></div>
+ <div class="grid2">
+  <div class="card"><h3>Le constat</h3><p>Le samedi marche grâce aux soirées à thème. Le mercredi, le jeudi et le dimanche soir sont calmes. Le LUX est ouvert du mercredi au dimanche, dès 19h.</p></div>
+  <div class="card"><h3>L’idée</h3><p>Donner à chaque soir de la semaine <b>une raison précise de venir</b>, toujours la même chaque semaine, pour que les gens de Brignoles prennent l’habitude. Exemple : « le jeudi, c’est afterwork au LUX ».</p></div>
+ </div>
+ <h3 style="font-family:Tinos,serif;font-size:24px;color:var(--gold2);margin:40px 0 10px">La semaine type au LUX</h3>
+ <div class="week">
+  <div class="wd on mer"><small>Mercredi</small><b>Mercredi Cocktail</b></div>
+  <div class="wd on jeu"><small>Jeudi</small><b>Afterwork du LUX</b></div>
+  <div class="wd off"><small>Vendredi</small><b>Week-end</b></div>
+  <div class="wd off"><small>Samedi</small><b>Soirée à thème</b></div>
+  <div class="wd on dim"><small>Dimanche</small><b>Sunday Chill</b></div>
+ </div>
+ <p class="law">Les offres de cette page sont des <b>propositions</b>. Les prix et le contenu sont à décider avec le patron. Les montants entre crochets <mark>[ex. 8 €]</mark> sont des exemples.</p>
+</section>
+
+<section id="rdv">
+ <div class="head"><span class="n">02</span><div><h2>Un rendez-vous fixe pour chaque soir</h2><p class="sub">Le même chaque semaine, pour créer l’habitude</p></div></div>
+ <div class="rdv mer"><img src="img/c-mojito.webp" alt="Cocktail du LUX" loading="lazy"><div><span class="prop">Proposition</span><div class="dy">Chaque mercredi · 19h-21h</div><h3>Le Mercredi Cocktail</h3><ul>
+  <li>Un <b>cocktail signature à prix doux</b> (ex. 8 € au lieu de 12-15 €) ou <b>le 2e à moitié prix</b>.</li>
+  <li><b>Pour qui :</b> les amis qui sortent en milieu de semaine, les couples.</li>
+  <li><b>Sur Instagram :</b> un Reel « le cocktail de la semaine », le barman en action, 10 secondes.</li></ul></div></div>
+ <div class="rdv jeu"><img src="img/d-tapas.webp" alt="Planche à partager" loading="lazy"><div><span class="prop">Proposition</span><div class="dy">Chaque jeudi · 19h-21h</div><h3>L’Afterwork du LUX</h3><ul>
+  <li><b>Planche à partager + 2 verres</b> à prix fixe (ex. 29 €).</li>
+  <li><b>Pour qui :</b> les collègues, les équipes des entreprises et commerces de Brignoles.</li>
+  <li><b>Bonus :</b> playlist lounge ou DJ léger un jeudi sur deux.</li>
+  <li><b>Sur Instagram :</b> story « Ce soir c’est afterwork » à 12h, quand les gens organisent leur soirée.</li></ul></div></div>
+ <div class="rdv dim"><img src="img/d-boeuf.webp" alt="Plat du dimanche" loading="lazy"><div><span class="prop">Proposition</span><div class="dy">Chaque dimanche soir</div><h3>Le Dimanche en famille, ou Sunday Chill</h3><ul>
+  <li><b>Menu du dimanche soir</b> (plat + dessert) à prix doux, <b>enfants bienvenus</b> (menu enfant).</li>
+  <li>Ou une ambiance <b>Sunday Chill</b> : lumière tamisée, musique douce, pour finir le week-end.</li>
+  <li><b>Pour qui :</b> les familles et les couples de Brignoles et des environs.</li></ul></div></div>
+</section>
+
+<section id="poster">
+ <div class="head"><span class="n">03</span><div><h2>Ce qu’on poste, chaque semaine</h2><p class="sub">Le même rythme toutes les semaines · textes prêts à copier, à ajuster une fois les offres validées</p></div></div>
+
+ <article class="pd" data-wd="1"><div class="pdd"><b>Lundi</b><span>12h</span></div><div>
+  <div class="ln"><span class="tag story">Story</span><p>« Cette semaine au LUX » : les 4 rendez-vous de la semaine sur une seule story.</p></div>
+  <div class="ln"><span class="tag post">Google</span><p>Post sur la fiche Google du LUX : le rendez-vous du jeudi.</p></div>
+  <div class="caps">
+   <div class="cap"><h4>Story · texte <button class="copy">Copier</button></h4><pre>Cette semaine au LUX, à Brignoles ✨
+
+Mercredi · Mercredi Cocktail 🍸
+Jeudi · Afterwork du LUX 🥂
+Samedi · la soirée du week-end 🎶
+Dimanche · on se pose en douceur 🕯️
+
+Dès 19h · 77 bd Bonaval
+📞 04 26 62 29 79</pre></div>
+   <div class="cap"><h4>Post Google · texte <button class="copy">Copier</button></h4><pre>Ce jeudi, c'est afterwork au LUX ! Planche à partager et 2 verres pour [29 €], de 19h à 21h. Venez entre collègues ou entre amis, au 77 boulevard Bonaval à Brignoles. Réservation : 04 26 62 29 79.</pre></div>
+  </div></div></article>
+
+ <article class="pd mer" data-wd="3"><div class="pdd"><b>Mercredi</b><span>11h · 12h · 18h30</span></div><div>
+  <div class="ln"><span class="tag sms">SMS / e-mail · 11h</span><p>Message Brevo aux clients qui ont coché la case (pas d’emoji dans le SMS).</p></div>
+  <div class="ln"><span class="tag story">Story · 12h</span><p>« Ce soir : Mercredi Cocktail ».</p></div>
+  <div class="ln"><span class="tag reel">Reel · 18h30</span><p>« Le cocktail de la semaine » : le barman en action, 10 secondes. À tourner par la vidéaste, plusieurs d’un coup.</p></div>
+  <div class="caps">
+   <div class="cap"><h4>SMS · texte <button class="copy">Copier</button></h4><pre>LUX Brignoles : ce soir c'est Mercredi Cocktail ! Cocktail signature a [8 EUR] de 19h a 21h. Reservation 04 26 62 29 79. STOP au {NUMERO_STOP}</pre></div>
+   <div class="cap"><h4>Légende du Reel <button class="copy">Copier</button></h4><pre>Le cocktail de la semaine 🍸
+Chaque mercredi au LUX, cocktail signature à [8 €] de 19h à 21h.
+
+📍 77 bd Bonaval, Brignoles · 📞 04 26 62 29 79
+
+L'abus d'alcool est dangereux pour la santé, à consommer avec modération.
+
+#brignoles #cocktail #mercredi #var #provenceverte #lux</pre></div>
+  </div></div></article>
+
+ <article class="pd jeu" data-wd="4"><div class="pdd"><b>Jeudi</b><span>12h</span></div><div>
+  <div class="ln"><span class="tag story">Story · 12h</span><p>« Afterwork ce soir » + sondage « Vous venez à combien ? ».</p></div>
+  <div class="caps">
+   <div class="cap"><h4>Story · texte <button class="copy">Copier</button></h4><pre>Ce soir c'est afterwork au LUX 🥂
+Planche à partager + 2 verres · [29 €]
+De 19h à 21h, à Brignoles
+
+Sondage : Vous venez à combien ?
+2 · 4 · toute l'équipe</pre></div>
+  </div></div></article>
+
+ <article class="pd dim" data-wd="0"><div class="pdd"><b>Dimanche</b><span>17h</span></div><div>
+  <div class="ln"><span class="tag story">Story · 17h</span><p>« Ce soir on se pose au LUX ». Pas de SMS le dimanche (interdit pour les messages commerciaux).</p></div>
+  <div class="caps">
+   <div class="cap"><h4>Story · texte <button class="copy">Copier</button></h4><pre>Ce soir on se pose au LUX 🕯️
+Menu du dimanche · plat + dessert [à prix doux]
+Les enfants sont les bienvenus
+
+Dès 19h · Brignoles · 04 26 62 29 79</pre></div>
+  </div></div></article>
+</section>
+
+<section id="speciales">
+ <div class="head"><span class="n">04</span><div><h2>Une soirée spéciale par mois, en semaine</h2><p class="sub">Pour donner un temps fort au mercredi ou au jeudi</p></div></div>
+ <div class="grid2">
+  <div class="card"><h3>Ladies Night</h3><p>Un jeudi par mois. Cocktail offert aux femmes avant 21h, DJ.</p><p class="why">Attire du monde et des groupes d’amies.</p></div>
+  <div class="card"><h3>Soirée quiz / blind test</h3><p>Le mercredi. Équipes de 4, lots (bouteille, dîner offert).</p><p class="why">Fait revenir les mêmes groupes chaque mois.</p></div>
+  <div class="card"><h3>Dégustation</h3><p>Vins, rhums, champagne, avec un fournisseur, places limitées.</p><p class="why">Image haut de gamme, petite jauge facile à remplir.</p></div>
+  <div class="card"><h3>« Mamma Mia » avec le Bistrot Italien</h3><p>Un menu italien un jeudi par mois.</p><p class="why">Prolonge le partenariat du réveillon.</p></div>
+  <div class="card"><h3>Karaoké</h3><p>Un mercredi par mois, matériel loué, ambiance.</p><p class="why">Les gens viennent en bande et filment : de la pub gratuite.</p></div>
+ </div>
+</section>
+
+<section id="groupes">
+ <div class="head"><span class="n">05</span><div><h2>Les groupes et les entreprises</h2><p class="sub">Le plus rentable en semaine</p></div></div>
+ <div class="grid2">
+  <div class="card"><h3>Repas d’équipe et séminaires</h3><p>Mettre en avant l’onglet <b>Événements</b> du site, avec une formule groupe sur devis.</p></div>
+  <div class="card"><h3>Démarchage local</h3><p>Un flyer ou un e-mail aux entreprises, banques, agences, commerces et clubs sportifs de Brignoles.</p></div>
+  <div class="card"><h3>Anniversaires en semaine</h3><p>Un petit plus offert (le dessert du fêté, ou une bouteille sous cierges) si la fête a lieu le mercredi ou le jeudi.</p></div>
+ </div>
+ <div class="cap" style="max-width:760px;margin-top:20px"><h4>E-mail aux entreprises de Brignoles <button class="copy">Copier</button></h4><pre>Objet : Votre prochain repas d'équipe au LUX, à Brignoles
+
+Bonjour,
+
+Le LUX Restaurant Lounge Bar, 77 boulevard Bonaval à Brignoles, accueille vos repas d'équipe, afterworks et fins d'année, du mercredi au jeudi.
+
+• Formule groupe sur devis, à partir de 10 personnes
+• Salle et ambiance lounge, cocktails signatures
+• Tout se fait sur place : menu, boissons, gâteau, décoration sur demande
+
+Pour réserver ou recevoir une proposition : 04 26 62 29 79.
+
+Au plaisir de vous accueillir,
+L'équipe du LUX</pre></div>
+</section>
+
+<section id="fidelite">
+ <div class="head"><span class="n">06</span><div><h2>La fidélité, avec la base clients</h2><p class="sub">Brevo · uniquement les clients qui ont coché la case</p></div></div>
+ <div class="grid2">
+  <div class="card"><h3>Carte de fidélité</h3><p>La 5e visite en semaine = un cocktail offert, ou un plat offert.</p></div>
+  <div class="card"><h3>Message ciblé</h3><p>Le mercredi à 11h : « Ce soir, le Mercredi Cocktail au LUX ».</p></div>
+  <div class="card"><h3>L’anniversaire du client</h3><p>Un message avec une invitation animée et un cadeau à valoir <b>en semaine</b>.</p></div>
+  <div class="card"><h3>Après une visite</h3><p>Un message « merci » et la demande d’un avis Google.</p></div>
+ </div>
+</section>
+
+<section id="google">
+ <div class="head"><span class="n">07</span><div><h2>Être trouvé à Brignoles, et mesurer</h2></div></div>
+ <div class="grid2">
+  <div class="card"><h3>La fiche Google</h3><p>Un <b>post chaque semaine</b>, des photos récentes, les réponses aux avis. Le soir, c’est le premier endroit où l’on cherche « restaurant Brignoles ».</p></div>
+  <div class="card"><h3>Les partenaires</h3><p>Hôtels et gîtes autour de Brignoles (une carte du LUX à l’accueil), salles de sport, commerces avec un code « LUX10 ».</p></div>
+  <div class="card"><h3>Mesurer chaque lundi</h3><p>Le nombre de couverts du mercredi, du jeudi et du dimanche, comparé à la semaine d’avant. On garde ce qui marche et on change une seule chose à la fois.</p></div>
+ </div>
+</section>
+
+<section id="decider">
+ <div class="head"><span class="n">08</span><div><h2>Ce qu’on décide ensemble</h2><p class="sub">Pour lancer le plan</p></div></div>
+ <ul class="check">
+  <li>Les offres du mercredi, du jeudi et du dimanche, et leurs prix.</li>
+  <li>La soirée spéciale du mois à lancer en premier.</li>
+  <li>Une formule groupe et entreprise (prix par personne).</li>
+  <li>La carte de fidélité : oui ou non, et quel cadeau.</li>
+  <li>Un menu enfant le dimanche ?</li>
+ </ul>
+</section>
+
+<footer>Une proposition de Redha · ZAHR Digital · <a href="https://zahr.fr" target="_blank" rel="noopener">zahr.fr</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const el=b.closest('.cap').querySelector('pre');
+ try{await navigator.clipboard.writeText(el.innerText);b.textContent='Copié ✓'}catch(e){const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Sélectionné'}
+ setTimeout(()=>b.textContent='Copier',1800)}));
+const d=new Date().getDay();document.querySelectorAll('.pd').forEach(p=>{if(+p.dataset.wd===d)p.classList.add('today')});
+const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+addEventListener('scroll',()=>{let k=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.35)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))},{passive:true});
+</script>
+</body>
+</html>

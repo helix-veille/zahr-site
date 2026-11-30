@@ -67,11 +67,30 @@ h3{font-size:15px}
 footer{text-align:center;padding:34px 16px calc(34px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:13px}
 #lb{position:fixed;inset:0;z-index:50;background:rgba(5,2,2,.94);display:none;align-items:center;justify-content:center;cursor:zoom-out}
 #lb.on{display:flex}#lb img{max-width:94vw;max-height:94vh;border-radius:6px}
+.prod table{font-size:13.5px}.prod td{padding:8px 10px}
+.st{display:inline-block;flex:none;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.st.ok{background:#2f7d4e;color:#fff}.st.todo{background:rgba(240,165,75,.16);color:#f0b56b;border:1px solid rgba(240,165,75,.4)}
+.todaybar{position:sticky;top:64px;z-index:5;display:flex;justify-content:flex-end;pointer-events:none;margin-top:20px}.todaybar .big{pointer-events:auto;min-height:42px;padding:0 20px;font-size:11px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.wk{margin-top:34px}
+.wkt{font-family:Tinos,serif;font-size:clamp(22px,3vw,30px);color:var(--gold2);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.pd{display:grid;grid-template-columns:86px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid rgba(216,182,124,.12);scroll-margin-top:120px}
+.pdd{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel);height:max-content;position:sticky;top:120px}
+.pdd span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}.pdd b{font-family:Tinos,serif;font-size:38px;line-height:1;color:var(--gold2)}.pdd sup{font-size:14px}
+.pd.today .pdd{background:var(--gold);border-color:var(--gold)}.pd.today .pdd span,.pd.today .pdd b{color:#140708}
+.pd.today .pdb::before{content:"Aujourd’hui";display:inline-block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#140708;background:var(--gold);padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.pd.past{opacity:.5}
+.ln{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin:4px 0 8px}.ln p{flex:1 1 260px;min-width:0;font-size:15px}
+.tag{flex:none;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:4px 10px;border-radius:4px;min-width:96px;text-align:center}
+.tag.reel{background:#7a1f2b;color:#fff}.tag.post{background:#3a2a12;color:var(--gold2);border:1px solid var(--line)}.tag.story{background:transparent;color:var(--mute);border:1px solid rgba(244,234,217,.25)}.tag.soir{background:#d9622a;color:#fff}
+.ths{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+.th{height:240px;width:auto;border:1px solid var(--line);border-radius:6px;background:#000;cursor:zoom-in;max-width:100%}.th.tv{aspect-ratio:9/16;cursor:auto}
+.pd .cap{max-width:720px}.pd .cap pre{font-size:13.5px;max-height:none}
+@media (max-width:700px){.pd{grid-template-columns:58px minmax(0,1fr);gap:12px}.pdd b{font-size:28px}.pdd span{font-size:9.5px;letter-spacing:.08em}.th{height:180px}.tag{min-width:0}.todaybar{top:58px}}
 @media (max-width:900px){.row{grid-template-columns:1fr}.h-reel{height:auto;width:100%;max-width:420px}.h-post,.h-story{height:auto;width:calc(50% - 7px)}.h-post{width:100%;max-width:420px}section{padding-top:56px}}
 </style>
 </head>
 <body>
-<nav id="nav"><img src="publications/logo-lux.png" alt="LUX"><a href="#reel">Réveillon</a><a href="#calendrier">Calendrier</a><a href="#site">Le site</a><a href="#invitations">Invitations</a><a href="#clients">Base clients</a><a href="#besoins">À nous fournir</a></nav>
+<nav id="nav"><img src="publications/logo-lux.png" alt="LUX"><a href="#reel">Réveillon</a><a href="#calendrier">Plan com</a><a href="#site">Le site</a><a href="#invitations">Invitations</a><a href="#clients">Base clients</a><a href="#besoins">À nous fournir</a></nav>
 
 <section class="hero" id="top">
  <div class="kicker">Proposition ZAHR Digital · décembre 2026</div>
@@ -80,7 +99,7 @@ footer{text-align:center;padding:34px 16px calc(34px + env(safe-area-inset-botto
  <p class="sub" style="font-size:16px;margin-top:12px">Réveillon du 31 · Instagram jour par jour · le site · les invitations · la base clients</p>
  <div class="toc">
   <a href="#reel"><b>01 · Le réveillon</b><span>Reel, carrousel, menu, stories</span></a>
-  <a href="#calendrier"><b>02 · Le calendrier</b><span>Chaque publication, avec sa légende</span></a>
+  <a href="#calendrier"><b>02 · Le plan com</b><span>Chaque jour : quoi poster, à quelle heure, la légende</span></a>
   <a href="#site"><b>03 · Le site</b><span>Réservation, soirées, pages légales</span></a>
   <a href="#invitations"><b>04 · Les invitations</b><span>E-mail, SMS, invitation animée</span></a>
   <a href="#clients"><b>05 · La base clients</b><span>Brevo, prix, règles à respecter</span></a>
@@ -92,7 +111,7 @@ footer{text-align:center;padding:34px 16px calc(34px + env(safe-area-inset-botto
  <div class="head"><span class="n">01</span><div><h2>Le Reel du réveillon</h2><p class="sub">Monté sur la musique, coupe par coupe · à publier le 1er décembre à 18h30, en Reel et en story</p></div></div>
  <div class="row">
   <div class="media"><video class="h-reel" src="publications/1-reel-video.mp4" poster="publications/reel-couverture.jpg" controls playsinline preload="metadata"></video></div>
-  <div><div class="cap"><h3>Légende <button class="copy" data-c="c12">Copier</button></h3><pre id="c12">🎆 31.12 — LE RÉVEILLON DE BRIGNOLES 🎆
+  <div><div class="cap"><h3>Légende <button class="copy" data-c="c23">Copier</button></h3><pre id="c23">🎆 31.12 — LE RÉVEILLON DE BRIGNOLES 🎆
 
 Deux restaurants, un réveillon : cette année, le LUX invite le Bistrot Italien 🇮🇹 pour LA nuit de fête de Brignoles.
 
@@ -115,7 +134,7 @@ Deux restaurants, un réveillon : cette année, le LUX invite le Bistrot Italien
  <div class="head"><span class="n">01b</span><div><h2>Le carrousel d'annonce</h2><p class="sub">4 visuels · le 3 décembre · touchez pour agrandir</p></div></div>
  <div class="row">
   <div class="media"><img class="h-car z" src="publications/2-carrousel-annonce-01.webp" alt="Carrousel 1" loading="lazy"><img class="h-car z" src="publications/2-carrousel-annonce-02.webp" alt="Carrousel 2" loading="lazy"><img class="h-car z" src="publications/2-carrousel-annonce-03.webp" alt="Carrousel 3" loading="lazy"><img class="h-car z" src="publications/2-carrousel-annonce-04.webp" alt="Carrousel 4" loading="lazy"></div>
-  <div><div class="cap"><h3>Légende <button class="copy" data-c="c13">Copier</button></h3><pre id="c13">31 décembre : on change d'année ensemble, à Brignoles ✨
+  <div><div class="cap"><h3>Légende <button class="copy" data-c="c24">Copier</button></h3><pre id="c24">31 décembre : on change d'année ensemble, à Brignoles ✨
 
 Le LUX et le Bistrot Italien s'associent pour un réveillon d'exception : deux maisons de Brignoles, une même fête.
 
@@ -135,7 +154,7 @@ Le LUX et le Bistrot Italien s'associent pour un réveillon d'exception : deux m
  <div class="head"><span class="n">01c</span><div><h2>Le menu de Nouvel An</h2><p class="sub">Post + story · le 8 décembre</p></div></div>
  <div class="row">
   <div class="media"><img class="h-post z" src="publications/3-post-menu.webp" alt="Post menu" loading="lazy"></div>
-  <div><div class="cap"><h3>Légende <button class="copy" data-c="c14">Copier</button></h3><pre id="c14">🍽️ LE MENU DE NOUVEL AN 🍽️
+  <div><div class="cap"><h3>Légende <button class="copy" data-c="c25">Copier</button></h3><pre id="c25">🍽️ LE MENU DE NOUVEL AN 🍽️
 
 Entrées
 • Délice de foie gras en terrine, chutney de figues et pain à la truffe
@@ -166,7 +185,7 @@ Vin
  <div class="head"><span class="n">01d</span><div><h2>Les stories</h2><p class="sub">Menu et réservation · touchez pour agrandir</p></div></div>
  <div class="row">
   <div class="media"><img class="h-story z" src="publications/4-story-menu.webp" alt="Story menu" loading="lazy"><img class="h-story z" src="publications/5-story-reservation.webp" alt="Story réservation" loading="lazy"></div>
-  <div class="cap"><h3>À ajouter dans Instagram <button class="copy" data-c="c15">Copier</button></h3><pre id="c15">Story menu
+  <div class="cap"><h3>À ajouter dans Instagram <button class="copy" data-c="c26">Copier</button></h3><pre id="c26">Story menu
 • Sticker Lien → lux-lounge-bar.fr/#reservation
 • Sticker Compte à rebours « Réveillon de Brignoles — 31 déc. 19h00 »
 
@@ -178,32 +197,35 @@ Story réservation
 </section>
 
 <section id="calendrier">
- <div class="head"><span class="n">02</span><div><h2>Le calendrier de décembre</h2><p class="sub">Objectif : samedis pleins, plus de monde en semaine (mercredi, jeudi, dimanche) et le réveillon complet. Reels vers 18h30, stories vers 17-18h.</p></div></div>
- <div class="days"><article class="day"><div class="dh"><span class="dd">Mardi 1er décembre</span><span class="dt">🎆 REEL D'ANNONCE (<code>1-reel-video.mp4</code>, 18h30)</span></div><p class="dn">Collab avec le compte du Bistrot Italien. Stories du jour : repartage du Reel + sticker <b>Compte à rebours</b> « Réveillon de Brignoles » + sticker <b>Lien</b> vers la réservation.</p><div class="cap"><h3>Légende <button class="copy" data-c="c1">Copier</button></h3><pre id="c1">🎆 31.12 — LE RÉVEILLON DE BRIGNOLES 🎆
+ <div class="head"><span class="n">02</span><div><h2>Le plan com du réveillon, jour par jour</h2><p class="sub">Quoi poster, quel jour, à quelle heure, avec la légende prête à copier · 4 contenus déjà prêts</p></div></div>
+ <p class="law" style="margin-top:0"><b>Objectif :</b> remplir les <b>90 places</b> du jeudi 31 décembre (95 € par personne, acompte obligatoire, tenue correcte exigée) et faire parler du réveillon dans tout Brignoles.</p>
+ <div class="grid2"><div class="card"><h3>Les règles de toutes les publications</h3><ul><li>Toujours écrire « <b>à Brignoles</b> ».</li><li>Toujours identifier <b>@luxrestaurant_brignoles</b> et le <b>Bistrot Italien</b> (en collab quand c'est possible).</li><li>Toujours mettre le <b>lien de réservation</b> en bio et en sticker.</li></ul></div><div class="card"><h3>Horaires</h3><ul><li>Reels à <b>18h30</b>.</li><li>Stories à <b>12h</b> et à <b>18h</b>.</li><li>Le samedi, stories en direct pendant la soirée.</li></ul></div><div class="card"><h3>Partout en même temps</h3><ul><li>Chaque Reel est republié sur <b>Facebook</b> et <b>TikTok</b>.</li><li>Il est aussi mis en <b>post Google</b> sur la fiche du LUX.</li><li>Il est partagé en <b>statut WhatsApp</b> par l'équipe.</li></ul></div><div class="card"><h3>Alcool (loi Evin)</h3><ul><li>On montre la fête, jamais l'excès.</li><li>Pas d'incitation à boire.</li><li>Mention « L'abus d'alcool est dangereux pour la santé » sur les publications où l'on voit de l'alcool.</li></ul></div></div>
+ <h3 class="wkt" style="margin-top:44px">Les contenus</h3>
+ <div class="tbl prod"><table><tr><th>Code</th><th>Contenu</th><th>Qui</th><th>État</th></tr><tr><td><b>R1</b></td><td>Reel d'annonce (feu d'artifice, Brignoles, DJ, 95 €)</td><td>ZAHR</td><td><span class="st ok">✓ Prêt</span></td></tr><tr><td><b>C1</b></td><td>Carrousel 4 visuels</td><td>ZAHR</td><td><span class="st ok">✓ Prêt</span></td></tr><tr><td><b>P1</b></td><td>Post + story menu</td><td>ZAHR</td><td><span class="st ok">✓ Prêt</span></td></tr><tr><td><b>S1</b></td><td>Story réservation « plus que X places »</td><td>ZAHR</td><td><span class="st ok">✓ Prêt</span></td></tr><tr><td><b>R2</b></td><td>Reel « Le Bistrot Italien s'invite au LUX » (collab)</td><td>Vidéaste au Bistrot + ZAHR</td><td><span class="st todo">À tourner (semaine 1)</span></td></tr><tr><td><b>R3</b></td><td>Reel « Le menu du 31 en 15 secondes » (plats en gros plan)</td><td>Vidéaste en cuisine + ZAHR</td><td><span class="st todo">À tourner (essai des plats)</span></td></tr><tr><td><b>R4</b></td><td>Reel « DJ set &amp; show » (danseuses, DJ, ambiance)</td><td>ZAHR (images des soirées)</td><td><span class="st todo">À monter</span></td></tr><tr><td><b>R5</b></td><td>Reel « Jeu concours : 2 places à gagner »</td><td>ZAHR</td><td><span class="st todo">À monter</span></td></tr><tr><td><b>R6</b></td><td>Reel tendance « Brignoles, tu fais quoi le 31 ? »</td><td>Vidéaste + équipe</td><td><span class="st todo">À tourner</span></td></tr><tr><td><b>R7</b></td><td>Reel J-10 (version 15 s de R1)</td><td>ZAHR</td><td><span class="st todo">À monter</span></td></tr><tr><td><b>R8</b></td><td>Reel « Dernières places »</td><td>ZAHR</td><td><span class="st todo">À monter</span></td></tr><tr><td><b>R9</b></td><td>Reel « C'est ce soir » (coulisses du 31 à midi)</td><td>Vidéaste</td><td><span class="st todo">Le 31</span></td></tr><tr><td><b>R10</b></td><td>Aftermovie du réveillon</td><td>Vidéaste + ZAHR</td><td><span class="st todo">Le 1er janvier</span></td></tr><tr><td><b>A1</b></td><td>Affiche A3 + flyers (au LUX et au Bistrot)</td><td>ZAHR</td><td><span class="st todo">À créer (semaine 1)</span></td></tr><tr><td><b>G1</b></td><td>Fiche Google : horaires du 31 + post « Réveillon »</td><td>LUX ou ZAHR</td><td><span class="st todo">Semaine 1</span></td></tr></table></div>
+ <div class="todaybar"><button class="big" id="goToday" type="button">Aller à aujourd’hui ↓</button></div>
+ <div class="plan"><div class="wk"><h3 class="wkt">Semaine 1 (1-6 déc.) : on annonce, partout</h3><article class="pd" data-iso="2026-12-01"><div class="pdd"><span>Mar.</span><b>1</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag reel">Reel · 18h30</span><p>🎆 <b>R1, Reel d'annonce</b> (collab Bistrot)</p><span class="st ok" title="ZAHR">✓ Prêt</span></div><div class="ln"><span class="tag story">Stories</span><p>Repartage du Reel + sticker <b>compte à rebours</b> « Réveillon de Brignoles » + <b>lien</b></p></div><div class="ths"><video class="th tv" src="publications/1-reel-video.mp4" poster="publications/reel-couverture.jpg" controls playsinline preload="none"></video></div><div class="cap"><h3>Légende R1 · à copier <button class="copy" data-c="c1">Copier</button></h3><pre id="c1">🎆 31.12 — LE RÉVEILLON DE BRIGNOLES 🎆
 
 Deux restaurants, un réveillon : cette année, le LUX invite le Bistrot Italien 🇮🇹 pour LA nuit de fête de Brignoles.
 
-🍽️ Menu festif
-🎧 DJ set &amp; show
-🥂 De 19h00 jusqu'à 03h00
-
-💶 95 € par personne
-📞 Réservations : 04 26 62 29 79 ou sur lux-lounge-bar.fr (lien en bio)
-⚠️ Acompte obligatoire — seulement 90 places
+🍽️ Menu festif · 🎧 DJ set &amp; show · 🥂 De 19h à 3h
+💶 95 € par personne · ⚠️ seulement 90 places, acompte obligatoire
 👔 Tenue correcte exigée
-
-📍 LUX, 77 bd Bonaval, Brignoles
-
-#reveillon #nouvelan #brignoles #provenceverte #var #nouvelan2027 #31decembre #soireenouvelan #dj #lounge #restaurantbrignoles #bistrotitalien</pre></div></article>
-<article class="day"><div class="dh"><span class="dd">Mercredi 2 décembre</span><span class="dt">🎉 Reel One Night in Marrakech (rushs de la vidéaste, 18h30)</span></div><div class="cap"><h3>Légende <button class="copy" data-c="c2">Copier</button></h3><pre id="c2">Samedi, le LUX part pour Marrakech 🌙✨
-Lanternes, velours, saveurs d'Orient et danse orientale entre les plats. DJ jusqu'à 1h.
-
-📅 Samedi 5 décembre · dès 19h
-📍 LUX, 77 bd Bonaval, Brignoles
 📞 04 26 62 29 79 · réservation en bio
+📍 LUX, 77 bd Bonaval, Brignoles
 
-#brignoles #marrakech #soireeorientale #lux #restaurantbrignoles #var #samedisoir</pre></div></article>
-<article class="day"><div class="dh"><span class="dd">Jeudi 3 décembre</span><span class="dt">🎆 Carrousel (<code>2-carrousel-annonce-01</code> à <code>04</code>)</span></div><p class="dn">Story du jour : sondage « Vous fêtez le Nouvel An où ? », puis réponse « Au LUX, à Brignoles 😉 ».</p><div class="cap"><h3>Légende <button class="copy" data-c="c3">Copier</button></h3><pre id="c3">31 décembre : on change d'année ensemble, à Brignoles ✨
+#reveillon #nouvelan #brignoles #var #provenceverte #31decembre #restaurantbrignoles #bistrotitalien</pre></div></div></article><article class="pd" data-iso="2026-12-02"><div class="pdd"><span>Mer.</span><b>2</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag reel">Reel · 18h30</span><p>🎁 <b>R5, jeu concours</b> (jusqu'au 14 déc.)</p><span class="st todo" title="ZAHR">À monter</span></div><div class="ln"><span class="tag story">Stories</span><p>« Tentez de gagner vos 2 places » + repartage</p></div><div class="cap"><h3>Légende R5 · à copier <button class="copy" data-c="c2">Copier</button></h3><pre id="c2">🎁 JEU CONCOURS : 2 PLACES POUR LE RÉVEILLON DE BRIGNOLES 🎁
+
+Votre 31 décembre au LUX × Bistrot Italien, offert pour 2 personnes (menu festif, DJ set &amp; show).
+
+Pour participer :
+1️⃣ Abonnez-vous à @luxrestaurant_brignoles et au Bistrot Italien
+2️⃣ Likez ce post
+3️⃣ Identifiez la personne avec qui vous fêtez le 31 (1 commentaire = 1 chance)
+⭐ Bonus : partagez en story
+
+Tirage au sort le mardi 15 décembre. Réservé aux majeurs. Ce jeu n'est pas associé à Instagram.
+
+#jeuconcours #concours #brignoles #reveillon #var</pre></div></div></article><article class="pd" data-iso="2026-12-03"><div class="pdd"><span>Jeu.</span><b>3</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag post">Carrousel · 18h30</span><p>🎆 <b>C1, carrousel</b></p><span class="st ok" title="ZAHR">✓ Prêt</span></div><div class="ln"><span class="tag story">Stories</span><p>Sondage « Le 31 vous êtes où ? » → « Au LUX, à Brignoles »</p></div><div class="ths"><img class="th z" src="publications/2-carrousel-annonce-01.webp" alt="Carrousel 1" loading="lazy"><img class="th z" src="publications/2-carrousel-annonce-02.webp" alt="Carrousel 2" loading="lazy"><img class="th z" src="publications/2-carrousel-annonce-03.webp" alt="Carrousel 3" loading="lazy"><img class="th z" src="publications/2-carrousel-annonce-04.webp" alt="Carrousel 4" loading="lazy"></div><div class="cap"><h3>Légende C1 · à copier <button class="copy" data-c="c3">Copier</button></h3><pre id="c3">31 décembre : on change d'année ensemble, à Brignoles ✨
 
 Le LUX et le Bistrot Italien s'associent pour un réveillon d'exception : deux maisons de Brignoles, une même fête.
 
@@ -211,77 +233,73 @@ Le LUX et le Bistrot Italien s'associent pour un réveillon d'exception : deux m
 
 🗓️ Jeudi 31 décembre · 19h00 – 03h00
 🍽️ Menu festif · 🎧 DJ set · 💃 Show
-💶 95 € / personne · 90 places
+💶 95 € / personne
 📞 04 26 62 29 79 · lux-lounge-bar.fr
 ⚠️ Acompte obligatoire · 👔 Tenue correcte exigée
 
-#reveillon #nouvelan #brignoles #var #provenceverte #31decembre #restaurant #lounge #dj</pre></div></article>
-<article class="day"><div class="dh"><span class="dd">Vendredi 4 décembre</span><span class="dt">🎉 stories « Demain : One Night in Marrakech » (compte à rebours + téléphone)</span></div></article>
-<article class="day"><div class="dh"><span class="dd">Samedi 5 décembre</span><span class="dt">🎉 stories en direct</span></div><p class="dn">Salle pleine, plats, show, DJ. La vidéaste filme pour les prochains Reels.</p></article>
-<article class="day"><div class="dh"><span class="dd">Dimanche 6 décembre</span><span class="dt">stories des meilleurs moments + « Prochain rendez-vous : le réveillon » (sticker lien)</span></div></article>
-<article class="day"><div class="dh"><span class="dd">Lundi 7 décembre</span><span class="dt">🎉 Reel aftermovie Marrakech</span></div><div class="cap"><h3>Légende <button class="copy" data-c="c4">Copier</button></h3><pre id="c4">Merci Brignoles pour cette nuit à Marrakech 🌙
-Prochain voyage : samedi 12, Christmas Party 🎄
-Et le 31… le réveillon avec le Bistrot Italien. Plus que quelques places 🎆
+#reveillon #nouvelan #brignoles #var #provenceverte #31decembre #soiree #restaurant #lounge #dj</pre></div></div></article><article class="pd" data-iso="2026-12-04"><div class="pdd"><span>Ven.</span><b>4</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag post">Post</span><p>Post Google + <b>événement Facebook</b> « Réveillon LUX × Bistrot Italien »</p></div><div class="ln"><span class="tag story">Stories</span><p>« Demain : One Night in Marrakech »</p></div></div></article><article class="pd" data-iso="2026-12-05"><div class="pdd"><span>Sam.</span><b>5</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag soir">Soirée</span><p>(soirée Marrakech)</p></div><div class="ln"><span class="tag story">Stories</span><p>En direct + <b>rappel du réveillon</b> en fin de soirée</p></div></div></article><article class="pd" data-iso="2026-12-06"><div class="pdd"><span>Dim.</span><b>6</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag post">Post</span><p>Affiches + flyers posés au LUX et au Bistrot</p></div><div class="ln"><span class="tag story">Stories</span><p>Best-of du samedi + « Prochain rendez-vous : le 31 »</p></div></div></article></div>
+<div class="wk"><h3 class="wkt">Semaine 2 (7-13 déc.) : le menu et le Bistrot</h3><article class="pd" data-iso="2026-12-07"><div class="pdd"><span>Lun.</span><b>7</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag post">Publication</span><p>🎉 Aftermovie Marrakech + « le prochain, c'est le 31 »</p></div><div class="ln"><span class="tag story">Stories</span><p>Rappel du jeu concours</p></div></div></article><article class="pd" data-iso="2026-12-08"><div class="pdd"><span>Mar.</span><b>8</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag post">Post · 18h30</span><p>🍽️ <b>P1, post menu</b></p><span class="st ok" title="ZAHR">✓ Prêt</span></div><div class="ln"><span class="tag story">Stories</span><p>Story menu + compte à rebours</p></div><div class="ths"><img class="th z" src="publications/3-post-menu.webp" alt="Post menu" loading="lazy"><img class="th ts z" src="publications/4-story-menu.webp" alt="Story menu" loading="lazy"></div><div class="cap"><h3>Légende P1 · à copier <button class="copy" data-c="c4">Copier</button></h3><pre id="c4">🍽️ LE MENU DE NOUVEL AN 🍽️
 
-#brignoles #lux #soiree #var #restaurantbrignoles</pre></div></article>
-<article class="day"><div class="dh"><span class="dd">Mardi 8 décembre</span><span class="dt">🎆 Post menu (<code>3-post-menu.png</code>) + story menu (<code>4-story-menu.png</code>, stickers lien + compte à rebours)</span></div><div class="cap"><h3>Légende <button class="copy" data-c="c5">Copier</button></h3><pre id="c5">🍽️ LE MENU DE NOUVEL AN 🍽️
+Entrées
+• Délice de foie gras en terrine, chutney de figues et pain à la truffe
+• Saumon Label Rouge mariné aux herbes fraîches, combava et segments de pamplemousse rose
+• Mini feuilleté aux olives et au fromage
 
-Entrées : délice de foie gras, saumon Label Rouge mariné, mini feuilleté
-Plat : médaillon de bœuf aux morilles ou risotto aux Saint-Jacques
-Plateau de fromages · Mignardises du chef pâtissier
-Une bouteille de vin pour quatre
+Plat
+• Médaillon de bœuf confit dans son jus corsé aux morilles, pommes dauphines au cantal jeune et papeton de légumes d'hiver aux marrons et aux épices cajun
+ou
+• Risotto aux noix de Saint-Jacques juste snackées au piment d'Espelette et fondue de poireaux
 
-💶 95 € · DJ set &amp; show inclus · 19h00 – 03h00
-📞 04 26 62 29 79 · lux-lounge-bar.fr
-⚠️ Acompte obligatoire · 👔 Tenue correcte exigée
+Plateau de fromages
 
-#menunouvelan #reveillon #brignoles #gastronomie #foiegras #saintjacques #var</pre></div></article>
-<article class="day"><div class="dh"><span class="dd">Mercredi 9 décembre</span><span class="dt">🍽️ Reel « Votre repas de fin d'année à Brignoles » (salle, plats, groupes)</span></div><div class="cap"><h3>Légende <button class="copy" data-c="c6">Copier</button></h3><pre id="c6">Repas d'équipe, fin d'année entre collègues ou entre amis ? 🥂
-Le LUX vous reçoit du mercredi au dimanche soir, à Brignoles, et se privatise pour vos groupes.
+Dessert
+• Assortiment de mignardises gourmandes de notre chef pâtissier
 
-📞 04 26 62 29 79 · DM ouverts
-📍 77 bd Bonaval, Brignoles
+Vin
+• Une bouteille de vin de notre sélection pour quatre personnes
 
-#repasdentreprise #findannee #brignoles #restaurantbrignoles #var #privatisation</pre></div></article>
-<article class="day"><div class="dh"><span class="dd">Jeudi 10 décembre</span><span class="dt">🎆 stories « Le réveillon en 5 questions » (horaires, acompte, menu, DJ, tenue)</span></div></article>
-<article class="day"><div class="dh"><span class="dd">Vendredi 11 décembre</span><span class="dt">🎉 stories « Demain : Christmas Party » (sapin, lumières, dress code rouge et or)</span></div></article>
-<article class="day"><div class="dh"><span class="dd">Samedi 12 décembre</span><span class="dt">🎉 Christmas Party en direct + rappel du réveillon</span></div></article>
-<article class="day"><div class="dh"><span class="dd">Dimanche 13 décembre</span><span class="dt">🎆 story réservation (<code>5-story-reservation.png</code>), « Plus que X places sur 90 »</span></div></article>
-<article class="day"><div class="dh"><span class="dd">Lundi 14 décembre</span><span class="dt">🎆 Reel Bistrot Italien (en collab)</span></div><div class="cap"><h3>Légende <button class="copy" data-c="c7">Copier</button></h3><pre id="c7">🇮🇹 Le 31, le Bistrot Italien de la Place Saint-Louis s'invite au LUX.
-Deux maisons de Brignoles, une même nuit, et le compte à rebours ensemble 🎆
+💶 95 € par personne · DJ set &amp; show inclus · 19h00 – 03h00
+📞 04 26 62 29 79 · lux-lounge-bar.fr · Acompte obligatoire · Tenue correcte exigée
+
+#menunouvelan #reveillon #brignoles #gastronomie #foiegras #saintjacques #var #restaurantbrignoles</pre></div></div></article><article class="pd" data-iso="2026-12-09"><div class="pdd"><span>Mer.</span><b>9</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag reel">Reel · 18h30</span><p>🇮🇹 <b>R2, « Le Bistrot Italien s'invite au LUX »</b> (collab)</p><span class="st todo" title="Vidéaste au Bistrot + ZAHR">À tourner (semaine 1)</span></div><div class="ln"><span class="tag story">Stories</span><p>Coulisses au Bistrot</p></div><div class="cap"><h3>Légende R2 · à copier <button class="copy" data-c="c5">Copier</button></h3><pre id="c5">🇮🇹 Le 31, le Bistrot Italien de la Place Saint-Louis s'invite au LUX.
+Deux maisons de Brignoles, une seule nuit, et le compte à rebours ensemble 🎆
 
 💶 95 € · 90 places · acompte obligatoire
+📞 04 26 62 29 79 · lien en bio
+
+#bistrotitalien #brignoles #reveillon #nouvelan #var</pre></div></div></article><article class="pd" data-iso="2026-12-10"><div class="pdd"><span>Jeu.</span><b>10</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag story">Stories</span><p><b>Questions/réponses</b> « Le réveillon en 5 questions » (horaires, acompte, menu, DJ, tenue)</p></div></div></article><article class="pd" data-iso="2026-12-11"><div class="pdd"><span>Ven.</span><b>11</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag story">Stories</span><p>« Demain : Christmas Party »</p></div></div></article><article class="pd" data-iso="2026-12-12"><div class="pdd"><span>Sam.</span><b>12</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag soir">Soirée</span><p>(Christmas Party)</p></div><div class="ln"><span class="tag story">Stories</span><p>En direct + rappel du réveillon</p></div></div></article><article class="pd" data-iso="2026-12-13"><div class="pdd"><span>Dim.</span><b>13</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag story">Stories</span><p><b>S1</b> « Plus que X places sur 90 »</p><span class="st ok" title="ZAHR">✓ Prêt</span></div><div class="ths"><img class="th ts z" src="publications/5-story-reservation.webp" alt="Story réservation" loading="lazy"></div><p class="tip">Story S1 : sticker Lien vers la réservation + mettre à jour « plus que X places sur 90 ».</p></div></article></div>
+<div class="wk"><h3 class="wkt">Semaine 3 (14-20 déc.) : le désir (DJ, show, gagnant)</h3><article class="pd" data-iso="2026-12-14"><div class="pdd"><span>Lun.</span><b>14</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag reel">Reel · 18h30</span><p>🍽️ <b>R3, « Le menu du 31 en 15 secondes »</b></p><span class="st todo" title="Vidéaste en cuisine + ZAHR">À tourner (essai des plats)</span></div><div class="ln"><span class="tag story">Stories</span><p>Dernier jour du jeu concours</p></div><div class="cap"><h3>Légende R3 · à copier <button class="copy" data-c="c6">Copier</button></h3><pre id="c6">🍽️ Le menu du 31, en 15 secondes.
+Foie gras, saumon Label Rouge, bœuf aux morilles ou risotto aux Saint-Jacques, fromages et mignardises du chef.
+Et ensuite ? DJ set &amp; show jusqu'à 3h 🎧
+
+💶 95 € · réservation en bio · Brignoles
+
+#menunouvelan #reveillon #brignoles #gastronomie</pre></div></div></article><article class="pd" data-iso="2026-12-15"><div class="pdd"><span>Mar.</span><b>15</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag story">Stories</span><p>🎁 <b>Tirage au sort en direct</b> + annonce du gagnant</p></div></div></article><article class="pd" data-iso="2026-12-16"><div class="pdd"><span>Mer.</span><b>16</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag reel">Reel · 18h30</span><p>🎧 <b>R4, « DJ set &amp; show »</b></p><span class="st todo" title="ZAHR (images des soirées)">À monter</span></div><div class="ln"><span class="tag story">Stories</span><p>Sondage « Plutôt piste de danse ou table VIP ? »</p></div><div class="cap"><h3>Légende R4 · à copier <button class="copy" data-c="c7">Copier</button></h3><pre id="c7">Et la nuit s'allume 🎧💃
+Le 31 au LUX : DJ set, show et danseuses jusqu'à 3h du matin, à Brignoles.
+
+💶 95 € tout compris · 👔 tenue correcte exigée
 📞 04 26 62 29 79
 
-#bistrotitalien #brignoles #reveillon #nouvelan #var</pre></div></article>
-<article class="day"><div class="dh"><span class="dd">Mercredi 16 décembre</span><span class="dt">🎆 Reel « DJ set &amp; show » + 🍽️ stories « Mercredi au LUX » (cocktails signatures)</span></div><div class="cap"><h3>Légende <button class="copy" data-c="c8">Copier</button></h3><pre id="c8">Et la nuit s'allume 🎧💃
-Le 31, DJ set et show jusqu'à 3h du matin, à Brignoles.
+#dj #show #reveillon #brignoles #nightlife #var</pre></div></div></article><article class="pd" data-iso="2026-12-17"><div class="pdd"><span>Jeu.</span><b>17</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag reel">Reel · 18h30</span><p>🔥 <b>R6, tendance « Brignoles, tu fais quoi le 31 ? »</b></p><span class="st todo" title="Vidéaste + équipe">À tourner</span></div><div class="ln"><span class="tag story">Stories</span><p>Repartage</p></div><div class="cap"><h3>Légende R6 · à copier <button class="copy" data-c="c8">Copier</button></h3><pre id="c8">Brignoles, tu fais quoi le 31 ? 👀
+Nous on a déjà la réponse 🎆 LUX × Bistrot Italien
 
-💶 95 € tout compris · 👔 Tenue correcte exigée
-📞 04 26 62 29 79
+🔗 Réservation en bio · 90 places
 
-#dj #show #reveillon #brignoles #nightlife #var</pre></div></article>
-<article class="day"><div class="dh"><span class="dd">Vendredi 18 décembre</span><span class="dt">🎉 stories « Demain : Last Christmas » (paillettes, boule à facettes, dress code blanc et argent)</span></div></article>
-<article class="day"><div class="dh"><span class="dd">Samedi 19 décembre</span><span class="dt">🎉 Last Christmas en direct + rappel du réveillon</span></div></article>
-<article class="day"><div class="dh"><span class="dd">Dimanche 20 décembre</span><span class="dt">🎆 story « Plus que X places sur 90 »</span></div></article>
-<article class="day"><div class="dh"><span class="dd">Lundi 21 décembre</span><span class="dt">🎆 Reel court J-10 (15 s, extrait du Reel)</span></div><div class="cap"><h3>Légende <button class="copy" data-c="c9">Copier</button></h3><pre id="c9">J-10 ⏳ Le réveillon de Brignoles approche.
+#brignoles #nouvelan #reveillon #31decembre</pre></div></div></article><article class="pd" data-iso="2026-12-18"><div class="pdd"><span>Ven.</span><b>18</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag story">Stories</span><p>« Demain : Last Christmas »</p></div></div></article><article class="pd" data-iso="2026-12-19"><div class="pdd"><span>Sam.</span><b>19</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag soir">Soirée</span><p>(Last Christmas)</p></div><div class="ln"><span class="tag story">Stories</span><p>En direct + rappel du réveillon</p></div></div></article><article class="pd" data-iso="2026-12-20"><div class="pdd"><span>Dim.</span><b>20</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag story">Stories</span><p><b>S1</b> « Plus que X places sur 90 »</p><span class="st ok" title="ZAHR">✓ Prêt</span></div><div class="ths"><img class="th ts z" src="publications/5-story-reservation.webp" alt="Story réservation" loading="lazy"></div><p class="tip">Story S1 : sticker Lien vers la réservation + mettre à jour « plus que X places sur 90 ».</p></div></article></div>
+<div class="wk"><h3 class="wkt">Semaine 4 (21-27 déc.) : l'urgence</h3><article class="pd" data-iso="2026-12-21"><div class="pdd"><span>Lun.</span><b>21</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag reel">Reel · 18h30</span><p>⏳ <b>R7, J-10</b></p><span class="st todo" title="ZAHR">À monter</span></div><div class="ln"><span class="tag story">Stories</span><p>Compte à rebours</p></div><div class="cap"><h3>Légende R7 · à copier <button class="copy" data-c="c9">Copier</button></h3><pre id="c9">J-10 ⏳ Le réveillon de Brignoles approche.
 Plus que X places sur 90 👉 lien en bio
 
-#j10 #reveillon #brignoles</pre></div></article>
-<article class="day"><div class="dh"><span class="dd">Du mardi 22 au mercredi 30 décembre</span><span class="dt">🎆 story réservation un jour sur deux</span></div></article>
-<article class="day"><div class="dh"><span class="dd">Jeudi 24 décembre</span><span class="dt">story « Joyeux Noël » de la part du LUX et du Bistrot Italien</span></div><p class="dn">Vérifier avant si le LUX est ouvert les 24 et 25.</p></article>
-<article class="day"><div class="dh"><span class="dd">Samedi 26 décembre</span><span class="dt">🎉 soirée du samedi (thème à confirmer) + « Le prochain, c'est le 31 »</span></div></article>
-<article class="day"><div class="dh"><span class="dd">Dimanche 27 décembre</span><span class="dt">🎆 Reel « Dernières places »</span></div><div class="cap"><h3>Légende <button class="copy" data-c="c10">Copier</button></h3><pre id="c10">🎆 Dernières places pour le réveillon de Brignoles.
+#j10 #reveillon #brignoles</pre></div></div></article><article class="pd" data-iso="2026-12-22"><div class="pdd"><span>Mar.</span><b>22</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag story">Stories</span><p><b>S1</b> « Plus que X places »</p><span class="st ok" title="ZAHR">✓ Prêt</span></div><div class="ths"><img class="th ts z" src="publications/5-story-reservation.webp" alt="Story réservation" loading="lazy"></div><p class="tip">Story S1 : sticker Lien vers la réservation + mettre à jour « plus que X places sur 90 ».</p></div></article><article class="pd" data-iso="2026-12-23"><div class="pdd"><span>Mer.</span><b>23</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag post">Post</span><p>Post Google « Plus que quelques places »</p></div><div class="ln"><span class="tag story">Stories</span><p>Rappel acompte + tenue</p></div></div></article><article class="pd" data-iso="2026-12-24"><div class="pdd"><span>Jeu.</span><b>24</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag story">Stories</span><p>🎄 « Joyeux Noël » du LUX et du Bistrot (si ouvert : horaires)</p></div></div></article><article class="pd" data-iso="2026-12-25"><div class="pdd"><span>Ven.</span><b>25</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag story">Stories</span><p>(calme)</p></div></div></article><article class="pd" data-iso="2026-12-26"><div class="pdd"><span>Sam.</span><b>26</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag soir">Soirée</span><p>(soirée du samedi)</p></div><div class="ln"><span class="tag story">Stories</span><p>En direct + « Le prochain, c'est le 31 »</p></div></div></article><article class="pd" data-iso="2026-12-27"><div class="pdd"><span>Dim.</span><b>27</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag reel">Reel · 18h30</span><p>🔥 <b>R8, « Dernières places »</b></p><span class="st todo" title="ZAHR">À monter</span></div><div class="ln"><span class="tag story">Stories</span><p><b>S1</b></p><span class="st ok" title="ZAHR">✓ Prêt</span></div><div class="ths"><img class="th ts z" src="publications/5-story-reservation.webp" alt="Story réservation" loading="lazy"></div><div class="cap"><h3>Légende R8 · à copier <button class="copy" data-c="c10">Copier</button></h3><pre id="c10">🎆 Dernières places pour le réveillon de Brignoles.
 31.12 · LUX × Bistrot Italien · 19h → 3h · 95 €
 📞 04 26 62 29 79 · lien en bio
 
-#dernieresplaces #reveillon #brignoles</pre></div></article>
-<article class="day"><div class="dh"><span class="dd">Mardi 29 et mercredi 30 décembre</span><span class="dt">🎆 stories « Plus que 2 jours » / « Demain soir » + compte à rebours</span></div></article>
-<article class="day"><div class="dh"><span class="dd">Jeudi 31 décembre</span><span class="dt">JOUR J</span></div><div class="tbl"><table><tr><th>Heure</th><th>Story</th></tr><tr><td>11h</td><td>« C'est ce soir ! » + repartage du Reel</td></tr><tr><td>17h</td><td>Coulisses : mise en place, tables, cuisine</td></tr><tr><td>19h-23h</td><td>Accueil, plats, DJ, show, en direct</td></tr><tr><td>00h00</td><td>Le compte à rebours + « Bonne année 2027 depuis Brignoles »</td></tr></table></div></article>
-<article class="day"><div class="dh"><span class="dd">Vendredi 1er janvier</span><span class="dt">Reel « Merci » (aftermovie de la vidéaste)</span></div><div class="cap"><h3>Légende <button class="copy" data-c="c11">Copier</button></h3><pre id="c11">Merci Brignoles pour ce réveillon 🎆
+#dernieresplaces #reveillon #brignoles</pre></div><p class="tip">Story S1 : sticker Lien vers la réservation + mettre à jour « plus que X places sur 90 ».</p></div></article></div>
+<div class="wk"><h3 class="wkt">Dernière ligne droite (28-31 déc.)</h3><article class="pd" data-iso="2026-12-28"><div class="pdd"><span>Lun.</span><b>28</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag story">Stories</span><p>« Plus que 3 jours » + menu</p></div></div></article><article class="pd" data-iso="2026-12-29"><div class="pdd"><span>Mar.</span><b>29</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag story">Stories</span><p>« Plus que 2 jours » + infos pratiques (horaires, tenue, parking)</p></div></div></article><article class="pd" data-iso="2026-12-30"><div class="pdd"><span>Mer.</span><b>30</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag story">Stories</span><p>« Demain soir 🎆 » + compte à rebours + liste d'attente si c'est complet</p></div></div></article><article class="pd" data-iso="2026-12-31"><div class="pdd"><span>Jeu.</span><b>31</b><span>déc.</span></div><div class="pdb"><div class="ln"><span class="tag story">Stories</span><p>11h : <b>R9 « C'est ce soir »</b> · 17h : coulisses (tables, cuisine) · 19h-23h : en direct (accueil, plats, DJ, show) · <b>00h00 : compte à rebours + « Bonne année 2027 depuis Brignoles »</b></p><span class="st todo" title="Vidéaste">Le 31</span></div></div></article><article class="pd" data-iso="2027-01-01"><div class="pdd"><span>Ven.</span><b>1<sup>er</sup></b><span>janv.</span></div><div class="pdb"><div class="ln"><span class="tag story">Stories</span><p><b>R10, aftermovie</b> + merci + demande d'avis Google</p><span class="st todo" title="Vidéaste + ZAHR">Le 1er janvier</span></div><div class="cap"><h3>Légende R10 · à copier <button class="copy" data-c="c11">Copier</button></h3><pre id="c11">Merci Brignoles pour ce réveillon 🎆
 Bonne année 2027 de la part du LUX et du Bistrot Italien 🥂
+Vous y étiez ? Identifiez-vous 👇
 
-#bonneannee #2027 #brignoles #lux</pre></div></article></div>
+#bonneannee #2027 #brignoles #lux</pre></div></div></article></div></div>
+ <div class="grid2" style="margin-top:28px"><div class="card"><h3>Si c'est complet avant le 31</h3><ul><li>Annoncer « <b>COMPLET</b> » en story : ça donne envie pour la prochaine fois.</li><li>Ouvrir une <b>liste d'attente</b> par message.</li><li>Garder les contacts pour la Saint-Valentin.</li></ul></div><div class="card"><h3>À suivre chaque lundi avec le LUX</h3><ul><li>Nombre de places réservées sur les 90, et acomptes reçus.</li><li>Ce qui a marché la semaine passée : vues, messages, réservations.</li></ul></div></div>
 </section>
 
 <section id="site">
@@ -376,6 +394,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const el=document.getElementById(b.dataset.c);
  try{await navigator.clipboard.writeText(el.innerText);b.textContent='Copié ✓'}catch(e){const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Sélectionné'}
  setTimeout(()=>b.textContent='Copier',1800)}));
+const td=new Date(),iso=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0')+'-'+String(td.getDate()).padStart(2,'0');
+const pds=[...document.querySelectorAll('.pd')];let tgt=null;
+pds.forEach(p=>{if(p.dataset.iso<iso)p.classList.add('past');else if(!tgt)tgt=p;if(p.dataset.iso===iso)p.classList.add('today')});
+const gt=document.getElementById('goToday');if(gt){if(!tgt)gt.parentNode.remove();else{if(!tgt.classList.contains('today'))gt.textContent='Prochaine publication ↓';gt.addEventListener('click',()=>tgt.scrollIntoView({behavior:'smooth',block:'start'}))}}
 const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 addEventListener('scroll',()=>{let k=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.35)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))},{passive:true});
 </script>
