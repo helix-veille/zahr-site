@@ -1,0 +1,395 @@
+<!doctype html><html lang="fr"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#131A2A"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><title>Jungle Padel, la proposition</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: proposition commerciale montrée au patron d'un club, ton simple
+   IDEA le tableau de score d'un club de padel : bandes bleu nuit, chiffres orange
+   PICTURE en tête, le ticket d'une réservation de 40 € : où part l'argent aujourd'hui et demain
+   COLOUR bleu nuit #131A2A, orange #F59A2C, feuille, ciel, rouge pour les frais
+   TYPE Barlow Condensed (titres, chiffres) + Barlow
+   LAYOUT titre et ticket côte à côte sur portable, empilés sur téléphone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1320);--ink:light-dark(#131A2A,#eef1f6);--soft:light-dark(#4a5368,#a9b2c4);--line:light-dark(#dfe3ea,#283146);--panel:light-dark(#f5f6f9,#161d2e);--night:#131A2A;--or:#F59A2C;--red:#D9402A;--sun:#F8C93F;--sky:#3A8BC9;--leaf:#4E8F2E;--leafT:light-dark(#3d7323,#7cc25a);--orT:light-dark(#b86a0e,#F59A2C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:14px}
+h3{font-size:22px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.hero{background:var(--night);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:#c9d0dd;font-size:18px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px "Barlow Condensed",sans-serif;color:var(--or);margin-bottom:22px}
+.brand i{width:28px;height:28px;border-radius:50%;background:var(--or);display:inline-block;box-shadow:inset -6px -4px 0 #d27c15}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pills span{border:1px solid #344060;border-radius:99px;padding:6px 14px;font-size:15px;color:#e5e9f1}
+.ticket{background:#fff;color:#131A2A;border-radius:14px;padding:22px;position:relative}
+.ticket::before,.ticket::after{content:"";position:absolute;top:58%;width:22px;height:22px;border-radius:50%;background:var(--night)}
+.ticket::before{left:-11px}.ticket::after{right:-11px}
+.ticket .top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px dashed #d5dae3;padding-bottom:12px;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.ticket .top b{font:800 40px "Barlow Condensed",sans-serif}
+.row{margin-bottom:16px}
+.row .lab{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-bottom:6px;gap:8px}
+.bar{display:flex;height:34px;border-radius:6px;overflow:hidden;background:#eef0f4}
+.bar div{height:100%;display:flex;align-items:center;justify-content:center;font:700 14px "Barlow Condensed",sans-serif;color:#fff;white-space:nowrap;transition:width .4s}
+.k{background:var(--leaf)}.f{background:var(--red)}
+.note{font-size:13px;color:var(--soft)}
+.ticket .note{color:#4a5368}
+.sec2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+ul.ok{list-style:none;padding:0;margin:0}
+ul.ok li{padding:8px 0 8px 30px;position:relative;border-bottom:1px solid var(--line)}
+ul.ok li:last-child{border-bottom:0}
+ul.ok li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:3px solid var(--leafT);border-bottom:3px solid var(--leafT);transform:rotate(-45deg)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.est{display:inline-block;background:color-mix(in srgb,var(--sun) 35%,transparent);border-radius:4px;padding:0 6px;font-size:13px;font-weight:600;white-space:nowrap}
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:nowrap;margin:18px 0 8px}
+.st{flex:1 1 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 12px;text-align:center}
+.st svg{width:44px;height:44px;display:block;margin:0 auto 8px}
+.st b{display:block;font:700 18px "Barlow Condensed",sans-serif}
+.st small{display:block;color:var(--soft);font-size:13px;line-height:1.35;margin-top:4px}
+.ar{flex:0 0 30px;display:flex;align-items:center;justify-content:center;color:var(--or)}
+.ar svg{width:22px;height:22px}
+.lane{margin-bottom:26px}
+.lane h3{display:flex;align-items:center;gap:10px}
+.lane h3 i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fields label{display:block;font-weight:600;font-size:15px}
+.fields label small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.inp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);margin-top:6px}
+.inp:focus-within{border-color:var(--or)}
+.inp input{border:0;background:transparent;color:var(--ink);font:600 17px Barlow,sans-serif;padding:10px 10px;width:100%;outline:0}
+.inp span{padding-right:10px;color:var(--soft);white-space:nowrap}
+.fset{grid-column:1/-1;font:700 18px "Barlow Condensed",sans-serif;color:var(--orT);margin-top:6px}
+.res{background:var(--night);color:#fff;border-radius:14px;padding:22px;position:sticky;top:12px}
+.big{font:800 clamp(48px,7vw,72px) "Barlow Condensed",sans-serif;color:var(--or);line-height:1}
+.rl{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #2b3550;font-size:15px}
+.rl span:last-child{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.rl.t{border-bottom:0;font-size:17px}
+.res .note{color:#a9b2c4;margin-top:10px}
+.reset{margin-top:14px;background:transparent;border:1.5px solid #3a4666;color:#fff;border-radius:8px;padding:10px 16px;font:600 15px Barlow,sans-serif;cursor:pointer;min-height:44px}
+.reset:hover{border-color:var(--or)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;counter-increment:s}
+.steps li::before{content:counter(s);display:flex;width:34px;height:34px;border-radius:50%;background:var(--or);color:#131A2A;align-items:center;justify-content:center;font:800 19px "Barlow Condensed",sans-serif;margin-bottom:10px}
+.steps b{display:block;margin-bottom:4px}
+.steps span{color:var(--soft);font-size:15px}
+.alt{background:var(--panel)}
+.alt .card,.alt .st{background:var(--bg)}
+footer{background:var(--night);color:#c9d0dd;font-size:14px}
+.cmp-head{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;margin:6px 0 20px}
+.cmp-head .inp{width:12em}
+.cmp-head label{font-weight:600;font-size:15px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.side{border-radius:14px;padding:20px;border:2px solid var(--line);background:var(--bg)}
+.side.now{border-color:color-mix(in srgb,var(--red) 55%,transparent)}
+.side.new{border-color:color-mix(in srgb,var(--leaf) 60%,transparent)}
+.tag{display:inline-block;border-radius:6px;padding:3px 10px;font:700 15px "Barlow Condensed",sans-serif;color:#fff;margin-bottom:10px}
+.now .tag{background:var(--red)}.new .tag{background:var(--leaf)}
+.side h3{font-size:26px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0 4px}
+.seg button{border:0;background:transparent;color:var(--ink);font:600 15px Barlow,sans-serif;padding:8px 16px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:center}
+.line b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.line .inp{width:10.5em;flex:none;margin:0}
+.inp input{flex:1 1 auto;min-width:0}
+.line.tot{border-bottom:0;font-size:17px;font-weight:700}
+.keep{margin-top:12px;background:var(--panel);border-radius:10px;padding:12px 14px}
+.keep .num{font-size:40px;font-weight:800}
+.now .keep .num{color:var(--red)}.new .keep .num{color:var(--leafT)}
+.save{margin-top:18px;background:var(--night);color:#fff;border-radius:14px;padding:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.save div span{display:block;color:#c9d0dd;font-size:14px}
+.save div b{font:800 clamp(30px,4.4vw,52px) "Barlow Condensed",sans-serif;color:var(--or);white-space:nowrap}
+@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.save{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hero .in,.sim{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+@media(max-width:700px){.sec2{grid-template-columns:minmax(0,1fr)}.flow{flex-direction:column}.ar{flex-basis:26px}.ar svg{transform:rotate(90deg)}.st{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;text-align:left;align-items:center}.st svg{margin:0;grid-row:span 2}.st small{margin:0}}
+@media(max-width:460px){.fields{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.bar div{transition:none}}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;max-width:860px}
+.form label{display:block;font-weight:600;font-size:15px}
+.form label small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.form .full{grid-column:1/-1}
+.inp input[type=text]{font-weight:500}
+.req{color:var(--red)}
+.go{margin-top:22px;background:var(--or);color:#131A2A;border:0;border-radius:10px;padding:14px 26px;font:800 22px "Barlow Condensed",sans-serif;cursor:pointer;min-height:52px}
+.go:hover{filter:brightness(1.06)}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:14px;color:var(--soft);margin-top:8px}
+.ro{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.saved{font-size:14px;color:var(--leafT);margin-left:10px}
+.tick{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.tick .bar{background:var(--line)}
+</style>
+
+<header class="band hero">
+  <div class="in" style="grid-template-columns:minmax(0,1fr)">
+    <div style="max-width:820px">
+      <div class="brand"><i></i>Jungle Padel · proposition ZAHR</div>
+      <h1>Votre appli, vos paiements, vos vidéos. Sans commission.</h1>
+      <p style="margin-top:16px">Une appli au nom du club, reliée à votre propre compte de paiement et à votre caisse, et un système vidéo qui vous appartient. Commencez par vos chiffres actuels : la page calcule ensuite ce que le club économiserait.</p>
+      <div class="pills"><span>1. Vos chiffres</span><span>2. Votre économie</span><span>3. Comment ça marche</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band alt" id="chiffres">
+  <div class="in">
+    <h2>Vos chiffres aujourd'hui</h2>
+    <p>Remplissez avec ce que vous payez actuellement. Une facture ou votre espace en ligne suffit. Les champs marqués <span class="req">*</span> sont nécessaires au calcul.</p>
+    <form class="form" id="f" onsubmit="return false" style="margin-top:18px">
+      <label for="pm">Prix moyen d'une réservation <span class="req">*</span><small>terrain complet</small><div class="inp"><input id="pm" type="number" inputmode="decimal" min="0" step="0.5" value="40"><span>€</span></div></label>
+      <label for="nb">Réservations payées en ligne <span class="req">*</span><small>en moyenne</small><div class="inp"><input id="nb" type="number" inputmode="decimal" min="0" placeholder="ex. 600"><span>/ mois</span></div></label>
+      <div class="full">
+        <label for="cv">Ce que votre appli actuelle prend par réservation <span class="req">*</span><small>commission ou frais, en € ou en %</small></label>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          <div class="seg" role="group" aria-label="Unité"><button type="button" id="uE" aria-pressed="false">en €</button><button type="button" id="uP" aria-pressed="true">en %</button></div>
+          <div class="inp" style="width:11em;margin:0"><input id="cv" type="number" inputmode="decimal" min="0" step="0.1" placeholder="ex. 5"><span id="cu">%</span></div>
+        </div>
+      </div>
+      <label for="ca">Abonnement de l'appli actuelle<small>0 s'il n'y en a pas</small><div class="inp"><input id="ca" type="number" inputmode="decimal" min="0" placeholder="0"><span>€ / mois</span></div></label>
+      <label for="va">Location du système vidéo<small>0 s'il n'y en a pas</small><div class="inp"><input id="va" type="number" inputmode="decimal" min="0" placeholder="0"><span>€ / mois</span></div></label>
+      <label for="tr">Nombre de terrains<small>équipés ou à équiper en vidéo</small><div class="inp"><input id="tr" type="number" inputmode="decimal" min="0" placeholder="ex. 4"><span>terrains</span></div></label>
+      <label for="fin">Fin du contrat vidéo<small>si vous la connaissez</small><div class="inp"><input id="fin" type="text" placeholder="ex. juin 2027"></div></label>
+      <label for="app">Appli de réservation actuelle<small>son nom</small><div class="inp"><input id="app" type="text" placeholder="nom de l'appli"></div></label>
+      <label for="cs">Logiciel de caisse<small>son nom</small><div class="inp"><input id="cs" type="text" placeholder="nom du logiciel"></div></label>
+    </form>
+    <button class="go" type="button" id="go" disabled>Voir ce que j'économiserais</button>
+    <div class="hint" id="gh">Remplissez les champs marqués * pour voir le résultat.</div>
+  </div>
+</section>
+
+<section class="band" id="resultat" hidden>
+  <div class="in">
+    <h2 id="rh">Ce que le club économiserait</h2>
+    <div class="save" aria-live="polite" style="margin-top:6px">
+      <div><span>Par réservation</span><b id="e1"></b></div>
+      <div><span>Par mois</span><b id="e2"></b></div>
+      <div><span>Par an, vidéo comprise</span><b id="e3"></b></div>
+    </div>
+    <div class="cmp" style="margin-top:18px">
+      <div class="side now">
+        <span class="tag">Aujourd'hui</span>
+        <h3>Votre appli actuelle</h3>
+        <div class="line"><span>Commission par réservation</span><b id="oC"></b></div>
+        <div class="line"><span>Abonnement, réparti par réservation</span><b id="oCa"></b></div>
+        <div class="line tot"><span>Frais par réservation</span><b id="oA"></b></div>
+        <div class="line"><span>Location vidéo</span><b id="oV"></b></div>
+        <div class="keep"><span>Sur <span id="pm1"></span>, le club garde</span><div class="num" id="kA"></div></div>
+      </div>
+      <div class="side new">
+        <span class="tag">Avec votre nouvelle appli</span>
+        <h3>Appli Jungle Padel</h3>
+        <div class="line"><span>Stripe, carte européenne<br><small style="color:var(--soft)">1,5 % + 0,25 €, tarif officiel</small></span><b id="oS"></b></div>
+        <div class="line"><span>Commission ZAHR</span><b id="oZ"></b></div>
+        <div class="line"><span>Abonnement ZAHR, réparti par réservation<br><small style="color:var(--soft)" id="oZa2"></small></span><b id="oZa"></b></div>
+        <div class="line tot"><span>Frais par réservation</span><b id="oB"></b></div>
+        <div class="line"><span>Option vidéo ZAHR</span><b id="oVn"></b></div>
+        <div class="keep"><span>Sur <span id="pm2"></span>, le club garde</span><div class="num" id="kB"></div></div>
+      </div>
+    </div>
+    <div class="sec2" style="margin-top:18px">
+      <div class="card">
+        <h3>Notre offre : zéro commission</h3>
+        <div class="tbl"><table><tbody id="offre"></tbody></table></div>
+        <p class="note" style="margin:10px 0 0">Apple et Google ne prennent rien sur une réservation de terrain. Les recharges Bronze, Silver et Gold baissent encore les frais Stripe.</p>
+      </div>
+      <div class="card">
+        <h3>Le départ</h3>
+        <div class="tbl"><table><tbody>
+          <tr><td>Mise en place appli et site<br><small style="color:var(--soft)">payable en 2 ou 3 fois</small></td><td class="n" id="i1"></td></tr>
+          <tr><td>Caméras, <span id="trn"></span><br><small style="color:var(--soft)">au prix coûtant, si remplacement</small></td><td class="n" id="i2"></td></tr>
+          <tr><td>Mini-PC et pose vidéo</td><td class="n" id="i3"></td></tr>
+          <tr><td><strong>Total</strong></td><td class="n" id="i4"></td></tr>
+          <tr><td><strong>Remboursé par les économies en</strong></td><td class="n" id="i5"></td></tr>
+        </tbody></table></div>
+        <p class="note" style="margin:10px 0 0">Estimation à partir de vos chiffres. Prix des caméras indicatif, confirmé au devis.</p>
+      </div>
+    </div>
+    <details class="card" id="reg" style="margin-top:18px">
+      <summary style="cursor:pointer;font-weight:600;color:var(--soft)">Réglages</summary>
+      <form class="form" id="ft" onsubmit="return false" style="margin-top:14px">
+        <label for="t_zt">Commission par réservation<div class="inp"><input id="t_zt" type="number" inputmode="decimal" min="0" step="0.05"><span>€</span></div></label>
+        <label for="t_za">Abonnement appli<div class="inp"><input id="t_za" type="number" inputmode="decimal" min="0"><span>€ / mois</span></div></label>
+        <label for="t_mep">Mise en place appli et site<div class="inp"><input id="t_mep" type="number" inputmode="decimal" min="0"><span>€</span></div></label>
+        <label for="t_vn">Option vidéo<div class="inp"><input id="t_vn" type="number" inputmode="decimal" min="0"><span>€ / mois</span></div></label>
+        <label for="t_pc">Prix d'une caméra<div class="inp"><input id="t_pc" type="number" inputmode="decimal" min="0"><span>€</span></div></label>
+        <label for="t_pp">Mini-PC et pose<div class="inp"><input id="t_pp" type="number" inputmode="decimal" min="0"><span>€</span></div></label>
+      </form>
+    </details>
+    <button class="reset" type="button" id="back" style="color:var(--ink);border-color:var(--line)">Modifier mes chiffres</button>
+  </div>
+</section>
+
+<section class="band" id="paiements">
+  <div class="in">
+    <h2>1. Des paiements sans commission</h2>
+    <div class="sec2">
+      <div>
+        <p>Le club a sa propre appli, publiée sous le nom Jungle Padel. Les joueurs réservent et paient dedans, et l'argent arrive directement sur <strong>le compte Stripe du club</strong>, puis sur son compte bancaire. Aucun intermédiaire ne prend de pourcentage.</p>
+        <p>Il reste uniquement les frais de la carte bancaire, ceux de Stripe. Ce sont ses tarifs publics pour la France, sans abonnement :</p>
+        <div class="tbl" style="margin-bottom:12px"><table>
+          <thead><tr><th>Carte du joueur</th><th>Frais par paiement</th></tr></thead>
+          <tbody>
+          <tr><td>Carte européenne classique (la grande majorité)</td><td class="n">1,5 % + 0,25 €</td></tr>
+          <tr><td>Carte européenne premium (Gold, Platinum…)</td><td class="n">1,9 % + 0,25 €</td></tr>
+          <tr><td>Carte du Royaume-Uni</td><td class="n">2,5 % + 0,25 €</td></tr>
+          <tr><td>Carte hors Europe</td><td class="n">3,25 % + 0,25 €</td></tr>
+          </tbody></table></div>
+        <p class="note">Source : stripe.com/fr/pricing. Apple Pay et Google Pay suivent le tarif de la carte utilisée. Le simulateur compte tout au tarif classique.</p>
+        <p>Apple et Google ne prennent rien sur une réservation de terrain : c'est un service réel, consommé sur place, donc hors de leur commission sur les achats dans les applis.</p>
+      </div>
+      <div class="card">
+        <h3>Les recharges réduisent encore les frais</h3>
+        <p>Avec une carte Bronze, Silver ou Gold, le joueur paie une fois et réserve plusieurs fois avec son solde. Les frais Stripe ne s'appliquent qu'au moment de la recharge.</p>
+        <div class="tbl"><table>
+          <thead><tr><th>Recharge</th><th>Frais Stripe, une fois</th><th>Soit</th></tr></thead>
+          <tbody id="rech"></tbody>
+        </table></div>
+      </div>
+    </div>
+    <div class="sec2" style="margin-top:28px">
+      <div class="card">
+        <h3>Et votre caisse ?</h3>
+        <ul class="ok">
+          <li>Vous gardez votre caisse actuelle, qui reste certifiée.</li>
+          <li>Les ventes de l'appli y remontent automatiquement si votre logiciel le permet (connexion directe), sinon par un export régulier.</li>
+          <li>La solution exacte dépend de votre logiciel de caisse : c'est la première chose à vérifier ensemble.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Sans commission, mais pas gratuit</h3>
+        <p>Il reste un abonnement fixe qui couvre l'hébergement, les comptes Apple (99 $/an) et Google, les mises à jour et le support. Son montant s'affiche avec votre économie, une fois vos chiffres remplis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="video">
+  <div class="in">
+    <h2>2. Remplacer la vidéo louée par un système à vous</h2>
+    <div class="sec2">
+      <div>
+        <p>Aujourd'hui, le matériel vidéo est loué au mois, avec une caméra de type action-cam par terrain et un match lancé à la main sur l'écran. Ce matériel ne peut pas être branché sur un autre système : on le remplace, à la fin du contrat de location.</p>
+        <p>Demain, chaque terrain a une caméra réseau grand angle achetée par le club. Un petit ordinateur installé au club enregistre <strong>tout seul</strong> pendant chaque créneau réservé : plus besoin de lancer le match à la main sur l'écran.</p>
+        <p>À la fin du match, la vidéo est envoyée en ligne et apparaît dans l'appli, dans « Mes vidéos » pour les joueurs du terrain et sur Jungle TV pour les meilleurs moments. Les écrans au bord des terrains peuvent afficher le score et le chrono, en option.</p>
+        <p>Plus tard, on peut ajouter le découpage automatique des meilleurs points (highlights).</p>
+      </div>
+      <div class="card">
+        <h3>Le matériel</h3>
+        <div class="tbl"><table><tbody>
+          <tr><td>Caméra réseau grand angle par terrain</td><td class="n">150 à 400 € <span class="est">estimation</span></td></tr>
+          <tr><td>Mini-PC au club qui enregistre</td><td class="n">400 à 800 € <span class="est">estimation</span></td></tr>
+          <tr><td>Pose et câblage</td><td class="n">selon le club <span class="est">devis</span></td></tr>
+          <tr><td>Stockage et diffusion en ligne</td><td class="n">petit abonnement mensuel</td></tr>
+          <tr><td>Écrans score et chrono</td><td class="n">optionnel</td></tr>
+        </tbody></table></div>
+        <p class="note" style="margin-top:12px">Le matériel acheté appartient au club. On attend la fin du contrat de location actuel pour ne pas payer deux fois. Pour comparer : une location vidéo coûte souvent entre 80 et 190 € par mois.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="schema">
+  <div class="in">
+    <h2>3. Comment ça marche</h2>
+    <div class="lane">
+      <h3><i style="background:var(--sky)"></i>La vidéo</h3>
+      <div class="flow" id="fv"></div>
+    </div>
+    <div class="lane" style="margin-bottom:0">
+      <h3><i style="background:var(--leaf)"></i>L'argent</h3>
+      <div class="flow" id="fp"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="etapes">
+  <div class="in">
+    <h2>5. Les prochaines étapes</h2>
+    <ol class="steps">
+      <li><b>Faire le point ensemble</b><span>Votre logiciel de caisse, les frais de l'appli actuelle, la marque des caméras, propriétaire ou location, la durée des contrats.</span></li>
+      <li><b>Chiffrer précisément</b><span>Avec vos vrais chiffres, on remplit ce simulateur et on vous remet un devis ferme.</span></li>
+      <li><b>Ouvrir les comptes</b><span>Compte Stripe au nom du club, comptes Apple et Google. Vous en restez propriétaire.</span></li>
+      <li><b>Lancer l'appli</b><span>Réservations, paiements, recharges et lien avec la caisse, testés avec quelques joueurs avant l'ouverture à tous.</span></li>
+      <li><b>Installer la vidéo</b><span>Un terrain pilote d'abord, puis tous les terrains, à la fin du contrat de location actuel.</span></li>
+    </ol>
+  </div>
+</section>
+
+<footer class="band"><div class="in">Proposition préparée par l'agence ZAHR pour Jungle Padel. Les montants marqués « estimation » sont indicatifs et seront confirmés après le point avec le club.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const eur=(v,d=0)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d})+' €';
+const stripe=a=>a>0?a*0.015+0.25:0;
+const ic={
+ cal:'<rect x="6" y="9" width="32" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 17h32M14 5v8M30 5v8" stroke="currentColor" stroke-width="3"/><rect x="24" y="23" width="8" height="8" rx="1.5" fill="#F59A2C"/>',
+ cam:'<rect x="4" y="13" width="26" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M30 19l10-5v16l-10-5z" fill="currentColor"/><circle cx="12" cy="22" r="3" fill="#D9402A"/>',
+ pc:'<rect x="6" y="8" width="32" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 37h12M22 30v7" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="19" r="4" fill="#D9402A"/>',
+ cloud:'<path d="M12 33a8 8 0 0 1-1-15.9A11 11 0 0 1 32 15a8 8 0 0 1 1 18z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 29v-9m-4 4l4-4 4 4" stroke="#3A8BC9" stroke-width="3" fill="none"/>',
+ phone:'<rect x="12" y="4" width="20" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M19 17v10l8-5z" fill="#F59A2C"/>',
+ card:'<rect x="4" y="10" width="36" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M4 17h36" stroke="currentColor" stroke-width="4"/><rect x="9" y="25" width="10" height="4" rx="1" fill="#F59A2C"/>',
+ s:'<rect x="5" y="5" width="34" height="34" rx="8" fill="#635BFF"/><path d="M27 16c-1.5-1-3.4-1.5-5-1.5-2.4 0-4 1.1-4 2.9 0 4 9 2.6 9 8 0 2.4-2.2 4-5.2 4-2 0-4.2-.6-5.8-1.7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ bank:'<path d="M6 16L22 6l16 10z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M10 19v13M18 19v13M26 19v13M34 19v13M6 36h32" stroke="currentColor" stroke-width="3"/>',
+ till:'<rect x="6" y="18" width="32" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="12" y="6" width="20" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 26h4M20 26h4M28 26h4" stroke="#4E8F2E" stroke-width="3"/>'
+};
+const arr='<svg viewBox="0 0 24 24"><path d="M4 12h14m-5-6l6 6-6 6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const join=(items)=>items.map(([i,t,s])=>`<div class="st"><svg viewBox="0 0 44 44">${ic[i]}</svg><b>${t}</b><small>${s}</small></div>`).join(`<div class="ar">${arr}</div>`);
+$('fv').innerHTML=join([['cal','Réservation','Le joueur réserve un créneau dans l\'appli'],['cam','Caméra du terrain','Filme en grand angle'],['pc','Mini-PC au club','Enregistre tout seul pendant le créneau'],['cloud','En ligne','La vidéo est envoyée et stockée'],['phone','Mes vidéos','Le joueur la regarde dans l\'appli']]);
+$('fp').innerHTML=join([['card','Paiement','Carte, Apple Pay ou Google Pay, ou recharge'],['s','Stripe','Prend seulement ses frais de carte'],['bank','Compte du club','L\'argent arrive chez vous'],['till','Votre caisse','Les ventes y sont reportées']]);
+$('rech').innerHTML=[['Bronze',100],['Silver',200],['Gold',300]].map(([n,a])=>{const f=stripe(a);return `<tr><td>${n} · ${a} €</td><td class="n">${eur(f,2)}</td><td class="n">${(f/a*100).toFixed(2).replace('.',',')} %</td></tr>`}).join('');
+const DEF={zt:0,za:149,mep:2500,vn:49,pc:300,pp:1500};
+let T={...DEF};
+const ids=['pm','nb','cv','ca','va','tr','fin','app','cs'];
+let unit='%';
+const setUnit=u=>{unit=u;$('uE').setAttribute('aria-pressed',u==='€');$('uP').setAttribute('aria-pressed',u==='%');$('cu').textContent=u;};
+try{const s=JSON.parse(localStorage.getItem('jp-patron')||'{}');ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]});if(s.unit)setUnit(s.unit)}catch(e){}
+const v=i=>Math.max(0,parseFloat(String($(i).value).replace(',','.'))||0);
+const filled=i=>String($(i).value).trim()!=='';
+const ready=()=>filled('pm')&&filled('nb')&&filled('cv')&&v('pm')>0&&v('nb')>0;
+const check=()=>{const r=ready();$('go').disabled=!r;$('gh').hidden=r;};
+let shown=false;
+const calc=()=>{
+ const pm=v('pm'),nb=Math.max(v('nb'),1);
+ const com=unit==='%'?pm*v('cv')/100:v('cv'), caR=v('ca')/nb, a=com+caR;
+ const s=stripe(pm), zaR=T.za/nb, b=s+T.zt+zaR;
+ const d=a-b, va=v('va'), vid=va>0?va-T.vn:0, m=d*nb+vid;
+ const tr=v('tr'), inv=T.mep+(va>0||tr>0?tr*T.pc+T.pp:0);
+ const set=(i,t)=>$(i).textContent=t;
+ set('e1',eur(d,2));set('e2',eur(d*nb));set('e3',eur(m*12));
+ $('e1').style.color=$('e2').style.color=$('e3').style.color=d<0?'#ff8a75':'';
+ set('rh',m>0?'Ce que le club économiserait':'Avec vos chiffres, l\'économie est faible : parlons-en');
+ set('oC',eur(com,2));set('oCa',eur(caR,2));set('oA',eur(a,2));set('oV',va?eur(va)+' / mois':'aucune');
+ set('oS',eur(s,2));set('oZ',eur(T.zt,2));set('oZa',eur(zaR,2));set('oZa2',eur(T.za)+' / mois sur '+Math.round(nb)+' réservations');set('oB',eur(b,2));set('oVn',va?eur(T.vn)+' / mois':'en option');
+ set('pm1',eur(pm,pm%1?2:0));set('pm2',eur(pm,pm%1?2:0));set('kA',eur(Math.max(pm-a,0),2));set('kB',eur(Math.max(pm-b,0),2));
+ $('offre').innerHTML=[['Commission par réservation',eur(T.zt,T.zt%1?2:0)],['Abonnement appli<br><small style="color:var(--soft)">hébergement, comptes Apple et Google, mises à jour, support</small>',eur(T.za)+' / mois'],['Mise en place appli et site',eur(T.mep)],['Option vidéo<br><small style="color:var(--soft)">stockage et diffusion des vidéos</small>',eur(T.vn)+' / mois'],['Matériel vidéo','au prix coûtant']].map(([l,x])=>`<tr><td>${l}</td><td class="n">${x}</td></tr>`).join('');
+ set('i1',eur(T.mep));set('trn',Math.round(tr)+' terrain'+(tr>1?'s':''));set('i2',eur(tr*T.pc));set('i3',eur(tr>0?T.pp:0));set('i4',eur(inv));
+ set('i5',m>0?(inv/m<1?'moins d\'un mois':Math.ceil(inv/m)+' mois'):'non remboursé');
+ return {com,a,b,d,m};
+};
+const save=()=>{try{const o={unit};ids.forEach(i=>o[i]=$(i).value);localStorage.setItem('jp-patron',JSON.stringify(o))}catch(e){}};
+document.addEventListener('input',e=>{if(ids.includes(e.target.id)){check();save();if(shown)calc();}});
+$('uE').addEventListener('click',()=>{if(unit!=='€'){if(filled('cv'))$('cv').value=+(v('pm')*v('cv')/100).toFixed(2);setUnit('€');save();check();if(shown)calc();}});
+$('uP').addEventListener('click',()=>{if(unit!=='%'){if(filled('cv'))$('cv').value=v('pm')?+(v('cv')/v('pm')*100).toFixed(2):0;setUnit('%');save();check();if(shown)calc();}});
+$('go').addEventListener('click',()=>{
+ if(!ready())return;
+ calc();shown=true;$('resultat').hidden=false;$('resultat').scrollIntoView({behavior:'smooth'});
+});
+Object.keys(DEF).forEach(k=>{$('t_'+k).value=T[k];$('t_'+k).addEventListener('input',()=>{T[k]=Math.max(0,parseFloat(String($('t_'+k).value).replace(',','.'))||0);if(shown)calc();});});
+$('back').addEventListener('click',()=>$('chiffres').scrollIntoView({behavior:'smooth'}));
+check();
+}
+</script>
+</body></html>
