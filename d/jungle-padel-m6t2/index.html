@@ -95,6 +95,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .nav.open{background:rgba(10,14,23,.97)}
   .menu{display:grid;place-items:center}
   .nav .btn{display:none}
+  .nav .wrap{gap:12px}.brand{min-width:0}
 }
 
 /* ---------- hero ---------- */
@@ -365,12 +366,12 @@ section{position:relative}
 .ilist div span:first-child{color:var(--muted);font-size:14.5px;font-weight:600}
 .todo{display:inline-block;background:color-mix(in srgb,var(--soleil) 30%,transparent);color:var(--ink);padding:0 6px;border-radius:5px;font-size:14.5px}
 .faq{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 56px}
-@media (max-width:900px){.faq{grid-template-columns:1fr}}
+@media (max-width:900px){.faq{grid-template-columns:minmax(0,1fr)}}
 details{border-top:1px solid var(--line);padding:18px 0}
 details:last-child{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-weight:700;font-size:17.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:var(--f-cond);font-size:26px;line-height:.8;color:var(--orange-ink);transition:transform .2s}
+summary::after{flex:none;align-self:flex-start;margin-top:2px;content:"+";font-family:var(--f-cond);font-size:26px;line-height:.8;color:var(--orange-ink);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin-top:10px;color:var(--muted);font-size:16px;max-width:62ch}
 
@@ -692,7 +693,13 @@ body{background:#070B14}
 .g3d.used .g3d-hint{opacity:0}
 .hero-in{z-index:1;pointer-events:none}.hero-in a{pointer-events:auto}
 @media (min-width:601px){.hero h1,.hero p.sub{max-width:min(12ch,50vw)}.hero p.sub{max-width:min(48ch,46vw)}.facts{max-width:50vw}}@media (min-width:601px) and (max-width:900px){.g3d{width:48vw;right:0}.hero-cta .btn-g{display:none}}
-@media (max-width:600px){.g3d{right:auto;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top,0px));bottom:auto;width:min(80vw,400px);height:31svh}.g3d-hint{display:none}.g3d::before{display:none}}
+@media (max-width:600px){
+  .hero{height:auto;min-height:100svh;max-height:none;display:flex;flex-direction:column}
+  .g3d{position:relative;right:auto;left:auto;bottom:auto;flex:1 0 auto;width:100%;height:clamp(230px,36svh,360px);margin-top:calc(64px + env(safe-area-inset-top,0px))}
+  .g3d::before{display:none}
+  .g3d-hint{display:block;bottom:2%;font-size:11px;padding:6px 11px;white-space:nowrap}
+  .hero-in{position:relative;padding-top:4px}
+}
 #club .recap{margin-top:0;margin-bottom:clamp(36px,5vw,60px);grid-template-columns:minmax(0,340px) minmax(0,1fr)}@media (max-width:760px){#club .recap{grid-template-columns:1fr}}
 
 /* ---------- club features: sober, premium (no coloured tiles) ---------- */
@@ -729,7 +736,7 @@ body{background:#070B14}
     <source media="(max-width:700px)" srcset="hero-court-m.jpg">
     <img src="hero-court.jpg" alt="" fetchpriority="high">
   </picture>
-  <div class="g3d" id="g3d" aria-hidden="true"><canvas></canvas><span class="g3d-hint">Fais-le tourner</span></div>
+  <div class="g3d" id="g3d" aria-hidden="true"><canvas></canvas><span class="g3d-hint">← Fais-le tourner →</span></div>
   <div class="rec" aria-hidden="true"><i></i>Rec · Terrain 1 · <span id="clock">21:34</span></div>
   <div class="hero-in">
     <div class="wrap">
