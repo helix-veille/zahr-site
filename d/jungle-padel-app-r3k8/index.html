@@ -946,6 +946,33 @@ body{padding-block:24px;min-height:100svh;display:grid;place-items:center}
   html,body{overflow-x:hidden}body{padding:0!important;display:block}.wrap{margin:0;padding:0;gap:0;display:block}.phone-col{gap:0}
   .phone{width:100vw;height:100svh;aspect-ratio:auto;border:0;border-radius:0;outline:0;box-shadow:none}
 }
+
+/* ---------- Terrain vu de dessus, 4 postes ---------- */
+.sheet{max-height:94%;overflow-y:auto;scrollbar-width:none}
+.pitch{position:relative;width:100%;aspect-ratio:2/1;border-radius:12px;overflow:hidden;background:#2c6fb0;box-shadow:inset 0 0 0 3px rgba(255,255,255,.16)}
+.pitch svg.lines{position:absolute;inset:0;width:100%;height:100%}
+.pitch .tm{position:absolute;top:4px;font:800 8px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.pitch .tm.a{left:8px}.pitch .tm.b{right:8px}
+.spot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;appearance:none;border:0;background:none;padding:0;font-family:var(--f-body);color:#fff;cursor:default;min-width:64px}
+.spot .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 12px var(--f-body);background:#fff;color:#131A2A;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.spot .nm{font-size:11px;font-weight:700;line-height:1.1;text-shadow:0 1px 2px rgba(0,0,0,.45);white-space:nowrap}
+.spot .sd{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.spot.free .dot{background:rgba(255,255,255,.12);border:2px dashed var(--soleil);color:var(--soleil);box-shadow:none;font-size:18px;font-weight:600}
+.spot.free .nm{color:var(--soleil)}
+button.spot.free{cursor:pointer}
+button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
+.spot.me .dot{background:var(--orange);color:var(--on-accent);border:2px solid #fff}
+.spot.me .nm{color:#fff}
+.pitch.mini{border-radius:9px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.16)}
+.pitch.mini .spot{min-width:0}
+.pitch.mini .spot .dot{width:20px;height:20px;font-size:8.5px}
+.pitch.mini .spot.free .dot{font-size:9px;font-weight:800;border-width:1.5px}
+.pitch.mini .spot .nm,.pitch.mini .spot .sd,.pitch.mini .tm{display:none}
+.pitchnote{font-size:11.5px;color:var(--muted);margin:-6px 0 0}
+.pill.side{background:rgba(248,201,63,.16);color:var(--orange-ink)}
+.gitem .pitch{grid-column:1/-1}
+.gitem .need{grid-column:1/-1;font-size:12.5px;font-weight:700;color:var(--orange-ink);margin-top:-2px}
+.posrow{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
 </style>
 
 
@@ -1035,7 +1062,7 @@ body{padding-block:24px;min-height:100svh;display:grid;place-items:center}
   const MON=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
   const base=new Date(2026,10,18);
   const days=[...Array(14)].map((_,i)=>{const d=new Date(base);d.setDate(base.getDate()+i);return d});
-  const state={set:{split:true,nResa:true,nLast:true,nTourn:true,nVideo:true,nMail:false,faceid:true,cal:false,pubProfile:true,pubLevel:true,shareVideo:true},free:20,tab:'home',day:0,dur:90,place:'Tous',slot:null,pay:'wallet',wallet:42,credits:6,vip:false,stamps:7,authed:false,bg:'leaves',ob:'welcome',slide:0,split:true,nbook:2,rated:false,pushed:false,refCode:'LEA-JUNGLE',theme:(()=>{try{return localStorage.getItem('jp-theme-v2')||'dark'}catch(e){return 'dark'}})(),booked:null,levelFilter:'Mon niveau',joined:{},vfilter:'Mes matchs',hday:0,tcat:'Tous',tg:'Tous',tjoined:{},video:null,hl:0,playing:true};
+  const state={set:{split:true,nResa:true,nLast:true,nTourn:true,nVideo:true,nMail:false,faceid:true,cal:false,pubProfile:true,pubLevel:true,shareVideo:true},free:20,tab:'home',day:0,dur:90,place:'Tous',slot:null,pay:'wallet',wallet:42,credits:6,vip:false,stamps:7,authed:false,bg:'leaves',ob:'welcome',slide:0,split:true,nbook:2,rated:false,pushed:false,refCode:'LEA-JUNGLE',theme:(()=>{try{return localStorage.getItem('jp-theme-v2')||'dark'}catch(e){return 'dark'}})(),booked:null,levelFilter:'Mon niveau',joined:{},sideFilter:'Les deux',myPos:0,vfilter:'Mes matchs',hday:0,tcat:'Tous',tg:'Tous',tjoined:{},video:null,hl:0,playing:true};
   const $=s=>document.querySelector(s);
   const screen=$('#screen'),sheet=$('#sheet'),scrim=$('#scrim'),toast=$('#toast'),player=$('#player');
   const eur=n=>n.toFixed(2).replace('.',',')+' €';
@@ -1140,12 +1167,38 @@ body{padding-block:24px;min-height:100svh;display:grid;place-items:center}
     return {left:all.length,list:all.slice(0,4)};
   }
   const games=[
-    {id:1,when:'Ce soir · 20:00',court:'Terrain 1',lvl:4,taken:3,price:12},
-    {id:2,when:'Ce soir · 21:30',court:'Terrain 3 · Ext.',lvl:3.5,taken:2,price:10},
-    {id:3,when:'Jeu. · 18:30',court:'Terrain 2',lvl:4.5,taken:3,price:14},
-    {id:4,when:'Ven. · 12:30',court:'Terrain 4 · Ext.',lvl:2.5,taken:1,price:10},
+    // postes : [équipe A gauche, équipe A droite, équipe B gauche, équipe B droite], null = libre
+    {id:1,when:'Ce soir · 20:00',court:'Terrain 1',lvl:4,price:12,pos:[{n:'Karim B.',l:4},{n:'Sofia',l:4},{n:'Mathis',l:4},null]},
+    {id:2,when:'Ce soir · 21:30',court:'Terrain 3 · Ext.',lvl:3.5,price:10,pos:[{n:'Inès',l:3.5},null,null,{n:'Hugo',l:3.5}]},
+    {id:3,when:'Jeu. · 18:30',court:'Terrain 2',lvl:4.5,price:14,pos:[null,{n:'Yanis',l:4.5},{n:'Clara',l:4.5},{n:'Tom',l:5}]},
+    {id:4,when:'Ven. · 12:30',court:'Terrain 4 · Ext.',lvl:2.5,price:10,pos:[{n:'Nadia',l:2.5},null,null,null]},
   ];
-  const gameCard=g=>`<div class="game"><span class="pill ${g.taken===3?'hot':''}">${g.taken===3?'Manque 1 joueur':(4-g.taken)+' places'}</span><span class="t">${g.when}</span><span class="d">${g.court} · niveau ${String(g.lvl).replace('.',',')}</span><div class="slots4">${[0,1,2,3].map(k=>`<i class="${k<g.taken?'':'free'}"></i>`).join('')}</div></div>`;
+  const SIDE=['gauche','droite','gauche','droite'];
+  // vu de dessus, filet au milieu : l'équipe A (à gauche de l'écran) regarde vers la droite, l'équipe B vers la gauche,
+  // donc les deux joueurs « de gauche » sont en diagonale, comme sur un vrai terrain.
+  const SPOT_XY=[[27,25],[27,75],[73,75],[73,25]];
+  const ini=n=>n.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const lvlTxt=l=>String(l).replace('.',',');
+  // joueurs effectifs d'une partie (avec moi si je l'ai rejointe)
+  const seats=g=>g.pos.map((p,i)=>state.joined[g.id]===i?{n:'Toi',me:true}:p);
+  const freeSides=g=>{const f=seats(g).map((p,i)=>p?null:SIDE[i]).filter(Boolean);return {g:f.filter(x=>x==='gauche').length,d:f.filter(x=>x==='droite').length,n:f.length}};
+  const needTxt=g=>{const f=freeSides(g);if(!f.n)return 'Complet';if(f.n===1)return 'Manque 1 joueur de '+(f.g?'gauche':'droite');
+    return 'Cherche '+[f.g?f.g+' gauche':'',f.d?f.d+' droite':''].filter(Boolean).join(' + ')};
+  // opts: {mini, pick:'gid' (rejoindre), mine:index sélectionné, book:true (nouvelle réservation)}
+  function pitch(list,o={}){
+    const lines=`<svg class="lines" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1"><rect x="1" y="1" width="198" height="98"/><path d="M30.5 1V99M169.5 1V99M30.5 50H169.5"/></g><path d="M100 0V100" stroke="#fff" stroke-width="2.4"/><path d="M100 0V100" stroke="rgba(0,0,0,.25)" stroke-width=".6" stroke-dasharray="2 2"/></svg>`;
+    const spots=list.map((p,i)=>{
+      const [x,y]=SPOT_XY[i],side=SIDE[i],st=`left:${x}%;top:${y}%`;
+      const sel=o.mine===i;
+      if(sel||(p&&p.me))return `<${o.pick||o.book?'button':'div'} class="spot me" style="${st}" ${o.book?`data-mypos="${i}"`:o.pick?`data-pick="${o.pick}|${i}"`:''}><span class="dot">${o.mini?'TOI':'Toi'}</span><span class="nm">Toi</span><span class="sd">${side}</span></${o.pick||o.book?'button':'div'}>`;
+      if(p)return `<div class="spot" style="${st}"><span class="dot">${ini(p.n)}</span><span class="nm">${p.n}${p.l?' · '+lvlTxt(p.l):''}</span><span class="sd">${side}</span></div>`;
+      const lab=o.book?'À inviter':'Libre';
+      if(o.pick||o.book)return `<button class="spot free" style="${st}" ${o.book?`data-mypos="${i}"`:`data-pick="${o.pick}|${i}"`} aria-label="Prendre le poste ${side}, équipe ${i<2?'A':'B'}"><span class="dot">${o.mini?side[0].toUpperCase():'+'}</span><span class="nm">${lab}</span><span class="sd">${side}</span></button>`;
+      return `<div class="spot free" style="${st}"><span class="dot">${o.mini?side[0].toUpperCase():'+'}</span><span class="nm">${lab}</span><span class="sd">${side}</span></div>`;
+    }).join('');
+    return `<div class="pitch ${o.mini?'mini':''}" role="img" aria-label="Terrain vu de dessus : ${list.map((p,i)=>(i<2?'équipe A ':'équipe B ')+SIDE[i]+' '+(p?(p.me?'toi':p.n):'libre')).join(', ')}"><span class="tm a">Équipe A</span><span class="tm b">Équipe B</span>${lines}${spots}</div>`;
+  }
+  const gameCard=g=>`<div class="game"><span class="pill ${freeSides(g).n===1?'hot':''}">${needTxt(g)}</span><span class="t">${g.when}</span><span class="d">${g.court} · niveau ${lvlTxt(g.lvl)}</span>${pitch(seats(g),{mini:true})}</div>`;
 
   function slotsFor(dayIdx,dur){
     const times=['08:00','09:30','11:00','12:30','14:00','15:30','17:00','18:30','20:00','21:30','23:00'];
@@ -1247,11 +1300,14 @@ body{padding-block:24px;min-height:100svh;display:grid;place-items:center}
       </div>`;
     },
     games(){
-      const list=games.filter(g=>state.levelFilter==='Tous niveaux'||Math.abs(g.lvl-4)<=0.5);
+      const sideOk=g=>{const j=state.joined[g.id]!==undefined;if(j||state.sideFilter==='Les deux')return true;const f=freeSides(g);return state.sideFilter==='Gauche'?f.g>0:f.d>0};
+      const list=games.filter(g=>(state.levelFilter==='Tous niveaux'||Math.abs(g.lvl-4)<=0.5)&&sideOk(g));
       return `<div class="view">
-        <div><h3 class="title">Parties ouvertes</h3><small>${list.length} parties cherchent des joueurs</small></div>
+        <div><h3 class="title">Parties ouvertes</h3><small>${list.length} partie${list.length>1?'s':''} cherche${list.length>1?'nt':''} des joueurs</small></div>
         <div class="filters">${['Mon niveau','Tous niveaux'].map(p=>`<button class="chip" data-lvl="${p}" aria-pressed="${p===state.levelFilter}">${p}</button>`).join('')}</div>
-        <div class="list">${list.map(g=>{const j=state.joined[g.id];return `<div class="gitem"><div><div class="t">${g.when}</div><div class="d">${g.court} · niveau ${String(g.lvl).replace('.',',')} · ${eur(g.price)}</div></div><button class="join" data-join="${g.id}" data-joined="${j?1:0}">${j?'Inscrite ✓':'Rejoindre'}</button><div class="slots4" style="grid-column:1/-1">${[0,1,2,3].map(k=>`<i class="${k<g.taken+(j?1:0)?'':'free'}"></i>`).join('')}</div></div>`}).join('')}</div>
+        <div class="filters"><span class="posrow">Je joue à</span>${['Gauche','Droite','Les deux'].map(p=>`<button class="chip" data-sidef="${p}" aria-pressed="${p===state.sideFilter}">${p}</button>`).join('')}</div>
+        <div class="list">${list.length?list.map(g=>{const j=state.joined[g.id]!==undefined,full=!j&&!freeSides(g).n;return `<div class="gitem"><div><div class="t">${g.when}</div><div class="d">${g.court} · niveau ${lvlTxt(g.lvl)} · ${eur(g.price)}</div></div><button class="join" data-join="${g.id}" data-joined="${j?1:0}" ${full?'disabled':''}>${j?'Inscrite ✓':'Rejoindre'}</button><div class="need">${j?'Tu joues à '+SIDE[state.joined[g.id]]:needTxt(g)}</div>${pitch(seats(g),j?{}:{pick:String(g.id)})}</div>`}).join(''):`<p class="note">Aucune partie ne cherche de joueur ${state.sideFilter==='Gauche'?'de gauche':'de droite'} pour l'instant.</p>`}</div>
+        <p class="pitchnote">Gauche et droite se lisent depuis le joueur, face au filet. Touche une place libre pour la prendre.</p>
       </div>`;
     },
     videos(){
@@ -1450,11 +1506,25 @@ body{padding-block:24px;min-height:100svh;display:grid;place-items:center}
     sheet.innerHTML=`<div class="grab"></div>
       <h3>${DAYN[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} · ${s.t}</h3>
       <div><div class="sumrow"><span>Terrain</span><b>${s.court}</b></div><div class="sumrow"><span>Durée</span><b>${state.dur} min</b></div><div class="sumrow"><span>Vidéo du match</span><b>${s.cam?'Incluse':'Non filmé (extérieur)'}</b></div>${state.vip?`<div class="sumrow"><span>Cashback VIP 15 %</span><b class="cb">+ ${eur((state.split?s.ppp:s.ppp*4)*.15)}</b></div>`:''}</div>
+      <div><div class="sumrow" style="border:0;padding-bottom:6px"><span>Ton poste</span><b>${SIDE[state.myPos][0].toUpperCase()+SIDE[state.myPos].slice(1)}, équipe ${state.myPos<2?'A':'B'}</b></div>${pitch([0,1,2,3].map(()=>null),{book:true,mine:state.myPos})}</div>
+      <p class="pitchnote">Touche le poste où tu joues. Les places à inviter restent ouvertes aux autres joueurs du club.</p>
       <div class="seg two" aria-label="Qui paie">${[[true,'Chacun sa part'],[false,'Je paie tout']].map(([k,l])=>`<button data-split="${k?1:0}" aria-pressed="${state.split===k}">${l}</button>`).join('')}</div>
       <div class="pay"><button data-pay="wallet" aria-pressed="${state.pay==='wallet'}">Crédit<small>${eur(state.wallet)}</small></button><button data-pay="apple" aria-pressed="${state.pay==='apple'}">Apple Pay<small>CB</small></button></div>
       ${upsell(amt)}
       <div class="total"><span>${state.split?'Ta part (1/4) · les 3 autres reçoivent un lien':'Terrain complet, 4 joueurs'}${s.lm?'<br><span class="cb">−20 % dernière minute appliqué</span>':''}</span><b>${eur(amt)}</b></div>
       <button class="cta" data-confirm>${state.split?'Payer ma part':'Payer le terrain'} · ${eur(amt)} <span>→</span></button>`;
+    sheet.classList.add('open');scrim.classList.add('open');
+  }
+  function openJoinSheet(g,pick){
+    const free=g.pos.map((p,i)=>p?null:i).filter(i=>i!==null);
+    const pref=state.sideFilter==='Gauche'?'gauche':state.sideFilter==='Droite'?'droite':null;
+    if(pick===undefined||g.pos[pick])pick=free.find(i=>SIDE[i]===pref)??free[0];
+    const list=g.pos.map((p,i)=>i===pick?{n:'Toi',me:true}:p);
+    sheet.innerHTML=`<div class="grab"></div><h3>${g.when} · ${g.court.replace(' · Ext.','')}</h3>
+      <div><div class="sumrow"><span>Niveau</span><b>${lvlTxt(g.lvl)}</b></div><div class="sumrow"><span>Ta part</span><b>${eur(g.price)}</b></div><div class="sumrow" style="border:0;padding-bottom:6px"><span>Ton poste</span><b>${SIDE[pick][0].toUpperCase()+SIDE[pick].slice(1)}, équipe ${pick<2?'A':'B'}</b></div>
+      ${pitch(list,{pick:String(g.id),mine:pick})}</div>
+      <p class="pitchnote">${free.length>1?'Touche une autre place libre pour changer de poste. ':''}Gauche et droite se lisent depuis le joueur, face au filet.</p>
+      <button class="cta" data-jconfirm="${g.id}|${pick}">Jouer à ${SIDE[pick]} · ${eur(g.price)} <span>→</span></button>`;
     sheet.classList.add('open');scrim.classList.add('open');
   }
   function openRate(){
@@ -1548,7 +1618,7 @@ body{padding-block:24px;min-height:100svh;display:grid;place-items:center}
       
       state.booked={dow:DAYN[d.getDay()]+'.',d:d.getDate(),mon:MON[d.getMonth()],t:s.t,court:s.court,dur:state.dur,cam:s.cam,split:state.split};
       sheet.innerHTML=`<div class="grab"></div><div class="done"><img src="${LOGO}" alt=""><h3>C'est réservé !</h3><p style="margin:0;color:var(--muted);font-size:14px">${DAYN[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} à ${s.t} · ${s.court}${s.cam?'<br>Match filmé, vidéo dans l’app 1 h après.':''}</p></div>
-      ${state.split?`<div class="splitlist">${[['Léa (toi)','Payé',1],['Joueur 2','En attente',0],['Joueur 3','En attente',0],['Joueur 4','En attente',0]].map(([n,st,ok])=>`<div><span>${n}</span><b class="${ok?'cb':'wait'}">${st} · ${eur(s.ppp)}</b></div>`).join('')}</div>
+      ${state.split?`<div class="splitlist">${(()=>{let k=1;return [state.myPos,...[0,1,2,3].filter(i=>i!==state.myPos)].map(i=>i===state.myPos?['Léa (toi) · '+SIDE[i],'Payé',1]:['Joueur '+(++k)+' · '+SIDE[i],'En attente',0])})().map(([n,st,ok])=>`<div><span>${n}</span><b class="${ok?'cb':'wait'}">${st} · ${eur(s.ppp)}</b></div>`).join('')}</div>
       <p class="note" style="margin:0">Rappel automatique 24 h avant aux joueurs qui n'ont pas payé. Une place restée libre est proposée dans les parties ouvertes.</p>`:''}
       <button class="cta" data-share>${state.split?'Envoyer le lien de paiement':'Inviter mes joueurs'} <span>→</span></button><button class="cta ghost" data-close>Retour à l'accueil</button>`;
       return;
@@ -1556,7 +1626,11 @@ body{padding-block:24px;min-height:100svh;display:grid;place-items:center}
     if(ds.share!==undefined){toastMsg('Lien copié (démo)');return}
     if(ds.closeSheet!==undefined){closeSheet();toastMsg('Carte ajoutée à Wallet (démo)');return}
     if(ds.close!==undefined){closeSheet();state.slot=null;go('home');return}
-    if(ds.join){const id=ds.join;state.joined[id]=!state.joined[id];render();toastMsg(state.joined[id]?'Tu es inscrite, à tout à l’heure !':'Inscription annulée');return}
+    if(ds.join){const id=ds.join;if(state.joined[id]!==undefined){delete state.joined[id];render();toastMsg('Inscription annulée');return}openJoinSheet(games.find(g=>g.id==id));return}
+    if(ds.pick){const [id,i]=ds.pick.split('|');const g=games.find(x=>x.id==id);if(state.joined[id]!==undefined)return;openJoinSheet(g,+i);return}
+    if(ds.jconfirm){const [id,i]=ds.jconfirm.split('|');const g=games.find(x=>x.id==id);state.joined[id]=+i;closeSheet();render();const others=g.pos.filter(Boolean).map(p=>p.n);toastMsg('Tu joues à '+SIDE[+i]+(others.length?' avec '+others.join(', '):'')+' !');return}
+    if(ds.mypos!==undefined){state.myPos=+ds.mypos;openSheet();return}
+    if(ds.sidef){state.sideFilter=ds.sidef;render();return}
     if(ds.fset){state.free=+ds.fset;render();return}
     if(ds.fstep){const i=$('#freeamt');state.free=Math.max(MIN_TOPUP,Math.round((+i.value||MIN_TOPUP)+ +ds.fstep));render();return}
     if(ds.topupfree!==undefined){const v=Math.round(+$('#freeamt').value*100)/100;if(!v||v<MIN_TOPUP){$('#faerr').textContent='Le minimum est de '+MIN_TOPUP+' €, le prix d\'une partie.';return}state.free=v;state.wallet+=v;render();toastMsg(String(v).replace('.',',')+' € ajoutés à ton crédit (démo)');return}
