@@ -197,6 +197,22 @@ button:focus-visible{outline:2px solid var(--soleil);outline-offset:2px}
 .hl b{font-size:13.5px}
 .hl[aria-current="true"]{border-color:var(--orange)}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg.ptabs{grid-template-columns:1fr 1fr}
+.ana{display:flex;flex-direction:column;gap:12px}
+.ana .who{display:flex;gap:6px;flex-wrap:wrap}
+.ana .chip[aria-pressed="true"]{background:var(--orange);color:var(--on-accent);border-color:var(--orange)}
+.heatwrap{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:12px;align-items:stretch}
+.heat{width:100%;height:auto;display:block;border-radius:12px;background:#2F6FA8}
+.zones{display:flex;flex-direction:column;gap:8px;justify-content:center}
+.zone{background:var(--navy);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.zone b{font:400 24px var(--f-head);color:var(--ink);display:block;line-height:1}
+.zone span{font-size:12px;color:var(--muted)}
+.shot{appearance:none;border:1px solid var(--line);background:var(--navy);color:var(--ink);border-radius:12px;padding:8px 10px;display:grid;grid-template-columns:92px minmax(0,1fr) 30px;gap:8px;align-items:center;cursor:pointer;font-family:var(--f-body);text-align:left;font-size:13px}
+.shot .bar2{height:8px;border-radius:4px;background:var(--navy-2);overflow:hidden}
+.shot .bar2 i{display:block;height:100%;background:var(--orange);border-radius:4px}
+.shot em{font-style:normal;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.shot small{grid-column:2/4;color:var(--muted);font-size:11.5px;margin-top:-4px}
+.beta{font-size:11px;font-weight:800;color:var(--ciel);background:var(--navy-2);border-radius:99px;padding:2px 8px}
 
 /* Booking */
 .days{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none}
@@ -1532,6 +1548,40 @@ button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
   function openPlayer(id,hl){
     state.video=videos.find(v=>v.id==id);state.hl=hl||0;state.playing=true;drawPlayer();player.classList.add('open');
   }
+  const PLAYERS=[{n:'Toi',x:30,top:false},{n:'Karim',x:70,top:false},{n:'Mathis',x:70,top:true},{n:'Sofia',x:30,top:true}];
+  const SHOTS=['Volée','Bandeja','Lob','Sortie de vitre','Víbora','Smash','Chiquita'];
+  function anaHtml(v){
+    const pi=state.hp||0,P=PLAYERS[pi];let sd=v.id*97+pi*31+7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+    const pts=[];for(let i=0;i<46;i++){const u=rnd();const d=u<.56?6+rnd()*12:u<.74?19+rnd()*10:30+rnd()*14;pts.push([Math.max(8,Math.min(92,P.x+(rnd()-.5)*34)),P.top?100-(50+d):50+d])}
+    const zone=[0,0,0];pts.forEach(p=>{const d=Math.abs(p[1]-50);zone[d<18?0:d<29?1:2]++});
+    const pc=zone.map(z=>Math.round(z/pts.length*100));pc[2]=100-pc[0]-pc[1];
+    const base=[38,14,11,9,5,4,4].map((n,i)=>Math.max(1,Math.round(n*(.7+rnd()*.6))));const mx=Math.max(...base);
+    const ok=base.map(()=>Math.round(62+rnd()*28));
+    const km=(2.4+rnd()*.9).toFixed(1).replace('.',',');
+    const heat=pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]*2}" r="${14+((p[0]*7+p[1])%5)}" fill="url(#hg)"/>`).join('');
+    return `<div class="ana">
+      <div class="sec"><h4>Où ${pi?P.n+' a joué':'tu as joué'}</h4><span class="beta">IA · bêta</span></div>
+      <div class="who">${PLAYERS.map((x,i)=>`<button class="chip" data-hp="${i}" aria-pressed="${i===pi}">${x.n}</button>`).join('')}</div>
+      <div class="heatwrap">
+        <svg class="heat" viewBox="0 0 100 200" role="img" aria-label="Carte de chaleur des positions sur le terrain">
+          <defs><radialGradient id="hg"><stop offset="0" stop-color="#D9402A" stop-opacity=".42"/><stop offset=".45" stop-color="#F59A2C" stop-opacity=".22"/><stop offset="1" stop-color="#F8C93F" stop-opacity="0"/></radialGradient></defs>
+          <g>${heat}</g>
+          <g fill="none" stroke="#fff" stroke-width="1.2" opacity=".9"><rect x="4" y="4" width="92" height="192"/><line x1="4" y1="34" x2="96" y2="34"/><line x1="4" y1="166" x2="96" y2="166"/><line x1="50" y1="34" x2="50" y2="166"/></g>
+          <line x1="0" y1="100" x2="100" y2="100" stroke="#fff" stroke-width="3"/>
+          <circle cx="${P.x}" cy="${P.top?12:188}" r="5" fill="var(--orange)" stroke="#fff" stroke-width="1.5"/>
+        </svg>
+        <div class="zones">
+          <div class="zone"><b>${pc[0]} %</b><span>au filet</span></div>
+          <div class="zone"><b>${pc[1]} %</b><span>zone de transition</span></div>
+          <div class="zone"><b>${pc[2]} %</b><span>au fond</span></div>
+          <div class="zone"><b>${km} km</b><span>parcourus</span></div>
+        </div>
+      </div>
+      <div class="sec"><h4>Coups repérés</h4><span class="note">touche pour les revoir</span></div>
+      ${SHOTS.map((n,i)=>`<button class="shot" data-shot="${n}"><b>${n}</b><span class="bar2"><i style="width:${base[i]/mx*100}%"></i></span><em>${base[i]}</em><small>${ok[i]} % réussis${i===5?' · '+Math.max(1,Math.round(base[i]/2))+' gagnants':''}</small></button>`).join('')}
+      <p class="note" style="margin:0">Analyse faite par l'IA à partir de la caméra du terrain, prête environ 20 min après le match. Les chiffres peuvent contenir des erreurs.</p>
+    </div>`;
+  }
   function drawPlayer(){
     const v=state.video,h=v.hls[state.hl],pos=h.t/v.len*100;
     player.innerHTML=`<div class="bar"><button class="iconbtn" data-closeplayer aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div style="text-align:center"><b style="font-size:14px">${v.title}</b><br><span class="note">${v.court}</span></div><button class="iconbtn" data-share aria-label="Partager"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div>
@@ -1540,8 +1590,9 @@ button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
       <div class="times"><span>${tc(h.t)}</span><span>${v.dur}</span></div>
       <div class="pbody">
         ${scoreHtml(v)}
-        <div class="sec"><h4>Temps forts</h4><span class="note">repérés automatiquement</span></div>
-        ${v.hls.map((x,i)=>`<button class="hl" data-hl="${i}" aria-current="${i===state.hl}"><span class="tc">${tc(x.t)}</span><span><b>${x.txt}</b><br><span class="note">${x.who}</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg></button>`).join('')}
+        <div class="seg ptabs" aria-label="Vue">${[['hl','Temps forts'],['ana','Analyse IA']].map(([k,l])=>`<button data-ptab="${k}" aria-pressed="${(state.ptab||'hl')===k}">${l}</button>`).join('')}</div>
+        ${state.ptab==='ana'?anaHtml(v):`<div class="sec"><h4>Temps forts</h4><span class="note">repérés automatiquement</span></div>
+        ${v.hls.map((x,i)=>`<button class="hl" data-hl="${i}" aria-current="${i===state.hl}"><span class="tc">${tc(x.t)}</span><span><b>${x.txt}</b><br><span class="note">${x.who}</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg></button>`).join('')}`}
         <div class="actions"><button class="cta" data-clip style="font-size:16px">Clip story 9:16</button><button class="cta ghost" data-dl style="font-size:16px">Télécharger</button></div>
       </div>`;
   }
@@ -1663,6 +1714,9 @@ button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
     if(ds.slot){const [t,court,ppp,cam]=ds.slot.split('|');state.slot={t,court,ppp:+ppp,cam:cam==='1'};render();openSheet();return}
     if(ds.pay){state.pay=ds.pay;openSheet();return}
     if(ds.video){openPlayer(ds.video,ds.hl?+ds.hl:0);return}
+    if(ds.ptab){state.ptab=ds.ptab;drawPlayer();return}
+    if(ds.hp!==undefined){const pb=player.querySelector('.pbody'),st=pb?pb.scrollTop:0;state.hp=+ds.hp;drawPlayer();const nb=player.querySelector('.pbody');if(nb)nb.scrollTop=st;return}
+    if(ds.shot){const v=state.video,i=v.hls.findIndex(h=>h.txt.toLowerCase().includes(ds.shot.toLowerCase()));if(i>=0){state.hl=i;state.playing=true;drawPlayer();player.querySelector('.pbody').scrollTop=0}toastMsg((i>=0?'Lecture : ':'Playlist créée : ')+ds.shot+' (démo)');return}
     if(ds.hl!==undefined&&player.classList.contains('open')){state.hl=+ds.hl;state.playing=true;drawPlayer();return}
     if(ds.toggleplay!==undefined){state.playing=!state.playing;drawPlayer();return}
     if(ds.closeplayer!==undefined){player.classList.remove('open');return}
