@@ -222,6 +222,22 @@ button:focus-visible{outline:2px solid var(--soleil);outline-offset:2px}
 .slot small{font-size:11px;color:var(--muted);font-weight:700}
 .slot .cam{position:absolute;right:6px;top:7px;width:10px;height:10px;color:var(--soleil)}
 .slot.full{opacity:.35;cursor:not-allowed}
+.slot small.inc{color:var(--ciel)}
+/* Abonnement annuel (offre Instagram du club, déc. 2026) */
+.abo{background:linear-gradient(135deg,#123A5C 0%,#1D5C8F 55%,#3A8BC9 100%);color:#fff;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.abo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--rainbow)}
+.abo .atop{display:flex;justify-content:space-between;align-items:center}
+.abo .atop img{width:34px;height:34px;border-radius:9px}
+.abo .aname{font:700 13px var(--f-body);letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.abo .aval b{font-family:var(--f-num);font-size:30px;font-weight:700}
+.abo .aval span{font-size:14px;opacity:.85;margin-left:6px}
+.abo .atag{align-self:flex-start;background:var(--soleil);color:#131A2A;font:700 12px var(--f-body);border-radius:999px;padding:3px 10px}
+.aboslots{display:flex;flex-direction:column;gap:8px}
+.aboslot{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--navy);box-shadow:0 0 0 1px var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.aboslot.free{color:var(--muted);border:1px dashed var(--line);box-shadow:none}
+.aboslot button{appearance:none;border:0;background:none;font:700 13px var(--f-body);color:var(--orange-ink);cursor:pointer;text-decoration:underline}
+.abopromo{appearance:none;border:0;cursor:pointer;text-align:left;width:100%;font-family:var(--f-body)}
+.abopromo .alink{font-weight:700;font-size:14px;color:var(--soleil)}
 .slot[aria-pressed="true"]{border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange)}
 
 .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--navy);border-top:1px solid var(--line);border-radius:26px 26px 0 0;padding:10px 18px 26px;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:5;display:flex;flex-direction:column;gap:14px}
@@ -1063,6 +1079,9 @@ button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
   const base=new Date(2026,10,18);
   const days=[...Array(14)].map((_,i)=>{const d=new Date(base);d.setDate(base.getDate()+i);return d});
   const state={set:{split:true,nResa:true,nLast:true,nTourn:true,nVideo:true,nMail:false,faceid:true,cal:false,pubProfile:true,pubLevel:true,shareVideo:true},free:20,tab:'home',day:0,dur:90,place:'Tous',slot:null,pay:'wallet',wallet:42,credits:6,vip:false,stamps:7,authed:false,bg:'leaves',ob:'welcome',slide:0,split:true,nbook:2,rated:false,pushed:false,refCode:'LEA-JUNGLE',theme:(()=>{try{return localStorage.getItem('jp-theme-v2')||'dark'}catch(e){return 'dark'}})(),booked:null,levelFilter:'Mon niveau',joined:{},sideFilter:'Les deux',myPos:0,vfilter:'Mes matchs',hday:0,tcat:'Tous',tg:'Tous',tjoined:{},video:null,hl:0,playing:true};
+  // Abonnement annuel : heures creuses 9h-17h tous les jours, 2 créneaux d'avance max, 650 €/an.
+  state.abo=false;state.aboRes=[];
+  const ABO={price:650,from:9*60,to:17*60,max:2};
   const $=s=>document.querySelector(s);
   const screen=$('#screen'),sheet=$('#sheet'),scrim=$('#scrim'),toast=$('#toast'),player=$('#player');
   const eur=n=>n.toFixed(2).replace('.',',')+' €';
@@ -1114,6 +1133,25 @@ button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
       <div class="mbot"><span class="mgift">15 % de cashback</span><span class="mpct">J+14</span></div>
       ${state.vip?'<span class="vmember">Léa Martin · membre</span>':''}
     </div>`;
+  }
+  // Un créneau est couvert s'il commence à 9h ou après et se termine à 17h au plus tard.
+  function aboEligible(t,dur){const [h,m]=t.split(':').map(Number),st=h*60+m;return st>=ABO.from&&st+dur<=ABO.to}
+  const aboLeft=()=>ABO.max-state.aboRes.length;
+  // Prix d'une réservation : avec l'abonnement, la place de l'abonné est incluse ; les autres joueurs paient leur part.
+  function priceFor(s){
+    const ok=state.abo&&aboEligible(s.t,state.dur),use=ok&&aboLeft()>0;
+    return {ok,use,amt:use?(state.split?0:s.ppp*3):(state.split?s.ppp:s.ppp*4)};
+  }
+  function aboCard(extra){
+    return `<div class="abo">
+      <div class="atop"><span class="aname">Abonnement annuel</span><img src="${LOGO}" alt=""></div>
+      <div class="aval"><b>${ABO.price} €</b><span>par an · soit ${eur(ABO.price/52)} / semaine</span></div>
+      ${state.abo?'<span class="atag">Léa Martin · abonnée</span>':'<span class="atag">Offre limitée</span>'}${extra||''}
+    </div>`;
+  }
+  function aboSlots(){
+    return `<div class="aboslots">${[0,1].map(i=>{const r=state.aboRes[i];return r?`<div class="aboslot"><span><b>${r.label}</b><br><small>${r.court}</small></span><button data-aboplayed="${i}">Jouée (démo)</button></div>`:`<div class="aboslot free"><span>Créneau libre : réserve une heure creuse entre 9h et 17h</span></div>`}).join('')}</div>
+      <p class="note" style="margin:0">${aboLeft()?`Encore ${aboLeft()} créneau${aboLeft()>1?'x':''} à réserver.`:'Tes 2 créneaux sont réservés. Joue-les pour en réserver 2 nouveaux.'}</p>`;
   }
   function loyaltyCard(){
     const n=state.stamps%10,full=state.stamps>0&&n===0;
@@ -1241,6 +1279,7 @@ button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
           <span class="chead"><span><span class="k">Recharge ton crédit</span><b>Jusqu'à 45 € offerts</b></span><span class="clink">Voir les offres →</span></span>
           <span class="tiers">${OFFERS.map(o=>metalCard(o,true)).join('')}</span>
         </button>
+        ${state.abo?'':`<button class="abopromo" data-go="offres">${aboCard('<span class="alink">Heures creuses illimitées de 9h à 17h · Découvrir →</span>')}</button>`}
         <div class="sec"><h4>Ton dernier match filmé</h4><button data-go="videos">Mes vidéos</button></div>
         <button class="vrow" data-video="1">${court(1,{dur:videos[0].dur})}<div><b>${videos[0].title}</b><span>${videos[0].court} · 5 temps forts</span>${scoreHtml(videos[0])}</div></button>
       </div>`;
@@ -1255,7 +1294,8 @@ button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
         <div class="seg" aria-label="Durée">${[60,90,120].map(x=>`<button data-dur="${x}" aria-pressed="${x===state.dur}">${x} min</button>`).join('')}</div>
         <div class="filters">${['Tous','Intérieur','Extérieur'].map(p=>`<button class="chip" data-place="${p}" aria-pressed="${p===state.place}">${p}</button>`).join('')}</div>
         <div class="legend"><span><i style="background:var(--ciel)"></i>Creuses</span><span><i style="background:var(--rouge)"></i>Pleines</span><span><i style="background:var(--soleil)"></i>Terrain filmé</span></div>
-        <div class="slotgrid">${sl.map(s=>`<button class="slot ${s.full?'full':''} ${s.peak?'peak':''}" ${s.full?'disabled':''} data-slot="${s.t}|${s.court}|${s.ppp}|${s.cam?1:0}" aria-pressed="${!!(state.slot&&state.slot.t===s.t)}">${s.cam&&!s.full?CAM:''}<b>${s.t}</b><small>${s.full?(state.day===0&&parseInt(s.t)<19?'Passé':'Complet'):eur(s.ppp)+' /pers.'}</small></button>`).join('')}</div>
+        ${state.abo?`<p class="viphint">Abonnement : ${aboLeft()?'les créneaux « Inclus » ne te coûtent rien ('+aboLeft()+'/2 disponibles).':'tes 2 créneaux sont déjà réservés, joue-les pour en reprendre.'}</p>`:'<p class="viphint">Heures creuses illimitées de 9h à 17h avec l\'<button data-go="offres">abonnement annuel</button>.</p>'}
+        <div class="slotgrid">${sl.map(s=>`<button class="slot ${s.full?'full':''} ${s.peak?'peak':''}" ${s.full?'disabled':''} data-slot="${s.t}|${s.court}|${s.ppp}|${s.cam?1:0}" aria-pressed="${!!(state.slot&&state.slot.t===s.t)}">${s.cam&&!s.full?CAM:''}<b>${s.t}</b>${!s.full&&state.abo&&aboLeft()&&aboEligible(s.t,state.dur)?'<small class="inc">Inclus</small>':`<small>${s.full?(state.day===0&&parseInt(s.t)<19?'Passé':'Complet'):eur(s.ppp)+' /pers.'}</small>`}</button>`).join('')}</div>
       </div>`;
     },
     offres(){
@@ -1278,6 +1318,17 @@ button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
           ${metalCard(o)}
           <button class="obuy2" data-offer="${o.id}"><span>Offre ${o.name}</span><b>Payer ${o.pay} €</b></button>
         </div>`).join('')}</div>
+        <div class="oitem">
+          <span class="obest">Nouveau · Abonnement annuel</span>
+          ${aboCard()}
+          <ul class="vipperks">
+            <li><b>Réservations illimitées</b> sur les heures creuses, tous les jours de 9h à 17h</li>
+            <li><b>Jusqu'à 2 créneaux</b> réservables à l'avance</li>
+            <li><b>Tes 2 créneaux joués ?</b> Tu en réserves 2 nouveaux, toute l'année</li>
+            <li>Ta place est incluse, tes partenaires paient leur part</li>
+          </ul>
+          ${state.abo?`<p class="vipon">Tu es abonnée jusqu'au 18 nov. 2027</p>${aboSlots()}`:`<button class="obuy2" data-offer="abo"><span>Abonnement annuel</span><b>Payer ${ABO.price} €</b></button>`}
+        </div>
         <div class="oitem">
           <span class="obest">Abonnement</span>
           ${vipCard()}
@@ -1333,6 +1384,7 @@ button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
         <div class="wallet"><small>Solde du wallet</small><span class="v">${eur(state.wallet)}</span><small>Crédit utilisé en priorité pour tes réservations et tournois</small></div>
         <button class="cta" data-go="offres">Recharger mon crédit <span>→</span></button>
         ${loyaltyCard()}
+        ${state.abo?`<button class="menurow" data-go="offres"><span><b>Mon abonnement annuel</b><br><small>${state.aboRes.length}/2 créneaux réservés · heures creuses 9h-17h</small></span><span>→</span></button>`:`<button class="menurow" data-go="offres"><span><b>Abonnement annuel · ${ABO.price} €</b><br><small>Heures creuses illimitées de 9h à 17h</small></span><span>→</span></button>`}
         ${state.vip?vipCard():`<button class="menurow" data-go="offres"><span><b>Passer VIP Visibilité</b><br><small>Réserve 2 semaines à l'avance, 15 % de cashback</small></span><span>→</span></button>`}
         <button class="menurow" data-go="videos"><span><b>Mes vidéos de match</b><br><small>3 matchs filmés ce mois-ci</small></span><span>→</span></button>
         <div class="row">
@@ -1502,17 +1554,17 @@ button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
   }
   function openSheet(){
     const s=state.slot,d=days[state.day];
-    const amt=state.split?s.ppp:s.ppp*4;
+    const pr=priceFor(s),amt=pr.amt;
     sheet.innerHTML=`<div class="grab"></div>
       <h3>${DAYN[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} · ${s.t}</h3>
-      <div><div class="sumrow"><span>Terrain</span><b>${s.court}</b></div><div class="sumrow"><span>Durée</span><b>${state.dur} min</b></div><div class="sumrow"><span>Vidéo du match</span><b>${s.cam?'Incluse':'Non filmé (extérieur)'}</b></div>${state.vip?`<div class="sumrow"><span>Cashback VIP 15 %</span><b class="cb">+ ${eur((state.split?s.ppp:s.ppp*4)*.15)}</b></div>`:''}</div>
+      <div><div class="sumrow"><span>Terrain</span><b>${s.court}</b></div><div class="sumrow"><span>Durée</span><b>${state.dur} min</b></div><div class="sumrow"><span>Vidéo du match</span><b>${s.cam?'Incluse':'Non filmé (extérieur)'}</b></div>${pr.use?`<div class="sumrow"><span>Abonnement annuel</span><b class="cb">Ta place est incluse</b></div>`:pr.ok?`<div class="sumrow"><span>Abonnement annuel</span><b>2/2 créneaux déjà réservés</b></div>`:''}${state.vip?`<div class="sumrow"><span>Cashback VIP 15 %</span><b class="cb">+ ${eur((state.split?s.ppp:s.ppp*4)*.15)}</b></div>`:''}</div>
       <div><div class="sumrow" style="border:0;padding-bottom:6px"><span>Ton poste</span><b>${SIDE[state.myPos][0].toUpperCase()+SIDE[state.myPos].slice(1)}, équipe ${state.myPos<2?'A':'B'}</b></div>${pitch([0,1,2,3].map(()=>null),{book:true,mine:state.myPos})}</div>
       <p class="pitchnote">Touche le poste où tu joues. Les places à inviter restent ouvertes aux autres joueurs du club.</p>
       <div class="seg two" aria-label="Qui paie">${[[true,'Chacun sa part'],[false,'Je paie tout']].map(([k,l])=>`<button data-split="${k?1:0}" aria-pressed="${state.split===k}">${l}</button>`).join('')}</div>
       <div class="pay"><button data-pay="wallet" aria-pressed="${state.pay==='wallet'}">Crédit<small>${eur(state.wallet)}</small></button><button data-pay="apple" aria-pressed="${state.pay==='apple'}">Apple Pay<small>CB</small></button></div>
-      ${upsell(amt)}
-      <div class="total"><span>${state.split?'Ta part (1/4) · les 3 autres reçoivent un lien':'Terrain complet, 4 joueurs'}${s.lm?'<br><span class="cb">−20 % dernière minute appliqué</span>':''}</span><b>${eur(amt)}</b></div>
-      <button class="cta" data-confirm>${state.split?'Payer ma part':'Payer le terrain'} · ${eur(amt)} <span>→</span></button>`;
+      ${pr.use?'':upsell(amt)}
+      <div class="total"><span>${pr.use?(state.split?'Ta place est incluse · les 3 autres reçoivent un lien':'Les 3 places de tes partenaires'):state.split?'Ta part (1/4) · les 3 autres reçoivent un lien':'Terrain complet, 4 joueurs'}${s.lm?'<br><span class="cb">−20 % dernière minute appliqué</span>':''}</span><b>${eur(amt)}</b></div>
+      <button class="cta" data-confirm>${pr.use&&state.split?'Réserver avec mon abonnement':(state.split?'Payer ma part':'Payer le terrain')+' · '+eur(amt)} <span>→</span></button>`;
     sheet.classList.add('open');scrim.classList.add('open');
   }
   function openJoinSheet(g,pick){
@@ -1542,6 +1594,13 @@ button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
     sheet.classList.add('open');scrim.classList.add('open');
   }
   function openOfferSheet(id){
+    if(id==='abo'){
+      sheet.innerHTML=`<div class="grab"></div><h3>Abonnement annuel · 12 mois</h3>
+        <div><div class="sumrow"><span>Heures creuses</span><b>Illimitées, 9h-17h tous les jours</b></div><div class="sumrow"><span>À l'avance</span><b>2 créneaux à la fois</b></div><div class="sumrow"><span>Ensuite</span><b>2 joués = 2 nouveaux</b></div><div class="sumrow"><span>Durée</span><b>12 mois</b></div></div>
+        <div class="total"><span>Paiement Apple Pay</span><b>${eur(ABO.price)}</b></div>
+        <button class="cta" data-oconfirm="abo">Payer ${ABO.price} € <span>→</span></button>`;
+      sheet.classList.add('open');scrim.classList.add('open');return;
+    }
     const vip=id==='vip',o=OFFERS.find(x=>x.id===id);
     sheet.innerHTML=`<div class="grab"></div><h3>${vip?'VIP Visibilité · 12 mois':'Offre '+o.name}</h3>
       <div>${vip?'<div class="sumrow"><span>Cashback</span><b>15 % sur chaque réservation</b></div><div class="sumrow"><span>Réservation</span><b>2 semaines à l\'avance</b></div><div class="sumrow"><span>Durée</span><b>12 mois</b></div>'
@@ -1597,7 +1656,8 @@ button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
     if(ds.themeSet){state.theme=ds.themeSet;render();return}
     if(ds.wallet!==undefined){openPass();return}
     if(ds.offer){openOfferSheet(ds.offer);return}
-    if(ds.oconfirm){const id=ds.oconfirm;if(id==='vip'){state.vip=true;toastMsg('Bienvenue chez les VIP ! Réservation ouverte à 2 semaines (démo)')}else{const o=OFFERS.find(x=>x.id===id);state.wallet+=o.get;toastMsg(o.get+' € ajoutés à ton crédit (démo)')}closeSheet();render();return}
+    if(ds.aboplayed){state.aboRes.splice(+ds.aboplayed,1);render();toastMsg('Créneau joué : tu peux en réserver un nouveau');return}
+    if(ds.oconfirm){const id=ds.oconfirm;if(id==='abo'){state.abo=true;toastMsg('Bienvenue ! Heures creuses illimitées de 9h à 17h (démo)')}else if(id==='vip'){state.vip=true;toastMsg('Bienvenue chez les VIP ! Réservation ouverte à 2 semaines (démo)')}else{const o=OFFERS.find(x=>x.id===id);state.wallet+=o.get;toastMsg(o.get+' € ajoutés à ton crédit (démo)')}closeSheet();render();return}
     if(ds.tourn){const x=tournaments.find(y=>y.id==ds.tourn);if(state.tjoined[x.id]){state.tjoined[x.id]=false;render();toastMsg('Inscription annulée');return}openTournSheet(x);return}
     if(ds.tconfirm){state.tjoined[ds.tconfirm]=true;closeSheet();render();toastMsg('Équipe inscrite. Confirmation envoyée par e-mail (démo)');return}
     if(ds.slot){const [t,court,ppp,cam]=ds.slot.split('|');state.slot={t,court,ppp:+ppp,cam:cam==='1'};render();openSheet();return}
@@ -1611,14 +1671,15 @@ button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
     if(ds.clubclip){toastMsg('Lecture du clip (démo)');return}
     if(ds.confirm!==undefined){
       const s=state.slot,d=days[state.day];
-      const amt=state.split?s.ppp:s.ppp*4;
-      if(state.pay==='wallet'){if(state.wallet<amt){toastMsg('Crédit insuffisant. Prends une offre ou paie avec Apple Pay.');return}state.wallet-=amt}
+      const pr=priceFor(s),amt=pr.amt;
+      if(pr.use)state.aboRes.push({label:DAYN[d.getDay()]+'. '+d.getDate()+' '+MON[d.getMonth()]+' · '+s.t,court:s.court});
+      if(amt>0&&state.pay==='wallet'){if(state.wallet<amt){toastMsg('Crédit insuffisant. Prends une offre ou paie avec Apple Pay.');return}state.wallet-=amt}
       if(state.vip)state.wallet+=amt*.15;
       state.stamps+=1;state.nbook+=1;
       
       state.booked={dow:DAYN[d.getDay()]+'.',d:d.getDate(),mon:MON[d.getMonth()],t:s.t,court:s.court,dur:state.dur,cam:s.cam,split:state.split};
       sheet.innerHTML=`<div class="grab"></div><div class="done"><img src="${LOGO}" alt=""><h3>C'est réservé !</h3><p style="margin:0;color:var(--muted);font-size:14px">${DAYN[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} à ${s.t} · ${s.court}${s.cam?'<br>Match filmé, vidéo dans l’app 1 h après.':''}</p></div>
-      ${state.split?`<div class="splitlist">${(()=>{let k=1;return [state.myPos,...[0,1,2,3].filter(i=>i!==state.myPos)].map(i=>i===state.myPos?['Léa (toi) · '+SIDE[i],'Payé',1]:['Joueur '+(++k)+' · '+SIDE[i],'En attente',0])})().map(([n,st,ok])=>`<div><span>${n}</span><b class="${ok?'cb':'wait'}">${st} · ${eur(s.ppp)}</b></div>`).join('')}</div>
+      ${state.split?`<div class="splitlist">${(()=>{let k=1;return [state.myPos,...[0,1,2,3].filter(i=>i!==state.myPos)].map(i=>i===state.myPos?['Léa (toi) · '+SIDE[i],pr.use?'Abonnement':'Payé',1]:['Joueur '+(++k)+' · '+SIDE[i],'En attente',0])})().map(([n,st,ok])=>`<div><span>${n}</span><b class="${ok?'cb':'wait'}">${st}${st==='Abonnement'?'':' · '+eur(s.ppp)}</b></div>`).join('')}</div>
       <p class="note" style="margin:0">Rappel automatique 24 h avant aux joueurs qui n'ont pas payé. Une place restée libre est proposée dans les parties ouvertes.</p>`:''}
       <button class="cta" data-share>${state.split?'Envoyer le lien de paiement':'Inviter mes joueurs'} <span>→</span></button><button class="cta ghost" data-close>Retour à l'accueil</button>`;
       return;
