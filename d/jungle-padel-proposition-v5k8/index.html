@@ -168,8 +168,9 @@ footer{background:var(--night);color:#c9d0dd;font-size:14px}
       <label for="ca">Abonnement de l'appli actuelle<small>0 s'il n'y en a pas</small><div class="inp"><input id="ca" type="number" inputmode="decimal" min="0" placeholder="0"><span>€/mois</span></div></label>
       <label for="va">Location du système vidéo<small>0 s'il n'y en a pas</small><div class="inp"><input id="va" type="number" inputmode="decimal" min="0" placeholder="0"><span>€/mois</span></div></label>
       <label for="tr">Nombre de terrains<small>équipés ou à équiper en vidéo</small><div class="inp"><input id="tr" type="number" inputmode="decimal" min="0" placeholder="ex. 4"><span>terrains</span></div></label>
-      <label class="full" for="cx" style="display:flex;gap:12px;align-items:flex-start;font-weight:500;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px"><input id="cx" type="checkbox" checked style="width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#F59A2C"><span><strong>Ma caisse est fournie avec mon appli de réservation actuelle</strong><small>En changeant d'appli, il faut alors une autre caisse certifiée NF525.</small></span></label>
-      <label for="fin">Fin du contrat vidéo<small>si vous la connaissez</small><div class="inp"><input id="fin" type="text" placeholder="ex. juin 2027"></div></label>
+      <label class="full" for="cx" style="display:flex;gap:12px;align-items:flex-start;font-weight:500;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px"><input id="cx" type="checkbox" checked style="width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#F59A2C"><span><strong>Ma caisse est fournie avec mon appli de réservation actuelle</strong><small>En changeant d'appli, la caisse part avec elle : une caisse certifiée NF525 est alors incluse dans notre forfait, avec le matériel de comptoir à acheter.</small></span></label>
+      <label class="full" for="cam" style="display:flex;gap:12px;align-items:flex-start;font-weight:500;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px"><input id="cam" type="checkbox" style="width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#F59A2C"><span><strong>Je veux garder la vidéo, avec des caméras achetées par le club</strong><small>Les caméras louées partent avec l'ancien prestataire. Sans cette case, le club continue sans vidéo.</small></span></label>
+      <label for="fin">Fin du contrat actuel<small>si vous la connaissez</small><div class="inp"><input id="fin" type="text" placeholder="ex. juin 2027"></div></label>
       <label for="app">Appli de réservation actuelle<small>son nom</small><div class="inp"><input id="app" type="text" placeholder="nom de l'appli"></div></label>
       <label for="cs">Logiciel de caisse<small>son nom</small><div class="inp"><input id="cs" type="text" placeholder="nom du logiciel"></div></label>
     </form>
@@ -203,10 +204,10 @@ footer{background:var(--night);color:#c9d0dd;font-size:14px}
         <h3>Appli Jungle Padel</h3>
         <div class="line"><span>Stripe, carte européenne<br><small style="color:var(--soft)">1,5 % + 0,25 €, tarif officiel</small></span><b id="oS"></b></div>
         <div class="line"><span>Commission ZAHR</span><b id="oZ"></b></div>
-        <div class="line"><span>Abonnement ZAHR, réparti par réservation<br><small style="color:var(--soft)" id="oZa2"></small></span><b id="oZa"></b></div>
+        <div class="line"><span>Forfait ZAHR tout compris, réparti par réservation<br><small style="color:var(--soft)" id="oZa2"></small></span><b id="oZa"></b></div>
         <div class="line tot"><span>Frais par réservation</span><b id="oB"></b></div>
         <div class="line"><span>Option vidéo ZAHR</span><b id="oVn"></b></div>
-        <div class="line"><span>Caisse certifiée NF525<br><small style="color:var(--soft)">logiciel du marché, branché à l'appli</small></span><b id="oKn"></b></div>
+        <div class="line"><span>Caisse certifiée NF525<br><small style="color:var(--soft)">reliée à l'appli et au terminal Stripe</small></span><b id="oKn"></b></div>
         <div class="line tot"><span>Total payé par mois</span><b id="tB"></b></div>
         <div class="keep"><span>Sur <span id="pm2"></span>, le club garde</span><div class="num" id="kB"></div></div>
       </div>
@@ -215,30 +216,31 @@ footer{background:var(--night);color:#c9d0dd;font-size:14px}
       <div class="card">
         <h3>Notre offre : zéro commission</h3>
         <div class="tbl"><table><tbody id="offre"></tbody></table></div>
-        <p class="note" style="margin:10px 0 0">Apple et Google ne prennent rien sur une réservation de terrain. Les recharges Bronze, Silver et Gold baissent encore les frais Stripe.</p>
+        <p class="note" style="margin:10px 0 0">Apple et Google ne prennent rien sur une réservation de terrain. Au comptoir, le terminal Stripe coûte 1,4 % + 0,10 € par paiement, sans abonnement. Les recharges Bronze, Silver et Gold baissent encore les frais Stripe.</p>
       </div>
       <div class="card">
         <h3>Le départ</h3>
         <div class="tbl"><table><tbody>
           <tr><td>Mise en place appli et site<br><small style="color:var(--soft)">payable en 2 ou 3 fois</small></td><td class="n" id="i1"></td></tr>
-          <tr><td>Caméras, <span id="trn"></span><br><small style="color:var(--soft)">au prix coûtant, si remplacement</small></td><td class="n" id="i2"></td></tr>
-          <tr><td>Mini-PC et pose vidéo</td><td class="n" id="i3"></td></tr>
+          <tr><td>Matériel de comptoir<br><small style="color:var(--soft)">terminal Stripe, imprimante, tiroir, douchette, tablette, Wi-Fi</small></td><td class="n" id="i6"></td></tr>
+          <tr><td>Caméras, <span id="trn"></span><br><small style="color:var(--soft)">au prix coûtant, si vous gardez la vidéo</small></td><td class="n" id="i2"></td></tr>
+          <tr><td>Mini-PC, réseau et pose vidéo</td><td class="n" id="i3"></td></tr>
           <tr><td><strong>Total</strong></td><td class="n" id="i4"></td></tr>
           <tr><td><strong>Remboursé par les économies en</strong></td><td class="n" id="i5"></td></tr>
         </tbody></table></div>
-        <p class="note" style="margin:10px 0 0">Estimation à partir de vos chiffres. Prix des caméras indicatif, confirmé au devis.</p>
+        <p class="note" style="margin:10px 0 0">Estimation à partir de vos chiffres. Matériel compté avec 10 % de marge pour les imprévus, prix confirmés au devis. Le matériel appartient au club.</p>
       </div>
     </div>
     <details class="card" id="reg" style="margin-top:18px">
       <summary style="cursor:pointer;font-weight:600;color:var(--soft)">Réglages</summary>
       <form class="form" id="ft" onsubmit="return false" style="margin-top:14px">
         <label for="t_zt">Commission par réservation<div class="inp"><input id="t_zt" type="number" inputmode="decimal" min="0" step="0.05"><span>€</span></div></label>
-        <label for="t_za">Abonnement appli<div class="inp"><input id="t_za" type="number" inputmode="decimal" min="0"><span>€/mois</span></div></label>
+        <label for="t_za">Forfait tout compris<div class="inp"><input id="t_za" type="number" inputmode="decimal" min="0"><span>€/mois</span></div></label>
         <label for="t_mep">Mise en place appli et site<div class="inp"><input id="t_mep" type="number" inputmode="decimal" min="0"><span>€</span></div></label>
-        <label for="t_vn">Option vidéo<div class="inp"><input id="t_vn" type="number" inputmode="decimal" min="0"><span>€/mois</span></div></label>
-        <label for="t_pc">Prix d'une caméra<div class="inp"><input id="t_pc" type="number" inputmode="decimal" min="0"><span>€</span></div></label>
-        <label for="t_pp">Mini-PC et pose<div class="inp"><input id="t_pp" type="number" inputmode="decimal" min="0"><span>€</span></div></label>
-        <label for="t_nf">Caisse NF525 (30 à 70 €)<div class="inp"><input id="t_nf" type="number" inputmode="decimal" min="0"><span>€/mois</span></div></label>
+        <label for="t_vn">Option vidéo, en plus du forfait<div class="inp"><input id="t_vn" type="number" inputmode="decimal" min="0"><span>€/mois</span></div></label>
+        <label for="t_pc">Caméra posée, par terrain<div class="inp"><input id="t_pc" type="number" inputmode="decimal" min="0"><span>€</span></div></label>
+        <label for="t_pp">Mini-PC, réseau et pose<div class="inp"><input id="t_pp" type="number" inputmode="decimal" min="0"><span>€</span></div></label>
+        <label for="t_mc">Matériel de comptoir<div class="inp"><input id="t_mc" type="number" inputmode="decimal" min="0"><span>€</span></div></label>
       </form>
     </details>
     <button class="reset" type="button" id="back" style="color:var(--ink);border-color:var(--line)">Modifier mes chiffres</button>
@@ -276,15 +278,15 @@ footer{background:var(--night);color:#c9d0dd;font-size:14px}
       <div class="card">
         <h3>Et votre caisse ?</h3>
         <ul class="ok">
-          <li>Vous gardez une caisse certifiée NF525 : on ne la remplace pas, on la branche à l'appli.</li>
-          <li>Si votre caisse actuelle est fournie avec votre appli de réservation, elle part avec elle. On la remplace alors par une caisse certifiée du marché, environ 30 à 70 € par mois, reliée à l'appli.</li>
-          <li>Les ventes de l'appli y remontent automatiquement si votre logiciel le permet (connexion directe), sinon par un export régulier.</li>
-          <li>La solution exacte dépend de votre logiciel de caisse : c'est la première chose à vérifier ensemble.</li>
+          <li>Votre caisse actuelle part avec votre appli de réservation. On la remplace par Hiboutik, une caisse certifiée NF525, ouverte au nom du club et <strong>incluse dans le forfait</strong>.</li>
+          <li>Au comptoir, un terminal Stripe (Reader S700) encaisse carte bancaire, CB, Apple Pay et Google Pay : 1,4 % + 0,10 € par paiement, sans abonnement.</li>
+          <li>Le même compte Stripe reçoit les paiements de l'appli, du site et du comptoir : un seul relevé, versé sur le compte bancaire du club.</li>
+          <li>Chaque vente est enregistrée dans la caisse, avec son ticket. Le matériel de comptoir est acheté une fois et appartient au club.</li>
         </ul>
       </div>
       <div class="card">
-        <h3>Sans commission, mais pas gratuit</h3>
-        <p>Il reste un abonnement fixe qui couvre l'hébergement, les comptes Apple (99 $/an) et Google, les mises à jour et le support. Son montant s'affiche avec votre économie, une fois vos chiffres remplis.</p>
+        <h3>Un forfait fixe, tout compris</h3>
+        <p>Pas de commission : un forfait mensuel fixe de 549 € couvre l'appli, le site, l'hébergement, les comptes Apple et Google, la caisse NF525, les liens entre tout ça, les mises à jour, la maintenance et le support. Avec la vidéo, c'est 599 € par mois. Seuls les frais de carte Stripe restent en plus, sur le compte du club.</p>
       </div>
     </div>
   </div>
@@ -292,24 +294,24 @@ footer{background:var(--night);color:#c9d0dd;font-size:14px}
 
 <section class="band alt" id="video">
   <div class="in">
-    <h2>2. Remplacer la vidéo louée par un système à vous</h2>
+    <h2>2. La vidéo : continuer sans, ou des caméras à vous</h2>
     <div class="sec2">
       <div>
-        <p>Aujourd'hui, le matériel vidéo est loué au mois, avec une caméra de type action-cam par terrain et un match lancé à la main sur l'écran. Ce matériel ne peut pas être branché sur un autre système : on le remplace, à la fin du contrat de location.</p>
+        <p>Aujourd'hui, le matériel vidéo est loué au mois, avec une caméra de type action-cam par terrain et un match lancé à la main sur l'écran. En quittant le prestataire actuel, ses caméras partent avec lui. Le club a donc deux choix : <strong>continuer sans vidéo</strong> (forfait 549 € par mois), ou <strong>acheter ses propres caméras</strong> (forfait 599 € par mois, matériel payé une fois).</p>
         <p>Demain, chaque terrain a une caméra réseau grand angle achetée par le club. Un petit ordinateur installé au club enregistre <strong>tout seul</strong> pendant chaque créneau réservé : plus besoin de lancer le match à la main sur l'écran.</p>
         <p>À la fin du match, la vidéo est envoyée en ligne et apparaît dans l'appli, dans « Mes vidéos » pour les joueurs du terrain et sur Jungle TV pour les meilleurs moments. Les écrans au bord des terrains peuvent afficher le score et le chrono, en option.</p>
         <p>Plus tard, on peut ajouter le découpage automatique des meilleurs points (highlights).</p>
       </div>
       <div class="card">
-        <h3>Le matériel</h3>
+        <h3>Le matériel, pour 4 terrains</h3>
         <div class="tbl"><table><tbody>
-          <tr><td>Caméra réseau grand angle par terrain</td><td class="n">150 à 400 € <span class="est">estimation</span></td></tr>
-          <tr><td>Mini-PC au club qui enregistre</td><td class="n">400 à 800 € <span class="est">estimation</span></td></tr>
-          <tr><td>Pose et câblage</td><td class="n">selon le club <span class="est">devis</span></td></tr>
-          <tr><td>Stockage et diffusion en ligne</td><td class="n">petit abonnement mensuel</td></tr>
+          <tr><td>4 caméras réseau grand angle, supports et boîtiers bouton</td><td class="n">environ 780 € <span class="est">estimation</span></td></tr>
+          <tr><td>Mini-PC au club, switch, onduleur et câbles</td><td class="n">environ 590 € <span class="est">estimation</span></td></tr>
+          <tr><td>Pose et câblage</td><td class="n">environ 500 € <span class="est">estimation</span></td></tr>
+          <tr><td>Stockage et diffusion en ligne</td><td class="n">+50 € par mois au forfait</td></tr>
           <tr><td>Écrans score et chrono</td><td class="n">optionnel</td></tr>
         </tbody></table></div>
-        <p class="note" style="margin-top:12px">Le matériel acheté appartient au club. On attend la fin du contrat de location actuel pour ne pas payer deux fois. Pour comparer : une location vidéo coûte souvent entre 80 et 190 € par mois.</p>
+        <p class="note" style="margin-top:12px">Environ 2 060 € avec 10 % de marge pour les imprévus. Le matériel acheté appartient au club, au lieu de 200 € de location par mois aujourd'hui.</p>
       </div>
     </div>
   </div>
@@ -333,11 +335,11 @@ footer{background:var(--night);color:#c9d0dd;font-size:14px}
   <div class="in">
     <h2>5. Les prochaines étapes</h2>
     <ol class="steps">
-      <li><b>Faire le point ensemble</b><span>Votre logiciel de caisse, les frais de l'appli actuelle, la marque des caméras, propriétaire ou location, la durée des contrats.</span></li>
+      <li><b>Faire le point ensemble</b><span>Les frais de l'appli actuelle, la date de fin du contrat, et votre choix : avec ou sans vidéo.</span></li>
       <li><b>Chiffrer précisément</b><span>Avec vos vrais chiffres, on remplit ce simulateur et on vous remet un devis ferme.</span></li>
-      <li><b>Ouvrir les comptes</b><span>Compte Stripe au nom du club, comptes Apple et Google. Vous en restez propriétaire.</span></li>
-      <li><b>Lancer l'appli</b><span>Réservations, paiements, recharges et lien avec la caisse, testés avec quelques joueurs avant l'ouverture à tous.</span></li>
-      <li><b>Installer la vidéo</b><span>Un terrain pilote d'abord, puis tous les terrains, à la fin du contrat de location actuel.</span></li>
+      <li><b>Ouvrir les comptes</b><span>Compte Stripe, caisse Hiboutik, comptes Apple et Google, tous au nom du club. Vous en restez propriétaire.</span></li>
+      <li><b>Lancer l'appli</b><span>Réservations, paiements, recharges, terminal du comptoir et caisse, testés avec quelques joueurs avant de basculer, sans un seul jour sans caisse ni réservations.</span></li>
+      <li><b>Installer la vidéo, si vous la gardez</b><span>Un terrain pilote d'abord, puis les 4 terrains, avant le départ des caméras louées.</span></li>
     </ol>
   </div>
 </section>
@@ -365,13 +367,13 @@ const join=(items)=>items.map(([i,t,s])=>`<div class="st"><svg viewBox="0 0 44 4
 $('fv').innerHTML=join([['cal','Réservation','Le joueur réserve un créneau dans l\'appli'],['cam','Caméra du terrain','Filme en grand angle'],['pc','Mini-PC au club','Enregistre tout seul pendant le créneau'],['cloud','En ligne','La vidéo est envoyée et stockée'],['phone','Mes vidéos','Le joueur la regarde dans l\'appli']]);
 $('fp').innerHTML=join([['card','Paiement','Carte, Apple Pay ou Google Pay, ou recharge'],['s','Stripe','Prend seulement ses frais de carte'],['bank','Compte du club','L\'argent arrive chez vous'],['till','Votre caisse','Les ventes y sont reportées']]);
 $('rech').innerHTML=[['Bronze',100],['Silver',200],['Gold',300]].map(([n,a])=>{const f=stripe(a);return `<tr><td>${n} · ${a} €</td><td class="n">${eur(f,2)}</td><td class="n">${(f/a*100).toFixed(2).replace('.',',')} %</td></tr>`}).join('');
-const DEF={zt:0,za:149,mep:2500,vn:49,pc:300,pp:1500,nf:50};
+const DEF={zt:0,za:549,mep:2500,vn:50,pc:215,pp:1200,mc:1350};
 let T={...DEF};
 const ids=['pm','nb','cv','ca','va','tr','fin','app','cs'];
 let unit='%', vol='€';
 const setUnit=u=>{unit=u;$('uE').setAttribute('aria-pressed',u==='€');$('uP').setAttribute('aria-pressed',u==='%');$('cu').textContent=u;};
 const setVol=u=>{vol=u;$('vE').setAttribute('aria-pressed',u==='€');$('vN').setAttribute('aria-pressed',u!=='€');$('nu').textContent=u==='€'?'€/mois':'résa/mois';};
-try{const s=JSON.parse(localStorage.getItem('jp-patron2')||'{}');ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]});if(s.unit)setUnit(s.unit);if(s.vol)setVol(s.vol);if(s.cx!=null)$('cx').checked=s.cx}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('jp-patron2')||'{}');ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]});if(s.unit)setUnit(s.unit);if(s.vol)setVol(s.vol);if(s.cx!=null)$('cx').checked=s.cx;if(s.cam!=null)$('cam').checked=s.cam}catch(e){}
 const v=i=>Math.max(0,parseFloat(String($(i).value).replace(',','.'))||0);
 const filled=i=>String($(i).value).trim()!=='';
 const ready=()=>filled('pm')&&filled('nb')&&filled('cv')&&v('pm')>0&&v('nb')>0;
@@ -381,25 +383,26 @@ const calc=()=>{
  const pm=v('pm'), n=Math.max(vol==='€'?v('nb')/pm:v('nb'),1);
  const com=unit==='%'?pm*v('cv')/100:v('cv'), caR=v('ca')/n, a=com+caR;
  const s=stripe(pm), zaR=T.za/n, b=s+T.zt+zaR;
- const va=v('va'), tr=v('tr'), video=va>0||tr>0, cx=$('cx').checked;
- const vn=video?T.vn:0, nf=cx?T.nf:0;
+ const va=v('va'), video=$('cam').checked, tr=video?(v('tr')||4):0, cx=$('cx').checked;
+ const vn=video?T.vn:0, nf=0, mc=cx?T.mc:0;
  const totA=com*n+v('ca')+va, totB=(s+T.zt)*n+T.za+vn+nf, m=totA-totB, d=a-b;
- const inv=T.mep+(video?tr*T.pc+T.pp:0);
+ const inv=T.mep+mc+(video?tr*T.pc+T.pp:0);
  const set=(i,t)=>$(i).textContent=t;
  set('e1',eur(d,2));set('e2',eur(m));set('e3',eur(m*12));
  $('e1').style.color=d<0?'#ff8a75':'';$('e2').style.color=$('e3').style.color=m<0?'#ff8a75':'';
  set('rh',m>0?'Ce que le club économiserait':'Avec vos chiffres, l\'économie est faible : parlons-en');
  set('oC',eur(com,2));set('oCa',eur(caR,2));set('oA',eur(a,2));set('oV',va?eur(va)+' / mois':'aucune');set('oK',cx?'incluse':'votre caisse actuelle');set('tA',eur(totA));
- set('oS',eur(s,2));set('oZ',eur(T.zt,2));set('oZa',eur(zaR,2));set('oZa2',eur(T.za)+' / mois sur environ '+Math.round(n)+' réservations');set('oB',eur(b,2));set('oVn',video?eur(T.vn)+' / mois':'en option');set('oKn',cx?eur(T.nf)+' / mois':'inutile, vous gardez la vôtre');set('tB',eur(totB));
+ set('oS',eur(s,2));set('oZ',eur(T.zt,2));set('oZa',eur(zaR,2));set('oZa2',eur(T.za)+' / mois sur environ '+Math.round(n)+' réservations');set('oB',eur(b,2));set('oVn',video?eur(T.vn)+' / mois':'sans vidéo');set('oKn','incluse au forfait');set('tB',eur(totB));
  set('pm1',eur(pm,pm%1?2:0));set('pm2',eur(pm,pm%1?2:0));set('kA',eur(Math.max(pm-a,0),2));set('kB',eur(Math.max(pm-b,0),2));
- $('offre').innerHTML=[['Commission par réservation',eur(T.zt,T.zt%1?2:0)],['Abonnement appli<br><small style="color:var(--soft)">hébergement, comptes Apple et Google, mises à jour, support</small>',eur(T.za)+' / mois'],['Mise en place appli et site',eur(T.mep)],['Option vidéo<br><small style="color:var(--soft)">stockage et diffusion des vidéos</small>',eur(T.vn)+' / mois'],['Matériel vidéo','au prix coûtant'],['Caisse certifiée NF525, si besoin<br><small style="color:var(--soft)">logiciel du marché, payé à l\'éditeur</small>',eur(T.nf)+' / mois']].map(([l,x])=>`<tr><td>${l}</td><td class="n">${x}</td></tr>`).join('');
- set('i1',eur(T.mep));set('trn',Math.round(tr)+' terrain'+(tr>1?'s':''));set('i2',eur(video?tr*T.pc:0));set('i3',eur(video?T.pp:0));set('i4',eur(inv));
+ $('offre').innerHTML=[['Commission par réservation',eur(T.zt,T.zt%1?2:0)],['Forfait tout compris<br><small style="color:var(--soft)">appli, site, hébergement, Apple et Google, caisse NF525, maintenance, support</small>',eur(T.za)+' / mois'],['Mise en place appli et site',eur(T.mep)],['Option vidéo<br><small style="color:var(--soft)">stockage et diffusion, soit '+eur(T.za+T.vn)+' par mois en tout</small>','+'+eur(T.vn)+' / mois'],['Matériel vidéo','au prix coûtant'],['Paiement au comptoir<br><small style="color:var(--soft)">terminal Stripe, sans abonnement</small>','1,4 % + 0,10 €']].map(([l,x])=>`<tr><td>${l}</td><td class="n">${x}</td></tr>`).join('');
+ set('i1',eur(T.mep));set('i6',cx?eur(mc):'votre matériel actuel');set('trn',Math.round(tr)+' terrain'+(tr>1?'s':''));set('i2',eur(video?tr*T.pc:0));set('i3',eur(video?T.pp:0));set('i4',eur(inv));
  set('i5',m>0?(inv/m<1?'moins d\'un mois':Math.ceil(inv/m)+' mois'):'non remboursé');
  return {totA,totB,m,d,n};
 };
-const save=()=>{try{const o={unit,vol,cx:$('cx').checked};ids.forEach(i=>o[i]=$(i).value);localStorage.setItem('jp-patron2',JSON.stringify(o))}catch(e){}};
+const save=()=>{try{const o={unit,vol,cx:$('cx').checked,cam:$('cam').checked};ids.forEach(i=>o[i]=$(i).value);localStorage.setItem('jp-patron2',JSON.stringify(o))}catch(e){}};
 document.addEventListener('input',e=>{if(ids.includes(e.target.id)){check();save();if(shown)calc();}});
 $('cx').addEventListener('change',()=>{save();if(shown)calc();});
+$('cam').addEventListener('change',()=>{save();if(shown)calc();});
 $('uE').addEventListener('click',()=>{if(unit!=='€'){if(filled('cv'))$('cv').value=+(v('pm')*v('cv')/100).toFixed(2);setUnit('€');save();check();if(shown)calc();}});
 $('uP').addEventListener('click',()=>{if(unit!=='%'){if(filled('cv'))$('cv').value=v('pm')?+(v('cv')/v('pm')*100).toFixed(2):0;setUnit('%');save();check();if(shown)calc();}});
 $('vE').addEventListener('click',()=>{if(vol!=='€'){if(filled('nb'))$('nb').value=Math.round(v('nb')*v('pm'));setVol('€');save();check();if(shown)calc();}});
