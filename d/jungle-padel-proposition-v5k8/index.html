@@ -168,7 +168,7 @@ footer{background:var(--night);color:#c9d0dd;font-size:14px}
       <label for="ca">Abonnement de l'appli actuelle<small>0 s'il n'y en a pas</small><div class="inp"><input id="ca" type="number" inputmode="decimal" min="0" placeholder="0"><span>€/mois</span></div></label>
       <label for="va">Location du système vidéo<small>0 s'il n'y en a pas</small><div class="inp"><input id="va" type="number" inputmode="decimal" min="0" placeholder="0"><span>€/mois</span></div></label>
       <label for="tr">Nombre de terrains<small>équipés ou à équiper en vidéo</small><div class="inp"><input id="tr" type="number" inputmode="decimal" min="0" placeholder="ex. 4"><span>terrains</span></div></label>
-      <label class="full" for="cx" style="display:flex;gap:12px;align-items:flex-start;font-weight:500;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px"><input id="cx" type="checkbox" checked style="width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#F59A2C"><span><strong>Ma caisse est fournie avec mon appli de réservation actuelle</strong><small>En changeant d'appli, la caisse part avec elle : une caisse certifiée NF525 est alors incluse dans notre forfait, avec le matériel de comptoir à acheter.</small></span></label>
+      <label class="full" for="cx" style="display:flex;gap:12px;align-items:flex-start;font-weight:500;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px"><input id="cx" type="checkbox" checked style="width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#F59A2C"><span><strong>Ma caisse est fournie avec mon appli de réservation actuelle</strong><small>En changeant d'appli, la caisse part avec elle : une caisse certifiée NF525 est alors incluse dans notre forfait, avec un terminal Stripe et un tiroir-caisse à acheter.</small></span></label>
       <label class="full" for="cam" style="display:flex;gap:12px;align-items:flex-start;font-weight:500;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px"><input id="cam" type="checkbox" style="width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#F59A2C"><span><strong>Je veux garder la vidéo, avec des caméras achetées par le club</strong><small>Les caméras louées partent avec l'ancien prestataire. Sans cette case, le club continue sans vidéo.</small></span></label>
       <label for="fin">Fin du contrat actuel<small>si vous la connaissez</small><div class="inp"><input id="fin" type="text" placeholder="ex. juin 2027"></div></label>
       <label for="app">Appli de réservation actuelle<small>son nom</small><div class="inp"><input id="app" type="text" placeholder="nom de l'appli"></div></label>
@@ -222,7 +222,7 @@ footer{background:var(--night);color:#c9d0dd;font-size:14px}
         <h3>Le départ</h3>
         <div class="tbl"><table><tbody>
           <tr><td>Mise en place appli et site<br><small style="color:var(--soft)">payable en 2 ou 3 fois</small></td><td class="n" id="i1"></td></tr>
-          <tr><td>Matériel de comptoir<br><small style="color:var(--soft)">terminal Stripe, imprimante, tiroir, douchette, tablette, Wi-Fi</small></td><td class="n" id="i6"></td></tr>
+          <tr><td>Matériel de comptoir<br><small style="color:var(--soft)">terminal Stripe et tiroir-caisse ; ordinateur, imprimante et box du club réutilisés</small></td><td class="n" id="i6"></td></tr>
           <tr><td>Caméras, <span id="trn"></span><br><small style="color:var(--soft)">au prix coûtant, si vous gardez la vidéo</small></td><td class="n" id="i2"></td></tr>
           <tr><td>Mini-PC, réseau et pose vidéo</td><td class="n" id="i3"></td></tr>
           <tr><td><strong>Total</strong></td><td class="n" id="i4"></td></tr>
@@ -367,7 +367,7 @@ const join=(items)=>items.map(([i,t,s])=>`<div class="st"><svg viewBox="0 0 44 4
 $('fv').innerHTML=join([['cal','Réservation','Le joueur réserve un créneau dans l\'appli'],['cam','Caméra du terrain','Filme en grand angle'],['pc','Mini-PC au club','Enregistre tout seul pendant le créneau'],['cloud','En ligne','La vidéo est envoyée et stockée'],['phone','Mes vidéos','Le joueur la regarde dans l\'appli']]);
 $('fp').innerHTML=join([['card','Paiement','Carte, Apple Pay ou Google Pay, ou recharge'],['s','Stripe','Prend seulement ses frais de carte'],['bank','Compte du club','L\'argent arrive chez vous'],['till','Votre caisse','Les ventes y sont reportées']]);
 $('rech').innerHTML=[['Bronze',100],['Silver',200],['Gold',300]].map(([n,a])=>{const f=stripe(a);return `<tr><td>${n} · ${a} €</td><td class="n">${eur(f,2)}</td><td class="n">${(f/a*100).toFixed(2).replace('.',',')} %</td></tr>`}).join('');
-const DEF={zt:0,za:549,mep:2500,vn:50,pc:215,pp:1200,mc:1350};
+const DEF={zt:0,za:549,mep:2500,vn:50,pc:215,pp:1200,mc:430};
 let T={...DEF};
 const ids=['pm','nb','cv','ca','va','tr','fin','app','cs'];
 let unit='%', vol='€';
