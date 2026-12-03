@@ -151,7 +151,8 @@ button:focus-visible{outline:2px solid var(--soleil);outline-offset:2px}
 .thumb .p{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 2px rgba(0,0,0,.35)}
 .thumb .p.b{background:var(--ink)}
 .thumb .ball{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--soleil);box-shadow:0 0 8px var(--soleil)}
-.thumb .lights{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 0,rgba(248,201,63,.18),transparent 50%),radial-gradient(ellipse at 80% 0,rgba(79,160,216,.18),transparent 50%)}
+.thumb svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.thumb .lights{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 20% 0,rgba(248,201,63,.18),transparent 50%),radial-gradient(ellipse at 80% 0,rgba(79,160,216,.18),transparent 50%)}
 .thumb .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.7);font-size:11px;font-weight:800;padding:2px 6px;border-radius:6px;font-variant-numeric:tabular-nums}
 .thumb .play{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:rgba(10,9,8,.7);display:grid;place-items:center;border:2px solid var(--ink)}
 .thumb .rec{position:absolute;left:8px;top:8px;font-size:10.5px;font-weight:800;letter-spacing:.08em;display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.6);padding:3px 7px;border-radius:6px}
@@ -1104,12 +1105,49 @@ button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
   const CAM='<svg class="cam" viewBox="0 0 24 24" fill="currentColor"><path d="M2 7h13v10H2zM16 10l6-3v10l-6-3z"/></svg>';
   function toastMsg(m){toast.textContent=m;toast.classList.add('show');clearTimeout(toastMsg.t);toastMsg.t=setTimeout(()=>toast.classList.remove('show'),2200)}
 
-  // Court thumbnail drawn in CSS; seed moves players so each video looks different.
+  // Court thumbnail: padel court in perspective (camera high behind the near glass), seed moves players.
+  // Far team (orange) stays on the far side of the net, near team (white) on the near side.
   function court(seed,opts={}){
     const r=k=>((Math.sin(seed*9.7+k*3.1)+1)/2);
-    const pl=[[30+r(1)*15,52+r(2)*8,''],[55+r(3)*15,50+r(4)*8,''],[25+r(5)*20,80+r(6)*8,'b'],[55+r(7)*20,82+r(8)*6,'b']];
-    return `<div class="thumb">${'<div class="lights"></div><div class="glass"></div><div class="court"></div>'}
-      ${pl.map(p=>`<i class="p ${p[2]}" style="left:${p[0]}%;top:${p[1]}%"></i>`).join('')}
+    const f=173,H=9,D=12,VH=-24,CX=80;
+    const P=(x,z,y=0)=>[CX+f*x/(z+D),VH+f*(H-y)/(z+D)];
+    const pt=q=>P(...q).map(n=>n.toFixed(1)).join(',');
+    const poly=(a,fill,ex='')=>`<polygon points="${a.map(pt).join(' ')}" fill="${fill}" ${ex}/>`;
+    const ln=(a,b,w,c,ex='')=>{const p=P(...a),q=P(...b);return `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${c}" stroke-width="${w}" ${ex}/>`};
+    const man=(x,z,shirt)=>{const s=f/(z+D),g=P(x,z,0),h=P(x,z,1.62);
+      return `<ellipse cx="${g[0].toFixed(1)}" cy="${g[1].toFixed(1)}" rx="${(.42*s).toFixed(1)}" ry="${(.13*s).toFixed(1)}" fill="#000" opacity=".35"/>`
+        +ln([x-.12,z,0],[x-.1,z,.85],(.17*s).toFixed(2),'#1b2233','stroke-linecap="round"')+ln([x+.12,z,0],[x+.1,z,.85],(.17*s).toFixed(2),'#1b2233','stroke-linecap="round"')
+        +ln([x,z,.85],[x,z,1.38],(.46*s).toFixed(2),shirt,'stroke-linecap="round"')
+        +`<circle cx="${h[0].toFixed(1)}" cy="${h[1].toFixed(1)}" r="${(.15*s).toFixed(1)}" fill="#e7c09a"/>`};
+    const far=[[-2.4+r(1)*1.4,12.6+r(2)*4],[1.2+r(3)*1.6,12.4+r(4)*4.4]].sort((a,b)=>b[1]-a[1]);
+    const near=[[-3+r(5)*1.6,2.2+r(6)*4],[1.4+r(7)*1.8,2+r(8)*4.6]].sort((a,b)=>b[1]-a[1]);
+    let g='<defs><linearGradient id="cg'+seed+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a63a3"/><stop offset="1" stop-color="#2f78c2"/></linearGradient></defs>';
+    g+='<rect width="160" height="120" fill="#0b1020"/>';
+    // far back wall: glass 0-3 m, mesh 3-4 m
+    g+=poly([[-5,20,0],[5,20,0],[5,20,3],[-5,20,3]],'rgba(170,205,255,.10)','stroke="rgba(255,255,255,.28)" stroke-width=".5"');
+    g+=poly([[-5,20,3],[5,20,3],[5,20,4],[-5,20,4]],'rgba(255,255,255,.04)','stroke="rgba(255,255,255,.18)" stroke-width=".4"');
+    for(let x=-5;x<=5;x+=2.5)g+=ln([x,20,0],[x,20,4],.5,'rgba(255,255,255,.25)');
+    // side walls: glass at both ends, mesh in the middle
+    [-5,5].forEach(X=>{
+      g+=poly([[X,16,0],[X,20,0],[X,20,3],[X,18,3],[X,18,2],[X,16,2]],'rgba(170,205,255,.09)','stroke="rgba(255,255,255,.22)" stroke-width=".5"');
+      g+=poly([[X,4,0],[X,16,0],[X,16,3],[X,4,3]],'rgba(255,255,255,.03)','stroke="rgba(255,255,255,.14)" stroke-width=".4"');
+      for(let z=4;z<=16;z+=2)g+=ln([X,z,0],[X,z,3],.5,'rgba(255,255,255,.2)');
+      g+=poly([[X,0,0],[X,4,0],[X,4,2],[X,2,2],[X,2,3],[X,0,3]],'rgba(170,205,255,.07)','stroke="rgba(255,255,255,.2)" stroke-width=".5"');
+    });
+    // playing surface and lines
+    g+=poly([[-5,0,0],[5,0,0],[5,20,0],[-5,20,0]],'url(#cg'+seed+')');
+    const W='rgba(255,255,255,.9)';
+    g+=ln([-5,3.05,0],[5,3.05,0],.9,W)+ln([-5,16.95,0],[5,16.95,0],.7,W)+ln([0,3.05,0],[0,16.95,0],.7,W);
+    g+=ln([-5,0,0],[5,0,0],1,W)+ln([-5,20,0],[5,20,0],.6,W)+ln([-5,0,0],[-5,20,0],.7,W)+ln([5,0,0],[5,20,0],.7,W);
+    // far team (orange) behind the net
+    far.forEach(p=>g+=man(p[0],p[1],'#F59A2C'));
+    // net
+    g+=poly([[-5,10,0],[5,10,0],[5,10,.92],[0,10,.88],[-5,10,.92]],'rgba(10,14,24,.55)','stroke="rgba(255,255,255,.25)" stroke-width=".3"');
+    g+=ln([-5,10,.92],[0,10,.88],1.1,'#fff')+ln([0,10,.88],[5,10,.92],1.1,'#fff');
+    g+=ln([-5.1,10,0],[-5.1,10,1],1.4,'#cfd6e3')+ln([5.1,10,0],[5.1,10,1],1.4,'#cfd6e3');
+    // near team (white) in front of the net
+    near.forEach(p=>g+=man(p[0],p[1],'#F3F4F6'));
+    return `<div class="thumb"><svg class="scene" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg><div class="lights"></div>
       <i class="ball" style="left:${35+r(9)*30}%;top:${45+r(10)*30}%"></i>
       ${opts.rec?'<span class="rec"><i></i>CAM T'+opts.rec+'</span>':''}
       ${opts.play?'<span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg></span>':''}
