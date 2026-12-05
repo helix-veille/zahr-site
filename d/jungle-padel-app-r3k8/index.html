@@ -681,6 +681,15 @@ body{font-size:16px}
 .w2bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,11,.55) 0%,rgba(7,8,11,0) 22%,rgba(7,8,11,.15) 50%,rgba(7,8,11,.85) 80%,#07080B 100%)}
 .w2top{position:absolute;top:46px;left:0;right:0;z-index:2;display:flex;justify-content:center}
 .w2top img{width:74px;height:74px;border-radius:50%;object-fit:cover;background:#000;box-shadow:0 0 0 1px rgba(232,196,120,.55),0 10px 30px rgba(0,0,0,.5)}
+/* v2.1: 3D chrome gorilla on the welcome screen (same mesh as the site), turns by itself, drag to spin */
+.w2top.g3{top:max(18px,env(safe-area-inset-top));height:min(330px,44%);cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.w2top.g3:active{cursor:grabbing}
+.w2top.g3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s ease}
+.w2top.g3.on canvas{opacity:1}
+.w2top.g3 img{position:relative;align-self:flex-start;margin-top:28px;transition:opacity .5s ease}
+.w2top.g3.on img{opacity:0;pointer-events:none}
+.w2top.g3 .hint{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,241,234,.55);white-space:nowrap;opacity:0;transition:opacity .6s ease}
+.w2top.g3.on .hint{opacity:1}.w2top.g3.tight .hint{display:none}.w2top.g3.used .hint{opacity:0}
 .w2 .track,.w2 .dots,.w2 .oactions{position:relative;z-index:1}
 .w2 .slide{padding:0 28px;gap:10px;text-align:left}
 .w2 .kick{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#E8C478;display:flex;align-items:center;gap:10px}
@@ -1485,11 +1494,12 @@ button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
     if(state.ob==='welcome'){
       o.innerHTML=`<div class="obody welcome w2">
         <div class="w2bg">${ONB_IMG.map((u,i)=>`<img src="${u}" alt="" class="${i===state.slide?'on':''}">`).join('')}</div>
-        <div class="w2top"><img src="${LOGO}" alt="Jungle Padel"></div>
+        <div class="w2top g3" id="g3d"><img src="${LOGO}" alt="Jungle Padel"><span class="hint">Fais-le tourner ↔</span></div>
         <div class="track" id="track">${SLIDES.map((s,i)=>`<section class="slide"><span class="kick">${s.k}</span><h2>${s.t}</h2><p>${s.d}</p></section>`).join('')}</div>
         <div class="dots">${SLIDES.map((_,i)=>`<i class="${i===state.slide?'on':''}"></i>`).join('')}</div>
         <div class="oactions"><button class="cta" data-ob="signup">Créer mon compte <span>→</span></button><div class="or">ou continuer avec</div>${social}<button class="linkbtn" data-ob="login">Déjà membre ? <b>Se connecter</b></button></div>
       </div>`;
+      mountGorilla(document.getElementById('g3d'));
       const tr=$('#track');tr.scrollLeft=state.slide*tr.clientWidth;
       tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==state.slide){state.slide=i;o.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k===i));o.querySelectorAll('.w2bg img').forEach((d,k)=>d.classList.toggle('on',k===i))}},{passive:true});
     } else if(state.ob==='signup'){
@@ -1525,6 +1535,46 @@ button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
         </form>
         <button class="linkbtn" data-ob="signup">Pas encore de compte ? <b>Créer un compte</b></button></div>`;
     }
+  }
+  /* 3D gorilla: one renderer kept for the whole session, moved into each new welcome screen; mesh and lighting from the site */
+  const G3D={};
+  function mountGorilla(box){
+    if(!box)return;G3D.box=box;
+    if(G3D.cv){box.prepend(G3D.cv);G3D.size&&G3D.size();if(G3D.ready)box.classList.add('on');G3D.wake&&G3D.wake();return}
+    if(G3D.busy)return;G3D.busy=true;
+    const SITE='../jungle-padel-m6t2/';
+    const load=src=>new Promise((ok,ko)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=ko;document.head.appendChild(t)});
+    Promise.all([window.THREE?0:load('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'),fetch(SITE+'gorille.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const b=atob(j.data),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer})]).then(([_,buf])=>{
+      const T=THREE,dv=new DataView(buf),nv=dv.getUint32(0,true),ni=dv.getUint32(4,true);
+      const q=new Int16Array(buf,8,nv*3),pos=new Float32Array(nv*3);for(let i=0;i<q.length;i++)pos[i]=q[i]/32767;
+      const io=8+nv*6+((nv*6)%4?2:0),idx=nv>65535?new Uint32Array(buf,io,ni):new Uint16Array(buf,io,ni);
+      const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setIndex(new T.BufferAttribute(idx,1));g.computeVertexNormals();
+      const cv=document.createElement('canvas');G3D.cv=cv;
+      const r=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.15;
+      const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,50);cam.position.set(0,.1,5.1);cam.lookAt(0,0,0);
+      const mat=new T.MeshStandardMaterial({color:0xe9eef5,metalness:1,roughness:.1,envMapIntensity:1.35});
+      const piv=new T.Group();piv.add(new T.Mesh(g,mat));sc.add(piv);
+      [[0xF59A2C,3.2,-2.4,1.2,2],[0x4FA0D8,3,2.6,1.6,1.6],[0xE4452C,1.6,0,-1.2,-2.4],[0xffffff,1.2,0,3,2.5]].forEach(([c,i,x,y,z])=>{const l=new T.PointLight(c,i,14);l.position.set(x,y,z);sc.add(l)});
+      const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let ry=-.75,vy=0,drag=false,lx=0,t0=0,last=0,run=false;
+      G3D.size=()=>{const b=G3D.box,tk=b.parentNode&&b.parentNode.querySelector('.track');if(tk){const room=tk.getBoundingClientRect().top-b.getBoundingClientRect().top-12;b.style.height=Math.max(120,Math.min(330,room))+'px';b.classList.toggle('tight',room<230)}const w=b.clientWidth,h=b.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+      addEventListener('resize',G3D.size);
+      const X=e=>(e.touches&&e.touches[0]?e.touches[0].clientX:e.clientX);
+      const live=()=>cv.isConnected&&!state.authed&&state.ob==='welcome'&&!document.hidden;
+      cv.addEventListener('pointerdown',e=>{drag=true;lx=X(e);vy=0;G3D.box.classList.add('used');e.stopPropagation()});
+      addEventListener('pointermove',e=>{if(!drag)return;const x=X(e),d=(x-lx)*.012;if(!isFinite(d))return;ry+=d;vy=d;lx=x},{passive:true});
+      addEventListener('pointerup',()=>{drag=false});addEventListener('pointercancel',()=>{drag=false});
+      function loop(now){if(!live()){run=false;return}
+        if(!t0)t0=last=now;const dt=Math.min(.05,(now-last)/1000);last=now;
+        const k=Math.min(1,(now-t0)/1800),e=1-Math.pow(1-k,3);
+        if(!drag){vy*=.94;ry+=vy+(RM?0:dt*.32)}
+        piv.rotation.set(0,ry+(1-e)*-2.2,0);piv.position.y=(1-e)*-.5+(RM?0:Math.sin(now*.0011)*.025);piv.scale.setScalar(.82+.18*e);
+        r.render(sc,cam);requestAnimationFrame(loop)}
+      G3D.wake=()=>{if(!run&&live()){run=true;requestAnimationFrame(loop)}};
+      document.addEventListener('visibilitychange',G3D.wake);
+      new T.TextureLoader().load(SITE+'hero-court-m.jpg',tx=>{tx.mapping=T.EquirectangularReflectionMapping;tx.encoding=T.sRGBEncoding;const pm=new T.PMREMGenerator(r);mat.envMap=pm.fromEquirectangular(tx).texture;mat.needsUpdate=true;tx.dispose();pm.dispose();G3D.ready=true;G3D.box.classList.add('on')});
+      G3D.box.prepend(cv);G3D.size();G3D.wake();window.jp3d={nv,ni,get ry(){return ry}};
+    }).catch(()=>{G3D.busy=false});
   }
   function enterApp(msg){state.authed=true;renderOnb();go('home');if(msg)toastMsg(msg);if(!state.pushed){state.pushed=true;setTimeout(showPush,14000)}}
   function showPush(){const p=$('#push');p.innerHTML=`<img src="${LOGO}" alt=""><span><small>JUNGLE PADEL · maintenant</small><b>Un terrain vient de se libérer à 21:30</b><span>−20 % si tu réserves dans l'heure : 11,20 € /joueur</span></span>`;p.hidden=false;requestAnimationFrame(()=>p.classList.add('show'));clearTimeout(showPush.t);showPush.t=setTimeout(()=>{p.classList.remove('show');setTimeout(()=>p.hidden=true,300)},4500)}
