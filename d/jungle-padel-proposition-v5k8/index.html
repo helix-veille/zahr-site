@@ -168,7 +168,7 @@ footer{background:var(--night);color:#c9d0dd;font-size:14px}
       <label for="ca">Abonnement de l'appli actuelle<small>0 s'il n'y en a pas</small><div class="inp"><input id="ca" type="number" inputmode="decimal" min="0" placeholder="0"><span>€/mois</span></div></label>
       <label for="va">Location du système vidéo<small>0 s'il n'y en a pas</small><div class="inp"><input id="va" type="number" inputmode="decimal" min="0" placeholder="0"><span>€/mois</span></div></label>
       <label for="tr">Nombre de terrains<small>équipés ou à équiper en vidéo</small><div class="inp"><input id="tr" type="number" inputmode="decimal" min="0" placeholder="ex. 4"><span>terrains</span></div></label>
-      <label class="full" for="cx" style="display:flex;gap:12px;align-items:flex-start;font-weight:500;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px"><input id="cx" type="checkbox" checked style="width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#F59A2C"><span><strong>Ma caisse est fournie avec mon appli de réservation actuelle</strong><small>En changeant d'appli, la caisse part avec elle : une caisse certifiée NF525 est alors incluse dans notre forfait, avec un terminal Stripe et un tiroir-caisse à acheter.</small></span></label>
+      <label class="full" for="cx" style="display:flex;gap:12px;align-items:flex-start;font-weight:500;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px"><input id="cx" type="checkbox" checked style="width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#F59A2C"><span><strong>Ma caisse est fournie avec mon appli de réservation actuelle</strong><small>En changeant d'appli, la caisse part avec elle : on la remplace par une caisse certifiée NF525 (Hiboutik, environ 17 € par mois, au nom du club et payée par lui), avec un terminal Stripe et un tiroir-caisse à acheter.</small></span></label>
       <label class="full" for="cam" style="display:flex;gap:12px;align-items:flex-start;font-weight:500;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px"><input id="cam" type="checkbox" style="width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#F59A2C"><span><strong>Je veux garder la vidéo, avec des caméras achetées par le club</strong><small>Les caméras louées partent avec l'ancien prestataire. Sans cette case, le club continue sans vidéo.</small></span></label>
       <label for="fin">Fin du contrat actuel<small>si vous la connaissez</small><div class="inp"><input id="fin" type="text" placeholder="ex. juin 2027"></div></label>
       <label for="app">Appli de réservation actuelle<small>son nom</small><div class="inp"><input id="app" type="text" placeholder="nom de l'appli"></div></label>
@@ -204,10 +204,10 @@ footer{background:var(--night);color:#c9d0dd;font-size:14px}
         <h3>Appli Jungle Padel</h3>
         <div class="line"><span>Stripe, carte européenne<br><small style="color:var(--soft)">1,5 % + 0,25 €, tarif officiel</small></span><b id="oS"></b></div>
         <div class="line"><span>Commission ZAHR</span><b id="oZ"></b></div>
-        <div class="line"><span>Forfait ZAHR tout compris, réparti par réservation<br><small style="color:var(--soft)" id="oZa2"></small></span><b id="oZa"></b></div>
+        <div class="line"><span>Forfait ZAHR, réparti par réservation<br><small style="color:var(--soft)" id="oZa2"></small></span><b id="oZa"></b></div>
         <div class="line tot"><span>Frais par réservation</span><b id="oB"></b></div>
         <div class="line"><span>Option vidéo ZAHR</span><b id="oVn"></b></div>
-        <div class="line"><span>Caisse certifiée NF525<br><small style="color:var(--soft)">reliée à l'appli et au terminal Stripe</small></span><b id="oKn"></b></div>
+        <div class="line"><span>Caisse certifiée NF525<br><small style="color:var(--soft)">Hiboutik, au nom du club, payée par le club, reliée à l'appli et au terminal Stripe</small></span><b id="oKn"></b></div>
         <div class="line tot"><span>Total payé par mois</span><b id="tB"></b></div>
         <div class="keep"><span>Sur <span id="pm2"></span>, le club garde</span><div class="num" id="kB"></div></div>
       </div>
@@ -278,15 +278,15 @@ footer{background:var(--night);color:#c9d0dd;font-size:14px}
       <div class="card">
         <h3>Et votre caisse ?</h3>
         <ul class="ok">
-          <li>Votre caisse actuelle part avec votre appli de réservation. On la remplace par Hiboutik, une caisse certifiée NF525, ouverte au nom du club et <strong>incluse dans le forfait</strong>.</li>
+          <li>Votre caisse actuelle part avec votre appli de réservation. On la remplace par Hiboutik, une caisse certifiée NF525, ouverte au nom du club. <strong>Son abonnement, environ 17 € par mois, est payé par le club</strong>, en plus du forfait. Une caisse non certifiée, c'est 7 500 € d'amende.</li>
           <li>Au comptoir, un terminal Stripe (Reader S700) encaisse carte bancaire, CB, Apple Pay et Google Pay : 1,4 % + 0,10 € par paiement, sans abonnement.</li>
           <li>Le même compte Stripe reçoit les paiements de l'appli, du site et du comptoir : un seul relevé, versé sur le compte bancaire du club.</li>
           <li>Chaque vente est enregistrée dans la caisse, avec son ticket. Le matériel de comptoir est acheté une fois et appartient au club.</li>
         </ul>
       </div>
       <div class="card">
-        <h3>Un forfait fixe, tout compris</h3>
-        <p>Pas de commission : un forfait mensuel fixe de 549 € couvre l'appli, le site, l'hébergement, les comptes Apple et Google, la caisse NF525, les liens entre tout ça, les mises à jour, la maintenance et le support. Avec la vidéo, c'est 599 € par mois. Seuls les frais de carte Stripe restent en plus, sur le compte du club.</p>
+        <h3>Un forfait fixe, sans commission</h3>
+        <p>Pas de commission : un forfait mensuel fixe de 549 € couvre l'appli, le site, l'hébergement, les comptes Apple et Google, la liaison avec la caisse NF525, les liens entre tout ça, les mises à jour, la maintenance et le support. Avec la vidéo, c'est 599 € par mois. Restent en plus : les frais de carte Stripe, sur le compte du club, et l'abonnement de la caisse Hiboutik (environ 17 € par mois).</p>
       </div>
     </div>
   </div>
@@ -367,7 +367,7 @@ const join=(items)=>items.map(([i,t,s])=>`<div class="st"><svg viewBox="0 0 44 4
 $('fv').innerHTML=join([['cal','Réservation','Le joueur réserve un créneau dans l\'appli'],['cam','Caméra du terrain','Filme en grand angle'],['pc','Mini-PC au club','Enregistre tout seul pendant le créneau'],['cloud','En ligne','La vidéo est envoyée et stockée'],['phone','Mes vidéos','Le joueur la regarde dans l\'appli']]);
 $('fp').innerHTML=join([['card','Paiement','Carte, Apple Pay ou Google Pay, ou recharge'],['s','Stripe','Prend seulement ses frais de carte'],['bank','Compte du club','L\'argent arrive chez vous'],['till','Votre caisse','Les ventes y sont reportées']]);
 $('rech').innerHTML=[['Bronze',100],['Silver',200],['Gold',300]].map(([n,a])=>{const f=stripe(a);return `<tr><td>${n} · ${a} €</td><td class="n">${eur(f,2)}</td><td class="n">${(f/a*100).toFixed(2).replace('.',',')} %</td></tr>`}).join('');
-const DEF={zt:0,za:549,mep:2500,vn:50,pc:215,pp:1200,mc:430};
+const DEF={zt:0,za:549,mep:2500,vn:50,pc:215,pp:1200,mc:430,nf:16.9};
 let T={...DEF};
 const ids=['pm','nb','cv','ca','va','tr','fin','app','cs'];
 let unit='%', vol='€';
@@ -384,7 +384,7 @@ const calc=()=>{
  const com=unit==='%'?pm*v('cv')/100:v('cv'), caR=v('ca')/n, a=com+caR;
  const s=stripe(pm), zaR=T.za/n, b=s+T.zt+zaR;
  const va=v('va'), video=$('cam').checked, tr=video?(v('tr')||4):0, cx=$('cx').checked;
- const vn=video?T.vn:0, nf=0, mc=cx?T.mc:0;
+ const vn=video?T.vn:0, nf=cx?T.nf:0, mc=cx?T.mc:0;
  const totA=com*n+v('ca')+va, totB=(s+T.zt)*n+T.za+vn+nf, m=totA-totB, d=a-b;
  const inv=T.mep+mc+(video?tr*T.pc+T.pp:0);
  const set=(i,t)=>$(i).textContent=t;
@@ -392,9 +392,9 @@ const calc=()=>{
  $('e1').style.color=d<0?'#ff8a75':'';$('e2').style.color=$('e3').style.color=m<0?'#ff8a75':'';
  set('rh',m>0?'Ce que le club économiserait':'Avec vos chiffres, l\'économie est faible : parlons-en');
  set('oC',eur(com,2));set('oCa',eur(caR,2));set('oA',eur(a,2));set('oV',va?eur(va)+' / mois':'aucune');set('oK',cx?'incluse':'votre caisse actuelle');set('tA',eur(totA));
- set('oS',eur(s,2));set('oZ',eur(T.zt,2));set('oZa',eur(zaR,2));set('oZa2',eur(T.za)+' / mois sur environ '+Math.round(n)+' réservations');set('oB',eur(b,2));set('oVn',video?eur(T.vn)+' / mois':'sans vidéo');set('oKn','incluse au forfait');set('tB',eur(totB));
+ set('oS',eur(s,2));set('oZ',eur(T.zt,2));set('oZa',eur(zaR,2));set('oZa2',eur(T.za)+' / mois sur environ '+Math.round(n)+' réservations');set('oB',eur(b,2));set('oVn',video?eur(T.vn)+' / mois':'sans vidéo');set('oKn',cx?eur(T.nf,2)+' / mois':'votre caisse actuelle');set('tB',eur(totB));
  set('pm1',eur(pm,pm%1?2:0));set('pm2',eur(pm,pm%1?2:0));set('kA',eur(Math.max(pm-a,0),2));set('kB',eur(Math.max(pm-b,0),2));
- $('offre').innerHTML=[['Commission par réservation',eur(T.zt,T.zt%1?2:0)],['Forfait tout compris<br><small style="color:var(--soft)">appli, site, hébergement, Apple et Google, caisse NF525, maintenance, support</small>',eur(T.za)+' / mois'],['Mise en place appli et site',eur(T.mep)],['Option vidéo<br><small style="color:var(--soft)">stockage et diffusion, soit '+eur(T.za+T.vn)+' par mois en tout</small>','+'+eur(T.vn)+' / mois'],['Matériel vidéo','au prix coûtant'],['Paiement au comptoir<br><small style="color:var(--soft)">terminal Stripe, sans abonnement</small>','1,4 % + 0,10 €']].map(([l,x])=>`<tr><td>${l}</td><td class="n">${x}</td></tr>`).join('');
+ $('offre').innerHTML=[['Commission par réservation',eur(T.zt,T.zt%1?2:0)],['Forfait mensuel<br><small style="color:var(--soft)">appli, site, hébergement, Apple et Google, liaison caisse, maintenance, support</small>',eur(T.za)+' / mois'],['Caisse NF525 Hiboutik<br><small style="color:var(--soft)">au nom du club, payée par le club, si votre caisse actuelle part</small>','≈ '+eur(T.nf,2)+' / mois'],['Mise en place appli et site',eur(T.mep)],['Option vidéo<br><small style="color:var(--soft)">stockage et diffusion, soit '+eur(T.za+T.vn)+' par mois en tout</small>','+'+eur(T.vn)+' / mois'],['Matériel vidéo','au prix coûtant'],['Paiement au comptoir<br><small style="color:var(--soft)">terminal Stripe, sans abonnement</small>','1,4 % + 0,10 €']].map(([l,x])=>`<tr><td>${l}</td><td class="n">${x}</td></tr>`).join('');
  set('i1',eur(T.mep));set('i6',cx?eur(mc):'votre matériel actuel');set('trn',Math.round(tr)+' terrain'+(tr>1?'s':''));set('i2',eur(video?tr*T.pc:0));set('i3',eur(video?T.pp:0));set('i4',eur(inv));
  set('i5',m>0?(inv/m<1?'moins d\'un mois':Math.ceil(inv/m)+' mois'):'non remboursé');
  return {totA,totB,m,d,n};
