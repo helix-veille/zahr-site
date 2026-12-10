@@ -189,6 +189,8 @@ nav button[aria-current=true]{border-color:var(--or);color:var(--or)}
 #dehors .accroche h1{font-size:clamp(30px,5vw,58px);margin:8px 0 6px;font-weight:600;letter-spacing:-.02em}
 #dehors .accroche p{margin:0 auto 18px;max-width:560px;opacity:.9;font-size:15.5px;line-height:1.5}
 #dehors .accroche .btn{font-size:16px;padding:14px 30px}
+.seuil .invite{margin:18px 0 10px;font-size:14px;color:var(--creme);opacity:.9}.seuil .ou{margin:14px 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}.seuil .ou.note{margin-top:8px;letter-spacing:0;text-transform:none}#va-classique,#vclass{text-decoration:none;display:inline-flex;align-items:center}#vclass .long{margin-right:.3em}
+@media (max-width:700px){#vclass .long{display:none}#vclass{text-transform:capitalize}header .btn{padding:9px 10px!important;font-size:12.5px!important}header{gap:5px!important}}
 #bienvenue{background:var(--nuit);backdrop-filter:none;-webkit-backdrop-filter:none}
 .seuil{display:grid;justify-items:center;gap:22px;text-align:center;padding:24px}.seuil svg{width:56px;height:56px;animation:seuiltourne 9s linear infinite}@keyframes seuiltourne{to{transform:rotate(360deg)}}
 .seuil .pct{font-weight:600;font-size:clamp(64px,14vw,150px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.seuil .pct small{font-size:.28em;font-weight:500;color:var(--sauge,#8fae9c);margin-left:.1em}
@@ -241,7 +243,7 @@ body.marche:not(.balade) #guide-etat .suite{opacity:.45;pointer-events:none}body
 <header>
   <a class="marque" href="#h2" id="accueil" aria-label="ZAHR, ressortir devant la maison"><svg viewBox="-111 -111 222 222" aria-hidden="true"><g fill="#D9B878"><path id="p" d="M0-9C17-34 37-50 37-74A37 37 0 0 0-37-74C-37-50-17-34 0-9Z"/><use href="#p" transform="rotate(90)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(270)"/></g></svg><span>ZAHR</span></a>
   <b id="lieu"></b>
-  <button class="btn" id="son" aria-pressed="false" aria-label="Activer le son"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><g class="ondes"><path d="M15.500 9a4.200 4.200 0 0 1 0 6"/><path d="M18 6.500a7.800 7.800 0 0 1 0 11"/></g><g class="croix"><path d="M16 9.500l5 5M21 9.500l-5 5"/></g></svg></button><button class="btn" id="sortir" aria-label="Sortir de la villa et recommencer du début">Sortir</button><button class="btn" id="classique" data-agit="menu">Infos</button>
+  <button class="btn" id="son" aria-pressed="false" aria-label="Activer le son"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><g class="ondes"><path d="M15.500 9a4.200 4.200 0 0 1 0 6"/><path d="M18 6.500a7.800 7.800 0 0 1 0 11"/></g><g class="croix"><path d="M16 9.500l5 5M21 9.500l-5 5"/></g></svg></button><a class="btn" id="vclass" href="/classique.html"><span class="long">Version </span>classique</a><button class="btn" id="sortir" aria-label="Sortir de la villa et recommencer du début">Sortir</button><button class="btn" id="classique" data-agit="menu">Infos</button>
   <button class="btn plein" data-contact>Parlons<span class="long"> de votre projet</span></button>
 </header>
 <div id="charge">Chargement…</div>
@@ -270,7 +272,11 @@ body.marche:not(.balade) #guide-etat .suite{opacity:.45;pointer-events:none}body
     <svg viewBox="-111 -111 222 222" aria-hidden="true"><g fill="#F3F4EF"><use href="#p"/><use href="#p" transform="rotate(90)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(270)"/></g></svg>
     <div class="pct"><span id="pct">0</span><small>%</small></div>
     <p id="jauge" role="status" aria-live="polite">La maison s’éclaire</p>
+    <p class="invite">Entrer dans ma maison, la visite immersive à 360°</p>
     <div class="choix" id="choix"><button class="btn plein" id="entre" disabled>Entrer avec le son</button><button class="btn" id="entre-muet" disabled>Entrer sans le son</button></div>
+    <p class="ou">ou</p>
+    <a class="btn" id="va-classique" href="/classique.html">Version classique</a>
+    <p class="ou note">Le site simple, tout sur une page</p>
   </div>
 </div>
 <div class="voile pop" id="contact" hidden>

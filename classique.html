@@ -2130,5 +2130,7 @@ v.addEventListener('pointerleave',()=>{live=false;v.classList.remove('live')});
 v.addEventListener('click',()=>piece(k+1));})();</script>
 <script>(function(){const f=document.querySelector('.exe-frame');if(!f||!f.dataset.src)return;const go=()=>{if(!f.src)f.src=f.dataset.src};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){go();io.disconnect()}},{rootMargin:'600px 0px'});io.observe(f)}else go()})();</script>
 <script>addEventListener('message',e=>{if(e.data&&e.data.zahr==='energy-ready'){const f=document.querySelector('.exe-frame');if(f&&e.source===f.contentWindow)f.parentNode.classList.add('ready')}});</script>
+<a id="vers-maison" href="/" style="position:fixed;left:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:10px;padding:17px 28px;border-radius:999px;background:#D9B878;color:#0E1813;font:700 17px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)">Entrer dans la Maison ZAHR <span aria-hidden="true">→</span></a>
+<script>if (window.top !== window) document.getElementById("vers-maison").remove();</script>
 </body>
 </html>
