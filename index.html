@@ -53,7 +53,9 @@ canvas.tire{cursor:grabbing}
 .plaque em{display:inline-block;margin-top:7px;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--nuit);background:var(--or);border-radius:99px;padding:4px 11px}
 .pas.info i{width:34px;height:34px;border-color:var(--or);background:rgba(217,184,120,.18)}
 .pas.info i::after{content:"+";inset:0;background:none;color:var(--or);font-size:22px;line-height:31px;font-style:normal}
-.pas.info span{display:block;margin-top:5px;font-size:12px;letter-spacing:.08em;text-shadow:0 1px 8px #000;white-space:nowrap;font-weight:600}
+.pas.info span{display:block;margin-top:5px;font-size:12px;letter-spacing:.08em;text-shadow:0 1px 8px #000;white-space:nowrap;font-weight:600;transition:opacity .2s}
+.pas.info.seul>span{opacity:0;pointer-events:none}
+@media (max-width:700px){.pas.info span{font-size:11px;letter-spacing:.04em}}
 .bord{position:fixed;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;pointer-events:none;z-index:2}
 #gauche{left:max(10px,env(safe-area-inset-left))}#droite{right:max(10px,env(safe-area-inset-right));align-items:flex-end}
 .bord button{pointer-events:auto;display:flex;align-items:center;gap:10px;background:var(--verre);backdrop-filter:blur(8px);border:1px solid rgba(243,244,239,.28);border-radius:14px;padding:9px 13px;text-align:left;max-width:46vw}
@@ -526,6 +528,12 @@ body.marche:not(.balade) #guide-etat .suite{opacity:.45;pointer-events:none}body
       const visible = s && s[0] > marge && s[0] < innerWidth - marge && s[1] > 64 && s[1] < innerHeight - 96;
       if (visible) { b.style.display = ''; b.style.left = s[0] + 'px'; b.style.top = s[1] + 'px'; } else b.style.display = 'none';
       if (porte && visible) vis.add(q.id);
+    }
+    { // deux étiquettes ne se chevauchent jamais : la plus proche du centre garde son texte, l'autre ne garde que son point
+      const vus = [...pas.children].filter(b => b.style.display !== 'none'), m = 6, pris = [];
+      for (const b of vus) for (const e of b.querySelectorAll('.plaque, i')) { const p = e.getBoundingClientRect(); p.de = b; pris.push(p); }   // les plaques de porte et tous les points comptent
+      const inf = vus.filter(b => b.dataset.info !== undefined).sort((a, b) => Math.abs(parseFloat(a.style.left) - innerWidth / 2) - Math.abs(parseFloat(b.style.left) - innerWidth / 2));
+      for (const b of inf) { const e = b.querySelector('span').getBoundingClientRect(); const touche = pris.some(p => p.de !== b && e.left < p.right + m && e.right > p.left - m && e.top < p.bottom + m && e.bottom > p.top - m); b.classList.toggle('seul', touche); if (!touche) { e.de = b; pris.push(e); } }
     }
     for (const [saut, l] of routes) { if (vis.has(saut)) continue; const q = P[saut], a = tour(Math.atan2(q.pos[0] - ici.pos[0], q.pos[1] - ici.pos[1]) - cap), o = { l, fl: Math.abs(a) > 2.3 ? '↩' : Math.abs(a) < .42 ? '↑' : a < 0 ? '←' : '→' }; (o.fl === '↑' ? h : a < 0 ? g : d).push(o); }
     const cle = [g, d, h].map(x => x.map(o => o.fl + o.l[0].id).join()).join('|'); if (cle === place.cle) return; place.cle = cle;
