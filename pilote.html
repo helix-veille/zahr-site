@@ -269,7 +269,7 @@ html,body{overflow-x:hidden}
 <body data-theme="sauge">
 <script>try{if(window.name==="zahr-demo"||/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")}catch(e){}</script>
 <canvas id="bg" aria-hidden="true"></canvas>
-<div class="demo-bar"><span><b>Démo</b> · entreprise fictive. Cliquez partout, rien n’est enregistré.</span><span class="demo-links"><a href="index.html#pilote">Retour au site</a><a class="demo-cta" href="index.html#devis-v1" target="_top" data-want="v1">Je veux le mien</a></span></div>
+<div class="demo-bar"><span><b>Démo</b> · entreprise fictive. Cliquez partout, rien n’est enregistré.</span><span class="demo-links"><a href="index.html#pilote">Retour au site</a><a class="demo-cta" href="classique.html#devis-v1" target="_top" data-want="v1">Je veux le mien</a></span></div>
 
 <div class="shell">
   <aside class="side" aria-label="Navigation">
@@ -304,7 +304,7 @@ html,body{overflow-x:hidden}
       <section class="view" id="v-veille"></section>
       <section class="view" id="v-autos"></section>
       <section class="view" id="v-ia"></section>
-      <p class="foot">Démo conçue par ZAHR (Redha Hadjazi, entrepreneur individuel, Var). L’entreprise, les clients et les chiffres sont fictifs.<br>Cette page ne dépose aucun cookie, n’enregistre rien et n’envoie aucune donnée : un fichier CSV que vous testez reste dans votre navigateur.<br>Polices Inter et Inter Tight (licence SIL OFL) chargées depuis Google Fonts.<br><a href="index.html#mentions-legales" style="color:inherit">Mentions légales</a> · <a href="index.html#confidentialite" style="color:inherit">Confidentialité</a> · <a href="index.html#cgv" style="color:inherit">Conditions de vente</a></p>
+      <p class="foot">Démo conçue par ZAHR (Redha Hadjazi, entrepreneur individuel, Var). L’entreprise, les clients et les chiffres sont fictifs.<br>Cette page ne dépose aucun cookie, n’enregistre rien et n’envoie aucune donnée : un fichier CSV que vous testez reste dans votre navigateur.<br>Polices Inter et Inter Tight (licence SIL OFL) chargées depuis Google Fonts.<br><a href="classique.html#mentions-legales" style="color:inherit">Mentions légales</a> · <a href="classique.html#confidentialite" style="color:inherit">Confidentialité</a> · <a href="classique.html#cgv" style="color:inherit">Conditions de vente</a></p>
     </main>
   </div>
 </div>
@@ -953,7 +953,7 @@ function vLocked(){
   </div>`;
 }
 function v2teaser(){ return `<div class="v2bar" style="background:var(--accent);color:var(--on-accent)"><div><b>Nouveau : la version 2</b> <span class="price" style="background:rgba(14,24,19,.18);color:var(--on-accent)">€ €</span><small>Vos prochains clients repérés chaque matin, les relances qui partent toutes seules.</small></div><button class="btn small" data-go="veille" style="background:var(--text);color:var(--on-accent);border:0">Débloquer</button></div>`; }
-function v2bar(){ return `<div class="v2bar"><div><b>Version 2 · Gestion et prospection</b> <span class="price">€ €</span><small>Formule plus complète, au-dessus de la version 1 (€). Tout ce que vous voyez ici est fictif.</small></div><a href="index.html#devis-v2" target="_top" data-want="v2">Je veux la version 2</a></div>`; }
+function v2bar(){ return `<div class="v2bar"><div><b>Version 2 · Gestion et prospection</b> <span class="price">€ €</span><small>Formule plus complète, au-dessus de la version 1 (€). Tout ce que vous voyez ici est fictif.</small></div><a href="classique.html#devis-v2" target="_top" data-want="v2">Je veux la version 2</a></div>`; }
 function unlock(){
   const card = document.getElementById('lockCard'); if(!card) { V2=true; return render(); }
   const reduceM = matchMedia('(prefers-reduced-motion: reduce)').matches;

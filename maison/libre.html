@@ -61,7 +61,7 @@ nav button[aria-current=true]{border-color:var(--or);color:var(--or)}
 #fiche{position:fixed;z-index:4;left:16px;bottom:78px;width:min(380px,calc(100vw - 32px));background:var(--verre);backdrop-filter:blur(12px);border:1px solid rgba(243,244,239,.18);border-radius:18px;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.5);transition:opacity .35s,transform .35s}
 #fiche[hidden]{display:block;opacity:0;transform:translateY(12px);pointer-events:none}
 #fiche .num{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--or)}
-#fiche h1{font-size:21px;line-height:1.2;font-weight:600;margin:5px 0 7px;padding-right:28px}
+#fiche h1{font-size:21px;line-height:1.2;font-weight:600;margin:5px 0 7px;padding-right:66px}
 #fiche p{font-size:14px;line-height:1.5;opacity:.9}
 #fiche ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:5px}
 #fiche li{font-size:13px;line-height:1.4;padding-left:16px;position:relative;opacity:.92}
@@ -69,7 +69,8 @@ nav button[aria-current=true]{border-color:var(--or);color:var(--or)}
 #fiche li b{font-weight:600}
 #fiche .prix{margin-top:10px;font-size:12.5px;color:var(--or)}
 #fiche .ctas{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
-#fiche .plie{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(243,244,239,.3);background:none;font-size:15px;line-height:1}
+#fiche .ferme{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(243,244,239,.3);background:none;font-size:17px;line-height:1}
+#fiche .plie{position:absolute;right:46px;top:10px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(243,244,239,.3);background:none;font-size:15px;line-height:1}
 #fiche.replie .corps{display:none}
 #fiche.replie h1{margin-bottom:0;font-size:17px}
 .voile{position:fixed;inset:0;z-index:9;background:rgba(8,14,11,.78);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:18px;transition:opacity .4s}
@@ -104,7 +105,7 @@ nav button[aria-current=true]{border-color:var(--or);color:var(--or)}
 .cartes{display:grid;gap:12px;perspective:900px;margin-top:10px}.cartes img{display:block;width:100%;height:auto;border-radius:11px;box-shadow:0 14px 34px rgba(0,0,0,.5);transform:rotateX(6deg) rotateZ(-1.5deg);transition:transform .35s;cursor:zoom-in}.cartes img+img{transform:rotateX(6deg) rotateZ(1.2deg)}.cartes img:hover{transform:none}
 .cartes img.grand{position:fixed;z-index:60;left:50%;top:50%;width:min(92vw,860px);transform:translate(-50%,-50%)!important;cursor:zoom-out;box-shadow:0 0 0 100vmax rgba(8,14,11,.84),0 30px 80px rgba(0,0,0,.6)}
 .onglets2{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}.onglets2 button{font-size:11.5px;padding:6px 10px;border-radius:99px;border:1px solid rgba(243,244,239,.25);background:none}.onglets2 button[aria-pressed=true]{background:var(--or);color:#0E1813;border-color:var(--or);font-weight:700}
-@media (max-width:700px),(max-height:900px){#fiche,#gauche,#droite,#devant{transition:opacity .25s}body:has(.voile.pop:not([hidden])) :is(#fiche,#gauche,#droite,#devant){opacity:0!important;pointer-events:none}}
+#fiche,#gauche,#droite,#devant,#guide-etat{transition:opacity .25s}body:has(.voile:not(#bienvenue):not([hidden])) :is(#fiche,#gauche,#droite,#devant,#guide-etat){opacity:0!important;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.voile.pop .carte,.tete svg,.anime>*,.flux i{animation:none}}
 .carte .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
 .carte .grille a{border:1px solid rgba(243,244,239,.18);border-radius:12px;padding:10px 12px;text-decoration:none;font-size:13.5px}
@@ -209,7 +210,7 @@ body.marche:not(.balade) #guide-etat .suite{opacity:.45;pointer-events:none}body
   #fiche h1{font-size:18px}.plaque b{font-size:15px}.plaque{min-width:128px;padding:8px 12px 9px}
   .bord{top:38%}.bord button{max-width:44vw;padding:7px 10px}.bord button b{font-size:12.5px}.bord button span{font-size:10.5px}
   .carte{padding:22px 18px}.carte h2{font-size:22px}
-  #fiche{max-height:36dvh;padding:9px 12px 10px;border-radius:15px;right:auto;width:min(310px,calc(100vw - 20px))}#fiche .num{font-size:8.5px}#fiche h1{font-size:14.5px;margin:2px 0 4px}#fiche p{font-size:11.5px;line-height:1.4}#fiche li{font-size:11px}#fiche ul{margin-top:7px;gap:3px}#fiche .prix{font-size:11.5px;margin-top:7px}#fiche .ctas{margin-top:9px;gap:6px}#fiche .btn{padding:6px 11px;font-size:11.5px}#fiche .plie{width:26px;height:26px;right:8px;top:7px;font-size:14px}
+  #fiche{max-height:36dvh;padding:9px 12px 10px;border-radius:15px;right:auto;width:min(310px,calc(100vw - 20px))}#fiche .num{font-size:8.5px}#fiche h1{font-size:14.5px;margin:2px 0 4px}#fiche p{font-size:11.5px;line-height:1.4}#fiche li{font-size:11px}#fiche ul{margin-top:7px;gap:3px}#fiche .prix{font-size:11.5px;margin-top:7px}#fiche .ctas{margin-top:9px;gap:6px}#fiche .btn{padding:6px 11px;font-size:11.5px}#fiche .plie{width:26px;height:26px;right:39px;top:7px;font-size:14px}#fiche .ferme{width:26px;height:26px;right:8px;top:7px;font-size:15px}
   #fiche.replie .corps{display:block}#fiche.replie .corps>:not(.ctas){display:none}#fiche.replie h1{font-size:13.5px;margin-bottom:0}#fiche.replie .ctas{flex-wrap:nowrap;overflow-x:auto;margin:8px -13px 0;padding:0 13px;scrollbar-width:none}#fiche.replie .ctas::-webkit-scrollbar{display:none}#fiche.replie .ctas .btn{flex:none}
   .voile.pop .carte{zoom:.8;width:100%;max-height:calc((100dvh - 140px)/.8);padding:13px 14px 13px;border-radius:17px}.voile.pop .carte h2{font-size:17px;margin:8px 0 6px}.voile.pop .carte p{font-size:12.5px}.voile.pop .carte .liens a{padding:8px 12px;font-size:13px}
 }
@@ -474,7 +475,8 @@ body.marche:not(.balade) #guide-etat .suite{opacity:.45;pointer-events:none}body
     l = l.slice(1, -1); if (l.length > 7) { const pasN = l.length / 7; l = Array.from({ length: 7 }, (_, i) => l[Math.round((i + .5) * pasN - .5)]); }   // long trajet : on allonge le pas
     const moi = ++trajet; enRoute = true; document.body.classList.add('marche'); for (const v of document.querySelectorAll('.voile')) v.hidden = true; $('#fiche').hidden = true;
     for (const e of l) { await va(e); if (moi !== trajet) return; }
-    enRoute = false; document.body.classList.remove('marche'); const venu = ici; await va(id); if (regard !== undefined && P[id].piece !== venu.piece) tourneVers({ pos: [ici.pos[0] + Math.sin(regard), ici.pos[1] + Math.cos(regard)] });
+    enRoute = false; document.body.classList.remove('marche'); const venu = ici; await va(id); if ($('#fiche').hidden && moi === trajet && $('#bienvenue').hidden && dehors.hidden) montreFiche(ici.piece, false);   // trajet dans la même pièce : la fiche revient
+    if (regard !== undefined && P[id].piece !== venu.piece) tourneVers({ pos: [ici.pos[0] + Math.sin(regard), ici.pos[1] + Math.cos(regard)] });
   }
   function boutons() {
     routes = []; if (!enRoute) { const par = {}; for (const k of Object.keys(F)) { if (k === ici.piece) continue; const e = entreeDe(k), l = e && chemin(ici.id, e.id); if (!l || l.length < 2) continue; (par[l[1]] = par[l[1]] || []).push({ k, id: e.id, n: l.length }); } routes = Object.entries(par).map(([saut, l]) => [saut, l.sort((a, b) => a.n - b.n)]); }
@@ -511,7 +513,7 @@ body.marche:not(.balade) #guide-etat .suite{opacity:.45;pointer-events:none}body
     (function pasapas(t) { const k = Math.min(1, (t - t0) / 600), e = k * k * (3 - 2 * k); cap = d + (but - d) * e; haut *= 1 - e; sale = true; if (k < 1) requestAnimationFrame(pasapas); })(t0); }
   /* ---------- la fiche de la pièce ---------- */
   function montreFiche(piece, ouvre) {
-    const f = F[piece]; if (innerWidth < 700) ouvre = false; let h = '<button class="plie" aria-label="Replier ou déplier la fiche">' + (ouvre ? '–' : '+') + '</button><div class="num">' + f.num + ' · ' + f.role + '</div><h1>' + f.titre + '</h1><div class="corps"><p>' + f.texte + '</p>';
+    const f = F[piece]; if (innerWidth < 700) ouvre = false; let h = '<button class="ferme" aria-label="Fermer la fiche">×</button><button class="plie" aria-label="Replier ou déplier la fiche">' + (ouvre ? '–' : '+') + '</button><div class="num">' + f.num + ' · ' + f.role + '</div><h1>' + f.titre + '</h1><div class="corps"><p>' + f.texte + '</p>';
     if (f.couloir) { const cote = { bureau: 'à droite', atelier: 'à droite', observatoire: 'à gauche', garage: 'à gauche', zen: 'au bout' }; h += '<ul>' + Object.entries(cote).map(([k, c]) => '<li><a href="#" data-va="' + data.points.find(p => p.piece === k && p.entree).id + '"><b>' + F[k].nom + '</b></a> ' + c + ' : ' + F[k].role.toLowerCase() + '</li>').join('') + '</ul>'; }
     if (f.puces) h += '<ul>' + f.puces.map(x => '<li>' + x + '</li>').join('') + '</ul>';
     if (f.prix) h += '<div class="prix">' + f.prix + '</div>';
@@ -519,6 +521,7 @@ body.marche:not(.balade) #guide-etat .suite{opacity:.45;pointer-events:none}body
     fiche.innerHTML = h; fiche.classList.toggle('replie', !ouvre); fiche.hidden = false;
   }
   fiche.addEventListener('click', e => { const t = e.target;
+    if (t.closest('.ferme')) { fiche.hidden = true; return; }
     if (t.closest('.plie')) { const r = fiche.classList.toggle('replie'); t.closest('.plie').textContent = r ? '+' : '–'; return; }
     const v = t.closest('[data-va]'); if (v) { e.preventDefault(); const q = P[v.dataset.va]; marche(q.id, q.cap * Math.PI / 180); return; }
     const a = t.closest('[data-agit]'); if (a) agit(a.dataset.agit); else if (fiche.classList.contains('replie') && t.closest('h1,.num')) { fiche.classList.remove('replie'); fiche.querySelector('.plie').textContent = '–'; } });
@@ -536,7 +539,7 @@ body.marche:not(.balade) #guide-etat .suite{opacity:.45;pointer-events:none}body
     if (a === 'sites') { $('#bulle-corps').innerHTML = '<div class="sur">La galerie</div><h2>Les sites exemples</h2><p>Chaque site est une démonstration cliquable, faite pour un métier.</p><div class="grille">' + SITES.map(([id, n, m]) => '<a href="' + base + '/exemples/' + (id === 'mode' ? 'mode/' : id + '.html') + '" data-demo><b>' + n + '</b><small>' + m + '</small></a>').join('') + '</div>'; return ouvre('#bulle'); }
     if (a.startsWith('va:')) { const q = P[a.slice(3)]; return marche(q.id, q.cap * Math.PI / 180); }
     if (a.startsWith('lien:')) return void window.open(a.slice(5), '_blank', 'noopener');
-    if (a === 'demo:/pilote.html') return ecran('/pilote.html');
+    if (a === 'demo:/pilote.html') return ecran('/pilote.html', 'bureau', undefined, f => f.contentDocument.addEventListener('click', e => { const l = e.target.closest && e.target.closest('a[data-want]'); if (l) { e.preventDefault(); e.stopPropagation(); veut(l.dataset.want); } }, true));   // « Je veux le mien » : on passe de la démo au devis
     if (a.startsWith('demo:')) return demo(a.slice(5));
   }
   /* la démo se joue sur l'écran du bureau : on s'approche, puis la page s'affiche exactement sur la dalle */
@@ -556,6 +559,7 @@ body.marche:not(.balade) #guide-etat .suite{opacity:.45;pointer-events:none}body
   const seulContact = f => { const d = f.contentDocument, c = d.getElementById('contact'); if (!c) return; for (let n = c; n && n !== d.body; n = n.parentElement) for (const v of n.parentElement.children) if (v !== n && !/^(SCRIPT|STYLE|DIALOG|LINK)$/.test(v.tagName)) v.style.display = 'none';
     const st = d.createElement('style'); st.textContent = '#contact{padding-top:64px!important;min-height:100vh}html{scroll-behavior:auto!important}'; d.head.appendChild(st); f.contentWindow.scrollTo(0, 0); f.contentWindow.dispatchEvent(new Event('resize')); };
   const devis = () => ecran('/', 'devis', () => ouvre('#contact'), seulContact);
+  const veut = async v => { await recule.onclick(); await new Promise(ok => setTimeout(ok, 1200)); ecran(DETAIL + '#devis-' + v, 'devis', () => ouvre('#contact'), seulContact); };
   recule.onclick = async () => { cadre.hidden = true; recule.hidden = true; cadre.firstElementChild.src = 'about:blank'; const de = tfForce; tfForce = null; const but = tf(); await glisse(de, but, 600, v => tfForce = v); tfForce = null; document.body.classList.remove('ecran'); va(retour || (DALLE === DALLES.devis ? 'j11' : 'b4'), DALLE.cap * Math.PI / 180); };
   addEventListener('resize', poseDalle);
   function legal(k) { for (const p of document.querySelectorAll('.lg-pane')) p.classList.toggle('on', p.id === 'lg-' + k); for (const b of document.querySelectorAll('[data-lg]')) b.setAttribute('aria-pressed', b.dataset.lg === k); ouvre('#legal'); $('#legal .carte').scrollTop = 0; }
@@ -647,7 +651,7 @@ body.marche:not(.balade) #guide-etat .suite{opacity:.45;pointer-events:none}body
     q.liens.forEach(l => P[l] && image(l).catch(() => {}));
   }
   for (const cle of ['hall', 'galerie', 'bureau', 'observatoire', 'atelier', 'garage', 'jardin']) { const prem = data.points.find(p => p.piece === cle && p.entree); if (!prem) continue;
-    const b = document.createElement('button'); b.innerHTML = F[cle].nom + '<small>' + F[cle].role + '</small>'; b.dataset.piece = cle; b.onclick = () => marche(prem.id, (prem.cap || 0) * Math.PI / 180); nav.appendChild(b); }
+    const b = document.createElement('button'); b.innerHTML = F[cle].nom + '<small>' + F[cle].role + '</small>'; b.dataset.piece = cle; b.onclick = () => { if (ici && ici.piece === cle && fiche.hidden && !enRoute) return montreFiche(cle, innerWidth >= 700); marche(prem.id, (prem.cap || 0) * Math.PI / 180); }; nav.appendChild(b); }
   /* ---------- longer la galerie : on avance tout droit, d'un bout à l'autre, les deux murs en vue ; un toucher arrête ---------- */
   const ALLEE = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'g8', 'g9'].filter(k => P[k]), EST = Math.PI / 2; let balade = 0, enBalade = false;
   async function parcourt() { if (enBalade || !ici) return; const moi = ++balade; enBalade = true; for (const v of document.querySelectorAll('.voile')) v.hidden = true;
