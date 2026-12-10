@@ -148,6 +148,7 @@ button:focus-visible{outline:2px solid var(--soleil);outline-offset:2px}
 .thumb .court::before{content:"";position:absolute;left:0;right:0;top:38%;height:2px;background:rgba(255,255,255,.85)}
 .thumb .court::after{content:"";position:absolute;left:calc(50% - 1px);top:12%;bottom:22%;width:2px;background:rgba(255,255,255,.7)}
 .thumb .glass{position:absolute;left:8%;right:8%;top:10%;height:14%;border:1px solid rgba(255,255,255,.15);border-bottom:0;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);background:rgba(255,255,255,.03)}
+.thumb .scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .thumb .p{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 2px rgba(0,0,0,.35)}
 .thumb .p.b{background:var(--ink)}
 .thumb .ball{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--soleil);box-shadow:0 0 8px var(--soleil)}
@@ -1106,15 +1107,77 @@ button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
 
   // Court thumbnail drawn in CSS; seed moves players so each video looks different.
   function court(seed,opts={}){
-    const r=k=>((Math.sin(seed*9.7+k*3.1)+1)/2);
-    const pl=[[30+r(1)*15,52+r(2)*8,''],[55+r(3)*15,50+r(4)*8,''],[25+r(5)*20,80+r(6)*8,'b'],[55+r(7)*20,82+r(8)*6,'b']];
-    return `<div class="thumb">${'<div class="lights"></div><div class="glass"></div><div class="court"></div>'}
-      ${pl.map(p=>`<i class="p ${p[2]}" style="left:${p[0]}%;top:${p[1]}%"></i>`).join('')}
-      <i class="ball" style="left:${35+r(9)*30}%;top:${45+r(10)*30}%"></i>
+    // Padel court seen by the fixed camera behind the near glass: 10 x 20 m, real perspective.
+    let sd=Math.floor(seed*7919)%2147483646+1;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+    const f=92,D=6.2,H=4.3,cx=80,y0=34;
+    const P=(X,Z,Y=0)=>{const d=Z+D;return [cx+X*f/d,y0+(H-Y)*f/d]};
+    const pt=a=>a.map(v=>v.toFixed(1)).join(',');
+    const poly=(pts,a)=>`<polygon points="${pts.map(pt).join(' ')}" ${a}/>`;
+    const L=(a,b,w,c)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${c||'#fff'}" stroke-width="${w}"/>`;
+    let g='';
+    // hall: roof beams and lights
+    g+=`<rect width="160" height="112" fill="url(#jpHall)"/>`;
+    for(let k=0;k<5;k++){const x=10+k*35;g+=`<path d="M${x} 0L${80+(x-80)*.35} 34" stroke="#2a3346" stroke-width="1.2"/>`}
+    [[44,8],[116,8],[62,20],[98,20]].forEach(([x,y])=>g+=`<ellipse cx="${x}" cy="${y}" rx="7" ry="1.6" fill="#fff8e0"/><ellipse cx="${x}" cy="${y+5}" rx="18" ry="9" fill="url(#jpGlow)"/>`);
+    // surround + court surface
+    g+=poly([P(-7,-2),P(7,-2),P(7,21.5),P(-7,21.5)],'fill="#1b2a3f"');
+    g+=poly([P(-5,0),P(5,0),P(5,20),P(-5,20)],'fill="url(#jpTurf)"');
+    // back wall: glass 3 m + mesh to 4 m
+    g+=poly([P(-5,20),P(5,20),P(5,20,4),P(-5,20,4)],'fill="url(#jpMesh)" opacity=".8"');
+    g+=poly([P(-5,20),P(5,20),P(5,20,3),P(-5,20,3)],'fill="url(#jpGlass)" stroke="#cfe6ff" stroke-opacity=".5" stroke-width=".3"');
+    for(let k=-5;k<=5;k+=2.5)g+=L(P(k,20),P(k,20,4),.35,'#9fb2c8');
+    // side walls: glass 4 m at each end (3 m then 2 m), mesh 3 m in the middle
+    [-5,5].forEach(X=>{
+      g+=poly([P(X,16),P(X,20),P(X,20,3),P(X,18,3),P(X,18,2),P(X,16,2)],'fill="url(#jpGlass)" stroke="#cfe6ff" stroke-opacity=".45" stroke-width=".3"');
+      g+=poly([P(X,4),P(X,16),P(X,16,3),P(X,4,3)],'fill="url(#jpMesh)" opacity=".75"');
+      g+=poly([P(X,0),P(X,4),P(X,4,2),P(X,2,2),P(X,2,3),P(X,0,3)],'fill="url(#jpGlass)" stroke="#cfe6ff" stroke-opacity=".45" stroke-width=".3"');
+      [0,2,4,8,12,16,18,20].forEach(z=>g+=L(P(X,z),P(X,z,z>4&&z<16?3:(z===2||z===18?3:3)),.5,'#9fb2c8'));
+    });
+    // lines: baselines/sides are walls; service lines at 6.95 m from the net, centre line between them
+    const lw=.9;
+    g+=L(P(-5,3.05),P(5,3.05),lw)+L(P(-5,16.95),P(5,16.95),lw)+L(P(0,3.05),P(0,16.95),lw*.8);
+    g+=L(P(-5,0),P(5,0),lw)+L(P(-5,20),P(5,20),lw*.7);
+    // figures
+    const team=[[-2.6+rnd()*1.6,1.5+rnd()*5,0],[1+rnd()*1.6,1.5+rnd()*5,0],[-2.6+rnd()*1.6,12.5+rnd()*6,1],[1+rnd()*1.6,12.5+rnd()*6,1]];
+    const man=(X,Z,t,i)=>{const [x,y]=P(X,Z),[,yh]=P(X,Z,1.8),h=y-yh,u=h/18,col=t?'#4FA0D8':'#F59A2C',sh=t?'#2C6FA6':'#C46F10',skin=['#F1C9A5','#C98E62','#8D5A3B','#E8B48F'][i],up=(i+seed)%2;
+      const arm=up?`M${x+2*u} ${y-13.5*u}L${x+4.5*u} ${y-18*u}`:`M${x+2*u} ${y-13*u}L${x+5*u} ${y-9.5*u}`;
+      const rk=up?[x+4.8*u,y-19.6*u]:[x+6*u,y-8*u];
+      return `<g><ellipse cx="${x}" cy="${y}" rx="${4*u}" ry="${1.2*u}" fill="#000" opacity=".35"/>
+        <path d="M${x-1.2*u} ${y}L${x-1*u} ${y-7*u}M${x+1.2*u} ${y}L${x+1.6*u} ${y-7*u}" stroke="#1c2433" stroke-width="${1.5*u}" stroke-linecap="round"/>
+        <path d="M${x-2.2*u} ${y-7.5*u}Q${x} ${y-8.5*u} ${x+2.2*u} ${y-7.5*u}L${x+2*u} ${y-14*u}Q${x} ${y-15*u} ${x-2*u} ${y-14*u}Z" fill="${col}"/>
+        <path d="M${x-2*u} ${y-14*u}Q${x} ${y-15*u} ${x+2*u} ${y-14*u}L${x+2.1*u} ${y-12*u}L${x-2.1*u} ${y-12*u}Z" fill="${sh}" opacity=".5"/>
+        <path d="M${x-2*u} ${y-13*u}L${x-3.6*u} ${y-9.5*u}" stroke="${skin}" stroke-width="${1.2*u}" stroke-linecap="round"/>
+        <path d="${arm}" stroke="${skin}" stroke-width="${1.2*u}" stroke-linecap="round"/>
+        <ellipse cx="${rk[0]}" cy="${rk[1]}" rx="${1.6*u}" ry="${2*u}" fill="#131A2A" stroke="${col}" stroke-width="${.5*u}"/>
+        <circle cx="${x}" cy="${y-16.5*u}" r="${2*u}" fill="${skin}"/>
+        <path d="M${x-2*u} ${y-17*u}Q${x} ${y-19.5*u} ${x+2*u} ${y-17*u}Z" fill="#131A2A"/></g>`};
+    const far=team.filter(p=>p[2]).sort((a,b)=>b[1]-a[1]),near=team.filter(p=>!p[2]).sort((a,b)=>b[1]-a[1]);
+    far.forEach((p,i)=>g+=man(p[0],p[1],1,i+2));
+    // net (0.88 m, posts 0.92 m)
+    g+=poly([P(-5,10),P(5,10),P(5,10,.88),P(-5,10,.88)],'fill="url(#jpNet)"');
+    g+=L(P(-5,10,.9),P(5,10,.88),1.1)+L(P(-5,10),P(-5,10,.92),1.4,'#d7dde6')+L(P(5,10),P(5,10,.92),1.4,'#d7dde6');
+    near.forEach((p,i)=>g+=man(p[0],p[1],0,i));
+    // ball with ground shadow, rally path when filmed live
+    const b1=P(-1+rnd()*2,6+rnd()*2,1.6),b2=P(-2+rnd()*4,13+rnd()*3,1.1),bs=P(-1+rnd()*2,6+rnd()*2);
+    const path=`M${pt(b1)} Q${(b1[0]+b2[0])/2},${Math.min(b1[1],b2[1])-14} ${pt(b2)}`;
+    g+=opts.live?`<circle r="1.15" fill="#E8F24A" stroke="#fff" stroke-width=".25"><animateMotion dur="1.6s" repeatCount="indefinite" path="${path} Q${(b1[0]+b2[0])/2},${Math.min(b1[1],b2[1])-14} ${pt(b1)}"/></circle>`
+      :`<ellipse cx="${bs[0].toFixed(1)}" cy="${bs[1].toFixed(1)}" rx="1.4" ry=".5" fill="#000" opacity=".35"/><circle cx="${b1[0].toFixed(1)}" cy="${b1[1].toFixed(1)}" r="1.15" fill="#E8F24A" stroke="#fff" stroke-width=".25"/>`;
+    // near glass reflection
+    g+=`<path d="M0 112L30 70L36 70L8 112Z" fill="#fff" opacity=".05"/><path d="M150 112L128 78L132 78L156 112Z" fill="#fff" opacity=".04"/>`;
+    return `<div class="thumb"><svg class="scene" viewBox="0 0 160 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>
       ${opts.rec?'<span class="rec"><i></i>CAM T'+opts.rec+'</span>':''}
       ${opts.play?'<span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg></span>':''}
       ${opts.dur?'<span class="dur">'+opts.dur+'</span>':''}</div>`;
   }
+  (function(){const d=document.createElementNS('http://www.w3.org/2000/svg','svg');d.setAttribute('width','0');d.setAttribute('height','0');d.style.position='absolute';
+    d.innerHTML=`<defs>
+      <linearGradient id="jpHall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset=".35" stop-color="#141d2e"/><stop offset="1" stop-color="#0d1524"/></linearGradient>
+      <radialGradient id="jpGlow"><stop offset="0" stop-color="#fff3c4" stop-opacity=".35"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+      <linearGradient id="jpTurf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6aa8"/><stop offset="1" stop-color="#2f78bd"/></linearGradient>
+      <linearGradient id="jpGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe0ff" stop-opacity=".22"/><stop offset=".5" stop-color="#e9f5ff" stop-opacity=".08"/><stop offset="1" stop-color="#bfe0ff" stop-opacity=".18"/></linearGradient>
+      <pattern id="jpMesh" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H2M0 0V2" stroke="#8a9bb0" stroke-width=".25"/></pattern>
+      <pattern id="jpNet" width="1.2" height="1.2" patternUnits="userSpaceOnUse"><rect width="1.2" height="1.2" fill="#0b1220" fill-opacity=".35"/><path d="M0 0H1.2M0 0V1.2" stroke="#e8edf4" stroke-width=".22" stroke-opacity=".8"/></pattern>
+    </defs>`;document.body.appendChild(d)})();
 
   const videos=[
     {id:1,title:'Mar. 17 nov · 19:30',court:'Terrain 2',dur:'1:28:40',len:5320,sets:[[6,4],[3,6],[7,5]],win:true,fresh:true,
@@ -1567,8 +1630,9 @@ button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
           <defs><radialGradient id="hg"><stop offset="0" stop-color="#D9402A" stop-opacity=".42"/><stop offset=".45" stop-color="#F59A2C" stop-opacity=".22"/><stop offset="1" stop-color="#F8C93F" stop-opacity="0"/></radialGradient></defs>
           <g>${heat}</g>
           <g fill="none" stroke="#fff" stroke-width="1.2" opacity=".9"><rect x="4" y="4" width="92" height="192"/><line x1="4" y1="34" x2="96" y2="34"/><line x1="4" y1="166" x2="96" y2="166"/><line x1="50" y1="34" x2="50" y2="166"/></g>
-          <line x1="0" y1="100" x2="100" y2="100" stroke="#fff" stroke-width="3"/>
-          <circle cx="${P.x}" cy="${P.top?12:188}" r="5" fill="var(--orange)" stroke="#fff" stroke-width="1.5"/>
+          <g stroke-linecap="round"><path d="M4 42V4H96V42M4 158V196H96V158" fill="none" stroke="#BFE0FF" stroke-width="3" opacity=".85"/><path d="M4 42V158M96 42V158" stroke="#C9D3E0" stroke-width="2.2" stroke-dasharray="1.2 1.6" opacity=".8"/></g>
+          <line x1="2" y1="100" x2="98" y2="100" stroke="#fff" stroke-width="2.2"/><line x1="2" y1="100" x2="98" y2="100" stroke="#131A2A" stroke-width=".8" stroke-dasharray="1.5 1.5"/><rect x="0" y="98" width="4" height="4" rx="1" fill="#E7EBF3"/><rect x="96" y="98" width="4" height="4" rx="1" fill="#E7EBF3"/>
+          <g transform="translate(${P.x} ${P.top?100-(100-pc[0])*.6:100+(100-pc[0])*.6}) rotate(${P.top?180:0})"><ellipse cx="0" cy="2" rx="7" ry="4.2" fill="var(--orange)" stroke="#fff" stroke-width="1"/><ellipse cx="7.5" cy="-3" rx="2.4" ry="3" fill="#131A2A" stroke="var(--orange)" stroke-width=".8"/><circle cx="0" cy="1" r="3.1" fill="#F1C9A5" stroke="#131A2A" stroke-width=".6"/></g>
         </svg>
         <div class="zones">
           <div class="zone"><b>${pc[0]} %</b><span>au filet</span></div>
@@ -1585,7 +1649,7 @@ button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
   function drawPlayer(){
     const v=state.video,h=v.hls[state.hl],pos=h.t/v.len*100;
     player.innerHTML=`<div class="bar"><button class="iconbtn" data-closeplayer aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div style="text-align:center"><b style="font-size:14px">${v.title}</b><br><span class="note">${v.court}</span></div><button class="iconbtn" data-share aria-label="Partager"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div>
-      <div class="stage ${state.playing?'':'paused'}" data-toggleplay>${court(v.id+state.hl,{rec:2,play:!state.playing})}</div>
+      <div class="stage ${state.playing?'':'paused'}" data-toggleplay>${court(v.id+state.hl,{rec:2,play:!state.playing,live:1})}</div>
       <div class="scrub" aria-label="Temps forts sur la timeline"><div class="track"></div><div class="done" style="width:${pos}%"></div>${v.hls.map((x,i)=>`<button class="mark" style="left:${x.t/v.len*100}%" data-hl="${i}" aria-label="${x.txt}"></button>`).join('')}</div>
       <div class="times"><span>${tc(h.t)}</span><span>${v.dur}</span></div>
       <div class="pbody">
@@ -1595,6 +1659,7 @@ button.spot.free:hover .dot{background:rgba(248,201,63,.25)}
         ${v.hls.map((x,i)=>`<button class="hl" data-hl="${i}" aria-current="${i===state.hl}"><span class="tc">${tc(x.t)}</span><span><b>${x.txt}</b><br><span class="note">${x.who}</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg></button>`).join('')}`}
         <div class="actions"><button class="cta" data-clip style="font-size:16px">Clip story 9:16</button><button class="cta ghost" data-dl style="font-size:16px">Télécharger</button></div>
       </div>`;
+    const sc=player.querySelector('.stage .scene');if(sc&&!state.playing)sc.pauseAnimations();
   }
 
   function upsell(amt){
