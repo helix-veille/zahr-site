@@ -1,0 +1,27 @@
+# Outils et notes de travail : jamais en ligne
+.claude/
+ZAHR-plan-visibilite.md
+maison/src/
+# Anciennes versions de la Maison, non utilisées par le site
+maison/index.html
+maison/sons.html
+maison/visite/galerie/
+maison/visite/hall-galerie/
+maison/visite/vues/
+# Sons : seuls ceux que la visite joue sont publiés
+maison/son/*
+!maison/son/musique.mp3
+!maison/son/descente.mp3
+!maison/son/piece.mp3
+# Images : seules celles que la visite affiche sont publiées
+maison/img/*
+!maison/img/survol-1.webp
+!maison/img/survol-2.webp
+!maison/img/survol-3.webp
+!maison/img/carte-recto.webp
+!maison/img/carte-verso.webp
+!maison/img/galerie/
+# Film de l'entrée : seules les 80 premières images servent
+maison/visite/villa2/*
+!maison/visite/villa2/f_00[0-7][0-9].webp
+!maison/visite/villa2/f_0080.webp

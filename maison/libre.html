@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0E1813">
+<title>Maison ZAHR · Sites internet, outils de gestion et automatisations dans le Var</title>
+<meta name="description" content="Visitez la Maison ZAHR à 360° : une pièce par métier. Sites internet sur mesure, outil de gestion, automatisations, identité de marque.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--nuit:#0E1813;--creme:#F3F4EF;--or:#D9B878;--sauge:#4E6B5B;--verre:rgba(14,24,19,.72)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--nuit);color:var(--creme);font-family:"Inter Tight","Segoe UI",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas.tire{cursor:grabbing}
+#pas{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.pas{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:0;background:none;padding:12px;text-align:center}
+.pas i{display:block;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(243,244,239,.9);background:rgba(14,24,19,.3);backdrop-filter:blur(3px);transition:transform .25s,box-shadow .25s;margin:auto;position:relative;animation:souffle 2.6s ease-in-out infinite}
+.pas i::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--or)}
+.pas:hover i,.pas:focus-visible i{transform:scale(1.14);box-shadow:0 0 0 7px rgba(217,184,120,.28)}
+@keyframes souffle{50%{box-shadow:0 0 0 9px rgba(217,184,120,.0),0 0 0 3px rgba(217,184,120,.35)}}
+.pas.porte{padding:0}
+.pas.porte i{display:none}
+.plaque{display:block;background:var(--verre);backdrop-filter:blur(8px);border:1px solid rgba(217,184,120,.7);border-radius:14px;padding:10px 16px 11px;min-width:150px;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .25s,background .25s}
+.pas.porte:hover .plaque,.pas.porte:focus-visible .plaque{transform:translateY(-3px);background:rgba(14,24,19,.9)}
+.plaque small{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--or)}
+.plaque b{display:block;font-size:17px;font-weight:600;margin:2px 0 1px;white-space:nowrap}
+.plaque span{display:block;font-size:12.5px;opacity:.85;white-space:nowrap}
+.plaque em{display:inline-block;margin-top:7px;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--nuit);background:var(--or);border-radius:99px;padding:4px 11px}
+.pas.info i{width:34px;height:34px;border-color:var(--or);background:rgba(217,184,120,.18)}
+.pas.info i::after{content:"+";inset:0;background:none;color:var(--or);font-size:22px;line-height:31px;font-style:normal}
+.pas.info span{display:block;margin-top:5px;font-size:12px;letter-spacing:.08em;text-shadow:0 1px 8px #000;white-space:nowrap;font-weight:600}
+.bord{position:fixed;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;pointer-events:none;z-index:2}
+#gauche{left:max(10px,env(safe-area-inset-left))}#droite{right:max(10px,env(safe-area-inset-right));align-items:flex-end}
+.bord button{pointer-events:auto;display:flex;align-items:center;gap:10px;background:var(--verre);backdrop-filter:blur(8px);border:1px solid rgba(243,244,239,.28);border-radius:14px;padding:9px 13px;text-align:left;max-width:46vw}
+#droite button{flex-direction:row-reverse;text-align:right}
+#devant{top:calc(64px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);flex-direction:row;justify-content:center;flex-wrap:wrap;width:max-content;max-width:92vw}#devant button{padding:7px 12px;max-width:none}#devant button b{font-size:13px}
+.bord button{animation:glisse .45s cubic-bezier(.2,.8,.2,1) both}.bord button:hover u{transform:scale(1.2)}.bord button u{transition:transform .2s;display:block}
+body.ecran .bord,body.marche .pas{display:none}
+.bord button u{text-decoration:none;font-size:20px;color:var(--or);line-height:1}
+.bord button b{display:block;font-size:14px;font-weight:600}
+.bord button span{display:block;font-size:11.5px;opacity:.8}
+header{position:fixed;left:0;right:0;top:0;z-index:3;display:flex;gap:12px;justify-content:space-between;align-items:center;padding:max(12px,env(safe-area-inset-top)) 16px 26px;background:linear-gradient(#0e1813e6,#0e181300);pointer-events:none}
+header>*{pointer-events:auto}
+.marque{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;letter-spacing:.3em;font-size:15px}
+.marque svg{width:26px;height:26px}
+#lieu{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--or);flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{display:inline-block;border:1px solid rgba(243,244,239,.4);background:rgba(14,24,19,.5);border-radius:99px;padding:9px 16px;font-size:13px;text-decoration:none;white-space:nowrap}
+.btn.plein{background:var(--or);border-color:var(--or);color:var(--nuit);font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;gap:7px;overflow-x:auto;padding:22px 14px max(12px,env(safe-area-inset-bottom));background:linear-gradient(#0e181300,#0e1813ee);scrollbar-width:none}
+nav::before,nav::after{content:"";flex:1}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;border:1px solid rgba(243,244,239,.26);background:rgba(14,24,19,.6);font-size:12px;padding:8px 13px;border-radius:99px;text-align:left;line-height:1.25}
+nav button small{display:block;font-size:10px;opacity:.7}
+nav button[aria-current=true]{border-color:var(--or);color:var(--or)}
+#fiche{position:fixed;z-index:4;left:16px;bottom:78px;width:min(380px,calc(100vw - 32px));background:var(--verre);backdrop-filter:blur(12px);border:1px solid rgba(243,244,239,.18);border-radius:18px;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.5);transition:opacity .35s,transform .35s}
+#fiche[hidden]{display:block;opacity:0;transform:translateY(12px);pointer-events:none}
+#fiche .num{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--or)}
+#fiche h1{font-size:21px;line-height:1.2;font-weight:600;margin:5px 0 7px;padding-right:28px}
+#fiche p{font-size:14px;line-height:1.5;opacity:.9}
+#fiche ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:5px}
+#fiche li{font-size:13px;line-height:1.4;padding-left:16px;position:relative;opacity:.92}
+#fiche li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--or)}
+#fiche li b{font-weight:600}
+#fiche .prix{margin-top:10px;font-size:12.5px;color:var(--or)}
+#fiche .ctas{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+#fiche .plie{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(243,244,239,.3);background:none;font-size:15px;line-height:1}
+#fiche.replie .corps{display:none}
+#fiche.replie h1{margin-bottom:0;font-size:17px}
+.voile{position:fixed;inset:0;z-index:9;background:rgba(8,14,11,.78);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:18px;transition:opacity .4s}
+.voile[hidden]{display:none}
+.carte{width:min(560px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:#101c16;border:1px solid rgba(217,184,120,.35);border-radius:22px;padding:26px 24px;position:relative}
+.carte h2{font-size:26px;line-height:1.15;font-weight:600;margin:8px 0 10px}
+.carte p{font-size:15px;line-height:1.55;opacity:.9;margin-bottom:10px}
+.carte .sur{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--or)}
+.carte .faits{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.carte .faits div{border:1px solid rgba(243,244,239,.14);border-radius:12px;padding:9px 11px;font-size:12px;opacity:.95}
+.carte .faits b{display:block;font-size:15px;color:var(--or)}
+.carte .ctas{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.carte .ferme{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(243,244,239,.3);background:none;font-size:17px}
+.carte .liens{display:grid;gap:9px;margin-top:12px}
+.carte .liens a{display:flex;justify-content:space-between;gap:10px;border:1px solid rgba(243,244,239,.2);border-radius:13px;padding:13px 15px;text-decoration:none;font-size:15px}
+.carte .liens a span{color:var(--or)}
+/* pop-up : une petite fenêtre en haut à gauche, la maison reste visible et se visite derrière */
+.voile.pop{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none;align-items:flex-start;justify-content:flex-start;padding:calc(62px + env(safe-area-inset-top)) 12px 12px max(12px,env(safe-area-inset-left))}
+.voile.pop .carte{pointer-events:auto;width:min(372px,100%);max-height:calc(100dvh - 150px);padding:18px 18px 16px;border-radius:20px;transform-origin:22px 0;animation:popin .55s cubic-bezier(.2,.9,.25,1.12) both}
+.voile.pop .carte h2{font-size:21px;margin:10px 0 8px}.voile.pop .carte p{font-size:13.5px}.voile.pop .carte .liens a{padding:10px 13px;font-size:14px}.voile.pop .fin{font-size:11.5px;opacity:.7}
+.tete{display:flex;align-items:center;gap:11px;padding-right:38px}.tete svg{width:38px;height:38px;flex:none;animation:tetefleur .9s cubic-bezier(.2,.8,.2,1) both}.tete b{display:block;font-size:15px;letter-spacing:.3em}.tete span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin-top:2px}
+.anime>*{animation:monte .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.25s + var(--i,0)*.14s)}.anime.lent>*{animation-delay:calc(.4s + var(--i,0)*.75s)}
+@keyframes popin{from{opacity:0;transform:scale(.55) translateY(-14px)}}@keyframes tetefleur{from{transform:rotate(-200deg) scale(.2);opacity:0}}@keyframes monte{from{opacity:0;transform:translateY(12px)}}
+.flux{display:flex;align-items:center;gap:6px;margin:10px 0;font-size:11.5px}.flux b{padding:5px 9px;border-radius:99px;border:1px solid rgba(217,184,120,.5);font-weight:600}.flux i{flex:1;height:2px;background:linear-gradient(90deg,var(--or),transparent);border-radius:2px;animation:fil 1.6s ease-in-out infinite}@keyframes fil{0%{opacity:.2}50%{opacity:1}100%{opacity:.2}}
+.notif{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(243,244,239,.12);border:1px solid rgba(243,244,239,.2);margin-top:8px;font-size:12.5px}.notif u{text-decoration:none;width:30px;height:30px;border-radius:9px;background:var(--or);color:#0E1813;display:grid;place-items:center;font-weight:700;flex:none}.notif small{display:block;opacity:.7;font-size:10.5px}.notif b{display:block}
+.piste{padding:10px 12px;border-radius:14px;background:rgba(243,244,239,.07);border:1px solid rgba(243,244,239,.14);margin-top:8px;font-size:12.5px}.piste small{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}.piste small em{font-style:normal;color:var(--or);font-weight:700}.piste b{display:block;margin:3px 0 2px}.piste span{opacity:.75;font-size:11.5px}
+.bul{max-width:86%;padding:9px 12px;border-radius:14px 14px 14px 4px;background:rgba(243,244,239,.12);font-size:13px;margin-top:8px}.bul.r{margin-left:auto;border-radius:14px 14px 4px 14px;background:var(--or);color:#0E1813;font-weight:700;width:max-content}
+.docu{border-radius:12px;background:#F3F4EF;color:#0E1813;padding:11px 13px;font-size:12px;margin-top:8px}.docu .dh{display:flex;justify-content:space-between;font-weight:700;margin-bottom:7px}.docu div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;border-top:1px solid rgba(14,24,19,.12)}.docu div i{width:54px;height:7px;border-radius:4px;background:rgba(14,24,19,.18)}.docu footer{margin-top:7px;font-size:10.5px;color:#4E6B5B;font-weight:600}
+.etoiles{color:var(--or);font-size:24px;letter-spacing:4px;margin-top:8px}.fictif{font-size:11px!important;opacity:.6!important;margin-top:10px}
+.idm{display:flex;gap:12px;align-items:center;padding:9px;border-radius:14px;background:rgba(243,244,239,.07);border:1px solid rgba(243,244,239,.14);margin-top:8px}.idm>svg,.idm>img{width:62px;height:62px;border-radius:12px;object-fit:cover;object-position:top;flex:none;background:#4E6B5B;padding:0}.idm>svg{padding:11px}.idm b{display:block;font-size:14px}.idm small{display:block;font-size:11.5px;opacity:.75}.teintes{display:flex;gap:5px;margin-top:6px}.teintes i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.3)}
+.insta .ih{display:flex;align-items:center;gap:11px;margin:10px 0}.insta .ih svg{width:46px;height:46px;border-radius:50%;background:#4E6B5B;border:2px solid var(--or);padding:9px;flex:none}.insta .ih b{display:block;font-size:14px}.insta .ih small{opacity:.75;font-size:11.5px}.insta .grille9{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.insta .grille9 img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:5px;display:block}
+.cartes{display:grid;gap:12px;perspective:900px;margin-top:10px}.cartes img{display:block;width:100%;height:auto;border-radius:11px;box-shadow:0 14px 34px rgba(0,0,0,.5);transform:rotateX(6deg) rotateZ(-1.5deg);transition:transform .35s;cursor:zoom-in}.cartes img+img{transform:rotateX(6deg) rotateZ(1.2deg)}.cartes img:hover{transform:none}
+.cartes img.grand{position:fixed;z-index:60;left:50%;top:50%;width:min(92vw,860px);transform:translate(-50%,-50%)!important;cursor:zoom-out;box-shadow:0 0 0 100vmax rgba(8,14,11,.84),0 30px 80px rgba(0,0,0,.6)}
+.onglets2{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}.onglets2 button{font-size:11.5px;padding:6px 10px;border-radius:99px;border:1px solid rgba(243,244,239,.25);background:none}.onglets2 button[aria-pressed=true]{background:var(--or);color:#0E1813;border-color:var(--or);font-weight:700}
+@media (max-width:700px),(max-height:900px){#fiche,#gauche,#droite,#devant{transition:opacity .25s}body:has(.voile.pop:not([hidden])) :is(#fiche,#gauche,#droite,#devant){opacity:0!important;pointer-events:none}}
+@media (prefers-reduced-motion:reduce){.voile.pop .carte,.tete svg,.anime>*,.flux i{animation:none}}
+.carte .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.carte .grille a{border:1px solid rgba(243,244,239,.18);border-radius:12px;padding:10px 12px;text-decoration:none;font-size:13.5px}
+.carte .grille a small{display:block;opacity:.7;font-size:11.5px}
+.carte .fin{font-size:12px;opacity:.65;margin:12px 0 0}
+#demo{position:fixed;inset:0;z-index:10;background:var(--nuit);display:flex;flex-direction:column}
+#demo[hidden]{display:none}
+#demo div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 14px 10px}
+#demo iframe{flex:1;border:0;background:#fff}
+.carte.large{width:min(760px,100%)}.onglets{display:flex;gap:7px;flex-wrap:wrap;margin:6px 34px 14px 0}.onglets button{border:1px solid rgba(243,244,239,.25);background:none;border-radius:99px;padding:7px 12px;font-size:12.5px}.onglets button[aria-pressed=true]{border-color:var(--or);color:var(--or)}
+.lg-pane{display:none}.lg-pane.on{display:block}.lg-pane h2{font-size:22px}.lg-pane h3{font-size:15px;color:var(--or);margin:14px 0 5px;font-weight:600}.lg-pane p,.lg-pane li{font-size:14px;line-height:1.6;opacity:.9}.lg-pane ul{margin:0 0 10px 18px}.lg-pane a{color:var(--or)}
+.carte details{border-top:1px solid rgba(243,244,239,.14);padding:11px 0}.carte summary{cursor:pointer;font-weight:600;font-size:15px}.carte details p{margin:8px 0 0}.carte ul.liste{margin:0 0 10px 18px;line-height:1.7;font-size:14.5px}.carte .sens{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.carte .sens div{border:1px solid rgba(243,244,239,.14);border-radius:12px;padding:10px 12px;font-size:14px}.carte .sens small{display:block;color:var(--or);font-size:11px;letter-spacing:.16em;text-transform:uppercase}.carte .arabe{font-size:54px;text-align:center;color:var(--or);margin:4px 0}
+.menu{display:grid;gap:8px;margin-top:12px}.menu button{display:flex;justify-content:space-between;border:1px solid rgba(243,244,239,.2);background:none;border-radius:13px;padding:12px 15px;font-size:15px;text-align:left}.menu button span{color:var(--or)}.menu h3{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--or);margin:10px 0 0;font-weight:500}
+/* verre liquide : flou profond, reflet en haut, liseré clair */
+.plaque,#fiche,.bord button,nav button,.btn:not(.plein),#charge,#aide,.carte{background:linear-gradient(140deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 45%,rgba(14,24,19,.28))!important;-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);border:1px solid rgba(255,255,255,.26)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.08),0 18px 44px rgba(0,0,0,.38)}
+.plaque,.pas.porte .plaque{border-color:rgba(217,184,120,.75)!important}
+.carte{background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(14,24,19,.5) 40%,rgba(14,24,19,.62))!important}
+.voile{background:rgba(8,14,11,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.voile:not([hidden]) .carte{animation:eclot .55s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes eclot{from{opacity:0;transform:scale(.86) translateY(26px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+#fiche:not([hidden]){animation:glisse .5s cubic-bezier(.2,.9,.25,1.1) both}
+@keyframes glisse{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+.plaque,.bord button,nav button,.btn{transition:transform .25s cubic-bezier(.2,.9,.25,1.3),box-shadow .25s}
+.bord button:hover,nav button:hover,.btn:hover{transform:translateY(-2px) scale(1.03)}
+/* « Infos » : un vrai téléphone qu'on sort et qui s'allume */
+#mini{perspective:1400px;padding:14px;overflow:hidden;background:rgba(8,14,11,.18);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+@media (min-width:900px){#mini{justify-content:flex-end;align-items:flex-end;padding:0 5vw 0 0}.tel{margin-bottom:14px;height:min(780px,calc(100dvh - 28px))!important}}
+.tel{position:relative;width:min(392px,calc(100vw - 28px));height:min(812px,calc(100dvh - 28px));border-radius:56px;padding:11px;background:linear-gradient(145deg,#565b57,#121513 22%,#2c302d 55%,#0d0f0e 80%,#4a4f4b);box-shadow:0 0 0 1.5px #7b817c,0 0 0 3.5px #161917,inset 0 0 0 1.5px rgba(255,255,255,.18),0 50px 90px rgba(0,0,0,.65),0 0 60px rgba(217,184,120,.12);transform-origin:50% 100%}
+.tel::before{content:"";position:absolute;left:-4.5px;top:150px;width:3.5px;height:30px;border-radius:2px 0 0 2px;background:#6b706c;box-shadow:0 48px 0 #6b706c,0 -44px 0 0 #6b706c}
+.tel::after{content:"";position:absolute;right:-4.5px;top:190px;width:3.5px;height:74px;border-radius:0 2px 2px 0;background:#6b706c}
+#mini:not([hidden]) .tel{animation:sort .7s cubic-bezier(.2,.8,.3,1) both}
+@keyframes sort{0%{transform:translate(18%,112%) rotateZ(14deg)}60%{transform:translate(0,-2.5%) rotateZ(-1.5deg)}80%{transform:translate(0,.8%) rotateZ(.4deg)}100%{transform:none}}
+.dalle{position:relative;height:100%;border-radius:46px;overflow:hidden;overflow:clip;background:#000;display:flex;flex-direction:column}
+.dalle .ile{position:absolute;z-index:4;top:11px;left:50%;transform:translateX(-50%);width:98px;height:28px;border-radius:99px;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.dalle .ile::after{content:"";position:absolute;right:11px;top:9px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2a3f5c,#06080c 70%)}
+.statut{flex:none;height:50px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0;font-size:14.5px;font-weight:600;background:var(--nuit);position:relative;z-index:3}
+.statut .droite{display:flex;gap:6px;align-items:center}
+.statut svg{height:12px;width:auto;fill:var(--creme)}
+.tel .puces{flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 10px 9px;background:var(--nuit);position:relative;z-index:3}.tel .puces::-webkit-scrollbar{display:none}
+.tel .puces button{flex:none;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);border-radius:99px;padding:6px 11px;font-size:12px;white-space:nowrap}
+.tel .puces button[aria-pressed=true]{border-color:var(--or);color:var(--or);background:rgba(217,184,120,.12)}
+.tel iframe{flex:1;border:0;background:var(--nuit);width:100%;min-height:0}
+.dalle .barre{position:absolute;z-index:4;bottom:7px;left:50%;transform:translateX(-50%);width:128px;height:5px;border-radius:99px;background:rgba(255,255,255,.75);border:0;padding:0;mix-blend-mode:difference}
+.dalle .veille{position:absolute;inset:0;z-index:5;background:radial-gradient(circle at 50% 38%,#1b2c23,#060a08 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;pointer-events:none;opacity:0}
+.dalle .veille svg{width:92px;height:92px}
+.dalle .veille b{font-size:54px;font-weight:300;letter-spacing:.02em}
+.dalle .veille small{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--or)}
+#mini:not([hidden]) .veille{animation:allume 2.1s ease both}
+@keyframes allume{0%,22%{opacity:1;filter:brightness(0)}38%{opacity:1;filter:brightness(1)}74%{opacity:1;transform:none;filter:brightness(1)}100%{opacity:0;transform:scale(1.25);filter:brightness(1.4) blur(6px)}}
+#mini:not([hidden]) .veille svg{animation:tournefleur 2.1s cubic-bezier(.3,.8,.3,1) both}
+@keyframes tournefleur{0%,25%{transform:rotate(-90deg) scale(.4)}60%{transform:rotate(0) scale(1)}100%{transform:rotate(45deg) scale(1.1)}}
+#mini-ferme{position:fixed;z-index:11;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));width:42px;height:42px;border-radius:50%;font-size:19px;padding:0}
+@media (max-width:480px){.tel iframe{zoom:.8}#mini{padding:6px}.tel{width:calc(100vw - 12px);height:calc(100dvh - 12px);border-radius:48px;padding:8px}.dalle{border-radius:40px}#mini-ferme{display:none}.dalle .barre::before{content:"";position:absolute;inset:-16px -40px}}
+@media (prefers-reduced-motion:reduce){.voile .carte,.tel,.veille,.veille svg,#fiche{animation:none!important}}
+#dehors{position:fixed;inset:0;height:100dvh;z-index:55;background:var(--nuit);overflow:hidden}
+#dehors[hidden]{display:none}
+#dehors canvas{position:absolute;inset:0;width:100%;height:100%}
+#dehors::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;pointer-events:none;background:linear-gradient(transparent,rgba(8,14,11,.85));transition:opacity .6s}
+#dehors.film::after{opacity:0}
+#dehors .accroche{position:absolute;z-index:2;left:0;right:0;bottom:max(7dvh,env(safe-area-inset-bottom));padding:0 22px;text-align:center;transition:opacity .5s,transform .5s}
+#dehors.film .accroche{opacity:0;transform:translateY(14px);pointer-events:none}
+#dehors .accroche .sur{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--or)}
+#dehors .accroche h1{font-size:clamp(30px,5vw,58px);margin:8px 0 6px;font-weight:600;letter-spacing:-.02em}
+#dehors .accroche p{margin:0 auto 18px;max-width:560px;opacity:.9;font-size:15.5px;line-height:1.5}
+#dehors .accroche .btn{font-size:16px;padding:14px 30px}
+#bienvenue{background:var(--nuit);backdrop-filter:none;-webkit-backdrop-filter:none}
+.seuil{display:grid;justify-items:center;gap:22px;text-align:center;padding:24px}.seuil svg{width:56px;height:56px;animation:seuiltourne 9s linear infinite}@keyframes seuiltourne{to{transform:rotate(360deg)}}
+.seuil .pct{font-weight:600;font-size:clamp(64px,14vw,150px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.seuil .pct small{font-size:.28em;font-weight:500;color:var(--sauge,#8fae9c);margin-left:.1em}
+#jauge{font-size:13px;letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+.seuil .choix{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;opacity:0;transform:translateY(8px);transition:.6s ease;pointer-events:none}.seuil .choix.pret{opacity:1;transform:none;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.seuil svg{animation:none}}
+#survol{position:fixed;inset:0;height:100dvh;z-index:60;overflow:hidden;background:var(--nuit)}
+#survol[hidden]{display:none}
+#survol img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform,opacity}
+#survol img:nth-of-type(1){z-index:3}#survol img:nth-of-type(2){z-index:2}#survol img:nth-of-type(3){z-index:1;transform-origin:50% 57%}
+#survol p{position:absolute;z-index:4;left:0;right:0;bottom:12dvh;margin:0;text-align:center;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--creme);opacity:.85;text-shadow:0 2px 18px #000}
+#eclair{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0;background:radial-gradient(120% 120% at 50% 45%,#fffdf2 0%,#fbf3d2 55%,#f3e2ad 100%);will-change:opacity}
+#son{width:40px;padding:0;display:grid;place-items:center}#son svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#son .ondes{display:none}#son.on .ondes{display:inline}#son.on .croix{display:none}
+#ecran{position:fixed;z-index:5;overflow:hidden;background:#050706;border-radius:5px;box-shadow:0 0 0 1px #000,0 0 0 9px #0c0d0d,0 0 0 10px rgba(255,255,255,.14),0 0 0 11px #000,0 26px 70px rgba(0,0,0,.6),0 0 90px rgba(217,184,120,.22)}
+#ecran .tele{position:absolute;inset:0;z-index:2;background:#040605;display:grid;place-items:center;pointer-events:none;opacity:0}
+#ecran .tele::before{content:"";position:absolute;left:0;right:0;top:50%;height:100%;transform:translateY(-50%) scaleY(.004);background:#eafff6;opacity:0}
+#ecran .tele div{text-align:center;opacity:0;font-size:13px;letter-spacing:.42em;text-transform:uppercase;color:var(--or)}#ecran .tele svg{display:block;width:min(110px,22%);height:auto;margin:0 auto 14px}
+#ecran.allume .tele{animation:tele 2.4s ease both}#ecran.allume .tele::before{animation:trait 2.4s ease both}#ecran.allume .tele div{animation:logo 2.4s ease both}#ecran.allume .tele svg{animation:tournefleur 2.4s cubic-bezier(.3,.8,.3,1) both}
+@keyframes tele{0%,82%{opacity:1}100%{opacity:0}}
+@keyframes trait{0%{opacity:0;transform:translateY(-50%) scaleY(.004) scaleX(0)}10%{opacity:1;transform:translateY(-50%) scaleY(.004) scaleX(1)}24%{opacity:1;transform:translateY(-50%) scaleY(1)}34%,100%{opacity:0;transform:translateY(-50%) scaleY(1)}}
+@keyframes logo{0%,28%{opacity:0;transform:scale(.9)}42%,80%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){#ecran.allume .tele,#ecran.allume .tele::before,#ecran.allume .tele div,#ecran.allume .tele svg{animation:none}}#ecran[hidden]{display:none}#ecran iframe{border:0;transform-origin:0 0;display:block}
+#recule{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom))}#recule[hidden]{display:none}
+body.ecran #fiche,body.ecran nav,body.ecran #pas,body.ecran .bord,body.ecran #aide{display:none!important}
+#charge{position:fixed;z-index:3;left:50%;top:max(58px,calc(env(safe-area-inset-top) + 50px));transform:translateX(-50%);font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:var(--verre);padding:6px 12px;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+#guide-etat{position:fixed;z-index:4;left:50%;bottom:calc(66px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:12.5px;padding:5px;border-radius:99px;border:1px solid rgba(217,184,120,.55);background:rgba(14,24,19,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#guide-etat button{border:0;border-radius:99px;font:inherit;cursor:pointer;color:inherit;background:none}#guide-etat .lance{display:flex;align-items:center;gap:9px;padding:4px 12px 4px 4px;font-weight:600}#guide-etat .lance i{width:24px;height:24px;border-radius:50%;background:var(--or);color:#0E1813;display:grid;place-items:center;font-style:normal;font-size:9px;padding-left:2px}
+#guide-etat .stop{width:28px;height:28px;border:1px solid rgba(243,244,239,.3);font-size:11px;flex:none}#guide-etat span{line-height:1.2}#guide-etat span small{display:block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}#guide-etat span b{font-weight:600;font-size:13px}#guide-etat .suite{background:var(--or);color:#0E1813;font-weight:600;padding:8px 14px}
+body.marche:not(.balade) #guide-etat .suite{opacity:.45;pointer-events:none}body.ecran #guide-etat,body.marche:not(.guide) #guide-etat{display:none}@media (max-width:1100px){#fiche{bottom:122px}}
+#aide{position:fixed;z-index:3;left:50%;top:max(58px,calc(env(safe-area-inset-top) + 50px));transform:translateX(-50%);text-align:center;font-size:12.5px;background:var(--verre);padding:8px 14px;border-radius:99px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+@media (max-width:700px){
+  header{padding-left:12px;padding-right:12px}.marque span{display:none}#lieu{display:none}header{gap:7px}header .btn{padding:9px 13px;font-size:13px}header .btn.plein .long{display:none}
+  #guide-etat{bottom:calc(62px + env(safe-area-inset-bottom));font-size:12px;gap:8px;padding:4px}#guide-etat .suite{padding:7px 11px}
+  #fiche{left:10px;right:10px;width:auto;bottom:calc(112px + env(safe-area-inset-bottom));padding:13px 14px;max-height:52dvh;overflow:auto}
+  #fiche h1{font-size:18px}.plaque b{font-size:15px}.plaque{min-width:128px;padding:8px 12px 9px}
+  .bord{top:38%}.bord button{max-width:44vw;padding:7px 10px}.bord button b{font-size:12.5px}.bord button span{font-size:10.5px}
+  .carte{padding:22px 18px}.carte h2{font-size:22px}
+  #fiche{max-height:36dvh;padding:9px 12px 10px;border-radius:15px;right:auto;width:min(310px,calc(100vw - 20px))}#fiche .num{font-size:8.5px}#fiche h1{font-size:14.5px;margin:2px 0 4px}#fiche p{font-size:11.5px;line-height:1.4}#fiche li{font-size:11px}#fiche ul{margin-top:7px;gap:3px}#fiche .prix{font-size:11.5px;margin-top:7px}#fiche .ctas{margin-top:9px;gap:6px}#fiche .btn{padding:6px 11px;font-size:11.5px}#fiche .plie{width:26px;height:26px;right:8px;top:7px;font-size:14px}
+  #fiche.replie .corps{display:block}#fiche.replie .corps>:not(.ctas){display:none}#fiche.replie h1{font-size:13.5px;margin-bottom:0}#fiche.replie .ctas{flex-wrap:nowrap;overflow-x:auto;margin:8px -13px 0;padding:0 13px;scrollbar-width:none}#fiche.replie .ctas::-webkit-scrollbar{display:none}#fiche.replie .ctas .btn{flex:none}
+  .voile.pop .carte{zoom:.8;width:100%;max-height:calc((100dvh - 140px)/.8);padding:13px 14px 13px;border-radius:17px}.voile.pop .carte h2{font-size:17px;margin:8px 0 6px}.voile.pop .carte p{font-size:12.5px}.voile.pop .carte .liens a{padding:8px 12px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.pas i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="vue" aria-label="Vue à 360 degrés de la Maison ZAHR"></canvas>
+<div id="pas"></div>
+<div class="bord" id="gauche"></div><div class="bord" id="droite"></div><div class="bord" id="devant"></div>
+<header>
+  <a class="marque" href="#h2" id="accueil" aria-label="ZAHR, ressortir devant la maison"><svg viewBox="-111 -111 222 222" aria-hidden="true"><g fill="#D9B878"><path id="p" d="M0-9C17-34 37-50 37-74A37 37 0 0 0-37-74C-37-50-17-34 0-9Z"/><use href="#p" transform="rotate(90)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(270)"/></g></svg><span>ZAHR</span></a>
+  <b id="lieu"></b>
+  <button class="btn" id="son" aria-pressed="false" aria-label="Activer le son"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><g class="ondes"><path d="M15.500 9a4.200 4.200 0 0 1 0 6"/><path d="M18 6.500a7.800 7.800 0 0 1 0 11"/></g><g class="croix"><path d="M16 9.500l5 5M21 9.500l-5 5"/></g></svg></button><button class="btn" id="sortir" aria-label="Sortir de la villa et recommencer du début">Sortir</button><button class="btn" id="classique" data-agit="menu">Infos</button>
+  <button class="btn plein" data-contact>Parlons<span class="long"> de votre projet</span></button>
+</header>
+<div id="charge">Chargement…</div>
+<div id="guide-etat"></div>
+<div id="aide" hidden>Glissez pour regarder · touchez un point pour avancer</div>
+<aside id="fiche" hidden aria-live="polite"></aside>
+<nav id="pieces" aria-label="Les pièces de la maison"></nav>
+
+<section id="dehors" hidden><canvas></canvas><div class="accroche"><span class="sur">Agence web dans le Var</span><h1>Bienvenue à la Maison ZAHR.</h1><p>Sites internet, outils de gestion et automatisations sur mesure. Poussez la porte : chaque pièce présente un métier.</p><button class="btn plein" id="pousse">Entrer dans la maison</button></div></section>
+<div id="survol" aria-hidden="true" hidden><img src="img/survol-1.webp" alt="" decoding="async"><img src="img/survol-2.webp" alt="" decoding="async"><img src="img/survol-3.webp" alt="" decoding="async"><p>Le Var · Méditerranée</p></div>
+<div id="eclair" aria-hidden="true"></div>
+<div class="voile" id="bienvenue">
+  <div class="seuil">
+    <svg viewBox="-111 -111 222 222" aria-hidden="true"><g fill="#F3F4EF"><use href="#p"/><use href="#p" transform="rotate(90)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(270)"/></g></svg>
+    <div class="pct"><span id="pct">0</span><small>%</small></div>
+    <p id="jauge" role="status" aria-live="polite">La maison s’éclaire</p>
+    <div class="choix" id="choix"><button class="btn plein" id="entre" disabled>Entrer avec le son</button><button class="btn" id="entre-muet" disabled>Entrer sans le son</button></div>
+  </div>
+</div>
+<div class="voile pop" id="contact" hidden>
+  <div class="carte" role="dialog" aria-label="Demander un devis">
+    <button class="ferme" data-ferme aria-label="Fermer">×</button>
+    <div class="tete"><svg viewBox="-111 -111 222 222" aria-hidden="true"><g fill="#D9B878"><use href="#p"/><use href="#p" transform="rotate(90)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(270)"/></g></svg><div><b>ZAHR</b><span>Devis gratuit · réponse dans la semaine</span></div></div>
+    <h2>Votre projet mérite de fleurir.</h2>
+    <p>Écrivez-moi, on en parle cette semaine. Un seul interlocuteur, du premier message à la mise en ligne.</p>
+    <div class="liens anime">
+      <a href="https://wa.me/33613424327?text=Bonjour%20Redha%2C%20j%E2%80%99ai%20visit%C3%A9%20la%20Maison%20ZAHR%20et%20j%E2%80%99aimerais%20parler%20de%20mon%20projet." target="_blank" rel="noopener"><b>WhatsApp</b><span>06 13 42 43 27</span></a>
+      <a href="mailto:contact.zahrdigital@gmail.com?subject=Mon%20projet%20avec%20ZAHR"><b>E-mail</b><span>contact.zahrdigital@gmail.com</span></a>
+      <a href="https://www.instagram.com/zahr.digital/" target="_blank" rel="noopener"><b>Instagram</b><span>@zahr.digital</span></a>
+    </div>
+    <p class="fin">Votre message sert uniquement à vous répondre et à préparer un devis. Rien n’est enregistré sur ce site. <a href="#confidentialite" data-agit="legal:confidentialite">Confidentialité</a> · <a href="#mentions-legales" data-agit="legal:mentions">Mentions légales</a> · <a href="#cgv" data-agit="legal:cgv">Conditions de vente</a></p>
+  </div>
+</div>
+<div class="voile" id="legal" hidden><div class="carte large"><button class="ferme" data-ferme aria-label="Fermer">×</button><div class="sur">Informations légales</div><div class="onglets" role="tablist"><button data-lg="mentions" aria-pressed="false">Mentions légales</button><button data-lg="confidentialite" aria-pressed="false">Confidentialité</button><button data-lg="cookies" aria-pressed="false">Cookies</button><button data-lg="cgv" aria-pressed="false">Conditions de vente</button><button data-lg="remboursement" aria-pressed="false">Remboursement</button></div>
+<article class="lg-pane on" id="lg-mentions">
+      <h2 id="lg-title">Mentions légales</h2>
+      <h3>Éditeur du site</h3>
+      <p>ZAHR, nom commercial de Redha HADJAZI, entrepreneur individuel (micro-entreprise).<br>233 chemin de la Bouchonnerie, 83390 Puget-Ville, France.<br>SIRET : 133 187 070 00015 (immatriculé au RNE le 23/11/2026).<br>Code APE : 62.01Z.<br>TVA non applicable, article 293 B du CGI.<br>Téléphone : 06 13 42 43 27 · E-mail : contact.zahrdigital@gmail.com</p>
+      <p>Site : https://zahr.fr<br>Directeur de la publication : Redha HADJAZI.</p>
+      <h3>Hébergement</h3>
+      <p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis · pages.github.com</p>
+      <h3>Propriété intellectuelle</h3>
+      <p>Les textes, le logo, la marque ZAHR et la mise en page de ce site appartiennent à Redha HADJAZI. Les sites exemples présentent des marques fictives créées par ZAHR ; leurs images proviennent de la bibliothèque de modèles utilisée pour les concevoir. Toute reproduction sans autorisation est interdite.</p>
+      <h3>Exemples et démonstrations</h3>
+      <p>Les entreprises, personnes et chiffres affichés dans la démo de l’outil de gestion et sur les écrans d’exemple sont fictifs.</p>
+      <h3>Crédits</h3>
+      <p>Polices Inter, Inter Tight, Manrope, DM Sans, Yellowtail et Noto Kufi Arabic sous licence SIL Open Font License. Bibliothèque 3D three.js sous licence MIT.</p>
+    </article>
+
+    <article class="lg-pane" id="lg-confidentialite">
+      <h2>Politique de confidentialité</h2>
+      <p>Ce site ne crée pas de compte, ne vend aucune donnée et ne fait pas de publicité ciblée.</p>
+      <h3>Responsable du traitement</h3>
+      <p>Redha HADJAZI (ZAHR), joignable à contact.zahrdigital@gmail.com.</p>
+      <h3>Quelles données, et pourquoi</h3>
+      <p>Le formulaire « Racontez-moi votre projet » ne stocke rien sur le site : il prépare un message que vous choisissez vous-même d’envoyer sur WhatsApp, par e-mail ou sur Instagram. Je reçois alors ce que vous y mettez (activité, ville, projet, et vos coordonnées de messagerie).</p>
+      <p>Ces informations servent uniquement à vous répondre et à préparer un devis. Base légale : les démarches précontractuelles faites à votre demande.</p>
+      <h3>Durée de conservation</h3>
+      <p>3 ans après notre dernier échange si aucun projet n’est signé. Pour les clients, la durée imposée par les obligations comptables (10 ans pour les factures).</p>
+      <h3>Qui y a accès</h3>
+      <p>Moi seul. Les messages transitent par le service que vous choisissez (WhatsApp ou Instagram, du groupe Meta, ou Gmail, de Google), soumis à leurs propres règles de confidentialité, avec des transferts possibles hors de l’Union européenne.</p>
+      <h3>Services techniques</h3>
+      <p>Pour afficher le site, votre navigateur contacte l’hébergeur GitHub Pages (GitHub, Inc.), Google Fonts (polices) et cdnjs de Cloudflare (bibliothèque 3D). Ces services reçoivent votre adresse IP, comme pour toute page web, sans cookie de la part de ZAHR.</p>
+      <h3>Démo de l’outil de gestion</h3>
+      <p>Rien n’est enregistré ni envoyé. Un relevé CSV que vous testez est lu uniquement dans votre navigateur et disparaît quand vous fermez la page.</p>
+      <h3>Vos droits</h3>
+      <p>Vous pouvez demander l’accès, la rectification, la suppression, la limitation ou la portabilité de vos données, ou vous opposer à leur utilisation, en écrivant à contact.zahrdigital@gmail.com. Réponse sous un mois. Vous pouvez aussi déposer une réclamation auprès de la CNIL (www.cnil.fr).</p>
+    </article>
+
+    <article class="lg-pane" id="lg-cookies">
+      <h2>Cookies</h2>
+      <p>Ce site ne dépose aucun cookie et n’utilise aucun traceur&#8239;: pas de mesure d’audience, pas de publicité, pas de pixel de réseau social. C’est pour cela qu’aucun bandeau ne vous demande votre accord.</p>
+      <p>Si un outil de mesure d’audience est ajouté un jour, un bandeau vous permettra d’accepter ou de refuser, avec les deux boutons aussi visibles l’un que l’autre, avant tout dépôt.</p>
+    </article>
+
+    <article class="lg-pane" id="lg-cgv">
+      <h2>Conditions générales de vente</h2>
+      <p>Elles s’appliquent aux prestations de ZAHR : sites internet, outils de gestion, automatisations, identité visuelle.</p>
+      <h3>Devis et commande</h3>
+      <p>Le devis est gratuit et valable 30 jours. La commande est ferme à la signature du devis (« Bon pour accord ») et au versement de l’acompte indiqué, en général 30 %.</p>
+      <h3>Prix et paiement</h3>
+      <p>Les prix sont indiqués en euros, TVA non applicable (article 293 B du CGI). Le solde est dû à la mise en ligne ou à la livraison, par virement. Aucun frais n’est ajouté en dehors de ceux inscrits au devis. Les abonnements de services tiers éventuels (nom de domaine, hébergement payant, outils externes) sont précisés au devis.</p>
+      <p>Clients professionnels : tout retard de paiement entraîne des pénalités égales à trois fois le taux d’intérêt légal et une indemnité forfaitaire de 40 € pour frais de recouvrement.</p>
+      <h3>Réalisation</h3>
+      <p>Les délais sont donnés à titre indicatif et commencent à la réception des contenus (textes, photos, accès). Deux séries de retouches sont incluses avant la mise en ligne. Le client garantit qu’il a le droit d’utiliser les contenus qu’il fournit.</p>
+      <h3>Propriété</h3>
+      <p>Après paiement complet, le client peut utiliser librement le site ou l’outil livré pour son activité. ZAHR peut citer la réalisation dans ses références, sauf refus écrit du client.</p>
+      <h3>Rétractation et remboursement</h3>
+      <p>Clients particuliers : pour un contrat conclu à distance, vous disposez de 14 jours pour vous rétracter, et l’acompte vous est alors remboursé sous 14 jours. Si vous demandez que le travail commence avant la fin de ce délai, le travail déjà réalisé reste dû.</p>
+      <p>Annulation après le début des travaux : le travail déjà réalisé est facturé, et la part de l’acompte qui le dépasse est remboursée.</p>
+      <h3>Responsabilité</h3>
+      <p>ZAHR s’engage à livrer un travail conforme au devis. Les résultats commerciaux (nombre de clients, de réservations, de marchés gagnés) dépendent de nombreux facteurs et ne peuvent pas être garantis.</p>
+      <h3>Litiges</h3>
+      <p>Ces conditions sont soumises au droit français. En cas de désaccord, on cherche d’abord une solution amiable en écrivant à contact.zahrdigital@gmail.com. Les clients particuliers peuvent aussi recourir gratuitement à un médiateur de la consommation.</p>
+    </article>
+
+    <article class="lg-pane" id="lg-remboursement">
+      <h2>Politique de remboursement</h2>
+      <p>Elle complète les conditions de vente et s’applique à toutes les prestations de ZAHR.</p>
+      <h3>Droit de rétractation (clients particuliers)</h3>
+      <p>Pour un contrat conclu à distance, vous avez 14 jours à partir de la signature du devis pour changer d’avis, sans avoir à vous justifier. Il suffit d’écrire à contact.zahrdigital@gmail.com. L’acompte vous est remboursé sous 14 jours, par le même moyen de paiement que celui utilisé.</p>
+      <p>Si vous demandez expressément que le travail commence avant la fin de ces 14 jours, vous payez seulement la part du travail déjà réalisée au moment où vous vous rétractez.</p>
+      <h3>Annulation après le début des travaux</h3>
+      <p>Le travail déjà réalisé est facturé au prorata du devis. Si l’acompte versé dépasse ce montant, la différence vous est remboursée sous 14 jours.</p>
+      <h3>Prestation non conforme au devis</h3>
+      <p>Si ce qui est livré ne correspond pas au devis, ZAHR corrige sans frais. Si la correction est impossible, la part concernée est remboursée.</p>
+      <h3>Ce qui n’est pas remboursable</h3>
+      <p>Les frais payés à des services tiers pour votre compte et inscrits au devis (nom de domaine, abonnements, outils externes), une fois engagés.</p>
+      <h3>Comment demander un remboursement</h3>
+      <p>Écrivez à contact.zahrdigital@gmail.com en indiquant le numéro du devis ou de la facture. Réponse sous 7 jours.</p>
+    </article>
+</div></div>
+<div class="voile" id="mini" hidden><button class="btn" id="mini-ferme" data-ferme aria-label="Ranger le téléphone">×</button><div class="tel"><div class="dalle"><div class="ile"></div>
+  <div class="statut"><span id="mini-heure">9:41</span><span class="droite"><svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="5" y="5.5" width="3" height="6.5" rx=".7"/><rect x="10" y="3" width="3" height="9" rx=".7"/><rect x="15" y="0" width="3" height="12" rx=".7"/></svg><svg viewBox="0 0 17 12" aria-hidden="true"><path d="M8.5 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8.5.8C5.700.8 3.200 1.900 1.300 3.700l1.200 1.300a8.600 8.600 0 0 1 6-2.400Zm0 3.500c1.300 0 2.600.5 3.500 1.400l1.200-1.300a6.900 6.900 0 0 0-9.400 0l1.200 1.300c.900-.900 2.200-1.400 3.500-1.400Zm0 3.400L6.400 11.700 8.500 9.500Zm-2.100 2.200 2.100 2.300 2.100-2.300a3 3 0 0 0-4.200 0Z"/></svg><svg viewBox="0 0 27 12" aria-hidden="true"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="#F3F4EF" stroke-opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="1.8"/><rect x="24" y="4" width="2" height="4" rx="1" fill-opacity=".5"/></svg></span></div>
+  <div class="puces" id="mini-puces"></div><iframe title="Le détail de ZAHR" loading="lazy"></iframe>
+  <button class="barre" data-ferme aria-label="Ranger le téléphone"></button>
+  <div class="veille" aria-hidden="true"><svg viewBox="-111 -111 222 222"><g fill="#D9B878"><use href="#p"/><use href="#p" transform="rotate(90)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(270)"/></g></svg><b id="mini-heure2">9:41</b><small>ZAHR</small></div>
+</div></div></div>
+<div class="voile pop" id="bulle" hidden><div class="carte" role="dialog"><button class="ferme" data-ferme aria-label="Fermer">×</button><div class="tete"><svg viewBox="-111 -111 222 222" aria-hidden="true"><g fill="#D9B878"><use href="#p"/><use href="#p" transform="rotate(90)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(270)"/></g></svg><div><b>ZAHR</b><span>La Maison ZAHR</span></div></div><div id="bulle-corps"></div></div></div>
+<div id="demo" hidden><div><button class="btn" id="demo-ferme">← Revenir dans la maison</button><a class="btn" id="demo-plein" target="_blank" rel="noopener">Plein écran ↗</a></div><iframe title="Démonstration" loading="lazy"></iframe></div>
+<div id="ecran" hidden><iframe title="Écran ZAHR"></iframe><div class="tele" aria-hidden="true"><div><svg viewBox="-111 -111 222 222"><g fill="#D9B878"><use href="#p"/><use href="#p" transform="rotate(90)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(270)"/></g></svg>ZAHR</div></div></div><button class="btn plein" id="recule" hidden>← Reculer de l’écran</button>
+<noscript><p style="position:fixed;inset:auto 0 0 0;z-index:99;padding:16px;background:#0E1813;text-align:center">Cette visite à 360° demande JavaScript. ZAHR Digital, Redha Hadjazi : sites internet, outils de gestion et automatisations dans le Var. WhatsApp 06 13 42 43 27 · contact.zahrdigital@gmail.com</p></noscript>
+
+<script>
+(async () => {
+  const $ = s => document.querySelector(s);
+  /* ---------- ce que présente chaque pièce ---------- */
+  const SITES = [['restaurant', 'ZAHR Smash', 'Burger'], ['mode', 'ZAHR Streetwear', 'Mode'], ['hotel', 'ZAHR Hôtel', 'Hôtel'], ['zahr-energy', 'ZAHR Energy', 'Boisson'], ['spa', 'ZAHR Spa', 'Spa et institut'], ['gastronomie', 'ZAHR Table', 'Gastronomie'], ['voitures', 'ZAHR Drive', 'Location de voitures'], ['bijouterie', 'ZAHR Joaillerie', 'Bijouterie'], ['barbier', 'ZAHR Barber', 'Barbier'], ['cafe', 'ZAHR Café', 'Café'], ['pizzeria', 'ZAHR Pizzeria', 'Pizzeria'], ['glacier', 'ZAHR Glacier', 'Glacier'], ['vin', 'Domaine ZAHR', 'Domaine viticole'], ['tatouage', 'ZAHR Ink', 'Tatouage'], ['sport', 'ZAHR Club', 'Salle de sport'], ['danse-musique', 'ZAHR Studio', 'Danse et musique'], ['immobilier', 'ZAHR Immobilier', 'Agence immobilière'], ['architecte', 'ZAHR Architecture', 'Architecte d’intérieur'], ['bateaux', 'ZAHR Nautique', 'Location de bateaux'], ['voyage', 'ZAHR Voyages', 'Agence de voyages'], ['garage', 'ZAHR Garage', 'Garage auto'], ['fleuriste', 'ZAHR Fleurs', 'Fleuriste'], ['dentiste', 'ZAHR Dentaire', 'Cabinet dentaire'], ['plombier-electricien', 'ZAHR Dépannage', 'Plombier-électricien']];   // même ordre que les tableaux aux murs de la galerie
+  const base = /^(localhost|127\.)/.test(location.hostname) ? 'https://zahr.fr' : '';
+  const F = {
+    hall: { num: 'Pièce 01', nom: 'Le hall', role: 'Accueil', titre: 'Ici, la chance se construit.', texte: 'ZAHR, c’est la fleur et le coup de chance. Je m’appelle Redha : je crée des sites internet sur mesure, des automatisations et des outils de gestion pour les commerces, les artisans et les entreprises qui veulent plus de clients et moins de paperasse.', puces: ['<b>Sites internet</b> : dans la galerie, juste à droite', '<b>Outil de gestion</b> : dans le bureau', '<b>Automatisations</b> : dans l’observatoire', '<b>Identité de marque</b> : dans l’atelier', '<b>Tarifs</b> : dans le garage'], ctas: [['Visiter la galerie', 'va:g1'], ['Parlons de votre projet', 'contact'], ['Le nom ZAHR', 'plus:nom']] },
+    galerie: { num: 'Pièce 02', nom: 'La galerie', role: 'Sites internet', titre: 'Des sites qui donnent envie d’appeler.', texte: 'Chaque tableau est un site exemple, fait sur mesure pour un métier : pensé d’abord pour le téléphone, visible sur Google, avec réservation ou contact en un geste.', puces: ['24 sites exemples, du burger au cabinet dentaire : touchez un tableau pour l’ouvrir', 'En 3D et en animations pour les offres Signature et Prestige', 'En ligne en une semaine'], prix: 'Sites dès 1 200 €, payés une seule fois.', ctas: [['Parcourir les 24 sites', 'parcours'], ['Voir la liste', 'sites'], ['Demander un devis', 'contact']] },
+    couloir: { num: 'Le couloir', nom: 'Le couloir', role: 'Vers les pièces', titre: 'Une porte par métier.', texte: 'Avancez dans le couloir : chaque porte ouvre sur un métier de ZAHR.', couloir: true, ctas: [['Parlons de votre projet', 'contact']] },
+    bureau: { num: 'Pièce 03', nom: 'Le bureau', role: 'Outil de gestion', titre: 'Votre entreprise, pilotée depuis un seul écran.', texte: 'L’outil de gestion ZAHR Pilote réunit vos devis, vos factures et vos clients, pour tenir vos comptes sans y passer vos soirées.', puces: ['<b>Devis et factures</b> en quelques clics, avec acomptes', '<b>Relances</b> qui partent au bon moment', '<b>Banque et trésorerie</b> d’un seul coup d’œil', '<b>TVA et URSSAF</b> calculées, avec les dates à ne pas rater', '<b>Clients</b> : fichier et suivi de chaque projet'], prix: 'Sur devis, puis 100 €/an dès la 2ᵉ année.', ctas: [['Essayer la démo', 'demo:/pilote.html'], ['Demander un devis', 'contact'], ['Les deux versions', 'plus:versions']] },
+    observatoire: { num: 'Pièce 04', nom: 'L’observatoire', role: 'Automatisations', titre: 'Après le site, les robots.', texte: 'Une automatisation fait le travail répétitif à votre place : elle surveille, trie, prévient et prépare les réponses. Elle tourne jour et nuit.', puces: ['<b>Veille et alertes</b> : appels d’offres, annonces, prix des concurrents', '<b>Rappels clients</b> la veille d’un rendez-vous', '<b>Devis et relances</b> pré-remplis', '<b>Avis Google</b> demandés au bon moment'], prix: 'Automatisation sur mesure : 2 000 à 2 500 €, puis 100 €/an.', ctas: [['Voir un robot en action', 'vit:veille'], ['Quel robot pour mon entreprise ?', 'contact'], ['Pour quels métiers ?', 'plus:robots']] },
+    atelier: { num: 'Pièce 05', nom: 'L’atelier', role: 'Identité de marque', titre: 'Une marque qu’on reconnaît au premier coup d’œil.', texte: 'Logo, couleurs, kit Instagram et cartes de visite : tout se tient, du site aux réseaux.', puces: ['<b>Logo et charte</b> : vos couleurs, prêtes à servir partout', '<b>Instagram</b> : un avatar et neuf visuels prêts à publier', '<b>Cartes de visite</b> avec QR code et puce NFC'], prix: 'Identité et Instagram : 290 €.', ctas: [['Voir les logos', 'vit:logo'], ['Cartes de visite', 'vit:cartes'], ['Kit Instagram', 'vit:insta'], ['Demander un devis', 'contact']] },
+    garage: { num: 'Pièce 06', nom: 'Le garage', role: 'Tarifs', titre: 'Des prix clairs, sans surprise.', texte: 'Le site se paie une seule fois et la première année d’hébergement est incluse. Trois formules, comme trois voitures : touchez-les pour le détail.', puces: ['<b>Essentiel · 1 200 €</b> : une page soignée, pensée pour le téléphone', '<b>Signature · 1 690 €</b> : le plus choisi, site complet en 3D, réservation sur WhatsApp', '<b>Prestige · 2 490 €</b> : votre produit ou votre lieu modélisé en 3D, plusieurs pages'], prix: 'Ensuite 100 €/an : hébergement, sécurité et suivi. Acompte de 30 %.', ctas: [['Demander mon devis', 'contact'], ['Bon à savoir', 'plus:savoir'], ['Conditions de vente', 'legal:cgv']] },
+    zen: { num: 'Le passage', nom: 'Le passage', role: 'Vers le jardin', titre: 'On respire, on avance.', texte: 'Au bout du passage, le jardin : la méthode, pas à pas, et de quoi m’écrire.', ctas: [['Aller au jardin', 'va:j1']] },
+    jardin: { num: 'Pièce 07', nom: 'Le jardin', role: 'Méthode et contact', titre: 'Simple, du premier message à la mise en ligne.', texte: 'Derrière ZAHR, il y a Redha : un seul interlocuteur, du sur-mesure, et rien n’est mis en ligne sans votre accord.', puces: ['<b>Le comptoir des commandes</b>, au fond du jardin : composez votre demande de devis sur l’écran', '<b>1 · On en parle</b> : un message ou un appel pour comprendre votre activité', '<b>2 · Je vous montre</b> : une maquette ou une démo, avec un devis clair', '<b>3 · Je construis</b> : vous testez au fur et à mesure', '<b>4 · On lance</b> : mise en ligne, et je reste joignable'], ctas: [['Composer mon devis', 'devis'], ['Écrire sur WhatsApp', 'lien:https://wa.me/33613424327'], ['Qui est Redha', 'plus:redha'], ['Questions fréquentes', 'plus:questions']] }
+  };
+  const FAQ = [
+  ['Combien coûte un site ?', 'À partir de 1 200 € pour un site d’une page soigné (Essentiel), 1 690 € pour le site Signature en 3D, le plus choisi, et 2 490 € pour le Prestige avec une 3D sur mesure. Le site se paie une fois (en 3 fois sans frais si vous voulez), puis 100 € par an à partir de la 2ᵉ année pour l’hébergement et le suivi. Le devis est gratuit.'],
+  ['Et après la mise en ligne, je paie quelque chose ?', 'La première année d’hébergement est incluse dans le prix du site. Ensuite, l’hébergement, le nom de domaine, les mises à jour de sécurité et le suivi coûtent 100 € par an, pour un site comme pour un outil. Si vous recommandez ZAHR et que la personne signe, vous gagnez un an d’hébergement offert, à chaque fois.'],
+  ['Combien de temps ça prend ?', 'Comptez environ une semaine pour tout mettre en place, à partir du moment où j’ai vos textes et vos photos. Je vous donne un planning précis avec le devis.'],
+  ['Je n’y connais rien en informatique, c’est un problème ?', 'Non. Vous parlez de votre métier, je m’occupe de la technique. À la fin, je vous explique simplement comment vous servir du site ou de l’outil.'],
+  ['Je peux modifier le site moi-même ensuite ?', 'Oui pour les choses simples comme les textes, les photos ou les tarifs, selon ce qu’on prévoit ensemble. Pour le reste, je reste joignable.'],
+  ['Que peut gérer l’outil de gestion ?', 'Vos devis et factures (avec acomptes et relances), votre relevé bancaire trié, vos recettes et dépenses, la TVA à reverser ou le seuil de franchise, vos charges URSSAF et le suivi de vos clients. On choisit ensemble les modules utiles à votre métier.'],
+  ['Mes chiffres sont-ils en sécurité ?', 'Vous ne me donnez jamais vos identifiants ni votre carte bancaire : vous importez simplement l’export de vos relevés. L’outil est privé, réservé à vous, et on choisit ensemble où sont stockées vos données.'],
+  ['Est-ce que ça remplace mon comptable ?', 'Non, ça lui facilite la vie. L’outil vous fait gagner du temps au quotidien et prépare des chiffres propres à lui transmettre.'],
+  ['Vous travaillez seulement dans le Var ?', 'Non. Mon bureau est dans le Var, mais tout se fait en ligne : je travaille avec des clients de partout. Et si vous êtes dans le coin, on peut se rencontrer.']
+];
+  const faq = l => l.map(([q, r]) => '<details><summary>' + q + '</summary><p>' + r + '</p></details>').join('');
+  const VILLES = [['toulon', 'Toulon'], ['hyeres', 'Hyères'], ['la-crau', 'La Crau'], ['la-garde', 'La Garde'], ['la-valette-du-var', 'La Valette-du-Var'], ['brignoles', 'Brignoles'], ['puget-ville', 'Puget-Ville'], ['cuers', 'Cuers'], ['draguignan', 'Draguignan'], ['frejus', 'Fréjus'], ['saint-maximin', 'Saint-Maximin'], ['la-seyne-sur-mer', 'La Seyne-sur-Mer']];
+  const METIERS = [['coiffeur-barbier', 'Coiffeurs et barbiers'], ['restaurant', 'Restaurants et snacks'], ['garage-automobile', 'Garages et carrosseries'], ['institut-de-beaute-spa', 'Instituts de beauté et spas'], ['hotel-chambres-d-hotes', 'Hôtels et chambres d’hôtes'], ['artisan-batiment', 'Artisans du bâtiment'], ['boutique-commerce', 'Boutiques et commerces'], ['cafe-bar', 'Cafés, bars et salons de thé']];
+  const lienVar = ([s, n]) => '<a href="' + base + '/site-internet-' + s + '/"><b>' + n + '</b></a>';
+  const PLUS = {
+    nom: '<div class="sur">Le hall</div><h2>Un nom de quatre lettres, trois sens</h2><div class="arabe">زهر</div><div class="sens"><div><small>Arabe</small><b>La fleur.</b> Ce qui pousse, ce qui s’ouvre, ce qu’on remarque.</div><div><small>Darija</small><b>La chance.</b> Le logo a quatre pétales, comme le trèfle porte-bonheur.</div></div><p>Et les quatre lettres sont tirées de mon nom, Redha Hadjazi. Une fleur, pour que ce soit beau. Un coup de pouce, pour que ça marche.</p><p><i>« Un site n’est pas une vitrine qu’on oublie. C’est votre meilleur vendeur, ouvert jour et nuit, qui donne envie de vous appeler. »</i></p>',
+    versions: '<div class="sur">Le bureau</div><h2>Deux versions, sur devis</h2><p><b>Version 1 · Gestion.</b> Pour tenir vos comptes sans y passer vos soirées.</p><ul class="liste"><li>Devis et factures en quelques clics, avec acomptes et relances</li><li>Banque et trésorerie : ce qui est encaissé, ce qui reste à venir</li><li>TVA et URSSAF calculées pour vous, avec les dates à ne pas rater</li><li>Fichier clients et suivi de chaque projet</li></ul><p><b>Version 2 · Gestion et prospection.</b> Pour trouver de nouveaux clients pendant que vous travaillez.</p><ul class="liste"><li>Tout ce que fait la version Gestion</li><li>Une veille qui repère vos futurs clients et vous prévient</li><li>Des automatisations : rappels, relances, alertes</li><li>Un assistant intégré qui répond à vos questions sur vos chiffres</li></ul>' + faq(FAQ.slice(5, 8)),
+    robots: '<div class="sur">L’observatoire</div><h2>Pour quels métiers ?</h2><p>Chaque robot est construit pour votre métier : artisans, commerces, BTP, entreprises de services… et il tourne jour et nuit sans que vous y pensiez.</p><ul class="liste"><li>Regarde chaque jour les sources de votre secteur</li><li>Classe par métier et par distance</li><li>Alerte sur le téléphone</li><li>Prépare le message à envoyer</li><li>Garde l’historique de chaque piste</li><li>Partagé avec toute l’équipe</li></ul>',
+    savoir: '<div class="sur">Le garage</div><h2>Bon à savoir</h2><ul class="liste"><li>Acompte de 30 %, solde à la mise en ligne</li><li>Hébergement, nom de domaine, sécurité et suivi : 1ʳᵉ année incluse, puis 100 €/an pour chaque site et chaque outil</li><li>Ajouter la 3D plus tard : +700 €. Autant la prendre dès le départ</li><li>3 projets par mois au maximum, pour soigner chacun</li><li>Recommandé par un client ZAHR ? Avec son code partenaire : −10 %. Et votre partenaire gagne un an d’hébergement offert</li><li>Micro-entreprise, TVA non applicable, art. 293 B du CGI</li></ul>',
+    redha: '<div class="sur">Le jardin</div><h2>Derrière ZAHR, il y a Redha</h2><p>Je m’appelle Redha Hadjazi, mon bureau est dans le Var et je travaille avec des clients de partout. Je construis moi-même chaque site et chaque outil, sans modèle tout fait, en partant de la façon dont vous travaillez vraiment.</p><ul class="liste"><li><b>Un seul interlocuteur</b>, du premier message à la mise en ligne</li><li><b>Sur mesure</b> : pas de thème acheté, pas de copier-coller</li><li><b>Partout</b> : bureau dans le Var, clients dans toute la France</li></ul>',
+    questions: '<div class="sur">Questions fréquentes</div><h2>Les questions qu’on me pose souvent</h2>' + faq(FAQ),
+    var: '<div class="sur">Dans le Var</div><h2>Création de site internet dans le Var</h2><div class="grille">' + VILLES.map(lienVar).join('') + '</div><h2 style="margin-top:18px;font-size:20px">Sites par métier</h2><div class="grille">' + METIERS.map(lienVar).join('') + '</div>',
+    menu: '<div class="sur">Maison ZAHR</div><h2>Tout retrouver</h2><div class="menu"><h3>En savoir plus</h3>' + [['plus:nom', 'Le nom ZAHR'], ['plus:questions', 'Questions fréquentes'], ['plus:savoir', 'Bon à savoir sur les tarifs'], ['plus:redha', 'Qui est Redha'], ['plus:var', 'Villes et métiers du Var'], ['sites', 'Les 24 sites exemples']].map(([a, t]) => '<button data-agit="' + a + '">' + t + '<span>→</span></button>').join('') + '<h3>Informations légales</h3>' + [['mentions', 'Mentions légales'], ['confidentialite', 'Confidentialité'], ['cookies', 'Cookies'], ['cgv', 'Conditions générales de vente'], ['remboursement', 'Remboursement']].map(([k, t]) => '<button data-agit="legal:' + k + '">' + t + '<span>→</span></button>').join('') + '</div>'
+  };
+  const prix = (n, p, s, l) => '<div class="sur">Le garage · formule</div><h2>' + n + ' · ' + p + '</h2>' + (s ? '<p>' + s + '</p>' : '') + '<ul style="margin:0 0 6px 18px;line-height:1.7;font-size:14.5px">' + l.map(x => '<li>' + x + '</li>').join('') + '</ul><p class="fin">Hébergement, nom de domaine, sécurité et suivi : 1ʳᵉ année incluse, puis 100 €/an. Acompte de 30 %, solde à la mise en ligne.</p><div class="ctas"><button class="btn plein" data-contact>Demander mon devis</button></div>';
+  /* points d'intérêt dans les pièces : position dans la maison, libellé, action */
+  const PET = '<svg viewBox="-111 -111 222 222" aria-hidden="true"><g fill="#F3F4EF"><use href="#p"/><use href="#p" transform="rotate(90)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(270)"/></g></svg>', vig = id => '<img src="img/galerie/' + id + '.webp" alt="" loading="lazy">';
+  const flux = (...e) => '<div class="flux">' + e.map(x => '<b>' + x + '</b>').join('<i></i>') + '</div>', notif = (ic, app, t, d) => '<div class="notif"><u>' + ic + '</u><div><small>' + app + ' · maintenant</small><b>' + t + '</b>' + d + '</div></div>';
+  const ROBOTS = [['veille', 'Veille'], ['rappels', 'Rappels'], ['devisRobot', 'Devis'], ['avis', 'Avis Google']], onglets = k => '<div class="onglets2">' + ROBOTS.map(([c, n]) => '<button data-agit="vit:' + c + '" aria-pressed="' + (c === k) + '">' + n + '</button>').join('') + '</div>';
+  const marque = (v, n, d, t) => '<div class="idm">' + v + '<span><b>' + n + '</b><small>' + d + '</small><span class="teintes">' + t.map(c => '<i style="background:' + c + '"></i>').join('') + '</span></span></div>';
+  const VIT = {
+    veille: () => '<h2>Un robot en action : la veille</h2>' + onglets('veille') + '<div class="anime lent">' + flux('Nouvelle offre', 'Tri', 'Alerte') + '<div class="piste"><small>Offre d’emploi <em>86</em></small><b>Un restaurant recrute un serveur ou une serveuse en salle</b><span>Hyères · 12 km · publié ce matin</span></div><div class="piste"><small>Commerce sans site <em>78</em></small><b>Une boulangerie vient d’ouvrir, sans site ni réservation en ligne</b><span>La Crau · 8 km · fiche Google récente</span></div>' + notif('⚡', 'ZAHR Veille', 'Nouvelle piste dans votre secteur', 'Un restaurant recrute à Hyères') + '</div><p class="fictif">Exemple de démonstration, données fictives.</p>',
+    rappels: () => '<h2>Un robot en action : les rappels</h2>' + onglets('rappels') + '<div class="anime lent">' + flux('Rendez-vous', 'Rappel la veille') + '<div class="bul">Bonjour M. Durand, petit rappel : intervention demain à 9 h. Répondez OUI pour confirmer.</div><div class="bul r">OUI</div>' + notif('⏰', 'Rappels', 'Rappel envoyé à M. Durand', 'Intervention demain à 9 h, il a confirmé') + '</div><p class="fictif">Exemple de démonstration, données fictives.</p>',
+    devisRobot: () => '<h2>Un robot en action : le devis</h2>' + onglets('devisRobot') + '<div class="anime lent">' + flux('Demande', 'Devis prêt') + '<div class="docu"><div class="dh"><span>Devis</span><span>Rénovation cuisine · M. Martin</span></div><div><span>Dépose et préparation</span><i></i></div><div><span>Meubles et plan de travail</span><i></i></div><div><span>Pose et finitions</span><i></i></div><footer>Pré-rempli, à vérifier</footer></div>' + notif('€', 'Devis', 'Devis prêt à vérifier', 'Rénovation cuisine, M. Martin') + '</div><p class="fictif">Exemple de démonstration, données fictives.</p>',
+    avis: () => '<h2>Un robot en action : les avis</h2>' + onglets('avis') + '<div class="anime lent">' + flux('Client servi', 'Lien d’avis') + '<div class="bul">Merci pour votre visite, Mme Leroy ! Si vous avez un instant, votre avis nous aiderait beaucoup : il suffit de toucher le lien.</div><div class="etoiles">★★★★★</div>' + notif('★', 'Avis Google', 'Demande d’avis envoyée', 'À Mme Leroy, après son rendez-vous') + '</div><p class="fictif">Exemple de démonstration, données fictives.</p>',
+    logo: () => '<h2>Logo et charte</h2><p>Un logo, ses couleurs et sa typographie, prêts à servir partout.</p><div class="anime">' + marque(PET, 'ZAHR', 'Quatre pétales · Inter Tight', ['#4E6B5B', '#F3F4EF', '#0E1813', '#D9B878']) + marque(vig('restaurant'), 'ZAHR Smash', 'Burger · identité d’un site exemple', ['#111', '#F2B705', '#C8321E', '#F4EDE2']) + marque(vig('hotel'), 'ZAHR Hôtel', 'Hôtel · identité d’un site exemple', ['#0E1B2C', '#C8A45C', '#3B4A6B', '#E9E1D2']) + marque(vig('zahr-energy'), 'ZAHR Energy', 'Boisson · identité d’un site exemple', ['#9FD3B5', '#F26B5E', '#173B2E', '#F6F3EA']) + '</div>',
+    insta: () => '<h2>Kit Instagram</h2><div class="insta"><div class="ih">' + PET + '<span><b>zahr.digital</b><small>Un avatar et neuf visuels prêts à publier</small></span></div><div class="grille9 anime">' + ['restaurant', 'mode', 'hotel', 'zahr-energy', 'spa', 'cafe', 'bijouterie', 'vin', 'glacier'].map(vig).join('') + '</div></div>',
+    cartes: () => '<h2>Ma carte de visite, avec QR code et puce NFC</h2><div class="cartes anime"><img src="img/carte-recto.webp" width="1400" height="906" alt="Recto de la carte ZAHR : le logo aux quatre pétales, le nom en arabe, ZAHR, sites web, automatisations, outils de gestion, zahr.fr"><img src="img/carte-verso.webp" width="1400" height="938" alt="Verso de la carte : Redha Hadjazi, fondateur de ZAHR, QR code, WhatsApp, e-mail et Instagram"></div><p class="fictif">C’est ma vraie carte : on l’approche du téléphone ou on scanne le QR code, et mes coordonnées s’enregistrent. Je fais la vôtre, à vos couleurs. Touchez une carte pour l’agrandir.</p>',
+  };
+  const vitrine = k => { $('#bulle-corps').innerHTML = VIT[k]() + '<div class="ctas"><button class="btn plein" data-contact>Demander un devis</button></div>'; ouvre('#bulle'); };
+  const INFOS = [
+    { piece: 'observatoire', pos: [-0.5, 37.2, 1.9], t: 'Voir un robot en action', s: 'La veille', a: 'vit:veille' },
+    { piece: 'observatoire', pos: [4.5, 31.1, 1.2], t: 'Rappels clients', s: 'Exemple', a: 'vit:rappels' },
+    { piece: 'observatoire', pos: [4.1, 39.3, .7], t: 'Devis et relances', s: 'Exemple', a: 'vit:devisRobot' },
+    { piece: 'observatoire', pos: [5.5, 29.3, 2.0], t: 'Avis Google', s: 'Exemple', a: 'vit:avis' },
+    { piece: 'atelier', pos: [22.8, 47.0, 1.15], t: 'Logos et chartes', s: 'Voir des exemples', a: 'vit:logo' },
+    { piece: 'atelier', pos: [26.9, 51.6, 1.15], t: 'Cartes de visite', s: 'QR code et puce NFC', a: 'vit:cartes' },
+    { piece: 'atelier', pos: [25.8, 47.0, 1.15], t: 'Kit Instagram', s: 'Neuf visuels', a: 'vit:insta' },
+    { piece: 'bureau', pos: [28.3, 22.0, 2.4], t: 'Essayer la démo', a: 'demo:/pilote.html' },
+    { piece: 'jardin', pos: [13.7, 121.0, 2.1], t: 'Composer mon devis', s: 'Trois questions, trente secondes', a: 'devis', pres: 40 },
+    { piece: 'garage', pos: [-2.2, 57.5, -2.3], t: 'Essentiel · 1 200 €', a: 'bulle', h: prix('Essentiel', '1 200 €', '', ['Une page, quatre sections', 'Design sobre, pensé d’abord pour le téléphone', 'Bouton de contact WhatsApp', 'Une série de retouches', 'En ligne en une semaine']) },
+    { piece: 'garage', pos: [-2.6, 62.3, -2.4], t: 'Signature · 1 690 €', a: 'bulle', h: prix('Signature', '1 690 €', 'Le plus choisi. Ou 3 × 563 € sans frais.', ['Site complet en 3D et animations', 'Réservation complète : prestation et créneau, reçus sur WhatsApp', 'Fiche Google offerte (valeur 150 €)', 'Un mois de suivi offert (valeur 300 €)', 'Deux séries de retouches', 'En ligne en une semaine']) },
+    { piece: 'garage', pos: [-2.9, 66.8, -2.6], t: 'Prestige · 2 490 €', a: 'bulle', h: prix('Prestige', '2 490 €', '', ['Tout le Signature', '3D sur mesure : votre produit, votre objet ou votre lieu', 'Plusieurs pages', 'Rappels automatiques des rendez-vous', 'Fiche Google offerte et optimisée', 'Retouches illimitées pendant un mois', 'Trois mois de suivi offerts']) },
+    { piece: 'garage', pos: [-2.9, 52.8, -2.4], t: 'Outils, robots, identité', a: 'bulle', h: '<div class="sur">Le garage · le reste</div><h2>Outils, robots et identité</h2><ul style="margin:0 0 6px 18px;line-height:1.7;font-size:14.5px"><li><b>Automatisation sur mesure</b> : 2 000 à 2 500 €, puis 100 €/an dès la 2ᵉ année</li><li><b>Identité et Instagram</b> : logo, couleurs et 9 visuels. 290 €</li><li><b>Outil de gestion ZAHR Pilote</b> : sur devis, puis 100 €/an dès la 2ᵉ année</li><li>Ajouter la 3D plus tard : +700 €</li><li>Code partenaire d’un client ZAHR : −10 %</li></ul><p class="fin">Micro-entreprise, TVA non applicable, art. 293 B du CGI. 3 projets par mois au maximum, pour soigner chacun.</p><div class="ctas"><button class="btn plein" data-contact>Demander un devis</button></div>' },
+    { piece: 'jardin', pos: [13.7, 96.1, .9], t: 'Parlons de votre projet', a: 'contact' }
+  ];
+
+  const adresse = id => base + '/exemples/' + (id === 'mode' ? 'mode/' : id + '.html');
+  SITES.forEach(([id, n, m], i) => INFOS.push({ piece: 'galerie', pos: [19.5 + (i % 12) * 3.1, i < 12 ? 15.9 : .1, 1.25], t: n, s: m, a: 'demo:' + adresse(id), pres: 8.5 }));
+  /* ---------- la vue à 360° ---------- */
+  const cv = $('#vue'), gl = cv.getContext('webgl', { antialias: false, alpha: false });
+  const data = await (await fetch('visite/libre/points.json')).json(), P = Object.fromEntries(data.points.map(p => [p.id, p]));
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=a;gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float;varying vec2 v;uniform sampler2D A,B;uniform float m,cap,haut,tf,asp,za,zb;
+    vec2 uv(float z){vec3 d=normalize(vec3(v.x*tf*z*asp,1.,v.y*tf*z));float cp=cos(haut),sp=sin(haut);d=vec3(d.x,d.y*cp-d.z*sp,d.y*sp+d.z*cp);
+    float cc=cos(cap),sc=sin(cap);d=vec3(d.x*cc+d.y*sc,-d.x*sc+d.y*cc,d.z);
+    return vec2(.5+atan(d.x,d.y)/6.2831853,.5+asin(clamp(d.z,-1.,1.))/3.14159265);}
+    void main(){gl_FragColor=mix(texture2D(A,uv(za)),texture2D(B,uv(zb)),m);}`));
+  gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(pr, n); gl.uniform1i(U('A'), 0); gl.uniform1i(U('B'), 1);
+  const petit = gl.getParameter(gl.MAX_TEXTURE_SIZE) < 4096 || Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2) < 700 || (navigator.connection && navigator.connection.saveData);
+  const tex = [0, 1].map(i => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([14, 24, 19])); return t; });
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  const cache = {}, image = id => cache[id] || (cache[id] = new Promise((ok, ko) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => { delete cache[id]; ko(); }; im.src = 'visite/libre/' + id + (petit ? '-m' : '') + '.webp'; }));
+  let fondu = null; const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pivote = (but, D) => new Promise(ok => { const d = cap, t0 = performance.now(); if (D < 30) { cap = but; return ok(); } (function p(t) { const k = Math.min(1, (t - t0) / D), e = k * k * (3 - 2 * k); cap = d + (but - d) * e; haut *= 1 - e; sale = true; k < 1 ? requestAnimationFrame(p) : ok(); })(t0); });
+  let ici = null, cap = 0, haut = 0, champ = 80, mel = 0, vise = 0, actif = 0, sale = true, vues = new Set(), occupe = false;
+  const lieu = $('#lieu'), pas = $('#pas'), nav = $('#pieces'), charge = $('#charge'), fiche = $('#fiche'), gauche = $('#gauche'), droite = $('#droite'), devant = $('#devant');
+  const taille = () => { const r = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * r; cv.height = innerHeight * r; gl.viewport(0, 0, cv.width, cv.height); sale = true; };
+  addEventListener('resize', taille); taille();
+  let tfForce = null; const tf = () => tfForce !== null ? tfForce : Math.tan(champ * Math.PI / 360) * (innerWidth < innerHeight ? Math.min(1.7, .8 * innerHeight / innerWidth) : 1);   // en portrait, on garde un champ horizontal confortable
+  const tour = a => ((a + 9.42477796) % 6.2831853) - 3.14159265;
+  function projette(p) {   // position dans la maison -> écran, ou null si derrière soi
+    let x = p[0] - ici.pos[0], y = p[1] - ici.pos[1], z = p[2] - ici.pos[2];
+    const cc = Math.cos(cap), sc = Math.sin(cap); [x, y] = [x * cc - y * sc, x * sc + y * cc];
+    const cp = Math.cos(haut), sp = Math.sin(haut); [y, z] = [y * cp + z * sp, -y * sp + z * cp];
+    if (y < .05) return null; const t = tf(), a = innerWidth / innerHeight;
+    return [(x / y / (t * a) + 1) / 2 * innerWidth, (1 - z / y / t) / 2 * innerHeight];
+  }
+  /* ---------- les chemins : on marche de vue en vue, on n'apparaît pas ---------- */
+  function chemin(de, vers) { const vu = { [de]: null }, file = [de]; while (file.length) { const c = file.shift(); if (c === vers) { const l = []; for (let k = c; k; k = vu[k]) l.unshift(k); return l; } for (const v of P[c].liens || []) if (P[v] && !(v in vu)) { vu[v] = c; file.push(v); } } return null; }
+  const entreeDe = k => data.points.find(p => p.piece === k && p.entree) || data.points.find(p => p.piece === k);
+  let enRoute = false, trajet = 0, routes = [];
+  async function marche(id, regard) {
+    if (enRoute) { trajet++; while (occupe) await new Promise(ok => setTimeout(ok, 40)); }
+    let l = ici ? chemin(ici.id, id) : null; if (!l || l.length < 3 || matchMedia('(prefers-reduced-motion: reduce)').matches) { enRoute = false; document.body.classList.remove('marche'); return va(id, regard); }
+    l = l.slice(1, -1); if (l.length > 7) { const pasN = l.length / 7; l = Array.from({ length: 7 }, (_, i) => l[Math.round((i + .5) * pasN - .5)]); }   // long trajet : on allonge le pas
+    const moi = ++trajet; enRoute = true; document.body.classList.add('marche'); for (const v of document.querySelectorAll('.voile')) v.hidden = true; $('#fiche').hidden = true;
+    for (const e of l) { await va(e); if (moi !== trajet) return; }
+    enRoute = false; document.body.classList.remove('marche'); const venu = ici; await va(id); if (regard !== undefined && P[id].piece !== venu.piece) tourneVers({ pos: [ici.pos[0] + Math.sin(regard), ici.pos[1] + Math.cos(regard)] });
+  }
+  function boutons() {
+    routes = []; if (!enRoute) { const par = {}; for (const k of Object.keys(F)) { if (k === ici.piece) continue; const e = entreeDe(k), l = e && chemin(ici.id, e.id); if (!l || l.length < 2) continue; (par[l[1]] = par[l[1]] || []).push({ k, id: e.id, n: l.length }); } routes = Object.entries(par).map(([saut, l]) => [saut, l.sort((a, b) => a.n - b.n)]); }
+    pas.innerHTML = '';
+    for (const id of ici.liens) { const q = P[id]; if (!q) continue; const porte = q.piece !== ici.piece, f = F[q.piece], b = document.createElement('button'); b.className = 'pas' + (porte ? ' porte' : ''); b.dataset.id = id;
+      b.innerHTML = porte ? '<span class="plaque"><small>' + f.num + '</small><b>' + f.nom + '</b><span>' + f.role + '</span><em>Entrer</em></span>' : '<i></i>';
+      b.setAttribute('aria-label', porte ? 'Entrer : ' + f.nom + ', ' + f.role : 'Avancer'); b.onclick = () => va(id); pas.appendChild(b); }
+    for (const [k, o] of INFOS.entries()) { if (o.piece !== ici.piece) continue; const d = Math.hypot(o.pos[0] - ici.pos[0], o.pos[1] - ici.pos[1]); if (d > (o.pres || 16) || d < .8) continue;
+      const b = document.createElement('button'); b.className = 'pas info'; b.dataset.info = k; b.innerHTML = '<i></i><span>' + o.t + (o.s ? '<small style="display:block;font-weight:400;opacity:.8">' + o.s + '</small>' : '') + '</span>'; b.onclick = () => agit(o.a, o); pas.appendChild(b); }
+    place();
+  }
+  function place() {
+    const g = [], d = [], h = [], vis = new Set();
+    for (const b of pas.children) {
+      const o = b.dataset.info !== undefined ? INFOS[b.dataset.info] : null, q = o ? null : P[b.dataset.id], porte = q && q.piece !== ici.piece;
+      const cible = o ? o.pos : [q.pos[0], q.pos[1], q.pos[2] - (porte ? .25 : 1.2)], s = projette(cible), marge = porte ? 90 : 30;
+      const visible = s && s[0] > marge && s[0] < innerWidth - marge && s[1] > 64 && s[1] < innerHeight - 96;
+      if (visible) { b.style.display = ''; b.style.left = s[0] + 'px'; b.style.top = s[1] + 'px'; } else b.style.display = 'none';
+      if (porte && visible) vis.add(q.id);
+    }
+    for (const [saut, l] of routes) { if (vis.has(saut)) continue; const q = P[saut], a = tour(Math.atan2(q.pos[0] - ici.pos[0], q.pos[1] - ici.pos[1]) - cap), o = { l, fl: Math.abs(a) > 2.3 ? '↩' : Math.abs(a) < .42 ? '↑' : a < 0 ? '←' : '→' }; (o.fl === '↑' ? h : a < 0 ? g : d).push(o); }
+    const cle = [g, d, h].map(x => x.map(o => o.fl + o.l[0].id).join()).join('|'); if (cle === place.cle) return; place.cle = cle;
+    for (const [el, l] of [[gauche, g], [droite, d], [devant, h]]) { el.innerHTML = '';
+      for (const o of l) { const f = F[o.l[0].k], suite = o.l.slice(1).map(x => F[x.k].nom.replace(/^L[ea’'] ?/, '').toLowerCase()), b = document.createElement('button'), q = P[o.l[0].id];
+        b.innerHTML = '<u>' + o.fl + '</u><div><b>' + f.nom + '</b><span>' + (suite.length ? 'puis ' + suite.slice(0, 2).join(', ') + (suite.length > 2 ? '…' : '') : f.role) + '</span></div>'; b.setAttribute('aria-label', 'Aller : ' + f.nom); b.onclick = () => marche(q.id, (q.cap || 0) * Math.PI / 180); el.appendChild(b); } }
+  }
+  function tourneVers(q) { const but = cap + tour(Math.atan2(q.pos[0] - ici.pos[0], q.pos[1] - ici.pos[1]) - cap), d = cap, t0 = performance.now();
+    (function pasapas(t) { const k = Math.min(1, (t - t0) / 600), e = k * k * (3 - 2 * k); cap = d + (but - d) * e; haut *= 1 - e; sale = true; if (k < 1) requestAnimationFrame(pasapas); })(t0); }
+  /* ---------- la fiche de la pièce ---------- */
+  function montreFiche(piece, ouvre) {
+    const f = F[piece]; if (innerWidth < 700) ouvre = false; let h = '<button class="plie" aria-label="Replier ou déplier la fiche">' + (ouvre ? '–' : '+') + '</button><div class="num">' + f.num + ' · ' + f.role + '</div><h1>' + f.titre + '</h1><div class="corps"><p>' + f.texte + '</p>';
+    if (f.couloir) { const cote = { bureau: 'à droite', atelier: 'à droite', observatoire: 'à gauche', garage: 'à gauche', zen: 'au bout' }; h += '<ul>' + Object.entries(cote).map(([k, c]) => '<li><a href="#" data-va="' + data.points.find(p => p.piece === k && p.entree).id + '"><b>' + F[k].nom + '</b></a> ' + c + ' : ' + F[k].role.toLowerCase() + '</li>').join('') + '</ul>'; }
+    if (f.puces) h += '<ul>' + f.puces.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+    if (f.prix) h += '<div class="prix">' + f.prix + '</div>';
+    h += '<div class="ctas">' + f.ctas.map(([t, a], i) => '<button class="btn' + (i ? '' : ' plein') + '" data-agit="' + a + '">' + t + '</button>').join('') + '</div></div>';
+    fiche.innerHTML = h; fiche.classList.toggle('replie', !ouvre); fiche.hidden = false;
+  }
+  fiche.addEventListener('click', e => { const t = e.target;
+    if (t.closest('.plie')) { const r = fiche.classList.toggle('replie'); t.closest('.plie').textContent = r ? '+' : '–'; return; }
+    const v = t.closest('[data-va]'); if (v) { e.preventDefault(); const q = P[v.dataset.va]; marche(q.id, q.cap * Math.PI / 180); return; }
+    const a = t.closest('[data-agit]'); if (a) agit(a.dataset.agit); else if (fiche.classList.contains('replie') && t.closest('h1,.num')) { fiche.classList.remove('replie'); fiche.querySelector('.plie').textContent = '–'; } });
+  function agit(a, o) {
+    if (a === 'contact') return ouvre('#contact');
+    if (a === 'guide') return visiteGuidee();
+    if (a === 'parcours') return parcourt();
+    if (a.startsWith('vit:')) return vitrine(a.slice(4));
+    if (a === 'devis') return devis();
+    if (a === 'menu') return mini('nom');
+    if (a.startsWith('plus:') && VERS[a.slice(5)]) return mini(VERS[a.slice(5)]);
+    if (a.startsWith('plus:')) { $('#bulle-corps').innerHTML = PLUS[a.slice(5)] + '<div class="ctas"><button class="btn plein" data-contact>Parlons de votre projet</button></div>'; return ouvre('#bulle'); }
+    if (a.startsWith('legal:')) return mini(LEG[a.slice(6)]);
+    if (a === 'bulle') { $('#bulle-corps').innerHTML = o.h; return ouvre('#bulle'); }
+    if (a === 'sites') { $('#bulle-corps').innerHTML = '<div class="sur">La galerie</div><h2>Les sites exemples</h2><p>Chaque site est une démonstration cliquable, faite pour un métier.</p><div class="grille">' + SITES.map(([id, n, m]) => '<a href="' + base + '/exemples/' + (id === 'mode' ? 'mode/' : id + '.html') + '" data-demo><b>' + n + '</b><small>' + m + '</small></a>').join('') + '</div>'; return ouvre('#bulle'); }
+    if (a.startsWith('va:')) { const q = P[a.slice(3)]; return marche(q.id, q.cap * Math.PI / 180); }
+    if (a.startsWith('lien:')) return void window.open(a.slice(5), '_blank', 'noopener');
+    if (a === 'demo:/pilote.html') return ecran('/pilote.html');
+    if (a.startsWith('demo:')) return demo(a.slice(5));
+  }
+  /* la démo se joue sur l'écran du bureau : on s'approche, puis la page s'affiche exactement sur la dalle */
+  /* les écrans de la maison sur lesquels on travaille vraiment : on s'avance en face, la page se pose sur la dalle */
+  const DALLES = { bureau: { vue: 'be', g: [28.46, 23.58], d: [28.46, 20.42], z0: 1.5, z1: 3.26, cap: 90 }, devis: { vue: 'jd', g: [12.2, 121.14], d: [15.2, 121.14], z0: 1.2, z1: 2.89, cap: 0 } };
+  let DALLE = DALLES.bureau, retour = null; const cadre = $('#ecran'), recule = $('#recule');
+  const glisse = (de, a, ms, f) => new Promise(ok => { const t0 = performance.now(); (function p(t) { const k = Math.min(1, (t - t0) / ms), e = k * k * (3 - 2 * k); f(de + (a - de) * e); sale = true; k < 1 ? requestAnimationFrame(p) : ok(); })(t0); });
+  const serre = () => { const D = DALLE, larg = Math.hypot(D.d[0] - D.g[0], D.d[1] - D.g[1]), dist = Math.hypot((D.g[0] + D.d[0]) / 2 - ici.pos[0], (D.g[1] + D.d[1]) / 2 - ici.pos[1]); return Math.max(larg / 2 / dist / (innerWidth / innerHeight) / .94, .36); };
+  function poseDalle() { if (cadre.hidden) return; tfForce = serre(); sale = true;
+    const h = projette([...DALLE.g, DALLE.z1]), b = projette([...DALLE.d, DALLE.z0]), etroit = innerWidth < 700, f = cadre.firstElementChild;
+    const x = etroit ? 8 : h[0], y = etroit ? 66 : h[1], w = etroit ? innerWidth - 16 : b[0] - h[0], ht = etroit ? innerHeight - 66 - 72 : b[1] - h[1], lw = etroit ? 560 : 1280, k = w / lw;
+    Object.assign(cadre.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: ht + 'px' }); Object.assign(f.style, { width: lw + 'px', height: ht / k + 'px', transform: 'scale(' + k + ')' }); }
+  async function ecran(u, cle = 'bureau', secours = () => demo(u), apres) { const D = DALLES[cle]; if (!P[D.vue]) return secours(); for (const v of document.querySelectorAll('.voile')) v.hidden = true; retour = ici.id === D.vue ? retour : ici.id; const de = tf();
+    await va(D.vue, D.cap * Math.PI / 180); if (ici.id !== D.vue) return secours(); DALLE = D; document.body.classList.add('ecran');
+    await glisse(de, serre(), 900, v => tfForce = v); const f = cadre.firstElementChild; f.onload = apres ? () => { try { apres(f); } catch (e) {} } : null; f.src = u; cadre.hidden = false; recule.hidden = false; cadre.classList.remove('allume'); void cadre.offsetWidth; cadre.classList.add('allume'); son.joue('piece'); poseDalle(); }
+  // le devis : la page de contact du site, seule à l'écran
+  const seulContact = f => { const d = f.contentDocument, c = d.getElementById('contact'); if (!c) return; for (let n = c; n && n !== d.body; n = n.parentElement) for (const v of n.parentElement.children) if (v !== n && !/^(SCRIPT|STYLE|DIALOG|LINK)$/.test(v.tagName)) v.style.display = 'none';
+    const st = d.createElement('style'); st.textContent = '#contact{padding-top:64px!important;min-height:100vh}html{scroll-behavior:auto!important}'; d.head.appendChild(st); f.contentWindow.scrollTo(0, 0); f.contentWindow.dispatchEvent(new Event('resize')); };
+  const devis = () => ecran('/', 'devis', () => ouvre('#contact'), seulContact);
+  recule.onclick = async () => { cadre.hidden = true; recule.hidden = true; cadre.firstElementChild.src = 'about:blank'; const de = tfForce; tfForce = null; const but = tf(); await glisse(de, but, 600, v => tfForce = v); tfForce = null; document.body.classList.remove('ecran'); va(retour || (DALLE === DALLES.devis ? 'j11' : 'b4'), DALLE.cap * Math.PI / 180); };
+  addEventListener('resize', poseDalle);
+  function legal(k) { for (const p of document.querySelectorAll('.lg-pane')) p.classList.toggle('on', p.id === 'lg-' + k); for (const b of document.querySelectorAll('[data-lg]')) b.setAttribute('aria-pressed', b.dataset.lg === k); ouvre('#legal'); $('#legal .carte').scrollTop = 0; }
+  /* « Infos » : le site détaillé en miniature, qui défile avec ses pétales, dans un téléphone de verre */
+  const DETAIL = '/', RUBRIQUES = [['nom', 'Le nom ZAHR'], ['services', 'Les métiers'], ['eclosion', 'La fleur'], ['methode', 'La méthode'], ['tarifs', 'Les tarifs'], ['apropos', 'Redha'], ['contact', 'Contact'], ['h-faq', 'Questions'], ['#mentions-legales', 'Mentions légales'], ['#confidentialite', 'Confidentialité'], ['#cookies', 'Cookies'], ['#cgv', 'Conditions de vente'], ['#remboursement', 'Remboursement']];
+  const cadreMini = $('#mini iframe'), pucesMini = $('#mini-puces'); let miniPret = null;
+  pucesMini.innerHTML = RUBRIQUES.map(([k, t]) => '<button data-mini="' + k + '" aria-pressed="false">' + t + '</button>').join('');
+  function mini(k) { const h = new Date().toLocaleTimeString('fr-FR', { hour: 'numeric', minute: '2-digit' }); $('#mini-heure').textContent = h; $('#mini-heure2').textContent = h; ouvre('#mini'); if (!miniPret) miniPret = new Promise(ok => { cadreMini.addEventListener('load', () => { try { const st = cadreMini.contentDocument.createElement('style'); st.textContent = '#projets,#pilote,#veille,#automatisations,a[href="#projets"],a[href="#pilote"],a[href="#veille"],a[href="#automatisations"]{display:none!important}'; cadreMini.contentDocument.head.appendChild(st); cadreMini.contentWindow.dispatchEvent(new Event('resize')); } catch (e) {} ok(); }, { once: true }); cadreMini.src = DETAIL; });
+    for (const b of pucesMini.children) { const c = b.dataset.mini === k; b.setAttribute('aria-pressed', c); if (c) pucesMini.scrollTo({ left: b.offsetLeft - pucesMini.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' }); }
+    if (!k) return; miniPret.then(() => setTimeout(() => { try { const w = cadreMini.contentWindow, d = w.document; const dl = d.getElementById('legal'); if (dl && dl.open) dl.close();
+      if (k[0] === '#') { if (w.location.hash === k) w.location.hash = ''; w.location.hash = k; } else { const el = d.getElementById(k); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => { if (Math.abs(el.getBoundingClientRect().top) > 60) el.scrollIntoView({ block: 'start' }); }, 1300); } } } catch (e) {} }, 350)); }
+  pucesMini.addEventListener('click', e => { const b = e.target.closest('[data-mini]'); if (b) mini(b.dataset.mini); });
+  const VERS = { nom: 'nom', questions: 'h-faq', savoir: 'tarifs', redha: 'apropos', var: 'final' }, LEG = { mentions: '#mentions-legales', confidentialite: '#confidentialite', cookies: '#cookies', cgv: '#cgv', remboursement: '#remboursement' };
+  const ouvre = s => { for (const v of document.querySelectorAll('.voile')) v.hidden = true; const el = $(s); for (const a of el.querySelectorAll('.anime')) [...a.children].forEach((c, i) => c.style.setProperty('--i', i)); el.hidden = false; };
+  addEventListener('click', e => { const g = document.querySelector('body > img.grand'); if (g) { g.remove(); e.stopPropagation(); return; } const c = e.target.closest('.cartes img'); if (c) { const k = c.cloneNode(); k.className = 'grand'; k.style.cssText = 'position:fixed;z-index:60;left:50%;top:50%;width:min(92vw,860px);height:auto;transform:translate(-50%,-50%);border-radius:14px;cursor:zoom-out;box-shadow:0 0 0 100vmax rgba(8,14,11,.84),0 30px 80px rgba(0,0,0,.6)'; document.body.appendChild(k); } }, true);
+  function demo(u) { for (const v of document.querySelectorAll('.voile')) v.hidden = true; $('#demo iframe').src = u; $('#demo-plein').href = u; $('#demo').hidden = false; }
+  $('#demo-ferme').onclick = () => { $('#demo').hidden = true; $('#demo iframe').src = 'about:blank'; };
+  document.addEventListener('click', e => { const t = e.target;
+    if (t.closest('[data-contact]')) { ouvre('#contact'); return; }
+    const lg = t.closest('[data-lg]'); if (lg) { legal(lg.dataset.lg); return; }
+    const ag = t.closest('[data-agit]'); if (ag && !ag.closest('#fiche')) { e.preventDefault(); agit(ag.dataset.agit); return; }
+    if (t.closest('[data-ferme]') || t.classList.contains('voile') && t.id !== 'bienvenue') { t.closest('.voile').hidden = true; return; }
+    const d = t.closest('a[data-demo]'); if (d) { e.preventDefault(); demo(d.href); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { for (const v of document.querySelectorAll('.voile:not(#bienvenue)')) v.hidden = true; if (!$('#demo').hidden) $('#demo-ferme').click(); if (!recule.hidden) recule.click(); } });
+  /* ---------- le son : musique en boucle, coups aux changements de plan ---------- */
+  const son = (() => {
+    const VOL = { musique: .2, descente: .4, piece: .35 }, a = {}; let actif = false;
+    const cree = n => a[n] || (a[n] = Object.assign(new Audio('son/' + n + '.mp3'), { preload: 'auto', loop: n === 'musique', volume: n === 'musique' ? 0 : VOL[n] }));
+    const fondu = (vers, ms = 1400) => { const el = cree('musique'), de = el.volume, t0 = performance.now(); if (vers > 0) el.play().catch(() => {}); (function pas(t) { const k = Math.min(1, Math.max(0, (t - t0) / ms)); el.volume = de + (vers - de) * k; if (k < 1) requestAnimationFrame(pas); else if (!vers) el.pause(); })(t0); };
+    const maj = () => { const b = $('#son'); b.classList.toggle('on', actif); b.setAttribute('aria-pressed', actif); b.setAttribute('aria-label', actif ? 'Couper le son' : 'Activer le son'); };
+    document.addEventListener('visibilitychange', () => { if (!actif) return; if (document.hidden) cree('musique').pause(); else cree('musique').play().catch(() => {}); });
+    return { get actif() { return actif; }, regle(v) { actif = v; maj(); fondu(v ? VOL.musique : 0); if (v) { const c = cree('piece'); c.muted = true; c.play().then(() => { c.pause(); c.currentTime = 0; c.muted = false; }).catch(() => { c.muted = false; }); } },
+      joue(n) { if (!actif) return null; const el = cree(n); el.muted = false; el.currentTime = 0; el.play().catch(() => {}); return el; } };
+  })();
+  $('#son').onclick = () => son.regle(!son.actif);
+  const eclair = $('#eclair');
+  function flash(ms = 700) { eclair.animate([{ opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: .35, offset: .5 }, { opacity: 0 }], { duration: ms, easing: 'ease-out', fill: 'forwards' }); }
+  /* ---------- l'ouverture : descente en trois plans, calée sur les coups du bruitage ---------- */
+  function survole() { return new Promise(fini => {
+    const s = $('#survol'), [sat, zen, drone] = s.querySelectorAll('img'), txt = s.querySelector('p'); for (const im of [sat, zen, drone]) { im.style.opacity = ''; im.getAnimations().forEach(x => x.cancel()); } s.getAnimations().forEach(x => x.cancel()); txt.textContent = ''; s.hidden = false;   // remis à neuf : la descente peut rejouer
+    const fin = () => { s.hidden = true; fini(); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { s.animate({ opacity: [1, 0] }, { duration: 900, delay: 900, fill: 'forwards' }).onfinish = fin; return; }
+    const glisse = (im, ms) => im.animate({ transform: ['scale(1.06) translate(-.8%, .5%)', 'scale(1.06) translate(.8%, -.5%)'] }, { duration: ms, easing: 'linear', fill: 'forwards' });
+    const el = son.joue('descente'), t0 = performance.now();
+    const temps = () => el && !el.paused && el.currentTime > 0 ? el.currentTime : (performance.now() - t0) / 1000;
+    const quand = t => new Promise(r => (function pas() { temps() >= t ? r() : requestAnimationFrame(pas); })());
+    const coupe = async (t, change, libelle, ms) => { await quand(t - .08); await eclair.animate({ opacity: [0, 1] }, { duration: 80, easing: 'ease-out', fill: 'forwards' }).finished; change(); txt.textContent = libelle; txt.style.opacity = libelle ? .85 : 0;
+      eclair.animate([{ opacity: 1 }, { opacity: .35, offset: .4 }, { opacity: 0 }], { duration: ms, easing: 'ease-out', fill: 'forwards' }); };
+    (async () => { glisse(sat, 2000);
+      await coupe(.72, () => { sat.style.opacity = 0; glisse(zen, 2000); }, 'La presqu’île', 380);
+      await coupe(1.33, () => { zen.style.opacity = 0; glisse(drone, 2000); }, 'La Maison ZAHR', 380);
+      await coupe(1.92, fin, '', 800); })();
+  }); }
+  /* ---------- le plan du dehors, puis le travelling qui pousse la porte jusqu'au hall ---------- */
+  const dehors = $('#dehors'), cvD = dehors.querySelector('canvas'), cxD = cvD.getContext('2d'), NF = 80, filmD = []; let imD = -1;
+  /* tout ce que montre l'ouverture est chargé avant qu'on puisse entrer : aucune image qui arrive en retard */
+  let aFaire = 0, fait = 0, pret = false; const jauge = $('#jauge');
+  const ouvreEntree = () => { if (pret) return; pret = true; $('#pct').textContent = 100; jauge.textContent = 'La maison est prête'; $('#choix').classList.add('pret'); $('#entre').disabled = $('#entre-muet').disabled = false; $('#entre').focus({ preventScroll: true }); };
+  const compte = pr => { aFaire++; const ok = () => { fait++; const p = Math.round(100 * fait / aFaire); if (!pret) $('#pct').textContent = p; if (fait >= aFaire) ouvreEntree(); }; pr.then(ok, ok); };
+  const chargeFilm = () => { if (filmD.length) return; setTimeout(ouvreEntree, 20000);
+    for (const im of $('#survol').querySelectorAll('img')) compte(im.decode ? im.decode() : Promise.resolve());
+    for (const n of ['descente', 'piece']) compte(fetch('son/' + n + '.mp3').then(x => x.blob()));
+    compte(image(depart));
+    for (let i = 0; i < NF; i++) { const im = filmD[i] = new Image(); im.decoding = 'async'; compte(new Promise(ok => { im.addEventListener('load', ok); im.addEventListener('error', ok); })); im.onload = () => { if (i === 0 && imD < 0) peintD(0); }; im.src = 'visite/villa2/f_' + String(i + 1).padStart(4, '0') + '.webp'; } };
+  function peintD(i) { while (i > 0 && !(filmD[i] && filmD[i].complete && filmD[i].naturalWidth)) i--; const im = filmD[i]; if (!im || !im.naturalWidth) return; imD = i;
+    const k = Math.min(devicePixelRatio || 1, 1.5), w = cvD.width = Math.round(innerWidth * k), h = cvD.height = Math.round(innerHeight * k), e = Math.max(w / im.naturalWidth, h / im.naturalHeight); cxD.drawImage(im, (w - im.naturalWidth * e) / 2, (h - im.naturalHeight * e) / 2, im.naturalWidth * e, im.naturalHeight * e); }
+  addEventListener('resize', () => { if (!dehors.hidden && imD >= 0) peintD(imD); });
+  const pousse = () => new Promise(fini => { dehors.getAnimations().forEach(a => a.cancel()); dehors.classList.remove('film'); dehors.hidden = false; peintD(0); $('#pousse').focus({ preventScroll: true });
+    $('#pousse').onclick = () => { $('#pousse').onclick = null; dehors.classList.add('film'); son.joue('piece');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { dehors.hidden = true; return fini(); }
+      const t0 = performance.now(), D = 5200; (function pas(t) { const u = Math.min(1, (t - t0) / D), e = u < .5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u); peintD(Math.round(e * (NF - 1)));
+        if (u < 1) return requestAnimationFrame(pas); dehors.animate({ opacity: [1, 0] }, { duration: 700, easing: 'ease-out', fill: 'forwards' }).onfinish = () => { dehors.hidden = true; fini(); }; })(t0); }; });
+  async function entre(avecSon) { $('#bienvenue').hidden = true; son.regle(avecSon); dehors.hidden = false; peintD(0); await survole(); await pousse(); $('#aide').hidden = false; setTimeout(() => $('#aide').style.opacity = 0, 6000); montreFiche(ici.piece, true); }
+  $('#entre').onclick = () => entre(true); $('#entre-muet').onclick = () => entre(false);
+  /* ---------- se déplacer ---------- */
+  async function va(id, regard, axe) {
+    const q = P[id]; if (!q || occupe) return; occupe = true; charge.style.opacity = 1; let im; try { im = await image(id); } catch (e) { charge.textContent = 'Vue indisponible'; setTimeout(() => { charge.style.opacity = 0; charge.textContent = 'Chargement…'; }, 1500); occupe = false; return; }
+    if (regard === undefined && ici && !calme) { const a = tour((axe !== undefined ? axe : Math.atan2(q.pos[0] - ici.pos[0], q.pos[1] - ici.pos[1])) - cap); await pivote(cap + a, Math.min(320, Math.abs(a) * 170)); }
+    if (fondu) await new Promise(ok => { const f = fondu.fin; fondu.fin = () => { f(); ok(); }; });
+    charge.style.opacity = 0; const libre = 1 - actif; gl.activeTexture(gl.TEXTURE0 + libre); gl.bindTexture(gl.TEXTURE_2D, tex[libre]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+    const change = !ici || ici.piece !== q.piece;
+    if (regard !== undefined) cap = regard; else if (!ici) cap = (q.cap || 0) * Math.PI / 180; else cap = axe !== undefined ? axe : Math.atan2(q.pos[0] - ici.pos[0], q.pos[1] - ici.pos[1]);   // on regarde dans le sens de la marche
+    const avance = regard === undefined && ici && !calme; haut = 0; let fini; const arrive = new Promise(ok => fini = ok); fondu = { t0: performance.now(), D: !ici ? 500 : enRoute ? 300 : 440, de: mel, Z: avance ? 1 : 0, fin: fini }; ici = q; actif = libre; vise = libre; place.cle = null; lieu.textContent = F[q.piece].nom + ' · ' + F[q.piece].role;
+    for (const b of nav.children) { const c = b.dataset.piece === q.piece; b.setAttribute('aria-current', c); if (c && change) b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }
+    history.replaceState(null, '', '#' + id); boutons(); sale = true; occupe = false;
+    (window.requestIdleCallback || setTimeout)(() => { for (const v of q.liens || []) image(v).catch(() => {}); });   // les vues voisines se chargent d'avance : on avance sans attendre
+    if (change && !enRoute && $('#bienvenue').hidden && $('#survol').hidden && vues.size) { son.joue('piece'); flash(); }
+    if (change && !enRoute && $('#bienvenue').hidden) { montreFiche(q.piece, !vues.has(q.piece)); vues.add(q.piece); }
+    q.liens.forEach(l => P[l] && image(l).catch(() => {}));
+  }
+  for (const cle of ['hall', 'galerie', 'bureau', 'observatoire', 'atelier', 'garage', 'jardin']) { const prem = data.points.find(p => p.piece === cle && p.entree); if (!prem) continue;
+    const b = document.createElement('button'); b.innerHTML = F[cle].nom + '<small>' + F[cle].role + '</small>'; b.dataset.piece = cle; b.onclick = () => marche(prem.id, (prem.cap || 0) * Math.PI / 180); nav.appendChild(b); }
+  /* ---------- longer la galerie : on avance tout droit, d'un bout à l'autre, les deux murs en vue ; un toucher arrête ---------- */
+  const ALLEE = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'g8', 'g9'].filter(k => P[k]), EST = Math.PI / 2; let balade = 0, enBalade = false;
+  async function parcourt() { if (enBalade || !ici) return; const moi = ++balade; enBalade = true; for (const v of document.querySelectorAll('.voile')) v.hidden = true;
+    try { if (ALLEE.indexOf(ici.id) < 0 || ici.id === ALLEE[ALLEE.length - 1]) await marche(ALLEE[0], EST); if (moi !== balade || ALLEE.indexOf(ici.id) < 0) return;
+      fiche.hidden = true; document.body.classList.add('marche', 'balade'); await pivote(cap + tour(EST - cap), 350);
+      for (let i = ALLEE.indexOf(ici.id) + 1; i < ALLEE.length && moi === balade; i++) { await va(ALLEE[i], undefined, EST); await new Promise(ok => setTimeout(ok, calme ? 1400 : 1100)); }
+      if (moi === balade && ici.id === ALLEE[ALLEE.length - 1]) await pivote(cap + Math.PI, 1100);   // au bout, on se retourne : la galerie vue du fond
+    } finally { enBalade = false; document.body.classList.remove('marche', 'balade'); boutons(); if (ici.piece === 'galerie') montreFiche('galerie', false); } }
+  addEventListener('pointerdown', e => { if (enBalade) balade++; }, true);
+  /* ---------- la visite guidée : un bouton en bas au milieu ; dans chaque pièce on regarde librement, « Pièce suivante » emmène à la suite ---------- */
+  const TOUR = ['hall', 'galerie', 'couloir', 'bureau', 'observatoire', 'atelier', 'garage', 'jardin'], etatG = $('#guide-etat'); let guide = false, gi = 0, gOcc = false;
+  const libG = () => { const der = gi >= TOUR.length - 1;
+    etatG.innerHTML = guide ? '<button class="stop" data-g="stop" aria-label="Arrêter la visite guidée">✕</button><span><small>Visite guidée · ' + (gi + 1) + '/' + TOUR.length + '</small><b>' + F[TOUR[gi]].nom + '</b></span><button class="suite" data-g="suite">' + (der ? 'Terminer' : 'Pièce suivante →') + '</button>' : '<button class="lance" data-g="lance"><i>▶</i>Visite guidée</button>'; };
+  function finGuide() { guide = false; document.body.classList.remove('guide'); libG(); }
+  async function etapeG(i) { if (gOcc) return; gOcc = true; gi = i; libG(); const cle = TOUR[i], p = entreeDe(cle); for (const v of document.querySelectorAll('.voile')) v.hidden = true;
+    try { if (p && ici.piece !== cle) await marche(p.id, (p.cap || 0) * Math.PI / 180); if (guide && cle === 'galerie' && ici.piece === cle) await parcourt(); } finally { gOcc = false; }
+    if (guide && ici.piece === cle) { montreFiche(cle, true); vues.add(cle); } }
+  function visiteGuidee() { if (!ici) return; guide = true; document.body.classList.add('guide'); etapeG(0); }
+  etatG.onclick = async e => { const g = e.target.closest('[data-g]'); if (!g) return; const quoi = g.dataset.g;
+    if (quoi === 'lance') return visiteGuidee(); if (quoi === 'stop') return finGuide(); if (gOcc) { if (!enBalade) return; balade++; while (gOcc) await new Promise(ok => setTimeout(ok, 50)); }
+    const la = TOUR.indexOf(ici.piece), i = (la >= 0 ? la : gi) + 1; if (i >= TOUR.length) { finGuide(); return ouvre('#contact'); } etapeG(i); };
+  libG();
+  /* le logo fait ressortir : on recule jusque devant la villa, puis on rentre comme la première fois */
+  let enSortie = false;
+  async function sors() { if (enSortie || !$('#bienvenue').hidden || !$('#survol').hidden || !dehors.hidden) return; enSortie = true;
+    if (typeof finGuide === 'function') finGuide(); balade++;
+    for (const v of document.querySelectorAll('.voile')) v.hidden = true; if (!recule.hidden) { cadre.hidden = true; recule.hidden = true; tfForce = null; document.body.classList.remove('ecran'); }
+    chargeFilm(); son.joue('piece'); flash(900);
+    for (let n = 0; n < 40 && !filmD.every(im => im.complete); n++) await new Promise(ok => setTimeout(ok, 100));
+    await va('h2', 0); $('#fiche').hidden = true;
+    dehors.getAnimations().forEach(a => a.cancel()); dehors.classList.add('film'); dehors.hidden = false; peintD(NF - 1);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) await new Promise(ok => { const t0 = performance.now(), D = 3000; (function pas(t) { const u = Math.min(1, (t - t0) / D), e = u < .5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u); peintD(Math.round((1 - e) * (NF - 1))); u < 1 ? requestAnimationFrame(pas) : ok(); })(t0); });
+    peintD(0); dehors.classList.remove('film'); await survole();   // on ressort, puis tout recommence : la descente depuis le ciel, comme à l'arrivée
+    await pousse(); dehors.classList.remove('film'); montreFiche(ici.piece, true); enSortie = false; }
+  $('#accueil').onclick = e => { e.preventDefault(); sors(); }; $('#sortir').onclick = () => sors();
+  let doigts = new Map(), ecart = 0;
+  cv.addEventListener('pointerdown', e => { if (tfForce !== null) return; cv.setPointerCapture(e.pointerId); doigts.set(e.pointerId, [e.clientX, e.clientY]); cv.classList.add('tire'); $('#aide').style.opacity = 0; });
+  cv.addEventListener('pointermove', e => { const d = doigts.get(e.pointerId); if (!d) return;
+    if (doigts.size === 2) { doigts.set(e.pointerId, [e.clientX, e.clientY]); const [a, b] = [...doigts.values()], n = Math.hypot(a[0] - b[0], a[1] - b[1]); if (ecart) champ = Math.max(45, Math.min(100, champ * ecart / n)); ecart = n; sale = true; return; }
+    const k = 2 * tf() / innerHeight; cap -= (e.clientX - d[0]) * k; haut = Math.max(-1.35, Math.min(1.35, haut + (e.clientY - d[1]) * k)); d[0] = e.clientX; d[1] = e.clientY; sale = true; });
+  const leve = e => { doigts.delete(e.pointerId); ecart = 0; if (!doigts.size) cv.classList.remove('tire'); }; cv.addEventListener('pointerup', leve); cv.addEventListener('pointercancel', leve);
+  cv.addEventListener('wheel', e => { e.preventDefault(); if (tfForce !== null) return; champ = Math.max(45, Math.min(100, champ + e.deltaY * .04)); sale = true; }, { passive: false });
+  addEventListener('keydown', e => { if (!ici || tfForce !== null || document.querySelector('.voile:not([hidden])') || !$('#demo').hidden) return; const k = e.key;
+    if (k === 'ArrowLeft') cap -= .14; else if (k === 'ArrowRight') cap += .14;
+    else if (k === 'ArrowUp' || k === 'ArrowDown') { const sens = k === 'ArrowUp' ? 0 : Math.PI; let m = null, mb = .7; for (const id of ici.liens) { const q = P[id], d = Math.abs(tour(Math.atan2(q.pos[0] - ici.pos[0], q.pos[1] - ici.pos[1]) - cap - sens)); if (d < mb) { mb = d; m = id; } } if (m) va(m, k === 'ArrowDown' ? cap : undefined); }
+    else return; e.preventDefault(); sale = true; });
+  (function boucle() { requestAnimationFrame(boucle); let za = 1, zb = 1;
+    if (fondu) { const k = Math.min(1, (performance.now() - fondu.t0) / fondu.D), e = k * k * (3 - 2 * k), Z = fondu.Z; mel = fondu.de + (vise - fondu.de) * e; const vieux = 1 - .45 * Z * e, neuf = 1 + .35 * Z * (1 - e); if (vise === 1) { za = vieux; zb = neuf; } else { za = neuf; zb = vieux; } if (k >= 1) { mel = vise; const f = fondu; fondu = null; f.fin(); } sale = true; }
+    if (!sale || !ici) return; sale = false; gl.uniform1f(U('za'), za); gl.uniform1f(U('zb'), zb);
+    gl.uniform1f(U('m'), mel); gl.uniform1f(U('cap'), cap); gl.uniform1f(U('haut'), haut); gl.uniform1f(U('tf'), tf()); gl.uniform1f(U('asp'), innerWidth / innerHeight); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); place(); })();
+  const ANCRES = { '#mentions-legales': 'mentions', '#confidentialite': 'confidentialite', '#cookies': 'cookies', '#cgv': 'cgv', '#remboursement': 'remboursement' }, ancre = ANCRES[location.hash];
+  const RACC = { '#contact': ['h2', 1], '#tarifs': ['ga1'], '#projets': ['g1'], '#services': ['h2'], '#pilote': ['b1'], '#veille': ['o1'], '#methode': ['j1'] }, racc = !/[?&]direct/.test(location.search) && RACC[location.hash];   // les liens des autres pages (« /#contact », « /#tarifs ») mènent droit à la bonne pièce
+  const depart = /[?&]direct/.test(location.search) && P[location.hash.slice(1)] ? location.hash.slice(1) : racc && P[racc[0]] ? racc[0] : data.depart;
+  if (/[?&]direct/.test(location.search) || ancre || racc) $('#bienvenue').hidden = true; else chargeFilm();   // l'ouverture rejoue à chaque arrivée ; ?direct la saute (essais)
+  await va(depart); vues.add(ici.piece); if (ancre) { $('#bienvenue').hidden = true; mini(LEG[ancre]); } if (racc && racc[1]) ouvre('#contact');
+})();
+</script>
+</body>
+</html>
