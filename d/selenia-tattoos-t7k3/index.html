@@ -383,6 +383,72 @@ textarea.ln2{line-height:1.5;padding-top:8px}
   .fr{flex-direction:column;gap:10px}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+/* rendez-vous : same black, pink and chrome world as the opening logo */
+.sheet{--paper:#0b0609;--ink:#ff5cbf;--ink2:rgba(255,92,191,.28);position:relative;color:var(--t);overflow:hidden;
+  background:radial-gradient(ellipse 60% 45% at 85% 10%,rgba(255,92,191,.16),transparent 70%),radial-gradient(ellipse 50% 40% at 0% 85%,rgba(140,40,110,.22),transparent 70%),#060405;background-size:auto}
+.sheet:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(1.4px 1.4px at 12% 18%,#ffd6ee,transparent),radial-gradient(1px 1px at 72% 34%,#fff,transparent),radial-gradient(1.6px 1.6px at 44% 78%,#ffb3e1,transparent),radial-gradient(1px 1px at 88% 66%,#fff,transparent),radial-gradient(1.2px 1.2px at 26% 56%,#ff8fd0,transparent),radial-gradient(1px 1px at 58% 12%,#fff,transparent);
+  animation:twk 6s ease-in-out infinite alternate}
+@keyframes twk{to{opacity:.15}}
+.sheet>*{position:relative}
+.sheet .lab{color:var(--t2)}
+.sheet .big{color:var(--pk);text-shadow:0 0 40px rgba(255,92,191,.35)}
+.note2{color:var(--t2)}
+/* the 3D stage : black velvet, pink rim */
+.m3d{border:1px solid rgba(255,92,191,.3);background:radial-gradient(ellipse at 50% 38%,#2a0f22,#0a0508 70%);box-shadow:0 0 0 1px rgba(255,255,255,.03) inset,0 30px 80px -30px rgba(255,92,191,.35)}
+.m3d.sess{background:radial-gradient(ellipse at 50% 46%,#3a1230,#050203 72%)}
+.mload{color:var(--pk2)}
+.flip button,.chip{border:1px solid rgba(255,92,191,.45);color:var(--t);border-radius:999px;background:rgba(10,5,8,.55);backdrop-filter:blur(6px)}
+.flip button[aria-pressed=true],.chip[aria-pressed=true]{background:linear-gradient(135deg,#ffb3e1,#ff5cbf 55%,#c2187f);color:#1b0d14;border-color:transparent;box-shadow:0 6px 24px -6px rgba(255,92,191,.7)}
+.chip:hover:not([aria-pressed=true]){border-color:var(--pk);color:var(--pk2)}
+.hint{color:var(--pk2);background:rgba(10,5,8,.6);border:1px solid rgba(255,92,191,.25);border-radius:999px}
+.mbot button{border:1px solid rgba(255,92,191,.4);color:var(--t);background:rgba(10,5,8,.6);border-radius:999px}
+.mbot button:hover:not([disabled]){background:var(--pk);color:#1b0d14}
+.tip3{background:var(--pk);color:#1b0d14;border-radius:999px}
+.call{background:rgba(12,6,10,.86);border:1px solid rgba(255,92,191,.35);backdrop-filter:blur(8px)}
+.zone{color:var(--pk);text-shadow:0 0 24px rgba(255,92,191,.4)}
+.zsel .lab,.ftry .lab{color:var(--t2)}
+.zsel select{color:var(--t);border-bottom-color:rgba(255,92,191,.3);background:#0b0609}
+.ftry button{color:var(--t2)}
+.ftry img{border-color:rgba(255,92,191,.25);border-radius:6px}
+.ftry button[aria-pressed=true]{color:var(--pk)}
+/* the form : five numbered steps, each a dark card with a chrome star */
+.fiche{counter-reset:fq;gap:18px}
+.fq{counter-increment:fq;padding:26px 26px 24px;border:1px solid rgba(255,92,191,.18);border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.01) 60%),rgba(10,5,8,.6);transition:border-color .4s,box-shadow .4s}
+.fq:focus-within{border-color:rgba(255,92,191,.55);box-shadow:0 0 0 1px rgba(255,92,191,.25),0 20px 60px -30px rgba(255,92,191,.6)}
+.fq>.lab{color:var(--t);font-size:11px;letter-spacing:.14em}
+.fq>.lab:before{content:"0" counter(fq);font:400 30px/1 var(--script);letter-spacing:0;color:transparent;-webkit-text-stroke:1px var(--pk);margin-right:2px}
+.fq>.lab:after{border-top:1px solid rgba(255,92,191,.22)}
+.ln2{color:var(--pk2);border-bottom:1px solid rgba(255,255,255,.14)}
+.ln2::placeholder{color:rgba(244,239,240,.38)}
+.ln2:focus{border-color:var(--pk)}
+/* ruler : a chrome-black gauge with pink glow */
+.ruler{background:linear-gradient(180deg,#140a10,#0a0508);border:1px solid rgba(255,92,191,.25);border-radius:10px}
+.ticks i{background:rgba(255,179,225,.55)}
+.ticks i.c{background:var(--pk2)}
+.ticks i.c:after{color:var(--t2)}
+.ruler .fill{background:linear-gradient(90deg,rgba(255,92,191,.05),rgba(255,92,191,.32));border-right:2px solid var(--pk);box-shadow:6px 0 18px -4px var(--pk)}
+.ruler .tag{background:var(--pk);color:#1b0d14;border-radius:999px;font-weight:700}
+.rep{color:var(--pk2)}
+/* inspirations : a glowing drop zone */
+.drop{border:1px dashed rgba(255,92,191,.5);border-radius:10px;color:var(--t2);padding:26px 20px;background:radial-gradient(ellipse at 50% 0%,rgba(255,92,191,.1),transparent 70%)}
+.drop:before{content:"";display:block;width:26px;height:26px;margin:0 auto 10px;background:linear-gradient(135deg,#fff,#ffb3e1 40%,#ff5cbf);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 0C21 13 27 19 40 20 27 21 21 27 20 40 19 27 13 21 0 20 13 19 19 13 20 0Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 0C21 13 27 19 40 20 27 21 21 27 20 40 19 27 13 21 0 20 13 19 19 13 20 0Z'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .8s var(--e)}
+.drop:hover:before,.drop.over:before{transform:rotate(90deg) scale(1.15)}
+.drop:hover,.drop.over{background:radial-gradient(ellipse at 50% 0%,rgba(255,92,191,.2),transparent 70%);color:var(--t)}
+.thumbs img{filter:none;mix-blend-mode:normal;border-radius:6px;border:1px solid rgba(255,92,191,.3)}
+/* rules : star checkboxes */
+.cons{color:var(--t2)}
+.cons input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:1px solid rgba(255,92,191,.55);border-radius:6px;display:grid;place-items:center;cursor:pointer;transition:background .3s}
+.cons input:checked{background:linear-gradient(135deg,#ffb3e1,#ff5cbf);border-color:transparent}
+.cons input:checked:after{content:"✦";color:#1b0d14;font-size:12px;line-height:1}
+/* call to action : pink chrome pill */
+.go{border-radius:999px;padding:19px 30px;color:#1b0d14;background:linear-gradient(135deg,#ffe0f2,#ff8fd0 35%,#ff5cbf 60%,#c2187f);box-shadow:0 14px 40px -12px rgba(255,92,191,.8),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .5s var(--e),box-shadow .5s}
+.go:hover{background:linear-gradient(135deg,#fff,#ffb3e1 35%,#ff5cbf 70%,#c2187f);transform:translateY(-2px);box-shadow:0 20px 50px -12px rgba(255,92,191,.95)}
+.msg{color:var(--pk2)}
+.ticket{border:1px solid rgba(255,92,191,.3);border-radius:16px}
+@media(max-width:760px){.fq{padding:20px 18px}}
 </style>
 </head>
 <body>
@@ -478,7 +544,7 @@ textarea.ln2{line-height:1.5;padding-top:8px}
 </section>
 
 <section class="sec sheet" id="rdv" aria-labelledby="h-rdv">
-  <span class="lab">Prendre rendez-vous · papier stencil</span>
+  <span class="lab">Prendre rendez-vous</span>
   <h2 class="big" id="h-rdv">Ton projet</h2>
   <p class="note2">Choisis un corps et un flash, touche l'endroit exact : il est tatoué en direct, à sa vraie taille. Règle la taille, ajoute tes inspirations, et je te réponds avec un devis.</p>
   <div class="stz">
@@ -795,7 +861,7 @@ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),V=(x,y,z)=>new THREE.Vector3(
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;
 const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(28,1,.05,40);
-const hemi=new THREE.HemisphereLight(0xffffff,0xa996e0,.95);S.add(hemi);
+const hemi=new THREE.HemisphereLight(0xffffff,0x8a4a70,.95);S.add(hemi);
 const k1=new THREE.DirectionalLight(0xfff1e6,.95);k1.position.set(2.5,3.5,4);S.add(k1);
 const k2=new THREE.DirectionalLight(0xff8fd0,.6);k2.position.set(-3,1.5,-2.5);S.add(k2);
 const k3=new THREE.DirectionalLight(0xb9a6ff,.35);k3.position.set(-3,2,3);S.add(k3);
@@ -842,8 +908,8 @@ function zname(m,pl,nl){if(!cur)return '';const J=cur.J,back=nl.z<-.3;
 
 /* turntable on the floor */
 const fc=document.createElement('canvas');fc.width=fc.height=512;const f=fc.getContext('2d');f.translate(256,256);
-const g0=f.createRadialGradient(0,0,0,0,0,250);g0.addColorStop(0,'rgba(74,47,201,.25)');g0.addColorStop(.45,'rgba(74,47,201,.07)');g0.addColorStop(1,'rgba(74,47,201,0)');f.fillStyle=g0;f.beginPath();f.arc(0,0,250,0,7);f.fill();
-f.strokeStyle='#4a2fc9';f.lineWidth=2;f.setLineDash([6,8]);f.beginPath();f.arc(0,0,236,0,7);f.stroke();f.setLineDash([]);
+const g0=f.createRadialGradient(0,0,0,0,0,250);g0.addColorStop(0,'rgba(255,92,191,.22)');g0.addColorStop(.45,'rgba(255,92,191,.06)');g0.addColorStop(1,'rgba(255,92,191,0)');f.fillStyle=g0;f.beginPath();f.arc(0,0,250,0,7);f.fill();
+f.strokeStyle='#ff5cbf';f.lineWidth=2;f.setLineDash([6,8]);f.beginPath();f.arc(0,0,236,0,7);f.stroke();f.setLineDash([]);
 for(let i=0;i<72;i++){const a=i/72*Math.PI*2,l=i%6?10:24;f.beginPath();f.moveTo(Math.cos(a)*236,Math.sin(a)*236);f.lineTo(Math.cos(a)*(236-l),Math.sin(a)*(236-l));f.stroke()}
 const ft=new THREE.CanvasTexture(fc);ft.encoding=THREE.sRGBEncoding;
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(1.4,1.4),new THREE.MeshBasicMaterial({map:ft,transparent:true,depthWrite:false}));floor.rotation.x=-Math.PI/2;floor.position.y=.002;S.add(floor);
