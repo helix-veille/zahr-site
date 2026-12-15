@@ -655,10 +655,10 @@ if(FINE){$$('.row').forEach(r=>{r.addEventListener('pointerenter',()=>{pi.src=`i
 /* the current flash sheet : edit this list when a flash is added or leaves (dispo: true / false) */
 const FL=[
   {img:'chat',name:'Chat hypnose',ref:'F01',cm:10,price:'175 €',dispo:true},
-  {img:'poupee',name:'Poupée cousue',ref:'F02',cm:10,price:'175 €',dispo:true},
-  {img:'escargot',name:'Escargot rose',ref:'F03',cm:6,price:'125 €',dispo:true},
-  {img:'etoile',name:'Étoile filante',ref:'F04',cm:6,price:'125 €',dispo:true},
-  {img:'faon',name:'Le faon',ref:'F05',cm:12,price:'Parti',dispo:false}];
+  {img:'poupee',box:[.295,.27,.73,.69],name:'Poupée cousue',ref:'F02',cm:10,price:'175 €',dispo:true},
+  {img:'escargot',box:[.33,.36,.68,.56],name:'Escargot rose',ref:'F03',cm:6,price:'125 €',dispo:true},
+  {img:'etoile',color:1,box:[.26,.44,.48,.65],name:'Étoile filante',ref:'F04',cm:6,price:'125 €',dispo:true},
+  {img:'faon',box:[.2,.15,.8,.85],name:'Le faon',ref:'F05',cm:12,price:'Parti',dispo:false}];
 window.FLASH=FL;
 const fh=$('#flash');let rot=0;
 const fls=FL.map((f,i)=>{const b=document.createElement('button');b.type='button';b.className='fl'+(f.dispo?'':' gone');b.setAttribute('aria-label',`Flash ${f.name}, référence ${f.ref}, ${f.dispo?'dispo, '+f.price:'déjà parti'}`);b.innerHTML=`<img src="img/${f.img}.webp" alt="" loading="lazy"><em>${f.dispo?'Dispo':'Parti'}</em><small>${f.name} · ${f.cm} cm</small><i>${f.ref}</i>`;b.addEventListener('click',()=>{const n=FL.length,k=((i-rot)%n+n)%n;if(!k)return want();rot+=k;place()});fh.appendChild(b);return b});
@@ -872,9 +872,26 @@ function src(img){const key=img||'*';if(SRC[key])return SRC[key];const P=SRC[key
     Object.assign(P,{ok:true,ink,st,rd,path,L});P.cb.splice(0).forEach(f=>f())};
   const ink=mkC(),x=ink.getContext('2d');
   if(!img){x.fillStyle='#1d1530';x.translate(256,256);x.scale(11.5,11.5);x.translate(-20,-20);x.fill(new Path2D('M20 0C21 13 27 19 40 20 27 21 21 27 20 40 19 27 13 21 0 20 13 19 19 13 20 0Z'));x.setTransform(1,0,0,1,0,0);fin(ink);return P}
-  const im=new Image();im.onload=()=>{const s=Math.max(512/im.width,512/im.height);x.drawImage(im,256-im.width*s/2,256-im.height*s/2,im.width*s,im.height*s);
-    const d=x.getImageData(0,0,512,512),p=d.data;for(let i=0;i<p.length;i+=4){const px=(i/4)%512-256,py=Math.floor(i/4/512)-256,r=Math.hypot(px,py),l=(p[i]*.3+p[i+1]*.59+p[i+2]*.11)/255;
-      p[i+3]=255*clamp((.58-l)*3.4)*clamp((236-r)/56);p[i]=29;p[i+1]=21;p[i+2]=48}
+  const fl=(window.FLASH||[]).find(f=>f.img===img),bx=fl&&fl.box;
+  const im=new Image();im.onload=()=>{
+    if(!bx){/* a drawn flash : its dark areas are the ink */
+      const s=Math.max(512/im.width,512/im.height);x.drawImage(im,256-im.width*s/2,256-im.height*s/2,im.width*s,im.height*s);
+      const d=x.getImageData(0,0,512,512),p=d.data;for(let i=0;i<p.length;i+=4){const px=(i/4)%512-256,py=Math.floor(i/4/512)-256,r=Math.hypot(px,py),l=(p[i]*.3+p[i+1]*.59+p[i+2]*.11)/255;
+        p[i+3]=255*clamp((.58-l)*3.4)*clamp((236-r)/56);p[i]=29;p[i+1]=21;p[i+2]=48}
+      x.putImageData(d,0,0);fin(ink);return}
+    /* a tattoo photographed on skin : keep only the lines, cut out from the arm.
+       The tattoo is what is clearly darker than the skin right around it ; shadows and the arm's edges change slowly and drop out. */
+    const sx=bx[0]*im.width,sy=bx[1]*im.height,sw=(bx[2]-bx[0])*im.width,sh=(bx[3]-bx[1])*im.height,k=460/Math.max(sw,sh),w=sw*k,h=sh*k,ox=256-w/2,oy=256-h/2;
+    x.drawImage(im,sx,sy,sw,sh,ox,oy,w,h);const d=x.getImageData(0,0,512,512),p=d.data;
+    const lo=mkC(24),lx=lo.getContext('2d');lx.drawImage(im,sx,sy,sw,sh,ox/512*24,oy/512*24,w/512*24,h/512*24);
+    const bl=mkC(),bc=bl.getContext('2d');bc.imageSmoothingQuality='high';bc.drawImage(lo,0,0,512,512);const m=bc.getImageData(0,0,512,512).data;
+    const rf=[0,0,0];let rn=0;for(let i=0;i<p.length;i+=4){const X=(i/4)%512,Y=Math.floor(i/4/512);if(X>=ox&&X<ox+w&&Y>=oy&&Y<oy+h&&Math.min(X-ox,ox+w-X,Y-oy,oy+h-Y)<10){rf[0]+=p[i];rf[1]+=p[i+1];rf[2]+=p[i+2];rn++}}rf.forEach((v,j)=>rf[j]=v/Math.max(1,rn));
+    for(let i=0;i<p.length;i+=4){const X=(i/4)%512,Y=Math.floor(i/4/512),inb=X>=ox&&X<ox+w&&Y>=oy&&Y<oy+h;
+      if(!inb){p[i+3]=0;continue}
+      const l=(p[i]*.3+p[i+1]*.59+p[i+2]*.11)/255,ml=(m[i]*.3+m[i+1]*.59+m[i+2]*.11)/255,
+        sat=(p[i]-(p[i+1]+p[i+2])/2)/255,msat=(m[i]-(m[i+1]+m[i+2])/2)/255,
+        dark=clamp((ml-l-.07)*7),col=fl.color?clamp((sat-(rf[0]-(rf[1]+rf[2])/2)/255-.06)*9):clamp((sat-msat-.07)*6),edge=clamp(Math.min(X-ox,ox+w-X,Y-oy,oy+h-Y)/26),a=(fl.color?col:Math.max(dark,col))*edge;
+      p[i+3]=255*a;if(fl.color||col>dark){p[i]=196;p[i+1]=26;p[i+2]=58}else{p[i]=29;p[i+1]=21;p[i+2]=48}}
     x.putImageData(d,0,0);fin(ink)};im.src='img/'+img+'.webp';return P}
 const DC=mkC(),dx=DC.getContext('2d'),MC=mkC(),mx=MC.getContext('2d'),TC=mkC(),tx=TC.getContext('2d');
 const DT=new THREE.CanvasTexture(DC);DT.encoding=THREE.sRGBEncoding;DT.anisotropy=R.capabilities.getMaxAnisotropy();
