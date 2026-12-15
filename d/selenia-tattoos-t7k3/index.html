@@ -1121,7 +1121,7 @@ let vis=false;new IntersectionObserver(([en])=>{vis=en.isIntersecting;if(vis&&bo
 const tc=new THREE.Color();
 function frame(n){const dt=Math.min(.05,(n-last)/1000);last=n;requestAnimationFrame(frame);if(!vis)return;
   if(cur&&!built){matT+=dt;const q=RM?1:clamp(matT/1.9),e=1-Math.pow(1-q,2);clipP.constant=e*(cur.H+.08);scan.position.y=clipP.constant;scan.material.opacity=q<1?.9:0;scan.scale.setScalar(.85);
-    if(q>=1){built=true;clipP.constant=99;scan.material.opacity=0;if(!demoDone&&!sel&&!RM){demoDone=true;setTimeout(()=>{if(sel)return;if(!B.flash){const f=(window.FLASH||[]).find(x=>x.dispo);if(f)B.flash=f.img}views('f');setTimeout(()=>{if(sel)return;window.__demo=true;pickOpt(0);if(!sel)setTimeout(()=>{if(!sel){window.__demo=true;pickOpt(0)}},800)},900)},400)}}}
+    if(q>=1){built=true;clipP.constant=99;scan.material.opacity=0;if(!demoDone&&!sel&&!RM&&!/[?&]cap=1/.test(location.search)){demoDone=true;setTimeout(()=>{if(sel)return;if(!B.flash){const f=(window.FLASH||[]).find(x=>x.dispo);if(f)B.flash=f.img}views('f');setTimeout(()=>{if(sel)return;window.__demo=true;pickOpt(0);if(!sel)setTimeout(()=>{if(!sel){window.__demo=true;pickOpt(0)}},800)},900)},400)}}}
   if(ses&&sel)sesStep(dt);stepSparks(dt);
   if(!focus&&!drag&&n-act>2600&&!RM)yawT+=dt*.25;
   const k=1-Math.exp(-dt*5.5);yaw+=(yawT-yaw)*k;root.rotation.y=yaw;floor.rotation.z+=dt*.05;
