@@ -144,7 +144,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sl .tr i{position:absolute;left:0;top:0;height:1px;width:calc(var(--l)*100%);background:var(--gd3)}
 .sl .kn{position:absolute;top:50%;left:calc(var(--l)*100%);width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--nk);color:var(--gd2);display:grid;place-items:center;font-size:9px;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .sl .lb{display:flex;justify-content:space-between;margin-top:40px;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--mu)}
-@media (max-width:860px){.aa{grid-template-columns:1fr}.aa .arch-f{max-width:360px;margin:0 auto;width:100%}.lab{min-height:480px}}
+@media (max-width:860px){.lab .top{left:20px;right:20px;top:18px}.lab .top b{font-size:22px;max-width:60%}.lab .pc{font-size:30px}.aa{grid-template-columns:1fr}.aa .arch-f{max-width:360px;margin:0 auto;width:100%}.lab{min-height:480px}}
 
 /* univers */
 .ch{height:260vh;position:relative}
@@ -311,6 +311,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:760px){.vn{height:auto;min-height:0;display:flex;flex-direction:column}.vn .map-box{position:relative;height:62vh}.vn .info{position:relative;transform:none;left:auto;top:auto;padding:30px 22px 60px;max-width:none}.vn .ov{background:linear-gradient(0deg,rgba(13,10,8,1),transparent 35%)}.vn .hint{display:none}}
 @media (min-width:761px){.vn .map-box{position:absolute;inset:0}}
 
+/* lightbox vidéo */
+#lb{position:fixed;inset:0;z-index:7000;display:grid;place-items:center;background:rgba(13,10,8,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .5s var(--ease);padding:70px 18px 24px}
+#lb.on{opacity:1;pointer-events:auto}
+#lb .in{display:flex;flex-direction:column;align-items:center;gap:20px;transform:translateY(30px) scale(.96);transition:transform .7s var(--ease)}
+#lb.on .in{transform:none}
+#lb .fr{padding:8px;border-radius:999px 999px 10px 10px;background:var(--goldf);box-shadow:0 40px 100px rgba(0,0,0,.6)}
+#lb .arch{height:min(66vh,640px);aspect-ratio:.6;max-width:84vw}
+#lb h4{font:italic 400 24px var(--se);color:var(--gd2);text-align:center}
+#lb .bt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#lb .x{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(232,207,159,.4);color:var(--gd2);font-size:22px;display:grid;place-items:center}
+.playable{cursor:pointer}
+.ring-card .f::after,.aa .arch-f::after,.ch .md::after{content:"▶  Voir la vidéo";position:absolute;left:50%;bottom:14%;transform:translateX(-50%);white-space:nowrap;padding:8px 14px;border-radius:999px;background:rgba(13,10,8,.66);backdrop-filter:blur(6px);color:var(--gd2);font:500 9.5px var(--sa);letter-spacing:.24em;text-transform:uppercase;opacity:.9;pointer-events:none;z-index:3}
+.aa .arch-f::after{bottom:70px}
+.ch .md::after{bottom:7%}
+.ch .md.noplay::after{display:none}
 /* footer */
 footer{background:var(--nk);color:var(--st);padding:90px clamp(18px,4vw,54px) 30px;overflow:hidden;position:relative;border-top:1px solid rgba(232,207,159,.12)}
 footer .big{font:600 clamp(90px,23vw,400px)/.8 var(--se);letter-spacing:.1em;margin-right:-.1em;white-space:nowrap;text-align:center;margin:40px 0 18px;user-select:none}
@@ -366,7 +381,7 @@ footer .tp p em{color:var(--gd2)}
 <section class="sec lt-sec" id="avant-apres" aria-labelledby="h-aa">
   <div class="sh"><div><span class="num">I.</span><h2 id="h-aa" class="rv">Avant / <em>Après</em></h2></div><p class="rv">À gauche, un vrai soin botox au caviar filmé au salon. À droite, à vous de jouer : faites glisser pour lisser.</p></div>
   <div class="aa">
-    <div class="arch-f rv"><div class="arch"><video src="vid/botox.mp4" poster="vid/botox.jpg" muted loop playsinline preload="metadata" data-auto></video></div><span class="tag">Soin botox au caviar</span></div>
+    <div class="arch-f rv playable" data-v="botox"><div class="arch"><video src="vid/botox.mp4" poster="vid/botox.jpg" muted loop playsinline preload="metadata" data-auto></video></div><span class="tag">Soin botox au caviar</span></div>
     <div class="lab rv" id="lab">
       <canvas id="hair" aria-label="Chevelure en 3D : glissez pour la lisser"></canvas>
       <div class="top"><b>Le lissage, <em>en direct</em></b><span class="pc" id="pc">0%</span></div>
@@ -505,6 +520,7 @@ footer .tp p em{color:var(--gd2)}
 </section>
 </main>
 
+<div id="lb" role="dialog" aria-modal="true" aria-label="Vidéo"><button class="x" id="lbx" aria-label="Fermer">✕</button><div class="in"><div class="fr"><div class="arch"><video id="lbv" muted loop playsinline controls></video></div></div><h4 id="lbt"></h4><div class="bt"><a class="btn g mg" id="lbi" target="_blank" rel="noopener">Voir sur Instagram</a><a class="btn mg" href="https://www.tiktok.com/@inara_institut" target="_blank" rel="noopener">Son TikTok</a></div></div></div>
 <footer>
   <div class="tp"><p>Vos cheveux, vos sourcils, votre peau : <em>entre de bonnes mains.</em></p><a href="#miroir" class="btn g mg">Prendre rendez-vous</a></div>
   <div class="big foil" aria-hidden="true">INARA</div>
@@ -516,6 +532,11 @@ footer .tp p em{color:var(--gd2)}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Reflector.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
+const IG='https://www.instagram.com/reel/';
+const REEL={enseigne:'Dg0bePKoZYg',salon:'Dg0bePKoZYg',bac:'Dg0bePKoZYg',cheveux:'Dg0bePKoZYg',visage:'Dg0bePKoZYg',cire:'Dg5J20SIxCH',botox:'Dg7f6gYotTZ',lissage:'Dg7fQI7oa-l'};
+const TITLE={enseigne:"L'enseigne",salon:'Le salon',bac:'Soin au bac',cheveux:'Brillance',visage:'Soin visage',cire:'Cire orientale',botox:'Botox au caviar',lissage:'Lissage'};
+function openLB(n){const lb=document.getElementById('lb'),v=document.getElementById('lbv');v.src='vid/'+n+'.mp4';v.poster='vid/'+n+'.jpg';v.play().catch(()=>{});document.getElementById('lbt').textContent=TITLE[n]||'';document.getElementById('lbi').href=IG+REEL[n]+'/';lb.classList.add('on');if(lenis)lenis.stop()}
+function closeLB(){const lb=document.getElementById('lb');lb.classList.remove('on');document.getElementById('lbv').pause();if(lenis)lenis.start()}
 const PHONE='33651195020', LAT=43.12236, LON=5.94455;
 const isTouch=matchMedia('(hover:none),(pointer:coarse)').matches;
 const mob=innerWidth<760;
@@ -554,7 +575,7 @@ const G=(()=>{
   const baseG=new THREE.BoxGeometry(W+T*2+.2,.08,.5);
   const vids=[],arches=[];
   function tex(n){const v=document.createElement('video');v.src='vid/'+n+'.mp4';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';vids.push(v);const t=new THREE.VideoTexture(v);t.encoding=THREE.sRGBEncoding;t.minFilter=THREE.LinearFilter;return t}
-  function mk(n,x,z,ry,s=1){const g=new THREE.Group();g.add(new THREE.Mesh(scrG,new THREE.MeshBasicMaterial({map:tex(n),toneMapped:false,color:0xdedede})),new THREE.Mesh(frameG,gold));const b=new THREE.Mesh(baseG,gold);b.position.y=-T-.04;g.add(b);g.position.set(x,.12,z);g.rotation.y=ry;g.scale.setScalar(s);scene.add(g);return g}
+  const hits=[];function mk(n,x,z,ry,s=1){const g=new THREE.Group();const sc=new THREE.Mesh(scrG,new THREE.MeshBasicMaterial({map:tex(n),toneMapped:false,color:0xdedede}));sc.userData.n=n;hits.push(sc);g.add(sc,new THREE.Mesh(frameG,gold));const b=new THREE.Mesh(baseG,gold);b.position.y=-T-.04;g.add(b);g.position.set(x,.12,z);g.rotation.y=ry;g.scale.setScalar(s);scene.add(g);return g}
   const DEF=[['lissage','Lissage','cheveux',-1],['cire','Cire orientale','faite maison',1],['botox','Botox au caviar','avant / après',-1],['salon','Le salon','Saint-Jean du Var',1],['visage','Soin visage','peau',-1],['bac','Le bac','soin profond',1]];
   DEF.forEach((d,i)=>{const z=-1.5-i*4.2,x=d[3]*2.55;mk(d[0],x,z,-d[3]*.62);arches.push({lab:d[1],sub:d[2],top:new THREE.Vector3(x,.12+Hh+.38,z)})});
   const FZ=-27.5;mk('enseigne',0,FZ,0,1.25);arches.push({lab:'Inara Institut',sub:'107 av. François Cuzin',top:new THREE.Vector3(0,.12+Hh*1.25+.45,FZ)});
@@ -585,6 +606,10 @@ const G=(()=>{
     arches.forEach(o=>{v3.copy(o.top).project(cam);const d=cam.position.z-o.top.z;const vis=v3.z<1&&d>1.2&&d<15?ss(15,10,d)*ss(1.2,3,d):0;
       o.el.style.opacity=vis;o.el.style.transform=`translate(${(v3.x*.5+.5)*innerWidth}px,${(-v3.y*.5+.5)*innerHeight}px) translate(-50%,-100%)`});
   }
+  const rc=new THREE.Raycaster(),m2=new THREE.Vector2();
+  function pick(x,y){const b=cv.getBoundingClientRect();m2.set((x-b.left)/b.width*2-1,-(y-b.top)/b.height*2+1);rc.setFromCamera(m2,cam);const h=rc.intersectObjects(hits)[0];return h&&h.distance<16?h.object.userData.n:null}
+  cv.addEventListener('click',e=>{const n=pick(e.clientX,e.clientY);if(n)openLB(n)});
+  cv.addEventListener('pointermove',e=>{cv.style.cursor=pick(e.clientX,e.clientY)?'pointer':'';cur.classList.toggle('big',!!pick(e.clientX,e.clientY))});
   return {frame,play};
 })();
 const hero=$('#hero'),hx=$$('.hx'),rail=$$('#rail i'),flash=$('#flash'),scr=$('#scr');
@@ -645,12 +670,18 @@ const UNI=[
 ];
 $('#univers-slot').outerHTML=UNI.map((u,i)=>`<section class="ch" id="${i===0?'univers':'u-'+u.id}" aria-label="${u.t}">
  <div class="st"><div class="bgm" style="background-image:url(${u.m.endsWith('.mp4')?u.m.replace('.mp4','.jpg'):u.m})"></div><div class="bw" aria-hidden="true">${[...u.t.toUpperCase()].map(c=>`<span>${c}</span>`).join('')}</div>
- <div class="md">${u.m.endsWith('.mp4')?`<video src="${u.m}" poster="${u.m.replace('.mp4','.jpg')}" muted loop playsinline preload="metadata" data-auto></video>`:`<img src="${u.m}" alt="${u.t} chez Inara">`}</div><div class="fr"></div>
+ <div class="md playable" data-v="${u.m.endsWith('.mp4')?u.m.slice(4,-4):''}">${u.m.endsWith('.mp4')?`<video src="${u.m}" poster="${u.m.replace('.mp4','.jpg')}" muted loop playsinline preload="metadata" data-auto></video>`:`<img src="${u.m}" alt="${u.t} chez Inara">`}</div><div class="fr"></div>
  <div class="cx"><div class="no">${String(i+1).padStart(2,'0')} — ${u.t}</div><h3>${u.h}</h3><p class="ds">${u.d}</p>
  <ul>${u.p.map(p=>`<li>${p[0]}<span>${p[1]}</span></li>`).join('')}</ul>
  <a href="#miroir" class="btn g mg go" data-u="${u.id}">Réserver ce soin</a></div>
  <div class="side">Hair · Beauty · Care</div><div class="cnt">${String(i+1).padStart(2,'0')} / 04</div></div></section>`).join('');
-const chs=$$('.ch');
+const chs=[...document.querySelectorAll('.ch')];
+document.querySelectorAll('.ch .md').forEach(m=>{if(!m.dataset.v){m.classList.remove('playable');m.classList.add('noplay')}});
+let downX=0;addEventListener('pointerdown',e=>downX=e.clientX,true);
+document.addEventListener('click',e=>{const p=e.target.closest('.playable');if(!p||Math.abs(e.clientX-downX)>8)return;e.preventDefault();openLB(p.dataset.v)});
+document.getElementById('lbx').addEventListener('click',closeLB);
+document.getElementById('lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLB()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLB()});
 $$('.ch .go').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();pickUni(b.dataset.u);goTo($('#miroir'))}));
 function chUpdate(){
   chs.forEach(c=>{if(!inView(c))return;const p=prog(c),k=ease(ss(.04,.5,p));
@@ -670,11 +701,11 @@ function chUpdate(){
 /* ===================== STUDIO ===================== */
 const RING=[['lissage','Lissage'],['botox','Botox au caviar'],['cire','Cire orientale'],['bac','Soin au bac'],['salon','Le salon'],['cheveux','Brillance'],['visage','Soin visage'],['enseigne','L\'enseigne']];
 const ring=$('#ring'),NR=RING.length;
-ring.innerHTML=RING.map(x=>`<div class="ring-card"><div class="f"><div class="arch"><video src="vid/${x[0]}.mp4" poster="vid/${x[0]}.jpg" muted loop playsinline preload="none" data-auto></video></div></div><div class="cap">${x[1]}</div></div>`).join('');
+ring.innerHTML=RING.map(x=>`<div class="ring-card playable" data-v="${x[0]}"><div class="f"><div class="arch"><video src="vid/${x[0]}.mp4" poster="vid/${x[0]}.jpg" muted loop playsinline preload="none" data-auto></video></div></div><div class="cap">${x[1]}</div></div>`).join('');
 const cards=$$('.ring-card');let drag=0,dragV=0,dragX=null;const ringw=$('#ringw');
 ringw.addEventListener('pointerdown',e=>{dragX=e.clientX;ringw.setPointerCapture(e.pointerId)});
 ringw.addEventListener('pointermove',e=>{if(dragX===null)return;const d=e.clientX-dragX;dragX=e.clientX;dragV=d*.25;drag+=dragV});
-ringw.addEventListener('pointerup',()=>dragX=null);
+ringw.addEventListener('pointerup',e=>{dragX=null;if(Math.abs(e.clientX-downX)<8){const el=document.elementFromPoint(e.clientX,e.clientY);const p=el&&el.closest('.ring-card');if(p)openLB(p.dataset.v)}});
 function ringUpdate(){const s=$('#studio');if(!inView(s))return;const p=prog(s);if(dragX===null){dragV*=.94;drag+=dragV}
   const cw=ring.offsetWidth,R=cw/(2*Math.tan(Math.PI/NR))*1.18,rot=-p*360*.9+drag;
   ring.style.transform=`translateZ(${-R}px) rotateX(-6deg) rotateY(${rot}deg)`;
@@ -818,7 +849,7 @@ const MAP=(()=>{
 
 /* ===================== divers ===================== */
 const cur=$('#cur');let cx=innerWidth/2,cy=innerHeight/2,px=cx,py=cy;
-if(!isTouch){addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;cur.classList.toggle('big',!!e.target.closest('a,button,input,textarea,.ring-w,.lab,#map3d'))},{passive:true});
+if(!isTouch){addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;if(e.target.id!=='g3d')cur.classList.toggle('big',!!e.target.closest('a,button,input,textarea,.ring-w,.lab,#map3d,.playable'))},{passive:true});
   $$('.mg').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')})}
 let ly=0;const hdr=$('#hdr');
 function onScroll(){const y=scrollY;hdr.classList.toggle('hide',y>ly+2&&y>innerHeight*.6);if(y<ly-2)hdr.classList.remove('hide');ly=y;hdr.classList.toggle('lt',$$('.lt-sec').some(s=>{const r=s.getBoundingClientRect();return r.top<50&&r.bottom>50}))}
