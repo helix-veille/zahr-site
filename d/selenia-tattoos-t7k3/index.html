@@ -337,6 +337,33 @@ footer{padding:60px var(--pad) 36px;border-top:1px solid #1d0c16;overflow:hidden
 .ln2{line-height:1.65;padding:2px 0 0}
 .ln2::placeholder{line-height:2.6}
 textarea.ln2{line-height:1.5;padding-top:8px}
+/* tattoo session */
+.m3d{transition:background .9s,border-color .9s}
+.m3d.sess{background:radial-gradient(ellipse at 50% 46%,#3a1230,#0c0509 72%);border-color:var(--pk)}
+.m3d .lb{position:absolute;left:0;right:0;height:8%;background:#050304;z-index:3;transition:transform .9s var(--e);pointer-events:none}
+.m3d .lb.t{top:0;transform:translateY(-101%)}.m3d .lb.b{bottom:0;transform:translateY(101%)}
+.m3d.sess .lb{transform:none}
+.mtop,.mbot{transition:opacity .5s}
+.m3d.sess .mtop,.m3d.sess .mbot,.m3d.sess .call,.m3d.sess .callsv,.m3d.sess .tip3{opacity:0!important;pointer-events:none}
+.hud{position:absolute;left:18px;right:18px;top:calc(8% + 16px);z-index:4;display:flex;gap:14px;opacity:0;transition:opacity .5s;pointer-events:none;color:#fff;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.m3d.sess .hud{opacity:1}
+.hud span{display:flex;flex-direction:column;gap:8px;flex:1;max-width:160px;opacity:.38;transition:opacity .4s;white-space:nowrap}
+.hud span.on{opacity:1}
+.hud i{display:block;height:2px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+.hud i b{position:absolute;inset:0;background:var(--pk);transform-origin:left;transform:scaleX(0);box-shadow:0 0 10px var(--pk)}
+.hudw{position:absolute;left:0;right:0;bottom:calc(8% + 6px);margin:0;text-align:center;z-index:4;font:400 clamp(46px,6vw,88px)/1.3 var(--script);color:var(--pk2);opacity:0;transform:translateY(16px) scale(.96);transition:opacity .5s,transform .8s var(--e);pointer-events:none;text-shadow:0 0 28px rgba(255,92,191,.6)}
+.hudw.on{opacity:1;transform:none}
+.hudp{position:absolute;left:18px;right:18px;top:calc(8% + 46px);z-index:4;display:flex;justify-content:space-between;font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.62);opacity:0;transition:opacity .4s;pointer-events:none}
+.hudp b{font-size:22px;letter-spacing:0;color:#fff;font-weight:500}
+.m3d.sess .hudp{opacity:1}
+.ftry{margin-top:16px}
+.ftry .lab{margin:0 0 10px;color:var(--ink)}
+.ftry div{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.ftry button{all:unset;cursor:pointer;flex:none;width:86px;text-align:center;font-size:10px;font-weight:600;text-transform:uppercase;color:var(--ink)}
+.ftry img{display:block;width:86px;height:86px;object-fit:cover;border:1px solid var(--ink2);margin-bottom:6px;filter:grayscale(.5) contrast(1.05);transition:filter .4s,transform .5s var(--e),border-color .3s}
+.ftry button:hover img,.ftry button[aria-pressed=true] img{filter:none;transform:translateY(-4px);border-color:var(--pk)}
+.ftry button[aria-pressed=true]{color:#c2187f}
+@media(max-width:760px){.hud{font-size:8.5px;gap:8px;left:12px;right:12px}.hudp{left:12px;right:12px}.hudp b{font-size:17px}}
 @media(max-width:760px){.m3d{height:72vh;min-height:440px}.call{top:auto;bottom:64px;right:10px}.hint{display:none}}
 
 @media(max-width:760px){
@@ -452,7 +479,7 @@ textarea.ln2{line-height:1.5;padding-top:8px}
 <section class="sec sheet" id="rdv" aria-labelledby="h-rdv">
   <span class="lab">Prendre rendez-vous · papier stencil</span>
   <h2 class="big" id="h-rdv">Ton projet</h2>
-  <p class="note2">Fais tourner le mannequin et clique l'endroit exact : ton motif s'y pose, à sa vraie taille. Règle la taille, ajoute tes inspirations, et je te réponds avec un devis.</p>
+  <p class="note2">Choisis un flash, clique l'endroit exact sur le mannequin : il est tatoué en direct, à sa vraie taille. Règle la taille, ajoute tes inspirations, et je te réponds avec un devis.</p>
   <div class="stz">
     <div class="bodybox">
       <div class="m3d" id="m3d">
@@ -466,10 +493,15 @@ textarea.ln2{line-height:1.5;padding-top:8px}
         </div>
         <div class="mbot">
           <button type="button" id="rl" aria-label="Tourner vers la gauche">↺</button><button type="button" id="rr" aria-label="Tourner vers la droite">↻</button>
-          <button type="button" id="zout" disabled>Vue entière</button>
+          <button type="button" id="zout" disabled>Vue entière</button><button type="button" id="replay" disabled>Rejouer</button>
         </div>
         <p class="mload" id="mload">Le mannequin arrive…</p>
+        <div class="lb t"></div><div class="lb b"></div>
+        <div class="hud" aria-hidden="true"><span id="hs1">01 · Stencil<i><b></b></i></span><span id="hs2">02 · Encrage<i><b></b></i></span><span id="hs3">03 · Cicatrisation<i><b></b></i></span></div>
+        <p class="hudw" id="hudw" aria-hidden="true"></p>
+        <div class="hudp" aria-hidden="true"><span id="hpz"></span><b id="hpp"></b></div>
       </div>
+      <div class="ftry"><span class="lab">Essaie un flash sur le corps</span><div id="ftry"></div></div>
       <label class="zsel"><span class="lab">Ou dans la liste</span><select id="zsel"><option value="">Choisis un endroit</option></select></label>
       <p class="zone" id="zone" aria-live="polite">Choisis un endroit</p>
     </div>
@@ -641,7 +673,11 @@ place();
 
 /* bridge with the 3D mannequin (built in the last script) */
 const BODY=window.BODY={zone:'',flash:'',cm:8,api:null};
-function stamp(){BODY.cm=+$('#sz').value;BODY.api&&BODY.api.update()}
+function stamp(){BODY.cm=+$('#sz').value;BODY.api&&BODY.api.update();typeof ftSync==='function'&&ftSync()}
+const ftry=$('#ftry');
+FL.filter(f=>f.dispo).forEach(f=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.dataset.img=f.img;b.innerHTML=`<img src="img/${f.img}.webp" alt="">${f.ref} · ${f.cm} cm`;b.setAttribute('aria-label',`Essayer le flash ${f.name} sur le mannequin`);
+  b.addEventListener('click',()=>{window.pickFlash(f);BODY.api&&BODY.api.ensure()});ftry.appendChild(b)});
+const ftSync=()=>[...ftry.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.img===BODY.flash)));
 window.pickFlash=f=>{[...$('#ct').children].forEach(x=>x.setAttribute('aria-pressed',String(x.textContent==='Flash dispo')));$('#motif').value=`${f.ref} · ${f.name}`;BODY.flash=f.img;$('#sz').value=f.cm;szu()};
 
 /* form */
@@ -756,14 +792,14 @@ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),V=(x,y,z)=>new THREE.Vector3(
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;
 const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(28,1,.05,40);
-S.add(new THREE.HemisphereLight(0xffffff,0xa996e0,.95));
+const hemi=new THREE.HemisphereLight(0xffffff,0xa996e0,.95);S.add(hemi);
 const k1=new THREE.DirectionalLight(0xffffff,.75);k1.position.set(2.5,3.5,4);S.add(k1);
 const k2=new THREE.DirectionalLight(0xff8fd0,.6);k2.position.set(-3,1.5,-2.5);S.add(k2);
 const k3=new THREE.DirectionalLight(0xb9a6ff,.35);k3.position.set(-3,2,3);S.add(k3);
 
 /* ink outline : the same shape pushed out along its normals, drawn from the back */
 const outline=new THREE.ShaderMaterial({uniforms:{c:{value:new THREE.Color(0x4a2fc9)}},vertexShader:'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position+normal*.0042,1.);}',fragmentShader:'uniform vec3 c;void main(){gl_FragColor=vec4(c,1.);}',side:THREE.BackSide});
-const BASE=new THREE.Color(0xf6f2fc),JOINT=new THREE.Color(0xe4dbf7),HOV=new THREE.Color(0xffc6e7),SEL=new THREE.Color(0xff8fd0);
+const BASE=new THREE.Color(0xf6f2fc),JOINT=new THREE.Color(0xe4dbf7),HOV=new THREE.Color(0xffc6e7),SEL=new THREE.Color(0xfbe4ee);
 const root=new THREE.Group();root.position.y=.016;S.add(root);const parts=[];
 function cap(r1,r2,len){const p=[],n=10;for(let i=0;i<=n;i++){const a=-Math.PI/2+i/n*Math.PI/2;p.push(new THREE.Vector2(Math.max(1e-4,Math.cos(a)*r2),-len+Math.sin(a)*r2))}
   for(let i=1;i<=n;i++){const a=i/n*Math.PI/2;p.push(new THREE.Vector2(Math.max(1e-4,Math.cos(a)*r1),Math.sin(a)*r1))}return new THREE.LatheGeometry(p,40)}
@@ -821,22 +857,107 @@ const floor=new THREE.Mesh(new THREE.PlaneGeometry(1.4,1.4),new THREE.MeshBasicM
 const scan=new THREE.Mesh(new THREE.TorusGeometry(.34,.004,8,96),new THREE.MeshBasicMaterial({color:0xff5cbf,transparent:true,opacity:0,depthWrite:false}));scan.rotation.x=Math.PI/2;S.add(scan);let scanT=-1;
 const rip=new THREE.Mesh(new THREE.RingGeometry(.8,1,48),new THREE.MeshBasicMaterial({color:0xff5cbf,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));root.add(rip);let ripT=-1;
 
-/* the design as an ink stencil : dark lines of the picture become ink, the skin becomes clear */
-const texC={};
-function tex(img){const key=img||'*';if(texC[key])return texC[key];const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d'),t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;texC[key]=t;
-  if(!img){x.fillStyle='#1d1530';x.translate(256,256);x.scale(11.5,11.5);x.translate(-20,-20);x.fill(new Path2D('M20 0C21 13 27 19 40 20 27 21 21 27 20 40 19 27 13 21 0 20 13 19 19 13 20 0Z'));t.needsUpdate=true;return t}
+/* the design, from the same picture : black ink, purple stencil, red fresh-ink glow, and the path of the needle */
+const mkC=n=>{const c=document.createElement('canvas');c.width=c.height=n||512;return c};
+const SRC={};
+function src(img){const key=img||'*';if(SRC[key])return SRC[key];const P=SRC[key]={ok:false,cb:[]};
+  const fin=ink=>{const st=mkC(),sx=st.getContext('2d');sx.drawImage(ink,0,0);sx.globalCompositeOperation='source-in';sx.fillStyle='#6d4bff';sx.fillRect(0,0,512,512);
+    const sm=mkC(36);sm.getContext('2d').drawImage(ink,0,0,36,36);
+    const rd=mkC(),rx=rd.getContext('2d');rx.imageSmoothingQuality='high';rx.drawImage(sm,-24,-24,560,560);rx.globalCompositeOperation='source-in';rx.fillStyle='#ff2f58';rx.fillRect(0,0,512,512);
+    const d=ink.getContext('2d').getImageData(0,0,512,512).data,path=[],BH=16;let dir=1;
+    for(let y=BH/2;y<512;y+=BH){let a=512,b=-1;for(let yy=y-BH/2;yy<y+BH/2;yy+=2)for(let x=0;x<512;x+=2)if(d[(yy*512+x)*4+3]>40){if(x<a)a=x;if(x>b)b=x}
+      if(b<0)continue;a=Math.max(0,a-8);b=Math.min(511,b+8);if(dir>0)path.push([a,y],[b,y]);else path.push([b,y],[a,y]);dir=-dir}
+    if(path.length<2)path.push([256,256],[256,256]);
+    const L=[0];for(let i=1;i<path.length;i++)L.push(L[i-1]+Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]));
+    Object.assign(P,{ok:true,ink,st,rd,path,L});P.cb.splice(0).forEach(f=>f())};
+  const ink=mkC(),x=ink.getContext('2d');
+  if(!img){x.fillStyle='#1d1530';x.translate(256,256);x.scale(11.5,11.5);x.translate(-20,-20);x.fill(new Path2D('M20 0C21 13 27 19 40 20 27 21 21 27 20 40 19 27 13 21 0 20 13 19 19 13 20 0Z'));x.setTransform(1,0,0,1,0,0);fin(ink);return P}
   const im=new Image();im.onload=()=>{const s=Math.max(512/im.width,512/im.height);x.drawImage(im,256-im.width*s/2,256-im.height*s/2,im.width*s,im.height*s);
     const d=x.getImageData(0,0,512,512),p=d.data;for(let i=0;i<p.length;i+=4){const px=(i/4)%512-256,py=Math.floor(i/4/512)-256,r=Math.hypot(px,py),l=(p[i]*.3+p[i+1]*.59+p[i+2]*.11)/255;
       p[i+3]=255*clamp((.58-l)*3.4)*clamp((236-r)/56);p[i]=29;p[i+1]=21;p[i+2]=48}
-    x.putImageData(d,0,0);t.needsUpdate=true};im.src='img/'+img+'.webp';return t}
-const decMat=new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
+    x.putImageData(d,0,0);fin(ink)};im.src='img/'+img+'.webp';return P}
+const DC=mkC(),dx=DC.getContext('2d'),MC=mkC(),mx=MC.getContext('2d'),TC=mkC(),tx=TC.getContext('2d');
+const DT=new THREE.CanvasTexture(DC);DT.encoding=THREE.sRGBEncoding;DT.anisotropy=R.capabilities.getMaxAnisotropy();
+const decMat=new THREE.MeshBasicMaterial({map:DT,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
+function layer(c,a){if(a<=0)return;tx.globalCompositeOperation='copy';tx.drawImage(MC,0,0);tx.globalCompositeOperation='source-in';tx.drawImage(c,0,0);dx.globalAlpha=a;dx.drawImage(TC,0,0)}
+function paint(P,stA,redA,full){dx.globalAlpha=1;dx.clearRect(0,0,512,512);
+  if(P&&P.ok){if(stA>0){dx.globalAlpha=stA;dx.drawImage(P.st,0,0)}
+    if(full){if(redA>0){dx.globalAlpha=redA;dx.drawImage(P.rd,0,0)}dx.globalAlpha=1;dx.drawImage(P.ink,0,0)}else{layer(P.rd,redA);layer(P.ink,1)}}
+  dx.globalAlpha=1;DT.needsUpdate=true}
+function still(){const P=src(B.flash);if(P.ok)paint(P,0,0,true);else P.cb.push(still)}
+
 let sel=null,dec=null,focus=false;
 function build(){if(dec){root.remove(dec);dec.geometry.dispose();dec=null}if(!sel)return;
-  root.updateMatrixWorld(true);const d=Math.max(.02,B.cm/100);decMat.map=tex(B.flash);decMat.needsUpdate=true;let g;
+  root.updateMatrixWorld(true);const d=Math.max(.02,B.cm/100);let g;
   if(THREE.DecalGeometry){const pw=root.localToWorld(sel.p.clone()),nw=sel.n.clone().transformDirection(root.matrixWorld),o=new THREE.Object3D();o.position.copy(pw);o.lookAt(pw.clone().add(nw));
     g=new THREE.DecalGeometry(sel.m,pw,o.rotation,V(d,d,.05));g.applyMatrix4(root.matrixWorld.clone().invert())}
   else{g=new THREE.PlaneGeometry(d,d);const o=new THREE.Object3D();o.position.copy(sel.p).addScaledVector(sel.n,.004);o.lookAt(sel.p.clone().add(sel.n));o.updateMatrix();g.applyMatrix4(o.matrix)}
-  dec=new THREE.Mesh(g,decMat);dec.renderOrder=2;root.add(dec)}
+  dec=new THREE.Mesh(g,decMat);dec.renderOrder=2;root.add(dec);
+  const o=new THREE.Object3D();o.position.copy(sel.p);o.lookAt(sel.p.clone().add(sel.n));sel.q=o.quaternion.clone();sel.X=V(1,0,0).applyQuaternion(sel.q);sel.Y=V(0,1,0).applyQuaternion(sel.q)}
+
+/* the tattoo machine, the light at the needle, the sparks, the stencil paper */
+const envC=mkC(64);{const e=envC.getContext('2d'),g=e.createLinearGradient(0,0,0,64);g.addColorStop(0,'#fff');g.addColorStop(.45,'#ffb3e1');g.addColorStop(.6,'#2a1020');g.addColorStop(1,'#0a0508');e.fillStyle=g;e.fillRect(0,0,64,64)}
+const envT=new THREE.CanvasTexture(envC);envT.mapping=THREE.EquirectangularReflectionMapping;const envP=new THREE.PMREMGenerator(R).fromEquirectangular(envT).texture;
+const steel=new THREE.MeshStandardMaterial({color:0xeeeeee,metalness:1,roughness:.18,envMap:envP}),blk=new THREE.MeshStandardMaterial({color:0x141016,metalness:.7,roughness:.3,envMap:envP}),pinkM=new THREE.MeshStandardMaterial({color:0xff5cbf,metalness:.8,roughness:.2,envMap:envP});
+const MACH=new THREE.Group(),MI=new THREE.Group();MACH.add(MI);root.add(MACH);MACH.visible=false;
+const cyl=(r1,r2,h,m,y)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,28),m);o.position.y=y;MI.add(o);return o};
+cyl(.0011,.0005,.012,steel,.006);cyl(.0034,.0012,.012,steel,.018);cyl(.0072,.0058,.05,blk,.049);
+for(let i=0;i<6;i++)cyl(.0076,.0076,.0016,steel,.03+i*.007);
+cyl(.0122,.0098,.058,pinkM,.103);cyl(.0128,.0128,.005,steel,.134);cyl(.0085,.0115,.014,blk,.143);
+const glC=mkC(64);{const e=glC.getContext('2d'),g=e.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,120,210,.9)');g.addColorStop(1,'rgba(255,92,191,0)');e.fillStyle=g;e.fillRect(0,0,64,64)}
+const glT=new THREE.CanvasTexture(glC);
+const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glT,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,transparent:true,opacity:0}));glow.scale.setScalar(.02);root.add(glow);
+const PL=new THREE.PointLight(0xff5cbf,0,.35);root.add(PL);
+const NS=90,spG=new THREE.BufferGeometry(),spP=new Float32Array(NS*3).fill(-99),spV=new Float32Array(NS*3),spL=new Float32Array(NS);let spI=0;
+spG.setAttribute('position',new THREE.BufferAttribute(spP,3));
+const sparks=new THREE.Points(spG,new THREE.PointsMaterial({map:glT,size:.007,color:0xff8fd8,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));sparks.frustumCulled=false;root.add(sparks);
+function emit(p,n,sp){const i=spI++%NS;spP[i*3]=p.x;spP[i*3+1]=p.y;spP[i*3+2]=p.z;spV[i*3]=n.x*sp+(Math.random()-.5)*sp;spV[i*3+1]=n.y*sp+(Math.random()-.3)*sp;spV[i*3+2]=n.z*sp+(Math.random()-.5)*sp;spL[i]=.35+Math.random()*.4}
+function stepSparks(dt){for(let i=0;i<NS;i++){if(spL[i]<=0)continue;spL[i]-=dt;if(spL[i]<=0){spP[i*3+1]=-99;continue}spV[i*3+1]-=dt*.35;spP[i*3]+=spV[i*3]*dt;spP[i*3+1]+=spV[i*3+1]*dt;spP[i*3+2]+=spV[i*3+2]*dt}spG.attributes.position.needsUpdate=true}
+const papC=mkC(),papT=new THREE.CanvasTexture(papC);papT.encoding=THREE.sRGBEncoding;
+const paper=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:papT,transparent:true,depthWrite:false,side:THREE.DoubleSide,opacity:0}));paper.visible=false;paper.renderOrder=3;root.add(paper);
+
+/* one session : stencil, then the needle inks the flash band by band, then it heals */
+let ses=null,curFlash=null;const UP=V(0,1,0),$hud=id=>document.getElementById(id);
+const sm=(a,b,x)=>{const k=clamp((x-a)/(b-a));return k*k*(3-2*k)};
+function startSes(demo){const P=src(B.flash);if(!sel)return;if(!P.ok){P.cb.push(()=>startSes(demo));return}
+  curFlash=B.flash;mx.clearRect(0,0,512,512);
+  if(RM){ses=null;paint(P,0,0,true);info();return}
+  const p=papC.getContext('2d');p.clearRect(0,0,512,512);p.fillStyle='rgba(226,214,255,.82)';p.fillRect(0,0,512,512);p.drawImage(P.st,0,0);papT.needsUpdate=true;
+  ses={t:0,P,demo:!!demo,last:null,burst:false,tip:sel.p.clone()};host.classList.add('sess');$('#call').classList.remove('on');$('.callsv').classList.remove('on');$('#replay').disabled=true}
+function tipAt(P,q){const tot=P.L[P.L.length-1];if(tot<=0)return P.path[0];const s=q*tot;let i=1;while(i<P.L.length-1&&P.L[i]<s)i++;
+  const a=P.path[i-1],b=P.path[i],k=(s-P.L[i-1])/Math.max(1e-6,P.L[i]-P.L[i-1]);return [a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}
+const ray2=new THREE.Raycaster();
+function onSkin(cx,cy){const d=Math.max(.02,B.cm/100),tl=sel.p.clone().addScaledVector(sel.X,(cx/512-.5)*d).addScaledVector(sel.Y,(.5-cy/512)*d);
+  root.updateMatrixWorld(true);const nw=sel.n.clone().transformDirection(root.matrixWorld);ray2.set(root.localToWorld(tl.clone().addScaledVector(sel.n,.06)),nw.negate());
+  const h=ray2.intersectObject(sel.m,false)[0];return h?root.worldToLocal(h.point.clone()):tl}
+function sesStep(dt){const S2=ses,P=S2.P,t=(S2.t+=dt),n=sel.n,T1=1.3,T2=4.7,T3=6;
+  /* the stencil paper comes down, presses, peels off */
+  const pIn=sm(0,.45,t),pOut=sm(.85,1.3,t),d=Math.max(.02,B.cm/100);
+  paper.visible=t<1.35;if(paper.visible){paper.quaternion.copy(sel.q);paper.scale.setScalar(d*1.28);
+    paper.position.copy(sel.p).addScaledVector(n,.004+(1-pIn)*.09+pOut*.07).addScaledVector(sel.X,pOut*d*.9);paper.rotateY(pOut*.9);paper.material.opacity=.95*pIn*(1-pOut)}
+  const stA=sm(.45,.8,t)*(1-.45*sm(T1,T2,t))*(1-sm(T2,T3-.3,t)),redA=.8*sm(T1+.1,T1+.7,t)*(1-sm(T2+.2,T3,t)),q=clamp((t-T1)/(T2-T1));
+  if(t>=T1&&t<T2){const [cx,cy]=tipAt(P,q),lp=S2.last||[cx,cy];mx.fillStyle='#000';const st=Math.max(1,Math.ceil(Math.hypot(cx-lp[0],cy-lp[1])/3));
+    for(let i=1;i<=st;i++){const k=i/st;mx.beginPath();mx.arc(lp[0]+(cx-lp[0])*k,lp[1]+(cy-lp[1])*k,12,0,7);mx.fill()}S2.last=[cx,cy];S2.tip=onSkin(cx,cy);paint(P,stA,redA,false)}
+  else if(t<T1){S2.tip=onSkin(...P.path[0]);paint(P,stA,0,false)}else paint(P,stA,redA,true);
+  /* the machine */
+  const tip=S2.tip,on=t>1&&t<5.1,dn=sm(1,T1,t)*(1-sm(T2,5.05,t)),ink=t>T1&&t<T2;MACH.visible=on;
+  if(on){const dir=n.clone().multiplyScalar(.9).addScaledVector(sel.Y,.42).normalize();MACH.quaternion.setFromUnitVectors(UP,dir);
+    MACH.position.copy(tip).addScaledVector(n,.001+(1-dn)*.08);MI.position.y=ink?Math.sin(t*130)*.0009:0;MACH.scale.setScalar(1.35*(.6+.4*dn))}
+  glow.position.copy(tip).addScaledVector(n,.002);glow.material.opacity=ink?.75+.25*Math.sin(t*70):Math.max(0,glow.material.opacity-dt*3);glow.scale.setScalar(.018*(1+.25*Math.sin(t*55)));
+  PL.position.copy(tip).addScaledVector(n,.03);PL.intensity=ink?1.6+Math.random()*.5:Math.max(0,PL.intensity-dt*4);
+  if(ink&&Math.random()<.9)emit(tip,n,.12);
+  if(t>=T2&&!S2.burst){S2.burst=true;const c=sel.p;for(let i=0;i<55;i++)emit(c.clone().addScaledVector(sel.X,(Math.random()-.5)*d).addScaledVector(sel.Y,(Math.random()-.5)*d),n,.28);rip.position.copy(sel.p).addScaledVector(n,.006);rip.lookAt(root.localToWorld(sel.p.clone().add(n)));ripT=0}
+  /* lights of the booth */
+  const dk=sm(0,.6,t)*(1-sm(T3-.2,T3+.4,t));hemi.intensity=.95-.6*dk;k2.intensity=.6+.9*dk;
+  /* the HUD */
+  $hud('hs1').classList.toggle('on',t<T1+.2);$hud('hs2').classList.toggle('on',t>=T1&&t<T2+.2);$hud('hs3').classList.toggle('on',t>=T2);
+  $hud('hs1').querySelector('b').style.transform=`scaleX(${clamp(t/T1)})`;$hud('hs2').querySelector('b').style.transform=`scaleX(${q})`;$hud('hs3').querySelector('b').style.transform=`scaleX(${clamp((t-T2)/(T3-T2-.3))})`;
+  const w=t<T1?'Le stencil':t<T2?'L\'encrage':'Posé.',hw=$hud('hudw');if(hw.textContent!==w){hw.classList.remove('on');void hw.offsetWidth;hw.textContent=w}hw.classList.toggle('on',t<T3-.3);
+  const fl=(window.FLASH||[]).find(x=>x.img===B.flash);$hud('hpz').textContent=`${B.zone} · ${B.cm} cm${fl?' · '+fl.ref:''}`;$hud('hpp').textContent=t<T1?'Transfert':t<T2?Math.round(q*100)+' %':'100 %';
+  if(t>=T3+.4)endSes()}
+function endSes(){const demo=ses&&ses.demo;ses=null;MACH.visible=false;paper.visible=false;PL.intensity=0;glow.material.opacity=0;hemi.intensity=.95;k2.intensity=.6;
+  host.classList.remove('sess');$hud('hudw').classList.remove('on');still();info();$('#replay').disabled=false;
+  if(demo){const h=$('#hint');h.textContent='À toi : choisis un flash, clique sur le corps';h.classList.remove('off')}}
 
 /* picking */
 const ray=new THREE.Raycaster(),mp=new THREE.Vector2();
@@ -847,10 +968,11 @@ let yaw=0,yawT=0;
 function pick(h){const {p,n}=local(h);sel={m:h.object,p,n};B.zone=zname(h.object,p,n);zoneEl.textContent=B.zone;
   if(Math.abs(n.y)<.85){let t=-Math.atan2(n.x,n.z);while(t-yawT>Math.PI)t-=2*Math.PI;while(t-yawT<-Math.PI)t+=2*Math.PI;yawT=t}
   document.querySelectorAll('.mtop .flip button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='b')===(Math.cos(yawT)<0))));
-  focus=true;build();rip.position.copy(p).addScaledVector(n,.006);rip.lookAt(p.clone().add(n));ripT=0;
+  focus=true;build();startSes(window.__demo);window.__demo=false;
   $('#zout').disabled=false;$('#hint').classList.add('off');info();const zs=$('#zsel');if(zs.value&&zs.selectedOptions[0].textContent!==B.zone)zs.value=''}
-function info(){const fl=(window.FLASH||[]).find(x=>x.img===B.flash);$('#callz').textContent=B.zone;$('#callc').textContent=`${B.cm} cm · ${fl?fl.ref+' '+fl.name:'ton motif'}`;$('#call').classList.toggle('on',!!sel);$('.callsv').classList.toggle('on',!!sel)}
-B.api={update(){if(sel)build();info()},
+function info(){const fl=(window.FLASH||[]).find(x=>x.img===B.flash);$('#callz').textContent=B.zone;$('#callc').textContent=`${B.cm} cm · ${fl?fl.ref+' '+fl.name:'ton motif'}`;$('#call').classList.toggle('on',!!sel&&!ses);$('.callsv').classList.toggle('on',!!sel&&!ses)}
+B.api={update(){if(sel){build();if(B.flash!==curFlash)startSes();else if(!ses)still()}info()},
+  ensure(){if(!sel)pickOpt(0)},
   where(key,side){const m=parts.find(p=>p.userData.key===key&&p.userData.side===side);root.updateMatrixWorld(true);const c=new THREE.Box3().setFromObject(m).getCenter(V(0,0,0)).project(C),r=cv.getBoundingClientRect();return {x:r.left+(c.x+1)/2*r.width,y:r.top+(1-c.y)/2*r.height}}};
 
 /* list of zones, for keyboards and quick picks */
@@ -859,11 +981,13 @@ const LIST=[['Avant-bras','avantbras',1,'f'],['Bras','bras',1,'f'],['Arrière du
   ['Haut du dos','torse',0,'b',1.3],['Bas du dos','torse',0,'b',1.0],['Cuisse','cuisse',1,'f'],['Arrière de la cuisse','cuisse',1,'b'],['Tibia','jambe',1,'f'],['Mollet','jambe',1,'b'],['Cheville','cheville',1,'f']];
 const OPTS=[];LIST.forEach(z=>(z[2]?[1,-1]:[0]).forEach(s=>OPTS.push({z,s,t:z[0]+(s?`, côté ${s>0?'gauche':'droit'}`:'')})));
 $('#zsel').insertAdjacentHTML('beforeend',OPTS.map((o,i)=>`<option value="${i}">${o.t}</option>`).join(''));
-$('#zsel').addEventListener('change',e=>{const o=OPTS[e.target.value];if(!o)return;const [,key,,dir,y,x]=o.z,s=o.s||1;
+function pickOpt(v){const o=OPTS[v];if(!o)return;const [,key,,dir,y,x]=o.z,s=o.s||1;
   const m=parts.find(p=>p.userData.key===key&&(!p.userData.side||p.userData.side===(s>0?'g':'d')));root.updateMatrixWorld(true);
   const c=new THREE.Box3().setFromObject(m).getCenter(V(0,0,0));root.worldToLocal(c);if(y!==undefined){c.y=y;c.x=(x||0)*s}
   const org=dir==='s'?V(s*1,c.y,0):V(c.x,c.y,dir==='f'?1:-1),dv=dir==='s'?V(-s,0,0):V(0,0,dir==='f'?-1:1);
-  ray.set(org.applyMatrix4(root.matrixWorld),dv.transformDirection(root.matrixWorld));const h=ray.intersectObjects(parts,false)[0];if(h)pick(h)});
+  ray.set(org.applyMatrix4(root.matrixWorld),dv.transformDirection(root.matrixWorld));const h=ray.intersectObjects(parts,false)[0];if(h)pick(h)}
+$('#zsel').addEventListener('change',e=>pickOpt(e.target.value));
+$('#replay').addEventListener('click',()=>{if(sel&&!ses)startSes()});
 
 /* pointer : drag sideways to turn, tap or click to choose */
 let drag=null,ptr=null,last=performance.now(),act=0;
@@ -890,10 +1014,12 @@ new ResizeObserver(size).observe(host);size();
 let vis=false;new IntersectionObserver(([en])=>{vis=en.isIntersecting;if(vis&&born<0){born=performance.now();$('#mload').classList.add('off')}},{threshold:.25}).observe(host);
 const tc=new THREE.Color();
 function frame(n){const dt=Math.min(.05,(n-last)/1000);last=n;requestAnimationFrame(frame);if(!vis)return;
-  const T=(n-born)/1000;if(!built){built=RM?(parts.forEach(m=>{m.position.set(0,0,0);m.rotation.set(0,0,0);m.scale.setScalar(1)}),true):assemble(T);if(built)scanT=0}
+  const T=(n-born)/1000;if(!built){built=RM?(parts.forEach(m=>{m.position.set(0,0,0);m.rotation.set(0,0,0);m.scale.setScalar(1)}),true):assemble(T);if(built){scanT=0;if(!sel&&!RM)setTimeout(()=>{if(sel)return;if(!B.flash){const f=(window.FLASH||[]).find(x=>x.dispo);if(f)B.flash=f.img}window.__demo=true;pickOpt(0)},1100)}}
+  if(ses&&sel)sesStep(dt);stepSparks(dt);
   if(!focus&&!drag&&n-act>2600&&!RM)yawT+=dt*.25;
   const k=1-Math.exp(-dt*5.5);yaw+=(yawT-yaw)*k;root.rotation.y=yaw;floor.rotation.z+=dt*.05;
-  let tp=HOMEP,tt=HOMET;if(focus&&sel){root.updateMatrixWorld(true);const pw=root.localToWorld(sel.p.clone()),dist=Math.max(.95,.6+B.cm/100*6);tt=pw;tp=V(pw.x,pw.y+.05,pw.z+dist)}
+  let tp=HOMEP,tt=HOMET;if(focus&&sel){root.updateMatrixWorld(true);const pw=root.localToWorld(sel.p.clone());let dist=Math.max(.95,.6+B.cm/100*6);tt=pw;
+    if(ses){dist*=.95;const tw=root.localToWorld(ses.tip.clone());tt=pw.clone().lerp(tw,.35);const a=ses.t*.35;tp=V(pw.x+Math.sin(a)*dist*.28,pw.y+.06+Math.sin(a*.7)*.04,pw.z+dist*Math.cos(Math.sin(a)*.3))}else tp=V(pw.x,pw.y+.05,pw.z+dist)}
   camT.lerp(tt,k*.8);camP.lerp(tp,k*.8);C.position.copy(camP);C.lookAt(camT);
   if(scanT>=0){scanT+=dt;const q=clamp(scanT/1.6);scan.position.y=q*1.8;scan.material.opacity=Math.sin(q*Math.PI)*.9;scan.scale.setScalar(1-q*.45);if(q>=1)scanT=-1}
   if(ripT>=0){ripT+=dt;const q=clamp(ripT/.9),r=.01+q*(.04+B.cm/100*.6);rip.scale.setScalar(r);rip.material.opacity=(1-q)*.9;if(q>=1){ripT=-1;rip.material.opacity=0}}
