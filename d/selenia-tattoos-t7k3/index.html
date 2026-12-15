@@ -449,6 +449,17 @@ textarea.ln2{line-height:1.5;padding-top:8px}
 .msg{color:var(--pk2)}
 .ticket{border:1px solid rgba(255,92,191,.3);border-radius:16px}
 @media(max-width:760px){.fq{padding:20px 18px}}
+/* flash picker inside step 01 */
+.fpk{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px;max-height:0;opacity:0;overflow:hidden;transition:max-height .8s var(--e),opacity .5s,margin .5s;margin:0}
+.fpk.on{max-height:520px;opacity:1;margin:6px 0 4px}
+.fpk button{all:unset;cursor:pointer;position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(255,92,191,.25);background:#0b0609;transform:translateY(10px);opacity:0;transition:transform .7s var(--e),opacity .5s,border-color .3s,box-shadow .3s}
+.fpk.on button{transform:none;opacity:1}
+.fpk img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(.35);transition:filter .4s,transform .8s var(--e)}
+.fpk span{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 7px;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:linear-gradient(transparent,rgba(6,4,5,.92))}
+.fpk span b{display:block;font:400 19px/1.1 var(--script);letter-spacing:0;text-transform:none;color:var(--pk2)}
+.fpk button:hover img,.fpk button[aria-pressed=true] img{filter:none;transform:scale(1.06)}
+.fpk button[aria-pressed=true]{border-color:var(--pk);box-shadow:0 0 0 1px var(--pk),0 12px 30px -10px rgba(255,92,191,.8)}
+.fpk button[aria-pressed=true]:after{content:"✦";position:absolute;top:6px;right:8px;color:var(--pk);font-size:15px;text-shadow:0 0 10px var(--pk)}
 </style>
 </head>
 <body>
@@ -575,6 +586,7 @@ textarea.ln2{line-height:1.5;padding-top:8px}
     <form class="fiche" id="fm" novalidate>
       <div class="fq"><span class="lab">Le projet</span>
         <div class="chips" id="ct" role="group" aria-label="Type de projet"><button type="button" class="chip" aria-pressed="false">Flash dispo</button><button type="button" class="chip" aria-pressed="false">Projet perso</button><button type="button" class="chip" aria-pressed="false">Lettrage</button></div>
+        <div class="fpk" id="fpk" aria-label="Les flashs dispo"></div>
         <input class="ln2" id="motif" placeholder="Le motif, ou la référence du flash (ex. F02)" aria-label="Motif ou référence du flash" autocomplete="off">
       </div>
       <div class="fq"><span class="lab">La taille</span>
@@ -744,11 +756,16 @@ function stamp(){BODY.cm=+$('#sz').value;BODY.api&&BODY.api.update();typeof ftSy
 const ftry=$('#ftry');
 FL.filter(f=>f.dispo).forEach(f=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.dataset.img=f.img;b.innerHTML=`<img src="img/${f.img}.webp" alt="">${f.ref} · ${f.cm} cm`;b.setAttribute('aria-label',`Essayer le flash ${f.name} sur le mannequin`);
   b.addEventListener('click',()=>{window.pickFlash(f);BODY.api&&BODY.api.ensure()});ftry.appendChild(b)});
-const ftSync=()=>[...ftry.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.img===BODY.flash)));
+const fpk=$('#fpk');
+FL.filter(f=>f.dispo).forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.dataset.img=f.img;b.setAttribute('aria-pressed','false');b.style.transitionDelay=(i*.06)+'s';
+  b.setAttribute('aria-label',`Choisir le flash ${f.name}, ${f.cm} cm, ${f.price}`);b.innerHTML=`<img src="img/${f.img}.webp" alt=""><span><b>${f.name}</b>${f.ref} · ${f.cm} cm · ${f.price}</span>`;
+  b.addEventListener('click',()=>{window.pickFlash(f);BODY.api&&BODY.api.ensure()});fpk.appendChild(b)});
+const fpkShow=()=>fpk.classList.toggle('on',(($('#ct [aria-pressed=true]')||{}).textContent)==='Flash dispo');
+const ftSync=()=>{[...ftry.children,...fpk.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.img===BODY.flash)));fpkShow()};
 window.pickFlash=f=>{[...$('#ct').children].forEach(x=>x.setAttribute('aria-pressed',String(x.textContent==='Flash dispo')));$('#motif').value=`${f.ref} · ${f.name}`;BODY.flash=f.img;$('#sz').value=f.cm;szu()};
 
 /* form */
-$('#ct').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('#ct').children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));szu()});
+$('#ct').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('#ct').children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));szu();fpkShow()});
 $('#ticks').innerHTML=Array.from({length:57},(_,i)=>{const cm=2+i/2;return i%2?'<i></i>':cm%5===0?`<i class="c" data-n="${cm}"></i>`:'<i class="m"></i>'}).join('');
 const sz=$('#sz');
 function szu(){const v=+sz.value,f=(v-2)/28,pos=`calc(10px + ${f} * (100% - 20px))`;$('#rf').style.width=pos;const tg=$('#rt');tg.textContent=v+' cm';tg.style.left=pos;tg.style.transform=f<.18?'translateX(16px)':'translateX(-100%)';
@@ -796,7 +813,8 @@ $('#faq').innerHTML=F.map((f,i)=>`<details${i?'':' open'}><summary>${f[0]}${SPK}
 }
 </script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
 <script>
 {
 const cv=document.getElementById('gl');
@@ -847,8 +865,11 @@ requestAnimationFrame(frame);
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/DecalGeometry.js"></script>
+<script>window.THREE&&!THREE.DecalGeometry&&document.write('<script src="https://unpkg.com/three@0.128.0/examples/js/geometries/DecalGeometry.js"><\/script>')</script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>window.THREE&&!THREE.GLTFLoader&&document.write('<script src="https://unpkg.com/three@0.128.0/examples/js/loaders/GLTFLoader.js"><\/script>')</script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+<script>window.THREE&&!THREE.DRACOLoader&&document.write('<script src="https://unpkg.com/three@0.128.0/examples/js/loaders/DRACOLoader.js"><\/script>')</script>
 <script>
 /* 3D mannequin : turn it, click the exact spot, the design lands there at its real size */
 {
@@ -880,7 +901,7 @@ skinM.onBeforeCompile=sh=>{Object.assign(sh.uniforms,UW);
   sh.fragmentShader='varying vec3 vP;uniform float uM,uSh,uHz;uniform vec3 uBp;\n'+sh.fragmentShader.replace('#include <color_fragment>',"#include <color_fragment>\n  float ax=abs(vP.x),cl=0.,tr=0.,fz=smoothstep(.03,-.05,vP.z);\n  if(uM<.5){\n    float top=uHz+.045-.014*(1.-smoothstep(0.,.09,ax));\n    float bot=mix(uHz-.072+.115*smoothstep(.015,.15,ax),uHz-.115+.075*smoothstep(.02,.15,ax),fz);\n    float br=step(ax,.21)*smoothstep(bot,bot+.002,vP.y)*(1.-smoothstep(top,top+.002,vP.y));\n    cl=max(cl,br);tr=max(tr,br*max(smoothstep(top-.007,top-.005,vP.y),1.-smoothstep(bot+.004,bot+.006,vP.y)));\n    vec2 d=vec2(ax-uBp.x,vP.y-uBp.y+.008);float e=length(d/vec2(.075,.066));\n    float fr=smoothstep(uBp.z-.12,uBp.z-.095,vP.z);\n    float cup=fr*(1.-smoothstep(.985,1.,e));\n    float band=step(ax,.18)*smoothstep(uBp.y-.088,uBp.y-.086,vP.y)*(1.-smoothstep(uBp.y-.056,uBp.y-.054,vP.y));\n    float gore=fr*step(ax,.04)*smoothstep(uBp.y-.07,uBp.y-.068,vP.y)*(1.-smoothstep(uBp.y-.012,uBp.y-.01,vP.y));\n    float t=clamp((vP.y-(uBp.y+.04))/(uSh+.03-(uBp.y+.04)),0.,1.),sx=mix(uBp.x+.004,.104,t);\n    float strap=(1.-smoothstep(.006,.0075,abs(ax-sx)))*smoothstep(uBp.y+.03,uBp.y+.035,vP.y)*(1.-smoothstep(uSh+.035,uSh+.04,vP.y))*step(ax,.16);\n    float bstrap=fz*(1.-smoothstep(.006,.0075,abs(ax-.1)))*smoothstep(uBp.y-.06,uBp.y-.05,vP.y)*(1.-smoothstep(uSh+.03,uSh+.035,vP.y));\n    cl=max(cl,max(max(cup,band),max(gore,max(strap,bstrap))));\n    tr=max(tr,cup*smoothstep(.9,.93,e));tr=max(tr,band*(1.-smoothstep(uBp.y-.084,uBp.y-.082,vP.y)));\n  }else{\n    float top=uHz+.07,bot=mix(uHz-.08,uHz-.2,smoothstep(.015,.055,ax));\n    float bx=step(ax,.26)*smoothstep(bot,bot+.002,vP.y)*(1.-smoothstep(top,top+.002,vP.y));\n    cl=max(cl,bx);tr=max(tr,bx*smoothstep(top-.036,top-.034,vP.y));\n    tr=max(tr,bx*(1.-smoothstep(bot+.004,bot+.006,vP.y)));\n  }\n  diffuseColor.rgb=mix(mix(diffuseColor.rgb,vec3(.035,.028,.035),cl),vec3(.62,.05,.28),tr*cl);")};
 const clipP=new THREE.Plane(V(0,-1,0),0);R.localClippingEnabled=true;[skinM,clothM,eyeM].forEach(m=>m.clippingPlanes=[clipP]);
 const BODY3={};let cur=null,gender='f',matT=0,built=false;
-let gl=null;if(THREE.GLTFLoader){gl=new THREE.GLTFLoader();if(THREE.DRACOLoader){const dl=new THREE.DRACOLoader();dl.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.4.1/');gl.setDRACOLoader(dl)}}
+let gl=null;if(THREE.GLTFLoader){gl=new THREE.GLTFLoader();if(THREE.DRACOLoader){const dl=new THREE.DRACOLoader();dl.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/draco/');gl.setDRACOLoader(dl)}}
 function loadBody(g){if(BODY3[g])return Promise.resolve(BODY3[g]);const n=g==='f'?'femme':'homme';
   return Promise.all([new Promise((ok,ko)=>gl.load('3d/'+n+'.glb',ok,undefined,ko)),fetch('3d/'+n+'.json').then(r=>r.json())]).then(([gt,js])=>{
     const meshes=[];gt.scene.traverse(o=>{if(o.isMesh){const nm=(o.material&&o.material.name)||'';o.material=nm.startsWith('cloth')?clothM:nm.startsWith('eye')?eyeM:skinM;meshes.push(o)}});
