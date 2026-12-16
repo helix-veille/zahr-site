@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Casa Mia · Trattoria sur le port de Toulon</title>
+<meta name="description" content="Casa Mia, restaurant italien au 45 quai Cronstadt, sur le port de Toulon. Tout est fait maison : vraie carbonara, gnocchi, linguine aux gambas, tiramisu. Réservez votre table par WhatsApp ou par téléphone.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c2225">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Casa Mia · Trattoria sur le port de Toulon">
+<meta property="og:description" content="Fait maison, face aux bateaux. Vraie carbonara, gnocchi, linguine aux gambas, tiramisu. 4,8 sur 5 sur 525 avis Google.">
+<meta property="og:image" content="https://zahr.fr/d/casa-mia-c3m9/og.jpg">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Caveat:wght@500;700&family=Courier+Prime&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sea:#0c2225;--sea2:#123236;--deep:#081719;--aqua:#a9d4cb;--aqua2:#cfe7e1;--cream:#f4ead6;--paper:#fbf6ea;--tom:#d9472b;--tom2:#f06a4b;--yolk:#efb944;--ink:#1c1813;--t2:rgba(244,234,214,.66);
+  --serif:"Fraunces",Georgia,serif;--hand:"Caveat","Bradley Hand",cursive;--mono:"Courier Prime","Courier New",monospace;--sans:"Manrope",system-ui,sans-serif;
+  --pad:max(20px,4.6vw);--e:cubic-bezier(.19,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--sea);overflow-x:clip;scrollbar-width:none}html::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--sea);color:var(--cream);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--yolk);outline-offset:4px}
+.lab{display:block;font:700 11.5px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.14em;color:var(--t2);margin-bottom:14px}
+em{font-style:italic}
+
+/* loader : a strand that winds */
+#ld{position:fixed;inset:0;z-index:90;background:var(--deep);display:grid;place-items:center;transition:opacity .9s}
+#ld.out{opacity:0;pointer-events:none}
+#ld svg{width:64px;height:64px;overflow:visible}
+#ld path{fill:none;stroke:var(--yolk);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:wind 1.6s var(--e) infinite}
+#ld p{margin:14px 0 0;font:italic 300 22px var(--serif);color:var(--cream);text-align:center}
+@keyframes wind{60%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:40;padding:22px var(--pad) 18px;display:flex;align-items:center;gap:24px;opacity:0;transition:opacity 1s,background .5s}
+.hdr.in{opacity:1}
+.hdr.solid{background:rgba(8,23,25,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(244,234,214,.08)}
+.lg{display:grid;line-height:1}
+.lg b{font:italic 500 30px/1 var(--serif);letter-spacing:-.02em}
+.lg b i{color:var(--tom2);font-style:normal}
+.lg small{font:700 10px var(--sans);text-transform:uppercase;letter-spacing:.16em;color:var(--t2);margin-top:5px}
+.hnav{display:flex;gap:28px;margin-left:auto;font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.12em}
+.hnav a{opacity:.85;transition:opacity .3s,color .3s}.hnav a:hover{color:var(--yolk)}
+.pill{display:inline-flex;align-items:center;gap:10px;font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.1em;padding:14px 20px;border-radius:999px;background:var(--tom);color:#fff8ef;transition:transform .4s var(--e),background .3s;white-space:nowrap}
+.pill:hover{transform:translateY(-2px);background:var(--tom2)}
+.pill.ghost{background:transparent;border:1px solid rgba(244,234,214,.4);color:var(--cream)}
+.pill.ghost:hover{border-color:var(--yolk);color:var(--yolk);background:transparent}
+.pill svg{width:16px;height:16px;fill:currentColor;flex:none}
+.hcall{display:none}.sht{display:none}
+
+/* scroll stage */
+.track{position:relative;height:780vh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(55% 60% at 68% 46%,rgba(169,212,203,.13),transparent 70%),radial-gradient(40% 30% at 20% 100%,rgba(239,185,68,.08),transparent 70%),linear-gradient(#0e272a,#081a1c)}
+.water{position:absolute;left:0;right:0;bottom:0;height:34vh;z-index:1;pointer-events:none;opacity:.55;
+  background:repeating-linear-gradient(180deg,transparent 0 9px,rgba(169,212,203,.07) 9px 10px,transparent 10px 23px,rgba(239,185,68,.05) 23px 24px);
+  -webkit-mask:linear-gradient(transparent,#000 70%);mask:linear-gradient(transparent,#000 70%);animation:swell 7s ease-in-out infinite alternate}
+@keyframes swell{to{transform:translateY(-14px) scaleY(1.06)}}
+.ld3{position:absolute;right:var(--pad);top:50%;z-index:5;font:italic 300 15px/1 var(--serif);color:rgba(244,234,214,.6);letter-spacing:.02em;transition:opacity .8s;pointer-events:none}.ld3::after{content:"";display:block;height:1px;margin-top:8px;background:linear-gradient(90deg,transparent,rgba(239,185,68,.8),transparent);background-size:200% 100%;animation:ld3 1.4s linear infinite}.ld3.off{opacity:0}@keyframes ld3{from{background-position:100% 0}to{background-position:-100% 0}}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.sc{position:absolute;inset:0;visibility:hidden}
+.word{position:absolute;left:50%;margin:0;font:italic 300 100px/1 var(--serif);letter-spacing:-.04em;color:#1a4549;white-space:nowrap;transform:translate(-50%,-50%);opacity:0;transition:opacity 1.6s;z-index:2;pointer-events:none}
+.sc.on .word{opacity:1}
+.copy{position:absolute;left:var(--pad);bottom:13vh;width:min(38vw,540px);z-index:6}
+.ttl{font:400 max(34px,3.4vw)/1 var(--serif);letter-spacing:-.025em;margin:0 0 16px}
+.ttl em{font-weight:300;color:var(--yolk)}
+.lead{font:300 max(18px,1.4vw)/1.4 var(--serif);margin:0;color:rgba(244,234,214,.88)}
+.small{font-size:14px;color:var(--t2);margin:0;max-width:34em}
+.r8{opacity:0;transform:translateY(12px);transition:opacity .9s var(--e),transform .9s var(--e)}
+.sc.on .r8{opacity:1;transform:none}
+.hw{display:inline-block;opacity:0;transform:translateY(30%);transition:opacity .8s,transform 1s var(--e)}
+.sc.on .hw{opacity:1;transform:none}
+.ln{display:block;overflow:hidden}.ln>span{display:block;transform:translateY(110%);transition:transform 1s var(--e)}
+.sc.on .ln>span{transform:none}
+.rate{display:flex;align-items:center;gap:12px;margin-top:22px;font:600 13px var(--sans)}
+.rate b{font:400 34px/1 var(--serif);color:var(--yolk)}
+.rate span{color:var(--t2);line-height:1.3}
+/* scene 1 note */
+.note{position:absolute;left:var(--pad);top:20vh;z-index:6;font:700 11px/1.55 var(--sans);text-transform:uppercase;letter-spacing:.14em;padding-left:16px;border-left:2px solid var(--tom)}
+.note i{display:block;font:italic 400 26px/1.1 var(--serif);text-transform:none;letter-spacing:-.01em;color:var(--cream);margin-top:6px}
+/* scene 2 */
+.turns{display:flex;align-items:baseline;gap:12px;margin:22px 0 0;font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.12em;color:var(--t2)}
+.turns b{font:italic 300 64px/.8 var(--serif);color:var(--yolk);letter-spacing:-.03em;min-width:.6em;font-variant-numeric:tabular-nums}
+.arch{position:absolute;z-index:3;overflow:hidden;border-radius:999px 999px 6px 6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.arch:after{content:"";position:absolute;inset:8px;border-radius:999px 999px 2px 2px;border:1px solid rgba(244,234,214,.45);pointer-events:none}
+.arch figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;font:italic 400 17px/1.2 var(--serif);background:linear-gradient(transparent,rgba(8,23,25,.85))}
+.a-gn{left:27vw;top:13vh;width:11vw;aspect-ratio:3/4.2;transform:translateY(40px) rotate(-3deg);opacity:0;transition:transform 1.4s var(--e),opacity 1s}
+.sc.on .a-gn{transform:rotate(-3deg);opacity:1}
+/* scene 3 */
+.a-port{right:7vw;top:13vh;height:68vh;aspect-ratio:3/3.7;clip-path:inset(100% 0 0 0 round 999px 999px 6px 6px);transition:clip-path 1.5s var(--e)}
+.sc.on .a-port{clip-path:inset(0 0 0 0 round 999px 999px 6px 6px)}
+.a-salle{left:calc(var(--pad) + 2vw);top:14vh;height:30vh;aspect-ratio:3/4.3;z-index:5;transform:translateY(60px) rotate(4deg);opacity:0;transition:transform 1.4s var(--e) .25s,opacity 1s .25s}
+.sc.on .a-salle{transform:rotate(4deg);opacity:1}
+
+/* progress */
+.prog{position:fixed;right:var(--pad);bottom:5vh;z-index:40;text-shadow:0 1px 10px rgba(8,26,28,.9);display:flex;align-items:center;gap:16px;transition:opacity .5s}
+.prog .line{width:16vw;height:1px;background:rgba(244,234,214,.25);position:relative}
+.prog .mk{position:absolute;top:-1px;left:0;width:26px;height:3px;background:var(--yolk);border-radius:2px}
+.prog button{all:unset;cursor:pointer;font:700 11.5px var(--sans);text-transform:uppercase;letter-spacing:.12em;display:flex;align-items:center;gap:12px;height:24px;overflow:hidden}
+.prog button span{display:block;transition:transform .6s var(--e)}
+.prog svg{width:22px;height:22px;fill:none;stroke:var(--yolk);stroke-width:2}
+
+/* sections */
+.sec{position:relative;padding:clamp(96px,14vh,160px) var(--pad)}
+.big{font:400 clamp(64px,9vw,150px)/.9 var(--serif);letter-spacing:-.045em;margin:0}
+.big em{font-weight:300;color:var(--yolk)}
+.intro{font:300 clamp(18px,1.6vw,23px)/1.45 var(--serif);max-width:32em;margin:22px 0 0;color:rgba(244,234,214,.85)}
+
+/* la carte : l'ardoise */
+.slate{background:#1b211f;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1.4px),radial-gradient(120% 80% at 30% 0%,rgba(255,255,255,.05),transparent 60%);background-size:5px 5px,auto;border-top:10px solid #6d4b2f;border-bottom:10px solid #6d4b2f;box-shadow:inset 0 0 0 1px #4d3420,inset 0 20px 60px rgba(0,0,0,.4)}
+.slate .big{font-family:var(--hand);font-weight:700;letter-spacing:-.01em;color:#f3efe6;font-size:clamp(86px,11vw,170px);line-height:.85;text-shadow:0 0 1px rgba(255,255,255,.4)}
+.slate .big em{font-style:normal;color:var(--yolk)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:6vw;margin-top:56px;align-items:start}
+.dishes{list-style:none;margin:0;padding:0;counter-reset:d}
+.dishes li{border-bottom:1px dashed rgba(243,239,230,.22)}
+.dbtn{all:unset;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 18px;align-items:baseline;width:100%;padding:22px 0 20px;box-sizing:border-box}
+.dbtn .n{font:700 12px var(--sans);letter-spacing:.1em;color:rgba(243,239,230,.45)}
+.dbtn h3{margin:0;font:700 clamp(40px,4.4vw,66px)/1 var(--hand);color:#f3efe6;transition:color .3s,transform .6s var(--e)}
+.dbtn .q{grid-column:2/-1;font:italic 300 16px/1.4 var(--serif);color:rgba(243,239,230,.7);margin:0}
+.dbtn .q small{font:700 10.5px var(--sans);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,239,230,.45);margin-left:6px}
+.dbtn .ar{font:400 26px var(--hand);color:var(--yolk);opacity:0;transition:opacity .3s,transform .5s var(--e);transform:translateX(-8px)}
+.dbtn[aria-pressed=true] h3,.dbtn:hover h3{color:var(--yolk);transform:translateX(8px)}
+.dbtn[aria-pressed=true] .ar{opacity:1;transform:none}
+.chalk{position:relative;display:inline-block}
+.chalk:after{content:"";position:absolute;left:-4%;right:-4%;bottom:-.04em;height:.2em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8C40 3 90 2 130 5s50 3 67-1' fill='none' stroke='%23efb944' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.pwrap{position:sticky;top:110px}
+.plate{position:relative;width:min(100%,520px);aspect-ratio:1;margin:0 auto;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,transparent 63%,rgba(0,0,0,.18) 64%,transparent 66%),repeating-conic-gradient(from 0deg,rgba(54,84,100,.0) 0 1.2deg,rgba(54,84,100,.18) 1.2deg 1.6deg),radial-gradient(circle,#e9eeec 0 40%,#a9bcc3 70%,#56717f 96%,#33454f 100%);
+  box-shadow:0 40px 70px -24px rgba(0,0,0,.8),inset 0 0 0 2px rgba(255,255,255,.25)}
+.plate .fd{position:absolute;inset:16%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px rgba(255,255,255,.15),0 10px 30px -6px rgba(0,0,0,.5)}
+.plate .fd img,.plate .fd .tira{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:rotate(-40deg) scale(1.12);transition:opacity .7s,transform 1.2s var(--e)}
+.plate .fd .on{opacity:1;transform:none}
+.pcap{text-align:center;margin:22px 0 0;font:700 34px/1.1 var(--hand);color:#f3efe6;min-height:38px}
+.pcap small{display:block;font:700 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(243,239,230,.45);margin-top:6px}
+/* tiramisu, drawn : cocoa from above */
+.tira{background:radial-gradient(rgba(40,18,6,.55) .8px,transparent 1.3px) 0 0/6px 6px,radial-gradient(rgba(90,48,20,.5) 1px,transparent 1.6px) 3px 2px/9px 9px,radial-gradient(circle at 50% 45%,#7a4626,#4e2a14 70%)}
+.tira:before{content:"";position:absolute;inset:22% 20% 18% 22%;border-radius:12% 16% 14% 10%;background:radial-gradient(rgba(30,12,4,.7) .9px,transparent 1.4px) 0 0/5px 5px,linear-gradient(140deg,#8a5330,#5b3119);box-shadow:0 14px 24px -6px rgba(0,0,0,.6),inset 0 -6px 0 #efe2c8,inset 0 -9px 0 #b98a55}
+.tira:after{content:"Tiramisu maison";position:absolute;left:0;right:0;bottom:9%;text-align:center;font:700 22px var(--hand);color:#f6ead2;opacity:.85}
+.rp{display:none}
+.also{margin-top:70px;padding-top:30px;border-top:1px dashed rgba(243,239,230,.22);display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+.also p{margin:0;font:700 30px/1.1 var(--hand);color:#f3efe6;flex:1 1 220px}
+.also p small{display:block;font:500 13px/1.5 var(--sans);color:rgba(243,239,230,.6);margin-top:8px}
+.also figure{margin:0;display:grid;justify-items:center;gap:8px;width:132px;text-align:center;font:500 12px/1.3 var(--sans);color:rgba(243,239,230,.7)}
+.also figure img{width:118px;height:118px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 6px #cfdadb,0 0 0 7px #8aa2ac,0 18px 30px -10px #000}
+
+/* avis : les tickets */
+.avis{background:var(--cream);color:var(--ink);overflow:hidden}
+.avis .lab{color:rgba(28,24,19,.55)}
+.avis .big em{color:var(--tom)}
+.avis .intro{color:rgba(28,24,19,.75)}
+.tix{display:flex;gap:34px;margin-top:64px;align-items:flex-start;justify-content:center}
+.tk{flex:0 0 270px;background:#fffdf7;padding:26px 22px 34px;font:14px/1.55 var(--mono);color:#2a251d;position:relative;box-shadow:0 26px 40px -24px rgba(40,25,10,.55);transform:rotate(var(--r)) translateY(var(--y));transition:transform .7s var(--e);
+  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x;
+  mask:linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x}
+.tk:hover{transform:rotate(0) translateY(-10px)}
+.tk h4{margin:0;text-align:center;font:700 18px var(--mono);letter-spacing:.2em}
+.tk .ad{text-align:center;font-size:11px;letter-spacing:.08em;margin:2px 0 0;color:#6b6152}
+.tk hr{border:0;border-top:1.5px dashed #b4a993;margin:14px 0}
+.tk .row{display:flex;justify-content:space-between;gap:10px;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tk blockquote{margin:0;font-size:14px}
+.tk .bar{height:34px;margin-top:16px;background:repeating-linear-gradient(90deg,#2a251d 0 2px,transparent 2px 4px,#2a251d 4px 5px,transparent 5px 8px,#2a251d 8px 11px,transparent 11px 12px);opacity:.85}
+.tk .ty{text-align:center;margin:10px 0 0;font-size:12px;letter-spacing:.14em}
+
+/* réservation : le carnet du serveur */
+.book{background:radial-gradient(60% 50% at 90% 10%,rgba(169,212,203,.12),transparent 70%),var(--sea)}
+.bgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:6vw;align-items:start}
+.bside{position:sticky;top:120px}
+.calls{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.pad{position:relative;background:var(--paper);color:#2b2a35;border-radius:4px 4px 6px 6px;padding:62px 28px 30px 64px;box-shadow:0 2px 0 #e6dcc6,0 4px 0 #f6efe0,0 6px 0 #ddd1b8,0 40px 80px -30px #000;transform:rotate(-1deg);
+  background-image:linear-gradient(90deg,transparent 46px,rgba(217,71,43,.55) 46px 47.5px,transparent 47.5px),repeating-linear-gradient(transparent 0 33px,rgba(70,120,160,.22) 33px 34px);background-position:0 0,0 46px}
+.pad:before{content:"";position:absolute;left:0;right:0;top:0;height:30px;border-radius:4px 4px 0 0;background:linear-gradient(#b8361f,#94291a);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.pad:after{content:"";position:absolute;left:18px;right:18px;top:30px;height:8px;background:radial-gradient(circle at 6px 4px,#2a1d17 2.6px,transparent 3px) 0 0/22px 8px repeat-x;opacity:.5}
+.phd{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:8px}
+.phd b{font:italic 500 30px/1 var(--serif);letter-spacing:-.02em;color:#1d2b2d}
+.phd span{font:400 13px var(--mono);color:#6d6a72}
+.pl{display:grid;gap:8px;padding:14px 0 16px;border-bottom:1px dashed rgba(43,42,53,.15)}
+.pl>.k{font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.14em;color:#5a6670;display:flex;gap:8px;align-items:baseline}
+.pl>.k i{font:500 19px/1 var(--hand);text-transform:none;letter-spacing:0;color:var(--tom)}
+.opts{display:flex;flex-wrap:wrap;gap:4px 6px}
+.o{all:unset;cursor:pointer;position:relative;font:700 25px/1.25 var(--hand);color:#2b2a35;padding:4px 12px;white-space:nowrap;transition:color .3s}
+.o small{font:500 13px var(--sans);color:#6d6a72;margin-left:2px}
+.o:hover{color:var(--tom)}
+.o:before{content:"";position:absolute;inset:-1px -3px;border:2.2px solid var(--tom);border-radius:50% 46% 52% 44%/56% 50% 46% 50%;transform:rotate(-4deg) scale(.6);opacity:0;transition:transform .45s var(--e),opacity .25s}
+.o[aria-pressed=true]{color:#1d2b2d}
+.o[aria-pressed=true]:before{opacity:1;transform:rotate(-4deg)}
+.o:nth-child(2n)[aria-pressed=true]:before{transform:rotate(3deg)}
+.cov{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.cov button{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;border:1.6px solid #2b2a35;display:grid;place-items:center;font:700 26px/1 var(--hand);transition:background .3s,color .3s}
+.cov button:hover{background:#2b2a35;color:var(--paper)}
+.cov output{font:700 58px/1 var(--hand);min-width:1.1em;text-align:center;color:#1d2b2d}
+.forks{display:flex;gap:2px;flex-wrap:wrap;max-width:220px}
+.forks svg{width:16px;height:30px;fill:#2b2a35;opacity:.8;animation:fk .5s var(--e)}
+@keyframes fk{from{transform:translateY(-10px);opacity:0}}
+.wr{all:unset;width:100%;box-sizing:border-box;font:700 30px/1.2 var(--hand);color:#1d2b2d;border-bottom:1.6px solid rgba(43,42,53,.35);padding:2px 0 4px}
+.wr::placeholder{font:500 16px var(--sans);color:rgba(43,42,53,.45)}
+.wr:focus{border-color:var(--tom)}
+.pl.miss>.k{color:var(--tom)}
+.pl.miss{animation:shk .5s}
+@keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
+.send .pill{padding:17px 24px}
+.wa{background:#1f7a4d}.wa:hover{background:#26935d}
+.pmsg{margin:12px 0 0;min-height:22px;font:700 22px/1.2 var(--hand);color:var(--tom)}
+.pad.torn{animation:tear 1.1s var(--e)}
+@keyframes tear{35%{transform:rotate(-1deg) translateY(-4px)}55%{transform:rotate(6deg) translate(40px,-30px);opacity:.2}56%{transform:rotate(-1deg) translateY(30px);opacity:0}100%{transform:rotate(-1deg);opacity:1}}
+
+/* venir */
+.venir{background:var(--aqua);color:#10292c}
+.venir .lab{color:rgba(16,41,44,.6)}
+.venir .big em{color:var(--tom)}
+.vgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:5vw;align-items:center;margin-top:50px}
+.addr{font:400 clamp(28px,2.8vw,42px)/1.1 var(--serif);letter-spacing:-.02em;margin:0 0 30px}
+.addr small{display:block;font:500 15px var(--sans);letter-spacing:0;color:rgba(16,41,44,.7);margin-top:10px}
+.enamel{background:#f8f6ef;border-radius:14px;padding:22px 24px;box-shadow:0 0 0 4px #f8f6ef,0 0 0 7px #17474c,0 20px 40px -18px rgba(0,0,0,.45);max-width:440px;position:relative}
+.enamel:before,.enamel:after{content:"";position:absolute;top:12px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9aa5a6)}
+.enamel:before{left:12px}.enamel:after{right:12px}
+.enamel h3{margin:0 0 12px;text-align:center;font:italic 500 24px var(--serif);color:#17474c}
+.hr{display:flex;justify-content:space-between;gap:12px;padding:7px 10px;font:500 15px var(--sans);color:#17474c;border-radius:6px}
+.hr b{font-weight:700}
+.hr.td{background:#17474c;color:#f8f6ef}
+.st{margin:14px 0 0;text-align:center;font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.12em;color:#17474c;display:flex;align-items:center;justify-content:center;gap:8px}
+.st i{width:9px;height:9px;border-radius:50%;background:#9aa5a6}
+.st.open i{background:#1f9a5a;box-shadow:0 0 0 0 rgba(31,154,90,.5);animation:pu 2s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 9px transparent}}
+.vlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.venir .pill.ghost{border-color:rgba(16,41,44,.45);color:#10292c}
+.venir .pill.ghost:hover{border-color:var(--tom);color:var(--tom)}
+.map{position:relative;border-radius:999px 999px 10px 10px;overflow:hidden;background:#0f3438;aspect-ratio:6/6.4;box-shadow:0 40px 70px -30px rgba(8,30,32,.7)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .wave{fill:none;stroke:rgba(169,212,203,.25);stroke-width:1.5;stroke-dasharray:14 10;animation:wv 6s linear infinite}
+@keyframes wv{to{stroke-dashoffset:-96}}
+.map .boat{animation:bob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.map .boat:nth-of-type(2n){animation-duration:4.1s;animation-delay:-1s}
+.map .boat:nth-of-type(3n){animation-duration:3.6s;animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(3px) rotate(2deg)}}
+.map text{font:700 10px var(--sans);letter-spacing:.2em;fill:#cfe7e1}
+.map .it{font:italic 400 26px var(--serif);letter-spacing:0;fill:rgba(207,231,225,.55)}
+.mpin{position:absolute;left:47%;top:31%;transform:translate(-50%,-100%);display:grid;justify-items:center;z-index:2;animation:pinb 2.6s ease-in-out infinite}
+.mpin b{background:var(--tom);color:#fff8ef;font:italic 500 18px var(--serif);padding:9px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 14px 30px -10px #000}
+.mpin:after{content:"";width:2px;height:22px;background:var(--tom)}
+@keyframes pinb{50%{translate:0 -6px}}
+
+footer{background:var(--deep);padding:70px var(--pad) 34px;overflow:hidden}
+.huge{font:italic 300 clamp(96px,22vw,360px)/.85 var(--serif);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(239,185,68,.55);white-space:nowrap;text-align:center;margin:0 0 40px}
+.fr{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--t2)}
+.fr a{color:var(--cream)}.fr a:hover{color:var(--yolk)}
+.zahr{margin:26px 0 0;text-align:center;font:500 11.5px var(--sans);color:rgba(244,234,214,.42)}
+.zahr a{border-bottom:1px solid rgba(244,234,214,.25)}
+
+@media(max-width:760px){
+  .hnav{display:none}.hdr{padding:16px var(--pad) 14px;gap:10px}.hdr .pill{margin-left:auto;padding:11px 15px;font-size:11px}
+  .hcall{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(244,234,214,.35)}.hcall svg{width:16px;height:16px;fill:var(--cream)}
+  .lg b{font-size:26px}.lg small{font-size:9px;letter-spacing:.12em}.lgt{display:none}.sht{display:inline}
+  .copy{width:auto;right:var(--pad);bottom:12vh}
+  .ttl{font-size:34px;margin-bottom:12px}.lead{font-size:17px}
+  .note,.a-gn,.a-salle{display:none}
+  .rate{margin-top:14px}.rate b{font-size:28px}
+  .turns{margin-top:14px}.turns b{font-size:46px}
+  .a-port{right:auto;left:50%;margin-left:-29vw;width:58vw;height:auto;top:11vh;aspect-ratio:3/3.7}
+  .prog{left:var(--pad);right:auto;bottom:3.2vh}.prog .line{width:30vw}
+  .cgrid,.bgrid,.vgrid{grid-template-columns:1fr}
+  .pwrap{display:none}
+  .rp{display:block;overflow:hidden;max-height:0;transition:max-height .8s var(--e)}
+  li.open .rp{max-height:360px}
+  .rp .plate{width:72vw;margin:6px auto 22px}
+  .dbtn{grid-template-columns:auto minmax(0,1fr)}.dbtn .ar{display:none}.dbtn .q{grid-column:1/-1}
+  .also{gap:18px;justify-content:center;margin-top:34px}.also figure{width:100px}.also figure img{width:88px;height:88px}
+  .tix{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin:50px calc(var(--pad)*-1) 0;padding:10px var(--pad) 30px;gap:18px;scrollbar-width:none}
+  .tk{flex-basis:78vw;scroll-snap-align:center}
+  .bside{position:static}
+  .pad{padding:56px 16px 26px 50px;transform:none;background-image:linear-gradient(90deg,transparent 36px,rgba(217,71,43,.55) 36px 37.5px,transparent 37.5px),repeating-linear-gradient(transparent 0 33px,rgba(70,120,160,.22) 33px 34px)}
+  .o{font-size:23px;padding:3px 9px}
+  .send .pill{width:100%;justify-content:center}
+  .map{aspect-ratio:6/7}
+  .fr{flex-direction:column;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></symbol>
+  <symbol id="i-fork" viewBox="0 0 16 30"><path d="M2 0h1.2v8H4.6V0h1.2v8h1.4V0h1.2v8H9.8V0H11v9.5c0 2-1.2 3.4-3 3.9l.6 15.1c0 .9-.6 1.5-1.6 1.5S5.4 29.4 5.4 28.5L6 13.4c-1.8-.5-3-1.9-3-3.9z" transform="translate(1)"/></symbol>
+</svg>
+<div id="ld" aria-hidden="true"><div><svg viewBox="-32 -32 64 64"><path pathLength="1" d="M0 0c0-3 4-4 6-1s-1 9-7 9-11-6-10-13S0-17 7-16s14 9 12 18-11 16-20 15-17-9-17-19 8-21 18-22"/></svg><p>Casa Mia</p></div></div>
+
+<header class="hdr" id="hdr">
+  <a class="lg" href="#" data-to="0" aria-label="Casa Mia, retour en haut"><b>Casa Mia<i>.</i></b><small>Trattoria · Port de Toulon</small></a>
+  <nav class="hnav" aria-label="Navigation"><a href="#carte">La carte</a><a href="#avis">Avis</a><a href="#venir">Venir</a></nav>
+  <a class="pill" href="#reserver"><span class="lgt">Réserver une table</span><span class="sht">Réserver</span></a>
+  <a class="hcall" href="tel:+33617498431" aria-label="Appeler Casa Mia"><svg><use href="#i-tel"/></svg></a>
+</header>
+
+<main>
+<div class="track" id="track"><div class="stage" id="stage">
+  <div class="water" aria-hidden="true"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <section class="sc" id="s1" aria-labelledby="h1">
+    <p class="word" aria-hidden="true" data-w="86" data-wm="94" data-y="44" data-ym="14">Casa Mia</p>
+    <div class="note r8">45 quai Cronstadt<br>Port de Toulon<i>depuis des années, le même accueil</i></div>
+    <div class="copy">
+      <span class="lab r8">Trattoria italienne · Toulon</span>
+      <h1 class="ttl" id="h1"><span class="hw">Ici,</span> <span class="hw">on</span> <span class="hw">mange</span> <span class="hw"><em>comme à la maison</em></span></h1>
+      <p class="small split">Des pâtes faites comme là-bas, un patron qui vous reçoit comme un ami, et les bateaux juste en face.</p>
+      <div class="rate r8"><b>4,8</b><span>sur 5 · 525 avis Google<br>Tout est fait maison</span></div>
+    </div>
+  </section>
+
+  <section class="sc" id="s2" aria-labelledby="h2">
+    <p class="word" aria-hidden="true" data-w="84" data-wm="96" data-y="40" data-ym="13">fatto in casa</p>
+    <figure class="arch a-gn"><img src="img/gnocchi-main.webp" alt="Gnocchi crus faits maison, farinés, sur un plateau" loading="lazy"><figcaption>Les gnocchi, faits ici</figcaption></figure>
+    <div class="copy">
+      <span class="lab r8">Tout est fait maison</span>
+      <h2 class="ttl r8" id="h2">La vraie <em>carbonara</em>, les gnocchi, les linguine aux gambas</h2>
+      <p class="lead split">Faites défiler, la fourchette tourne. Un tour, deux tours : c'est comme ça qu'on mange les pâtes chez Casa Mia.</p>
+      <p class="turns r8" aria-hidden="true"><b id="tn">0</b><span>tours de fourchette</span></p>
+    </div>
+  </section>
+
+  <section class="sc" id="s3" aria-labelledby="h3">
+    <p class="word" aria-hidden="true" data-w="70" data-wm="94" data-y="50" data-ym="56">il porto</p>
+    <figure class="arch a-port"><img src="img/port.webp" alt="Voiliers amarrés sur le port de Toulon, au crépuscule" loading="lazy"></figure>
+    <figure class="arch a-salle"><img src="img/salle-port.webp" alt="La salle de Casa Mia, ouverte sur le quai et les bateaux" loading="lazy"><figcaption>La salle, ouverte sur le quai</figcaption></figure>
+    <div class="copy">
+      <span class="lab r8">Quai Cronstadt</span>
+      <h2 class="ttl r8" id="h3">Et devant l'assiette, <em>les bateaux</em></h2>
+      <p class="lead split">La salle s'ouvre sur le port de Toulon. On déjeune face aux voiliers, le patron passe à chaque table.</p>
+    </div>
+  </section>
+</div></div>
+
+<section class="sec slate" id="carte" aria-labelledby="h-carte">
+  <span class="lab" style="color:rgba(243,239,230,.5)">À l'ardoise</span>
+  <h2 class="big" id="h-carte">La <span class="chalk">carte</span></h2>
+  <p class="intro" style="color:rgba(243,239,230,.75)">Les plats dont nos clients parlent le plus, avec leurs propres mots. Touchez un plat, il arrive dans l'assiette.</p>
+  <div class="cgrid">
+    <ul class="dishes" id="dishes"></ul>
+    <div class="pwrap"><div class="plate" id="bigplate"><div class="fd" id="fd"></div></div><p class="pcap" id="pcap"></p></div>
+  </div>
+  <div class="also">
+    <p>Et chaque jour, d'autres assiettes<small>Carte complète et prix au restaurant. Demandez au patron ce qui sort de la cuisine aujourd'hui.</small></p>
+    <figure><img src="img/tagliatelle.webp" alt="Tagliatelle et escalope, crème aux champignons" loading="lazy"><figcaption>Crème aux champignons</figcaption></figure>
+    <figure><img src="img/saumon.webp" alt="Pavé de saumon et tagliatelle" loading="lazy"><figcaption>Saumon et tagliatelle</figcaption></figure>
+    <figure><img src="img/dessert.webp" alt="Dessert maison aux pommes, chantilly et boule de glace" loading="lazy"><figcaption>Un dessert maison</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec avis" id="avis" aria-labelledby="h-avis">
+  <span class="lab">4,8 sur 5 · 525 avis Google</span>
+  <h2 class="big" id="h-avis">L'addition, <em>s'il vous plaît</em></h2>
+  <p class="intro">Quatre clients, quatre tickets. Ce sont leurs mots, tels qu'ils les ont laissés sur Google.</p>
+  <div class="tix" id="tix"></div>
+</section>
+
+<section class="sec book" id="reserver" aria-labelledby="h-book">
+  <div class="bgrid">
+    <div class="bside">
+      <span class="lab">Réserver une table</span>
+      <h2 class="big" id="h-book">Une table, <em>ce midi&nbsp;?</em></h2>
+      <p class="intro">Remplissez le carnet comme le ferait le serveur. Le bon part sur WhatsApp et le patron vous confirme. Vous préférez parler de vive voix ? Appelez, tout simplement.</p>
+      <div class="calls"><a class="pill ghost" href="tel:+33617498431"><svg><use href="#i-tel"/></svg>06 17 49 84 31</a></div>
+      <p class="small" style="margin-top:22px">Midi du lundi au samedi. Le soir, nous consulter.</p>
+    </div>
+    <div class="pad" id="pad">
+      <div class="phd"><b>Casa Mia</b><span id="bonno">Bon de table</span></div>
+      <div class="pl" id="l-day"><span class="k">Le jour <i>il giorno</i></span><div class="opts" id="days" role="group" aria-label="Le jour"></div></div>
+      <div class="pl" id="l-time"><span class="k">L'heure <i>l'ora</i></span><div class="opts" id="times" role="group" aria-label="L'heure"></div></div>
+      <div class="pl"><span class="k">Couverts <i>i coperti</i></span>
+        <div class="cov"><button type="button" id="cm" aria-label="Un couvert de moins">−</button><output id="cn" aria-live="polite">2</output><button type="button" id="cp" aria-label="Un couvert de plus">+</button><div class="forks" id="forks" aria-hidden="true"></div></div></div>
+      <div class="pl"><span class="k">La table <i>il tavolo</i></span><div class="opts" id="tabs" role="group" aria-label="La table"></div></div>
+      <div class="pl" id="l-name"><span class="k">À quel nom <i>il nome</i></span><input class="wr" id="nm" placeholder="Votre prénom et nom" autocomplete="name" aria-label="Votre nom"></div>
+      <div class="pl" style="border:0"><span class="k">Un mot pour la cuisine <i>facoltativo</i></span><input class="wr" id="nt" placeholder="Allergie, anniversaire, poussette…" autocomplete="off" aria-label="Précision facultative"></div>
+      <div class="send"><a class="pill wa" id="go" href="https://wa.me/33617498431" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Envoyer le bon sur WhatsApp</a><a class="pill ghost" style="color:#2b2a35;border-color:rgba(43,42,53,.4)" href="tel:+33617498431"><svg><use href="#i-tel"/></svg>Appeler</a></div>
+      <p class="pmsg" id="pmsg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec venir" id="venir" aria-labelledby="h-venir">
+  <span class="lab">Venir</span>
+  <h2 class="big" id="h-venir">Sur le <em>quai</em></h2>
+  <div class="vgrid">
+    <div>
+      <p class="addr">45 quai Cronstadt<br>83000 Toulon<small>Sur le port, face aux bateaux. Les murs de la salle ont la couleur de cette page.</small></p>
+      <div class="enamel"><h3>Orari · Horaires</h3><div id="hours"></div><p class="st" id="st"><i></i><span></span></p></div>
+      <div class="vlinks">
+        <a class="pill" href="https://www.google.com/maps/dir/?api=1&amp;destination=Casa+Mia+45+Quai+Cronstadt+83000+Toulon" target="_blank" rel="noopener">Itinéraire ↗</a>
+        <a class="pill ghost" href="tel:+33617498431"><svg><use href="#i-tel"/></svg>Appeler</a>
+        <a class="pill ghost" href="https://wa.me/33617498431" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+      </div>
+    </div>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Casa+Mia+45+Quai+Cronstadt+83000+Toulon" target="_blank" rel="noopener" aria-label="Ouvrir Casa Mia dans Google Maps">
+      <svg viewBox="0 0 600 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="msv"></svg>
+      <span class="mpin" aria-hidden="true"><b>Casa Mia</b></span>
+    </a>
+  </div>
+</section>
+</main>
+
+<div class="prog" id="prog"><div class="line"><span class="mk" id="pmk"></span></div><button type="button" id="pb"><span id="plb">Défilez</span><svg viewBox="0 0 24 24" id="px" aria-hidden="true"><path d="M12 12c0-1.5 2-2 3-.5s-.5 4.5-3.5 4.5S6 13 6.5 9.5 12 4 15.5 4.5 21 9 20 13.5"/></svg></button></div>
+
+<footer>
+  <p class="huge" aria-hidden="true">Casa Mia</p>
+  <div class="fr">
+    <span>45 quai Cronstadt · 83000 Toulon</span>
+    <span><a href="tel:+33617498431">06 17 49 84 31</a> · <a href="https://wa.me/33617498431" target="_blank" rel="noopener">WhatsApp ↗</a></span>
+    <span>Midi lun. au sam. · Fermé le dimanche</span>
+  </div>
+  <p class="zahr">Modèle 3D : <a href="https://sketchfab.com/3d-models/scan-2023-04-21t202916075z-d6a37390d8684a95954430dbb50f9046" target="_blank" rel="noopener">Scan 2023-04-21T20:29:16.075Z</a> par EGFoodScans, licence CC BY 4.0 (Sketchfab)</p>
+  <p class="zahr">Site de démonstration réalisé par ZAHR · <a href="https://zahr.fr" target="_blank" rel="noopener">zahr.fr</a></p>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ss=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)},mob=()=>innerWidth<=760;
+window.CM={p:0,mx:0,my:0};
+
+/* line split + giant words */
+function split(){$$('.split').forEach(p=>{const t=p.dataset.t||p.textContent.trim();p.dataset.t=t;p.setAttribute('aria-label',t);p.innerHTML=t.split(' ').map(w=>`<span>${w} </span>`).join('');let lines=[],cur=[],top=null;[...p.children].forEach(w=>{const y=w.offsetTop;if(top!==null&&y>top+2){lines.push(cur);cur=[]}top=y;cur.push(w.textContent)});lines.push(cur);p.innerHTML=lines.map((l,i)=>`<span class="ln" aria-hidden="true"><span style="transition-delay:${i*85}ms">${l.join('')}</span></span>`).join('')})}
+function words(){$$('.word').forEach(w=>{w.style.fontSize='100px';const k=(mob()?+w.dataset.wm:+w.dataset.w)/100*innerWidth/w.scrollWidth;w.style.fontSize=100*k+'px';w.style.top=(mob()?w.dataset.ym:w.dataset.y)+'vh'})}
+
+/* scenes */
+const SC=[['#s1',0,.24],['#s2',.24,.6],['#s3',.6,1]].map(a=>({el:$(a[0]),f:a[1],t:a[2]}));
+const track=$('#track');let shown=0,last=performance.now(),loaded=false,ppx=0,ppy=0,mx=0,my=0,lastTn=-1;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const tgt=()=>{const r=track.getBoundingClientRect();return clamp(-r.top/(track.offsetHeight-innerHeight))};
+function frame(n){const dt=Math.min(.05,(n-last)/1000);last=n;const t=tgt();shown=RM?t:shown+(t-shown)*(1-Math.exp(-dt*6.5));const p=shown;
+  if(FINE&&!RM){ppx+=(mx-ppx)*.06;ppy+=(my-ppy)*.06}
+  CM.p=p;CM.mx=ppx;CM.my=ppy;
+  SC.forEach((s,i)=>{const o=(i?ss(s.f,s.f+.02,p):1)*(i===2?1:1-ss(s.t-.02,s.t,p));s.el.style.opacity=o;s.el.style.visibility=o<=0?'hidden':'visible';s.el.classList.toggle('on',o>.6&&loaded);
+    const w=s.el.querySelector('.word');if(w)w.style.translate=`${ppx*.8}vw ${ppy*.6}vw`});
+  const tn=Math.round(ss(.27,.58,p)*5);if(tn!==lastTn){lastTn=tn;$('#tn').textContent=tn}
+  $('#pmk').style.left=`calc(${p*100}% - ${p*26}px)`;$('#px').style.transform=`rotate(${p*720}deg)`;
+  const end=p>=.94,lb=$('#plb'),want=end?'Retour en haut':'Défilez';
+  if(lb.textContent!==want&&!lb.dataset.sw){lb.dataset.sw=1;lb.style.transform='translateY(-130%)';setTimeout(()=>{lb.textContent=want;lb.style.transform='none';delete lb.dataset.sw},300)}
+  const b=track.getBoundingClientRect().bottom,gone=b<innerHeight*.6;$('#prog').style.opacity=gone?0:1;$('#prog').style.pointerEvents=gone?'none':'auto';$('#hdr').classList.toggle('solid',b<90);
+  requestAnimationFrame(frame)}
+const goP=p=>scrollTo({top:track.offsetTop+(track.offsetHeight-innerHeight)*p,behavior:RM?'auto':'smooth'});
+$('#pb').addEventListener('click',()=>{const p=shown;if(p>=.94)return goP(0);const s=SC.find(s=>p<s.t-.03)||SC[2],nx=SC[SC.indexOf(s)+1];goP(nx?(nx.f+nx.t)/2+.04:1)});
+$$('[data-to]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goP(+a.dataset.to)}));
+addEventListener('resize',()=>{if(loaded){split();words()}});
+Promise.all([document.fonts.ready,new Promise(r=>setTimeout(r,RM?0:1100))]).then(()=>{split();words();loaded=true;$('#ld').classList.add('out');$('#hdr').classList.add('in');$$('#s1 .hw').forEach((w,i)=>w.style.transitionDelay=(.4+i*.13)+'s')});
+requestAnimationFrame(frame);
+
+/* la carte : the plate takes the dish you touch */
+const D=[
+  {id:'carbonara',n:'La vraie carbonara',q:'« Pâtes carbonara (véritable carbonara) »',a:'Lili S.',alt:'Carbonara aux lardons croustillants et parmesan, dans une assiette bleue'},
+  {id:'gambas',n:'Linguine aux gambas',q:'« Les linguine aux gambas sont exceptionnelles »',a:'Elsa S.',alt:'Linguine aux gambas et persil, dans une assiette blanche'},
+  {id:'gnocchi',n:'Les gnocchi',q:'« … ainsi que des gnocchi », faits maison comme le reste',a:'Lili S.',alt:'Gnocchi maison à la crème et aux lardons, dans une assiette bleue'},
+  {id:'tira',n:'Le tiramisu',q:'« En dessert, un super tiramisu »',a:'Lili S.',alt:''}];
+const media=d=>d.id==='tira'?`<div class="tira" role="img" aria-label="Le tiramisu maison, dessiné"></div>`:`<img src="img/${d.id}.webp" alt="${d.alt}" loading="lazy">`;
+$('#dishes').innerHTML=D.map((d,i)=>`<li><button type="button" class="dbtn" aria-pressed="${i?'false':'true'}" data-i="${i}"><span class="n">0${i+1}</span><h3>${d.n}</h3><span class="ar">→</span><p class="q">${d.q}<small>${d.a}</small></p></button><div class="rp"><div class="plate"><div class="fd">${media(d).replace('<img','<img class="on"').replace('class="tira"','class="tira on"')}</div></div></div></li>`).join('');
+$('#fd').innerHTML=D.map(media).join('');
+const FD=[...$('#fd').children];
+function pick(i){$$('.dbtn').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));FD.forEach((m,j)=>m.classList.toggle('on',i===j));$('#pcap').innerHTML=`${D[i].n}<small>Vu par ${D[i].a}</small>`;
+  $$('#dishes li').forEach((l,j)=>l.classList.toggle('open',i===j))}
+/* on a phone the open dish above folds away : keep the touched dish still under the finger */
+const hold=b=>{const y0=b.getBoundingClientRect().top,t0=performance.now();const k=()=>{const d=b.getBoundingClientRect().top-y0;if(Math.abs(d)>.5)scrollBy(0,d);if(performance.now()-t0<1000)requestAnimationFrame(k)};requestAnimationFrame(k)};
+$$('.dbtn').forEach(b=>{b.addEventListener('click',()=>{if(mob())hold(b);pick(+b.dataset.i)});if(FINE)b.addEventListener('pointerenter',()=>pick(+b.dataset.i))});
+pick(0);
+
+/* avis : the tickets */
+const A=[['Christophe A.','Très bon accueil du patron, depuis toutes ces années rien n\'a changé… du fait maison et excellent.','Fidèle'],
+  ['Lili S.','Pâtes carbonara (véritable carbonara) ainsi que des gnocchi, et en dessert un super tiramisu.','Carbonara'],
+  ['Nezha D.','Très belle découverte sur le port de Toulon ! … De l\'accueil chaleureux aux plats savoureux.','Découverte'],
+  ['Elsa S.','Les linguine aux gambas sont exceptionnelles et la vue sur le port est très sympa.','Gambas']];
+$('#tix').innerHTML=A.map((a,i)=>`<article class="tk" style="--r:${[-3,2,-1.5,3][i]}deg;--y:${[0,26,8,30][i]}px"><h4>CASA MIA</h4><p class="ad">45 QUAI CRONSTADT · TOULON</p><hr><div class="row"><span>Client</span><span>${a[0]}</span></div><div class="row"><span>Source</span><span>Avis Google</span></div><hr><blockquote>« ${a[1]} »</blockquote><hr><div class="row"><b>Total</b><b>${a[2]}</b></div><div class="bar"></div><p class="ty">GRAZIE, A PRESTO !</p></article>`).join('');
+
+/* hours, in Toulon time */
+const now=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));
+const H={1:[690,870],2:[690,870],3:[690,870],4:[690,870],5:[690,870],6:[690,840]};
+const JN=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],JS=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],MS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const hh=m=>`${Math.floor(m/60)} h${m%60?' '+String(m%60).padStart(2,'0'):''}`;
+{const d=now(),wd=d.getDay(),rows=[['Lundi au vendredi','11 h 30 à 14 h 30',[1,2,3,4,5]],['Samedi','11 h 30 à 14 h',[6]],['Dimanche','Fermé',[0]],['Le soir','Nous consulter',[]]];
+  $('#hours').innerHTML=rows.map(r=>`<div class="hr${r[2].includes(wd)?' td':''}"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+  const m=d.getHours()*60+d.getMinutes(),h=H[wd],st=$('#st');let txt;
+  if(h&&m>=h[0]&&m<h[1]){txt=`Ouvert, jusqu'à ${hh(h[1])}`;st.classList.add('open')}
+  else if(h&&m<h[0])txt=`Fermé · ouvre à ${hh(h[0])}`;
+  else{let k=1;while(!H[(wd+k)%7])k++;txt=`Fermé · ouvre ${k===1?'demain':JN[(wd+k)%7]} à 11 h 30`}
+  st.querySelector('span').textContent=txt}
+
+/* the waiter's pad */
+const B={day:null,time:null,cov:2,tab:'Peu importe'};
+const mkOpts=(el,list,key,cb)=>{el.innerHTML='';list.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='o';b.setAttribute('aria-pressed','false');b.innerHTML=o.h;b.onclick=()=>{[...el.children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');B[key]=o.v;if(cb)cb(o);el.closest('.pl').classList.remove('miss')};el.appendChild(b)})};
+function times(wd){const t=['12 h','12 h 30','13 h'];if(wd!==6)t.push('13 h 30');return t.map(x=>({h:x,v:'midi, '+x})).concat([{h:'Le soir<small> à confirmer</small>',v:'le soir (à confirmer avec vous)'}])}
+{const d=now(),m=d.getHours()*60+d.getMinutes(),L=[];for(let i=0;L.length<7&&i<14;i++){const x=new Date(d);x.setDate(d.getDate()+i);const wd=x.getDay();if(!H[wd])continue;if(i===0&&m>810)continue;
+    const nm=i===0?'Aujourd\'hui':i===1?'Demain':`${JS[wd]} ${x.getDate()}`;L.push({h:nm,v:`${JN[wd]} ${x.getDate()} ${MS[x.getMonth()]}`,wd})}
+  mkOpts($('#days'),L,'day',o=>{const keep=B.time;mkOpts($('#times'),times(o.wd),'time');B.time=null;if(keep){const ix=times(o.wd).findIndex(t=>t.v===keep);if(ix>=0)$('#times').children[ix].click()}});
+  mkOpts($('#times'),times(1),'time');
+  mkOpts($('#tabs'),[{h:'Côté port',v:'côté port si possible'},{h:'En salle',v:'en salle'},{h:'Peu importe',v:'Peu importe'}],'tab');
+  $('#tabs').lastChild.setAttribute('aria-pressed','true');
+  $('#bonno').textContent=`Bon du ${d.getDate()} ${MS[d.getMonth()]}`}
+function cov(k){B.cov=clamp(B.cov+k,1,30);$('#cn').textContent=B.cov;$('#forks').innerHTML='<svg viewBox="0 0 16 30"><use href="#i-fork"/></svg>'.repeat(Math.min(B.cov,12))+(B.cov>12?'<span style="font:700 22px var(--hand)">+</span>':'')}
+$('#cm').onclick=()=>cov(-1);$('#cp').onclick=()=>cov(1);cov(0);
+$('#go').addEventListener('click',e=>{const nm=$('#nm').value.trim(),miss=[];if(!B.day)miss.push('#l-day');if(!B.time)miss.push('#l-time');if(!nm)miss.push('#l-name');
+  if(miss.length){e.preventDefault();miss.forEach(s=>{const l=$(s);l.classList.remove('miss');void l.offsetWidth;l.classList.add('miss')});$('#pmsg').textContent=`Il manque ${miss.map(s=>({'#l-day':'le jour','#l-time':'l\'heure','#l-name':'votre nom'})[s]).join(', ')}.`;return}
+  const nt=$('#nt').value.trim();
+  const msg=`Bonjour Casa Mia ! Je souhaite réserver une table :\n· Jour : ${B.day}\n· Service : ${B.time}\n· Couverts : ${B.cov}\n· Table : ${B.tab}\n· Nom : ${nm}${nt?`\n· Précision : ${nt}`:''}\nMerci, à bientôt !`;
+  e.currentTarget.href='https://wa.me/33617498431?text='+encodeURIComponent(msg);
+  $('#pmsg').textContent='Le bon part sur WhatsApp. Le patron vous confirme.';const pd=$('#pad');pd.classList.remove('torn');void pd.offsetWidth;pd.classList.add('torn')});
+
+/* harbour map */
+{const s=[];
+  s.push('<rect width="600" height="640" fill="#123a3f"/>');
+  // town blocks along the quay (north)
+  const cols=['#e9dcc0','#d9c7a3','#cfe2db','#f0e4cc','#e2b9a0','#d8d2bf','#bcd6cf','#ead7b4'];
+  for(let i=0;i<9;i++){const x=i*70-10,h=150+((i*37)%60);s.push(`<rect x="${x}" y="${190-h}" width="66" height="${h}" fill="${cols[i%8]}" opacity=".92"/>`);for(let r=0;r<3;r++)for(let c=0;c<3;c++)s.push(`<rect x="${x+10+c*18}" y="${190-h+18+r*34}" width="9" height="18" fill="#123a3f" opacity=".55"/>`)}
+  s.push('<rect x="0" y="190" width="600" height="58" fill="#c9bfa8"/><rect x="0" y="244" width="600" height="6" fill="#8f8570"/>');
+  s.push('<text x="300" y="224" text-anchor="middle">QUAI CRONSTADT</text>');
+  for(let y=290;y<640;y+=34)s.push(`<path class="wave" d="M-20 ${y} q 30 -8 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0"/>`);
+  s.push('<text class="it" x="300" y="560" text-anchor="middle">Port de Toulon</text>');
+  const boat=(x,y,k,sail)=>`<g class="boat"><path d="M${x} ${y} h${60*k} l${-10*k} ${14*k} h${-40*k}z" fill="#f4ead6"/>${sail?`<path d="M${x+28*k} ${y-2} V${y-70*k}" stroke="#f4ead6" stroke-width="1.6"/><path d="M${x+30*k} ${y-66*k} L${x+30*k} ${y-6} L${x+54*k} ${y-6}z" fill="rgba(244,234,214,.75)"/>`:`<rect x="${x+16*k}" y="${y-12*k}" width="${22*k}" height="${12*k}" fill="#d9472b"/>`}</g>`;
+  s.push(boat(40,300,1,1),boat(150,310,.9,0),boat(250,302,1.1,1),boat(380,312,.8,1),boat(470,304,1,0),boat(80,400,1.2,1),boat(330,410,1,0),boat(460,420,1.1,1));
+  $('#msv').innerHTML=s.join('')}
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js"></script>
+<script>
+/* 3D : a plate of linguine aux gambas, and the fork that twirls them as you scroll */
+{
+const cv=document.getElementById('gl');
+if(window.THREE&&cv){
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const V=(x,y,z)=>new THREE.Vector3(x,y,z),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.92;const col=h=>new THREE.Color(h).convertSRGBToLinear();
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(30,1,.1,60);
+
+/* environment : a trattoria window on the harbour, painted in a canvas */
+{const c=document.createElement('canvas');c.width=1024;c.height=512;const e=c.getContext('2d');
+  const g=e.createLinearGradient(0,0,0,512);g.addColorStop(0,'#24474a');g.addColorStop(.3,'#cfe2da');g.addColorStop(.47,'#f3dfbb');g.addColorStop(.53,'#6d8a84');g.addColorStop(.7,'#5a5046');g.addColorStop(1,'#2a2420');e.fillStyle=g;e.fillRect(0,0,1024,512);
+  const blob=(x,y,r,col)=>{const q=e.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,col);q.addColorStop(1,'rgba(0,0,0,0)');e.fillStyle=q;e.fillRect(x-r,y-r,2*r,2*r)};
+  blob(260,170,220,'rgba(255,236,200,.95)');blob(760,210,160,'rgba(170,220,210,.7)');blob(520,120,120,'rgba(255,255,255,.6)');
+  e.filter='blur(4px)';e.fillStyle='#fffaf0';[[150,90,230,140],[640,150,120,90],[880,60,30,260],[40,300,300,14],[560,330,260,10]].forEach(r=>e.fillRect(...r));e.filter='none';
+  const t=new THREE.CanvasTexture(c);t.mapping=THREE.EquirectangularReflectionMapping;t.encoding=THREE.sRGBEncoding;
+  const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromEquirectangular(t).texture;pm.dispose()}
+
+const hemi=new THREE.HemisphereLight(0xfff1dc,0x0c2225,.3);S.add(hemi);
+const dish=new THREE.Group();S.add(dish);
+const old=new THREE.Group();dish.add(old);/* the plate in code : kept as a fallback if the scan fails */
+const key=new THREE.DirectionalLight(0xfff0d8,1.35);key.position.set(1.6,4.2,2.4);key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-1.8,right:1.8,top:1.8,bottom:-1.8,near:1,far:10});key.shadow.bias=-.0005;key.shadow.normalBias=.015;
+dish.add(key);dish.add(key.target);
+const rim=new THREE.DirectionalLight(0xa9e0d6,1.1);rim.position.set(-3,2,-3.5);dish.add(rim);
+
+/* the plate : a reactive blue glaze, like theirs */
+const RMAX=1.34;
+{const c=document.createElement('canvas');c.width=c.height=1024;const e=c.getContext('2d'),m=512;
+  let g=e.createRadialGradient(m,m,0,m,m,m);g.addColorStop(0,'#eef1ec');g.addColorStop(.38,'#e2e8e4');g.addColorStop(.56,'#b4c6cb');g.addColorStop(.78,'#7896a5');g.addColorStop(.95,'#4e6a79');g.addColorStop(.985,'#7d6a55');g.addColorStop(1,'#5a4a3a');
+  e.fillStyle=g;e.fillRect(0,0,1024,1024);
+  for(let i=0;i<1400;i++){const a=Math.random()*Math.PI*2,r1=m*(.42+Math.random()*.3),r2=r1+m*(.08+Math.random()*.4);e.strokeStyle=Math.random()<.65?`rgba(38,66,84,${.05+Math.random()*.14})`:`rgba(255,255,255,${.04+Math.random()*.1})`;e.lineWidth=.6+Math.random()*2.2;e.beginPath();e.moveTo(m+Math.cos(a)*r1,m+Math.sin(a)*r1);e.lineTo(m+Math.cos(a)*Math.min(r2,m*.98),m+Math.sin(a)*Math.min(r2,m*.98));e.stroke()}
+  for(let i=0;i<2200;i++){const a=Math.random()*Math.PI*2,r=m*Math.sqrt(Math.random())*.97;e.fillStyle=`rgba(${Math.random()<.5?'70,50,35':'30,50,70'},${.15+Math.random()*.35})`;e.fillRect(m+Math.cos(a)*r,m+Math.sin(a)*r,1.2+Math.random()*1.5,1.2+Math.random()*1.5)}
+  var plateTex=new THREE.CanvasTexture(c);plateTex.encoding=THREE.sRGBEncoding;plateTex.anisotropy=4}
+const prof=[[0,.03],[.5,.03],[.53,0],[.6,0],[.63,.03],[.9,.09],[1.15,.145],[1.3,.175],[1.34,.195],[1.33,.212],[1.2,.192],[.96,.14],[.74,.08],[.55,.05],[0,.046]].map(p=>new THREE.Vector2(p[0],p[1]));
+const pg=new THREE.LatheGeometry(prof,96);{const p=pg.attributes.position,uv=pg.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i)/(2*RMAX)+.5,.5-p.getZ(i)/(2*RMAX));pg.computeVertexNormals()}
+const plate=new THREE.Mesh(pg,new THREE.MeshPhysicalMaterial({map:plateTex,roughness:.32,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:.5}));
+plate.receiveShadow=true;plate.castShadow=true;old.add(plate);
+/* soft contact shadow */
+{const c=document.createElement('canvas');c.width=c.height=256;const e=c.getContext('2d'),g=e.createRadialGradient(128,128,40,128,128,128);g.addColorStop(0,'rgba(0,0,0,.7)');g.addColorStop(.55,'rgba(0,0,0,.4)');g.addColorStop(1,'rgba(0,0,0,0)');e.fillStyle=g;e.fillRect(0,0,256,256);
+  const sh=new THREE.Mesh(new THREE.PlaneGeometry(3.8,3.8),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=-.004;dish.add(sh);var cshadow=sh}
+/* bisque sauce, an irregular pool */
+{const c=document.createElement('canvas');c.width=c.height=256;const e=c.getContext('2d');e.fillStyle='#000';e.fillRect(0,0,256,256);e.fillStyle='#fff';e.filter='blur(6px)';e.beginPath();
+  for(let i=0;i<=40;i++){const a=i/40*Math.PI*2,r=92+10*Math.sin(a*3+1)+7*Math.sin(a*7);e[i?'lineTo':'moveTo'](128+Math.cos(a)*r,128+Math.sin(a)*r)}e.fill();
+  const sauce=new THREE.Mesh(new THREE.CircleGeometry(.78,64),new THREE.MeshPhysicalMaterial({color:col(0x8a2a0c),roughness:.3,opacity:.92,clearcoat:.5,clearcoatRoughness:.1,envMapIntensity:.35,transparent:true,alphaMap:new THREE.CanvasTexture(c),depthWrite:false}));
+  sauce.rotation.x=-Math.PI/2;sauce.position.y=.052;sauce.receiveShadow=true;old.add(sauce)}
+
+/* the fork : extruded steel, tines down, origin at the tips */
+const fshape=new THREE.Shape();
+{fshape.moveTo(-.075,1.9);fshape.quadraticCurveTo(0,1.98,.075,1.9);fshape.lineTo(.062,1.2);fshape.quadraticCurveTo(.028,.82,.026,.66);fshape.quadraticCurveTo(.03,.5,.105,.42);fshape.lineTo(.105,0);
+  const tw=.034,gp=(.21-4*tw)/3;let x=.105;for(let i=0;i<4;i++){fshape.lineTo(x,.0);fshape.lineTo(x-tw,.0);x-=tw;if(i<3){fshape.lineTo(x,.27);fshape.quadraticCurveTo(x-gp/2,.3,x-gp,.27);x-=gp;fshape.lineTo(x,0)}}
+  fshape.lineTo(-.105,.42);fshape.quadraticCurveTo(-.03,.5,-.026,.66);fshape.quadraticCurveTo(-.028,.82,-.062,1.2);fshape.lineTo(-.075,1.9)}
+const fg=new THREE.ExtrudeGeometry(fshape,{depth:.02,bevelEnabled:true,bevelThickness:.008,bevelSize:.007,bevelSegments:3,curveSegments:10});fg.translate(0,0,-.01);
+/* round the tine tips a little and bend the head like a real fork */
+{const p=fg.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i);p.setZ(i,p.getZ(i)+.05*Math.pow(clamp(1-y/.6),2)-.03*Math.sin(clamp((y-.6)/1.3)*Math.PI))}fg.computeVertexNormals()}
+const steel=new THREE.MeshStandardMaterial({color:col(0xdfe4e6),metalness:1,roughness:.18,envMapIntensity:1.2});
+const pivot=new THREE.Group(),spin=new THREE.Group(),fork=new THREE.Mesh(fg,steel);fork.castShadow=true;fork.scale.setScalar(.82);spin.add(fork);pivot.add(spin);dish.add(pivot);
+
+/* tube builder with an elliptic section (linguine are flat) */
+function Tubes(n,seg,rad,a,b){const vc=n*(seg+1)*(rad+1),pos=new Float32Array(vc*3),nor=new Float32Array(vc*3),idx=[];
+  for(let s=0;s<n;s++){const o=s*(seg+1)*(rad+1);for(let k=0;k<seg;k++)for(let j=0;j<rad;j++){const A=o+k*(rad+1)+j,Bv=A+rad+1;idx.push(A,Bv,A+1,Bv,Bv+1,A+1)}}
+  const g=new THREE.BufferGeometry();g.a=a;g.b=b;g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setIndex(idx);
+  const P=new Float32Array((seg+1)*3),T=V(),N=V(),Bn=V(),tmp=V(),cs=[],sn=[];for(let j=0;j<=rad;j++){cs.push(Math.cos(j/rad*Math.PI*2));sn.push(Math.sin(j/rad*Math.PI*2))}
+  g.build=(s,fill,radFn)=>{fill(P);const o=s*(seg+1)*(rad+1);N.set(0,1,0);
+    for(let k=0;k<=seg;k++){const k0=Math.max(0,k-1),k1=Math.min(seg,k+1);T.set(P[k1*3]-P[k0*3],P[k1*3+1]-P[k0*3+1],P[k1*3+2]-P[k0*3+2]).normalize();
+      if(k===0){tmp.set(0,1,0);if(Math.abs(T.y)>.9)tmp.set(1,0,0);N.copy(tmp)}
+      Bn.crossVectors(T,N).normalize();N.crossVectors(Bn,T).normalize();
+      const u=k/seg,tp=radFn?radFn(u):Math.max(.12,Math.min(1,u/.015,(1-u)/.015));
+      for(let j=0;j<=rad;j++){const v=(o+k*(rad+1)+j)*3,c=cs[j],si=sn[j];
+        const a=g.a,b=g.b;pos[v]=P[k*3]+(N.x*c*a+Bn.x*si*b)*tp;pos[v+1]=P[k*3+1]+(N.y*c*a+Bn.y*si*b)*tp;pos[v+2]=P[k*3+2]+(N.z*c*a+Bn.z*si*b)*tp;
+        let nx=N.x*c*b+Bn.x*si*a,ny=N.y*c*b+Bn.y*si*a,nz=N.z*c*b+Bn.z*si*a;const l=Math.hypot(nx,ny,nz)||1;nor[v]=nx/l;nor[v+1]=ny/l;nor[v+2]=nz/l}}};
+  return g}
+
+/* linguine */
+const NS=mobQ()?24:32,SEG=mobQ()?80:104,L=2.3;
+function mobQ(){return innerWidth<760}
+const pasta=Tubes(NS,SEG,6,.027,.0098);
+const pastaM=new THREE.MeshPhysicalMaterial({color:col(0xe3a948),roughness:.45,clearcoat:.5,clearcoatRoughness:.35,envMapIntensity:.45});
+const pastaMesh=new THREE.Mesh(pasta,pastaM);pastaMesh.castShadow=pastaMesh.receiveShadow=true;pastaMesh.frustumCulled=false;dish.add(pastaMesh);
+const ST=[];for(let i=0;i<NS;i++){const r=k=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
+  const c=i%5<3;/* only some strands are caught by the fork, the rest stays in the plate */
+  ST.push({c,th:i/NS*Math.PI*2+r(1)*.5,dir:r(2)<.5?-1:1,tw:4.2+r(3)*2.2,p1:r(4)*6,p2:r(5)*6,p3:r(6)*6,ri:.05+(i%4)*.011+r(7)*.006,hi:r(8)*.17,fi:.9+r(9)*.09,r0:c?.05:.2+r(11)*.08,rr:c?.6+r(10)*.18:.42+r(10)*.14})}
+const pm=new THREE.Matrix4(),pv=V(),tv=V(),nv=V(),T0=V(),hv=V();
+const plY=r=>r<.55?.047:r<.74?.05+(r-.55)*.16:.08+(r-.74)*.27;
+function nest(o,s,i,out){const r=o.r0+o.rr*Math.pow(s,.75)+.05*Math.sin(s*7+o.p1),a=o.th+o.dir*s*o.tw+.35*Math.sin(s*11+o.p2),
+  y=scan?scanH(r*Math.cos(a),r*Math.sin(a))-.16:plY(r)+.03+.2*Math.pow(clamp(1-(r/.82)**2),1.4)*(.5+.5*Math.sin(s*17+o.p3))+i*.0018;return out.set(r*Math.cos(a),y,r*Math.sin(a))}
+function helix(o,s,phi,i,out){const tb=s*L/(2*Math.PI*o.ri),r=o.ri+.011*tb,a=o.th+phi-s*L/o.ri;
+  out.set(r*Math.cos(a),.03+o.hi+.045*Math.sin(tb*2.1+i*1.3),r*Math.sin(a));return out.applyMatrix4(pm)}
+function buildPasta(phi,lift){pivot.updateMatrix();pm.copy(pivot.matrix);
+  for(let i=0;i<NS;i++){if(scan&&!ST[i].c){if(!ST[i].z){pasta.build(i,P=>P.fill(0),()=>0);ST[i].z=1}continue}const o=ST[i],wf=o.c?Math.min(o.fi,phi*o.ri/L):0,g=clamp(wf/.03),hl=o.c?lift:0;
+    helix(o,wf,phi,i,T0);nest(o,0,i,nv);tv.subVectors(T0,nv);
+    pasta.build(i,P=>{for(let k=0;k<=SEG;k++){const s=k/SEG;if(s<wf)helix(o,s,phi,i,pv);else{nest(o,s-wf,i,pv);pv.addScaledVector(tv,Math.exp(-(s-wf)*L*3.2)*g);
+      /* once lifted, the loose ends dangle under the mouthful */
+      if(hl>0){const d=(s-wf)*L;hv.set(T0.x*(1-d*.6)+Math.sin(d*5+i)*.025*d,T0.y-d*.85,T0.z*(1-d*.6)+Math.cos(d*4+i)*.025*d);pv.lerp(hv,hl)}}
+      P[k*3]=pv.x;P[k*3+1]=pv.y;P[k*3+2]=pv.z}})}
+  pasta.attributes.position.needsUpdate=true;pasta.attributes.normal.needsUpdate=true}
+
+/* gambas : curled, tapered, striped */
+{const gm=new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.35,clearcoat:.8,clearcoatRoughness:.2});
+  const G=[[.42,.14,.18,.4],[-.3,.16,.36,2.3],[.02,.2,-.44,4.1],[-.46,.12,-.12,5.4]];
+  G.forEach(([x,y,z,ry],n)=>{const seg=64,g=Tubes(1,seg,12,.052,.046);
+    g.build(0,P=>{for(let k=0;k<=seg;k++){const s=k/seg,a=s*Math.PI*1.25,r=.12-.045*s;P[k*3]=r*Math.cos(a);P[k*3+1]=.03*Math.sin(s*Math.PI)+.01*s;P[k*3+2]=r*Math.sin(a)}},
+      u=>Math.max(.05,Math.min(1,u/.06))*(1-.68*u)*(1+.09*Math.pow(Math.sin(u*Math.PI*7),2)));
+    const pc=g.attributes.position.count,ca=new Float32Array(pc*3),cA=col(0xe2481c),cB=col(0xffb48a),cT=new THREE.Color();
+    for(let v=0;v<pc;v++){const k=Math.floor(v/13)/seg,st=Math.pow(Math.max(0,Math.cos(k*Math.PI*14)),6);cT.copy(cA).lerp(cB,st*.75+(k<.05?.3:0));ca.set([cT.r,cT.g,cT.b],v*3)}
+    g.setAttribute('color',new THREE.BufferAttribute(ca,3));g.computeBoundingSphere();
+    const m=new THREE.Mesh(g,gm);m.castShadow=m.receiveShadow=true;
+    const tail=new THREE.Mesh(new THREE.ConeGeometry(.045,.09,12),new THREE.MeshPhysicalMaterial({color:col(0xd9481f),roughness:.4,clearcoat:.6}));
+    tail.scale.set(1.3,1,.35);const ea=Math.PI*1.25,er=.075;tail.position.set(er*Math.cos(ea),.012,er*Math.sin(ea));tail.rotation.set(Math.PI/2,0,ea+Math.PI);
+    const grp=new THREE.Group();grp.add(m);grp.position.set(x*1.15,y+.02,z*1.15);grp.scale.setScalar(1.3);grp.rotation.set(.12*(n%2?1:-1),ry,.1);grp.userData.b=y;old.add(grp)})}
+/* parsley */
+{const sh=new THREE.Shape();sh.moveTo(0,0);sh.bezierCurveTo(.05,.02,.07,.06,.05,.09);sh.bezierCurveTo(.08,.1,.07,.15,.03,.14);sh.bezierCurveTo(.03,.18,-.03,.18,-.03,.14);sh.bezierCurveTo(-.07,.15,-.08,.1,-.05,.09);sh.bezierCurveTo(-.07,.06,-.05,.02,0,0);
+  const lg=new THREE.ExtrudeGeometry(sh,{depth:.003,bevelEnabled:false,curveSegments:8}),lm=new THREE.MeshStandardMaterial({color:col(0x2f6a22),roughness:.5,side:THREE.DoubleSide});
+  [[.2,.26,.05,0],[-.12,.25,-.18,1.4],[.08,.27,.26,3],[-.34,.2,.22,4.4],[.3,.2,-.3,5.5]].forEach(([x,y,z,r])=>{const l=new THREE.Mesh(lg,lm);l.position.set(x,y,z);l.rotation.set(-Math.PI/2+.2,0,r);l.scale.setScalar(1.15);l.castShadow=true;old.add(l)})}
+
+let vis=true,last=performance.now(),dspin=0,dvel=0,drag=null,lastPhi=-1,lastLift=-1;
+/* the real dish : a scanned plate of spaghetti alle vongole (glTF, meshopt + webp) */
+let scan=false,HM=null,FX=0,FZ=0;
+/* profile of the plate's underside, under the scanned rim (radius, height) */
+const SKP=[[.62,0],[.7,.06],[.8,.13],[.9,.2],[1,.26],[1.1,.33],[1.22,.38]],skY=r=>{if(r>=1.22)return .36;for(let i=1;i<SKP.length;i++)if(r<=SKP[i][0]){const [r0,y0]=SKP[i-1],[r1,y1]=SKP[i];return y0+(y1-y0)*(r-r0)/(r1-r0)}return -1};
+/* r128 does not denormalise quantized attributes when reading them */
+const qn=p=>{if(!p.normalized)return 1;const A=p.array;return A instanceof Int8Array?1/127:A instanceof Uint8Array?1/255:A instanceof Int16Array?1/32767:A instanceof Uint16Array?1/65535:1};const HN=96,HR=1.4;
+function scanH(x,z){if(!HM)return .3;const f=v=>clamp((v/HR*.5+.5)*(HN-1),0,HN-1.001),u=f(x),w=f(z),i=Math.floor(u),j=Math.floor(w),fu=u-i,fw=w-j,h=(a,b)=>HM[b*HN+a];
+  return lerp(lerp(h(i,j),h(i+1,j),fu),lerp(h(i,j+1),h(i+1,j+1),fu),fw)}
+const ld=document.createElement('div');ld.className='ld3';ld.textContent='L’assiette arrive…';document.getElementById('stage').appendChild(ld);
+if(THREE.GLTFLoader&&window.MeshoptDecoder){const gl=new THREE.GLTFLoader();gl.setMeshoptDecoder(MeshoptDecoder);
+  gl.load('3d/vongole.glb',g=>{const m=g.scene;m.updateMatrixWorld(true);
+    m.traverse(o=>{if(!o.isMesh)return;const om=o.material;o.geometry.computeVertexNormals();
+      if(om.map){om.map.encoding=THREE.sRGBEncoding;om.map.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy())}
+      o.material=new THREE.MeshStandardMaterial({map:om.map,roughness:.55,metalness:0,envMapIntensity:.18,side:THREE.DoubleSide});
+      o.castShadow=o.receiveShadow=true});
+    /* drop the stray scan crumbs around the plate, then centre and size it on its real rim */
+    let ce=V(),rr=1,ymin=0;m.traverse(o=>{if(!o.isMesh)return;const g=o.geometry,p=g.attributes.position,n=p.count,X=new Float32Array(n),Y=new Float32Array(n),Z=new Float32Array(n),w=V();
+      const nf=qn(p);for(let i=0;i<n;i++){w.fromBufferAttribute(p,i).multiplyScalar(nf).applyMatrix4(o.matrixWorld);X[i]=w.x;Y[i]=w.y;Z[i]=w.z}
+      const med=A=>{const c=Float32Array.from(A).sort();return c[c.length>>1]};ce.set(med(X),0,med(Z));
+      const D=new Float32Array(n);for(let i=0;i<n;i++)D[i]=Math.hypot(X[i]-ce.x,Z[i]-ce.z);const Ds=Float32Array.from(D).sort();rr=Ds[Math.floor(n*.985)];const lim=rr*1.04;
+      const ix=g.index.array,keep=[];for(let t=0;t<ix.length;t+=3){const a=ix[t],b=ix[t+1],c=ix[t+2];if(D[a]<lim&&D[b]<lim&&D[c]<lim)keep.push(a,b,c)}
+      /* keep only the big connected pieces (plate + food), not the loose specks */
+      const U=new Int32Array(n).map((_,i)=>i),f=x=>{while(U[x]!==x)x=U[x]=U[U[x]];return x},un=(a,b)=>{a=f(a);b=f(b);if(a!==b)U[a]=b};
+      for(let t=0;t<keep.length;t+=3){un(keep[t],keep[t+1]);un(keep[t],keep[t+2])}
+      const cnt=new Map(),dsum=new Map();for(let t=0;t<keep.length;t+=3){const r=f(keep[t]);cnt.set(r,(cnt.get(r)||0)+1);dsum.set(r,(dsum.get(r)||0)+D[keep[t]])}
+      const big=keep.length/3*.004,kept=[];for(let t=0;t<keep.length;t+=3){const r=f(keep[t]),c=cnt.get(r);if(c>big||dsum.get(r)/c<rr*.8)kept.push(keep[t],keep[t+1],keep[t+2])}
+      ymin=Infinity;for(const i of kept)ymin=Math.min(ymin,Y[i]);
+      /* the scan's ragged underside (strips hanging under the rim) : dropped, a clean ceramic skirt replaces it */
+      const sc=1.34/rr,fin=[];for(let t=0;t<kept.length;t+=3){const a=kept[t],b=kept[t+1],c=kept[t+2],cx=((X[a]+X[b]+X[c])/3-ce.x)*sc,cz=((Z[a]+Z[b]+Z[c])/3-ce.z)*sc,cy=((Y[a]+Y[b]+Y[c])/3-ymin)*sc,rc=Math.hypot(cx,cz);
+        if(rc>.75&&cy<skY(rc)+.02)continue;fin.push(a,b,c)}
+      g.setIndex(fin)});
+    const k=1.34/rr;m.position.set(-ce.x*k,-ymin*k,-ce.z*k);m.scale.setScalar(k);const w=new THREE.Group();w.add(m);dish.add(w);w.updateMatrixWorld(true);
+    /* height map of the dish (max height per cell), used to plant the fork in the pasta */
+    HM=new Float32Array(HN*HN);const vv=V(),inv=new THREE.Matrix4();dish.updateMatrixWorld(true);inv.copy(dish.matrixWorld).invert();
+    m.traverse(o=>{if(!o.isMesh)return;const p=o.geometry.attributes.position;const nf=qn(p);for(const i of o.geometry.index.array){vv.fromBufferAttribute(p,i).multiplyScalar(nf).applyMatrix4(o.matrixWorld).applyMatrix4(inv);
+      const a=Math.round((vv.x/HR*.5+.5)*(HN-1)),b=Math.round((vv.z/HR*.5+.5)*(HN-1));if(a>=0&&b>=0&&a<HN&&b<HN)HM[b*HN+a]=Math.max(HM[b*HN+a],vv.y)}});
+    /* the scan has a few holes in the rim : a hidden ceramic backing just under the surface fills them */
+    {const raw=HM.slice();for(let it=0;it<8;it++){const c=raw.slice();for(let j=1;j<HN-1;j++)for(let i=1;i<HN-1;i++){if(c[j*HN+i]>0)continue;let s=0,n=0;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){const v=c[(j+b)*HN+i+a];if(v>0){s+=v;n++}}if(n>2)raw[j*HN+i]=s/n}}
+     for(let n=0;n<4;n++){const c=HM.slice();for(let j=1;j<HN-1;j++)for(let i=1;i<HN-1;i++){let s=0;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++)s+=c[(j+b)*HN+i+a];HM[j*HN+i]=Math.max(c[j*HN+i]*.5,s/9)}}
+      const pos=[],idx=[],cell=i=>(i/(HN-1)*2-1)*HR;
+      for(let j=0;j<HN;j++)for(let i=0;i<HN;i++){let m=1e9;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){const x=clamp(i+a,0,HN-1),z=clamp(j+b,0,HN-1);const v=raw[z*HN+x];if(v>0)m=Math.min(m,v)}if(m>1e8)m=0;pos.push(cell(i),m-.028,cell(j))}
+      for(let j=0;j<HN-1;j++)for(let i=0;i<HN-1;i++){const q=j*HN+i,r=Math.hypot(cell(i+.5),cell(j+.5));if(r<1.34*.86&&r>1.34*.42&&raw[q]>0&&raw[q+1]>0&&raw[q+HN]>0&&raw[q+HN+1]>0)idx.push(q,q+HN,q+1,q+1,q+HN,q+HN+1)}
+      const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));bg.setIndex(idx);bg.computeVertexNormals();
+      const back=new THREE.Mesh(bg,new THREE.MeshStandardMaterial({color:col(0xb3a998),roughness:.85,side:THREE.DoubleSide}));back.receiveShadow=true;dish.add(back)}
+    {const pts=[[0,0]].concat(SKP,[[1.2,.405]]).map(p=>new THREE.Vector2(p[0],p[1]));
+     const skirt=new THREE.Mesh(new THREE.LatheGeometry(pts,96),new THREE.MeshStandardMaterial({color:col(0xc9bfae),roughness:.6,envMapIntensity:.25,side:THREE.DoubleSide}));dish.add(skirt)}
+    old.visible=false;scan=true;fork.scale.setScalar(1.05);
+    /* food-photo light : a soft pool on the pasta, the irregular rim falls gently into the shade */
+    const spot=new THREE.SpotLight(0xfff0dc,2.7,0,.25,1);spot.position.set(1.3,4.6,1.9);spot.target.position.set(-.05,.15,0);spot.castShadow=true;spot.shadow.mapSize.set(1024,1024);spot.shadow.bias=-.0004;spot.shadow.normalBias=.01;
+    dish.add(spot,spot.target);key.castShadow=false;key.intensity=.22;rim.intensity=.7;hemi.intensity=.14;steel.envMapIntensity=1.7;pasta.a=pasta.b=.019;pastaM.color.copy(col(0xffc24a));pastaM.emissive=col(0x4a2c04);pastaM.envMapIntensity=.25;pastaM.roughness=.5;pastaM.clearcoat=.4;lastPhi=-1;
+    ld.classList.add('off');setTimeout(()=>ld.remove(),900)},
+  undefined,e=>{console.warn('Assiette 3D indisponible, version dessinée conservée',e);ld.remove()})}else ld.remove();
+
+let mob=false;
+function size(){const W=cv.clientWidth,H=cv.clientHeight;R.setSize(W,H,false);C.aspect=W/H;mob=W<760;const d=mob?10.4:7.4;C.position.set(0,d*.8,d*.6);C.lookAt(0,.15,0);C.updateProjectionMatrix()}
+new ResizeObserver(size).observe(cv);size();
+/* where the plate sits in each scene : x, y, z, scale */
+const K=()=>scan?(mob?[[0,.42,-.4,.9],[0,.62,-.3,1.15],[.55,.55,.2,.5]]:[[1.5,-.05,.05,.92],[1.42,-.4,.6,1.42],[.6,-.3,1,.56]]):mob?[[0,.42,-.4,.9],[0,.4,-.5,.94],[.55,.55,.2,.5]]:[[1.5,-.05,.05,.92],[1.25,-.05,.1,1],[.6,-.3,1,.56]];
+
+new IntersectionObserver(([en])=>{vis=en.isIntersecting}).observe(cv);
+const stage=document.getElementById('stage');
+stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,t:performance.now()};dvel+=RM?0:.6},{passive:true});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.x=e.clientX;dspin+=dx*.008;dvel=dx*.4},{passive:true});
+addEventListener('pointerup',()=>drag=null);addEventListener('pointercancel',()=>drag=null);
+function frame(n){const dt=Math.min(.05,(n-last)/1000);last=n;const t=RM?0:n/1000;
+  if(vis){const s=window.CM||{p:0,mx:0,my:0},p=s.p,k=K(),a=ss(.18,.3,p),b=ss(.6,.74,p),pk=i=>lerp(lerp(k[0][i],k[1][i],a),k[2][i],b);
+    dish.position.set(pk(0),pk(1)+(RM?0:Math.sin(t*.8)*.02),pk(2));dish.scale.setScalar(pk(3)*(1+.07*ss(0,.17,p)*(1-a)));
+    dvel*=Math.pow(.05,dt);dspin+=dvel*dt;
+    dish.rotation.y=-.35+dspin+s.mx*.5+p*.9;dish.rotation.x=s.my*.12;
+    /* fork : hovers, dives, twirls, lifts the mouthful */
+    const dive=ss(.17,.27,p),tw=ss(.27,.58,p),lift=ss(.61,.75,p),phi=tw*Math.PI*2*5.2;
+    const hover=1-dive;
+    const px=lerp(.0,.02,dive)+lift*.05+hover*.18,pz=hover*.15,fy=scan?scanH(FX+px,FZ+pz)-.01:.075;
+    pivot.position.set(FX+px,lerp(fy+.55,fy,dive)+lift*.85+hover*Math.sin(t*1.1)*.05,FZ+pz);
+    pivot.rotation.set(hover*.15-lift*.12,0,hover*.42+lerp(.04,.0,dive)-lift*.22);
+    spin.rotation.y=phi+hover*(t*.5)+1.25;
+    if(Math.abs(phi-lastPhi)>1e-4||Math.abs(lift-lastLift)>1e-4){buildPasta(phi,lift);lastPhi=phi;lastLift=lift}
+    R.render(S,C)}
+  requestAnimationFrame(frame)}
+buildPasta(0,0);requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>

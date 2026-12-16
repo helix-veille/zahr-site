@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vintage barber 50's · Barbier hip-hop à Toulon</title>
+<meta name="description" content="Vintage barber 50's, barbier au 10 rue d'Antrechaus à Toulon. Fadi, Akram et Chris : coupe, dégradé, barbe et rasage à l'ancienne dans un salon années 50 au son du hip-hop. 4,9 sur 620 avis. Réservation sur Planity.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0809">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vintage barber 50's · Barbier à Toulon">
+<meta property="og:description" content="Coupé net, rasé à l'ancienne, le son en plus. Fadi, Akram et Chris vous attendent au 10 rue d'Antrechaus.">
+<meta property="og:image" content="https://zahr.fr/d/vintage-barber-v5b2/og.jpg">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b0809'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23262022' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23c8141f'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23f3ead9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&family=Space+Mono:wght@400;700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0809;--bg2:#140d0f;--t:#f3ead9;--t2:rgba(243,234,217,.6);--t3:rgba(243,234,217,.16);
+  --red:#ff2e43;--red2:#c8141f;--neon:#ff6372;--ice:#7fe3ff;--gold:#d9b26a;--cream:#efe3c9;
+  --chrome:linear-gradient(180deg,#ffffff 0%,#c9ced4 22%,#6c7279 48%,#2c3035 52%,#9aa1a8 70%,#f4f6f8 100%);
+  --script:"Yellowtail","Brush Script MT",cursive;--disp:"Anton","Impact",sans-serif;--mono:"Space Mono",ui-monospace,monospace;--sans:"Archivo",system-ui,sans-serif;
+  --pad:max(20px,4.6vw);--e:cubic-bezier(.19,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);overflow-x:clip;scrollbar-width:none}html::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
+.lab{display:block;font:700 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--t2);margin-bottom:14px}
+.lab b{color:var(--red);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.neon{color:#ffd9dd;text-shadow:0 0 4px #fff,0 0 12px var(--red),0 0 34px var(--red),0 0 80px rgba(255,46,67,.55)}
+
+/* loader : a record that spins */
+#ld{position:fixed;inset:0;z-index:90;background:#050304;display:grid;place-items:center;transition:opacity .8s}
+#ld.out{opacity:0;pointer-events:none}
+.vin{width:64px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#1a1a1a 0 6%,var(--red2) 6.5% 30%,#0d0d0d 31%),repeating-radial-gradient(circle,#0d0d0d 0 2px,#202020 2px 3px);animation:sp 1.1s linear infinite;box-shadow:0 0 40px rgba(255,46,67,.3)}
+.vin{background:radial-gradient(circle,#111 0 5%,var(--red2) 5.5% 31%,transparent 32%),repeating-radial-gradient(circle,#0c0c0c 0 2px,#1e1e1e 2px 3px)}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:40;padding:22px var(--pad) 0;display:flex;align-items:center;gap:28px;opacity:0;transition:opacity 1s,background .4s}
+.hdr.in{opacity:1}
+.hdr.solid{background:linear-gradient(#0b0809 65%,rgba(11,8,9,0));padding-bottom:22px}
+.lg{display:flex;align-items:baseline;gap:8px;line-height:1}
+.lg b{font:400 34px/1 var(--script);color:var(--t)}
+.lg small{font:700 10px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--t2)}
+.hnav{display:flex;gap:26px;margin-left:auto;font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.14em}
+.hnav a{opacity:.75;transition:opacity .3s,color .3s}.hnav a:hover{opacity:1;color:var(--neon)}
+.cta{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 18px;font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:#120708;background:var(--chrome);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.4);transition:transform .3s var(--e)}
+.cta:hover{transform:translateY(-2px)}
+.cta i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+
+/* scroll track */
+.track{position:relative;height:880vh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;touch-action:pan-y;background:radial-gradient(60% 55% at 68% 48%,rgba(255,46,67,.13),transparent 70%),radial-gradient(40% 40% at 15% 90%,rgba(127,227,255,.06),transparent 70%),var(--bg)}
+.stage:after{content:"";position:absolute;inset:0;z-index:30;pointer-events:none;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.sc{position:absolute;inset:0;visibility:hidden}
+.word{position:absolute;left:50%;margin:0;white-space:nowrap;transform:translate(-50%,-50%);opacity:0;transition:opacity 1.4s;z-index:1;pointer-events:none;line-height:1}
+.sc.on .word{opacity:1}
+.w-script{font:400 100px/1 var(--script)}
+.w-disp{font:400 100px/1 var(--disp);text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(243,234,217,.22);letter-spacing:.01em}
+.w-red{font:400 100px/1 var(--disp);color:rgba(255,46,67,.14);-webkit-text-stroke:1px rgba(255,99,114,.5)}
+.copy{position:absolute;left:var(--pad);bottom:12vh;width:min(40vw,560px);z-index:5}
+.ttl{font:400 clamp(44px,5.6vw,96px)/1.02 var(--disp);text-transform:uppercase;letter-spacing:.005em;margin:0 0 18px}
+.ttl .s{display:block;font:400 .62em/1 var(--script);text-transform:none;color:var(--neon);margin-top:.1em;letter-spacing:0}
+.lead{font-size:clamp(16px,1.25vw,19px);line-height:1.5;margin:0;color:var(--t);max-width:32em}
+.small{font-size:14px;color:var(--t2);margin:0;max-width:30em}
+.r8{opacity:0;transform:translateY(16px);transition:opacity .9s var(--e),transform .9s var(--e)}
+.sc.on .r8{opacity:1;transform:none}
+.sc.on .r8.d1{transition-delay:.12s}.sc.on .r8.d2{transition-delay:.24s}.sc.on .r8.d3{transition-delay:.36s}
+.hl{display:block;overflow:hidden;padding:.14em 0 .04em;margin-top:-.14em}.hl>span{display:block;transform:translateY(105%);transition:transform 1s var(--e)}
+.sc.on .hl>span{transform:none}
+.sc.on .hl:nth-child(2)>span{transition-delay:.1s}.sc.on .hl:nth-child(3)>span{transition-delay:.2s}
+q{quotes:"« " " »"}
+.quote{font-size:clamp(16px,1.3vw,20px);line-height:1.45;margin:0 0 12px;max-width:30em}
+.quote q{font-style:normal}
+.who{font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--t2)}
+.pick{display:inline-flex;align-items:center;gap:12px;margin-top:22px;font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--t);border-bottom:1px solid var(--red);padding-bottom:6px}
+.pick b{font:400 16px var(--disp);color:var(--neon);letter-spacing:0}
+.pick:hover{color:var(--neon)}
+
+/* hero ticket */
+.tk{position:absolute;left:0;bottom:calc(100% + 5vh);display:grid;gap:6px;font:700 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.12em;padding:14px 18px 14px 16px;border-left:2px solid var(--red)}
+.tk .st{font:400 30px/1 var(--disp);letter-spacing:0;color:var(--t)}
+.tk .st small{font:700 11px var(--mono);color:var(--t2);letter-spacing:.12em;margin-left:6px}
+.tk span{color:var(--t2)}
+.scr{position:absolute;right:var(--pad);top:50%;z-index:5;font:700 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--t2);writing-mode:vertical-rl;display:flex;align-items:center;gap:12px}
+.scr:before{content:"";width:1px;height:46px;background:linear-gradient(var(--red),transparent)}
+/* discreet 3D loading cue */
+.ld3{position:absolute;right:var(--pad);top:96px;z-index:6;margin:0;display:grid;gap:7px;justify-items:end;font:700 10px/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--t2);transition:opacity .8s;pointer-events:none}
+.ld3 i{display:block;width:90px;height:1px;background:var(--t3);overflow:hidden}
+.ld3 i:before{content:"";display:block;height:100%;width:var(--p,8%);background:var(--red);box-shadow:0 0 8px var(--red);transition:width .4s}
+.ld3.out{opacity:0}
+
+/* tracklist hud */
+.hud{position:fixed;right:var(--pad);bottom:7vh;z-index:40;display:grid;gap:4px;font:700 10px/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;transition:opacity .5s}
+.hud button{display:flex;align-items:center;gap:10px;color:var(--t2);padding:4px 0;transition:color .3s}
+.hud button i{width:14px;height:1px;background:currentColor;transition:width .4s var(--e)}
+.hud button.on{color:var(--t)}.hud button.on i{width:34px;background:var(--red);box-shadow:0 0 8px var(--red)}
+.hud button:hover{color:var(--t)}
+
+/* sections */
+.sec{position:relative;padding:clamp(90px,13vw,180px) var(--pad);overflow:hidden}
+.big{font:400 clamp(64px,11vw,190px)/.86 var(--disp);text-transform:uppercase;margin:0;letter-spacing:.005em}
+.big .s{font:400 .46em/1 var(--script);text-transform:none;color:var(--neon);display:block;margin:0 0 .04em .1em;letter-spacing:0}
+.intro{font-size:17px;color:var(--t2);max-width:30em;margin:24px 0 0}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s var(--e),transform 1s var(--e)}
+.rv.in{opacity:1;transform:none}
+
+/* la pochette */
+#carte{background:linear-gradient(180deg,var(--bg),#120b0d 40%,var(--bg))}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center;margin-top:clamp(40px,6vw,80px)}
+.sleeve{position:relative;width:min(100%,540px);aspect-ratio:1;justify-self:start}
+.disc{position:absolute;inset:3%;border-radius:50%;z-index:1;transition:transform 1.6s var(--e) .2s;
+  background:radial-gradient(circle,#0c0c0c 0 2.2%,transparent 2.4%),radial-gradient(circle,var(--red2) 0 31%,transparent 31.3%),repeating-radial-gradient(circle,#0c0c0c 0 1.5px,#1c1c1c 1.5px 3px);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.disc:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.13) 12%,transparent 18% 50%,rgba(255,255,255,.1) 62%,transparent 68%)}
+.disc span{position:absolute;inset:0;display:grid;place-items:center;animation:sp 1.8s linear infinite;animation-play-state:paused}
+.disc span b{font:400 clamp(16px,2.6vw,30px)/1 var(--script);color:var(--cream);transform:translateY(-62%)}
+.sleeve.in .disc{transform:translateX(36%)}
+.sleeve.in .disc span{animation-play-state:running}
+.sleeve.fast .disc span{animation-duration:.6s}
+.cover{position:absolute;inset:0;z-index:2;overflow:hidden;background:#111;box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform 1.4s var(--e);filter:contrast(1.08) saturate(.9)}
+.cover img.off{opacity:0;transform:scale(1.06)}
+.cover:before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(11,8,9,.55),transparent 32%,transparent 60%,rgba(11,8,9,.85))}
+.cover:after{content:"";position:absolute;inset:0;z-index:3;background:radial-gradient(120% 80% at 0 0,rgba(255,255,255,.12),transparent 50%);mix-blend-mode:screen}
+.cv-t{position:absolute;left:6%;top:5%;z-index:4;font:400 clamp(48px,7.4vw,104px)/.9 var(--script);color:var(--cream);text-shadow:3px 3px 0 var(--red2)}
+.cv-b{position:absolute;left:6%;right:6%;bottom:5%;z-index:4;display:flex;justify-content:space-between;align-items:flex-end;font:700 10px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.14em}
+.cv-b b{font:400 clamp(20px,2.4vw,32px)/1 var(--disp);letter-spacing:.02em;display:block}
+.cv-st{position:absolute;right:5%;top:6%;z-index:4;width:clamp(68px,9vw,96px);aspect-ratio:1;border-radius:50%;background:var(--red);color:var(--cream);display:grid;place-items:center;text-align:center;font:700 9px/1.25 var(--mono);text-transform:uppercase;letter-spacing:.08em;transform:rotate(12deg);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.cv-st b{display:block;font:400 clamp(22px,2.6vw,30px)/1 var(--disp);letter-spacing:0}
+.tl h3{font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--t2);margin:0 0 6px;display:flex;align-items:center;gap:12px}
+.tl h3:after{content:"";flex:1;height:1px;background:var(--t3)}
+.tl h3 b{color:var(--red)}
+.tl ol{list-style:none;margin:0 0 34px;padding:0}
+.trk{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 0;border-bottom:1px solid var(--t3);transition:color .3s,padding .5s var(--e)}
+.trk .n{font:700 12px var(--mono);color:var(--red);width:26px}
+.trk .nm{font:500 clamp(18px,1.6vw,23px)/1.2 var(--sans);letter-spacing:-.01em}
+.trk .ld{flex:1;height:0;border-bottom:1px dotted rgba(243,234,217,.25);margin:0 4px;transform:translateY(5px)}
+.trk svg{width:18px;height:18px;fill:var(--t2);flex:none;transition:fill .3s,transform .4s var(--e)}
+.trk:hover,.trk.on{color:var(--neon)}
+.trk.on{padding-left:10px}
+.trk.on svg,.trk:hover svg{fill:var(--red);transform:scale(1.2)}
+.trk .eq{display:none;gap:2px;align-items:flex-end;height:14px;width:18px;flex:none}
+.trk .eq i{width:3px;background:var(--red);animation:eq .8s ease-in-out infinite alternate}
+.trk .eq i:nth-child(2){animation-delay:-.3s}.trk .eq i:nth-child(3){animation-delay:-.55s}.trk .eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{from{height:20%}to{height:100%}}
+.trk.on .eq{display:flex}.trk.on svg{display:none}
+.tl .note{font-size:14px;color:var(--t2);margin:0;display:flex;gap:10px;align-items:baseline}
+.tl .note a{color:var(--t);border-bottom:1px solid var(--red)}
+
+/* le salon */
+.sal-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap}
+.sal-h .intro{max-width:26em}
+.col{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(0,auto);gap:clamp(14px,2vw,28px);margin-top:clamp(50px,7vw,100px)}
+.ph{margin:0;position:relative}
+.ph .im{overflow:hidden;position:relative;background:#111}
+.ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.8s var(--e)}
+.ph.in img{transform:scale(1)}
+.ph figcaption{display:flex;gap:12px;align-items:baseline;margin-top:12px;font:700 10px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--t2)}
+.ph figcaption b{color:var(--red)}
+.p1{grid-column:1/6;grid-row:1/3}.p1 .im{aspect-ratio:3/4}
+.p2{grid-column:7/10;grid-row:1;margin-top:12vw}.p2 .im{aspect-ratio:4/5}
+.p3{grid-column:10/13;grid-row:1}.p3 .im{aspect-ratio:4/5}
+.p4{grid-column:7/13;grid-row:2;margin-top:2vw}.p4 .im{aspect-ratio:16/10}
+.p5{grid-column:2/6;grid-row:3;margin-top:2vw}.p5 .im{aspect-ratio:16/9}
+.sal-q{grid-column:7/12;grid-row:3;align-self:center;font:400 clamp(30px,3.4vw,54px)/1.05 var(--script);color:var(--t);margin:0}
+.sal-q span{color:var(--neon)}
+
+/* jukebox */
+#jukebox{background:radial-gradient(70% 60% at 30% 40%,rgba(255,46,67,.12),transparent 70%),var(--bg)}
+.jx{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center;margin-top:clamp(40px,6vw,80px)}
+.jb{position:relative;padding:0 0 22px;background:linear-gradient(180deg,#2a1215,#140a0b);border-radius:280px 280px 14px 14px;box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.04)}
+.jb:before{content:"";position:absolute;inset:-6px;border-radius:286px 286px 18px 18px;padding:6px;background:var(--chrome);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.jb-arch{position:relative;padding:44px 36px 26px;border-radius:280px 280px 0 0;overflow:hidden}
+.jb-arch:before{content:"";position:absolute;inset:16px 16px auto;height:calc(100% - 16px);border-radius:270px 270px 0 0;border:3px solid var(--neon);border-bottom:0;box-shadow:0 0 12px var(--red),inset 0 0 12px var(--red),0 0 40px rgba(255,46,67,.5);opacity:.95}
+.jb-arch:after{content:"";position:absolute;inset:30px 30px auto;height:calc(100% - 30px);border-radius:260px 260px 0 0;border:2px solid var(--ice);border-bottom:0;box-shadow:0 0 10px var(--ice),inset 0 0 8px rgba(127,227,255,.6);opacity:.75}
+.jb-ttl{position:relative;z-index:2;text-align:center;font:400 clamp(40px,6vw,58px)/1 var(--script);margin:40px 0 18px}
+.win{position:relative;z-index:2;margin:0 auto;max-width:400px;padding:18px 20px;background:linear-gradient(180deg,#05080a,#0c1418);border:1px solid rgba(127,227,255,.25);box-shadow:inset 0 0 40px rgba(127,227,255,.08),inset 0 2px 0 rgba(255,255,255,.05);display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+.win .code{font:400 58px/1 var(--disp);color:#dff8ff;text-shadow:0 0 6px var(--ice),0 0 22px rgba(127,227,255,.7);min-width:2.2ch;text-align:center}
+.win .w-l{font:700 10px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:rgba(127,227,255,.7)}
+.win .w-b{font:600 17px/1.25 var(--sans);color:var(--t)}
+.win .w-s{font-size:14px;color:var(--t2)}
+.mini{width:52px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#111 0 5%,var(--red2) 5.5% 30%,transparent 31%),repeating-radial-gradient(circle,#0c0c0c 0 1.5px,#1f1f1f 1.5px 2.5px);animation:sp 1.8s linear infinite;animation-play-state:paused;opacity:.45;transition:opacity .4s}
+.win.ok .mini{animation-play-state:running;opacity:1}
+.keys{padding:6px 26px 0}
+.krow{margin-top:18px}
+.krow .lab{margin-bottom:10px;text-align:center}
+.kk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kk.six{grid-template-columns:repeat(3,1fr)}
+.key{position:relative;display:grid;gap:3px;justify-items:center;padding:10px 6px 9px;background:linear-gradient(180deg,#ffffff,#e3e6ea 46%,#b4bac0 54%,#f1f3f5);color:#141011;box-shadow:inset 0 1px 0 #fff,0 4px 0 #2a2d31,0 8px 14px rgba(0,0,0,.5);transition:transform .12s,box-shadow .12s}
+.key b{font:400 22px/1 var(--disp)}
+.key span{font:700 9px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;text-align:center}
+.key:active,.key[aria-pressed=true]{transform:translateY(3px);box-shadow:inset 0 1px 0 #fff,0 1px 0 #2a2d31,0 3px 6px rgba(0,0,0,.5)}
+.key[aria-pressed=true]{background:linear-gradient(180deg,#fff,#ffd2d6 40%,#ff8a95 52%,#ffe1e4)}
+.key[aria-pressed=true] b{color:var(--red2)}
+.grill{margin:22px 26px 0;height:64px;background:repeating-linear-gradient(90deg,#1b0e10 0 6px,#6b7178 6px 7px,#e9edf0 7px 8px,#3a3f44 8px 9px,#1b0e10 9px 14px);opacity:.75;border-radius:0 0 8px 8px}
+.go{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:24px 26px;background:var(--red);color:#fff;font:400 clamp(26px,2.6vw,36px)/1 var(--disp);text-transform:uppercase;letter-spacing:.01em;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 20px 50px rgba(255,46,67,.35);transition:transform .3s var(--e),box-shadow .3s}
+.go:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(255,255,255,.2),0 26px 60px rgba(255,46,67,.5)}
+.go small{display:block;font:700 10px/1.4 var(--mono);letter-spacing:.14em;opacity:.85;margin-top:8px}
+.go svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2;flex:none}
+.alt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.alt a{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 12px;border:1px solid var(--t3);font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.12em;transition:border-color .3s,color .3s}
+.alt a:hover{border-color:var(--neon);color:var(--neon)}
+.alt svg{width:16px;height:16px;fill:currentColor}
+.jx .how{list-style:none;padding:0;margin:28px 0 30px;display:grid;gap:12px;counter-reset:h}
+.jx .how li{display:flex;gap:14px;align-items:baseline;font-size:16px;color:var(--t2)}
+.jx .how li:before{counter-increment:h;content:counter(h,decimal-leading-zero);font:700 11px var(--mono);color:var(--red)}
+.jx .how b{color:var(--t);font-weight:600}
+
+/* adresses */
+.ad{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);margin-top:clamp(40px,6vw,80px);align-items:start}
+.sign{font:400 clamp(70px,10vw,150px)/1.1 var(--script);margin:0 0 26px;transition:color .3s,text-shadow .3s;color:#3a2023;text-shadow:none}
+.sign.lit{color:#ffe3e6;text-shadow:0 0 4px #fff,0 0 14px var(--red),0 0 40px var(--red),0 0 90px rgba(255,46,67,.6);animation:flk 4s 1s 1}
+.sign.ice{color:#e6fbff;text-shadow:0 0 4px #fff,0 0 14px var(--ice),0 0 40px rgba(127,227,255,.8)}
+@keyframes flk{0%,8%,12%,40%,42%,100%{opacity:1}10%,41%{opacity:.35}}
+.now{font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--t2);margin:0 0 30px}
+.hrs{list-style:none;margin:0 0 40px;padding:0;max-width:440px}
+.hrs li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--t3);font-size:16px}
+.hrs li span:last-child{font-family:var(--mono);font-size:14px}
+.hrs li.today{color:var(--neon)}
+.hrs li.today span:first-child:after{content:" · aujourd'hui";font:700 10px var(--mono);text-transform:uppercase;letter-spacing:.1em}
+.shop{padding:26px 0;border-top:1px solid var(--t3)}
+.shop h3{font:400 clamp(28px,2.6vw,38px)/1 var(--disp);text-transform:uppercase;margin:0 0 8px;letter-spacing:.01em}
+.shop h3 small{display:block;font:700 10px var(--mono);letter-spacing:.14em;color:var(--red);margin-bottom:10px}
+.shop p{margin:0 0 16px;color:var(--t2)}
+.shop .btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border:1px solid var(--t3);font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.12em;transition:border-color .3s,color .3s,background .3s}
+.btn:hover{border-color:var(--neon);color:var(--neon)}
+.btn.f{background:var(--t);color:var(--bg);border-color:var(--t)}.btn.f:hover{background:var(--neon);border-color:var(--neon);color:#fff}
+.fac{position:relative}
+.fac .im{aspect-ratio:2/3;overflow:hidden}
+.fac img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.fac:after{content:"10";position:absolute;right:-.12em;bottom:-.3em;font:400 clamp(110px,16vw,240px)/1 var(--disp);color:transparent;-webkit-text-stroke:1px rgba(243,234,217,.35);pointer-events:none}
+.fac figcaption{margin-top:12px;font:700 10px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--t2)}
+
+footer{padding:80px var(--pad) 110px;border-top:1px solid var(--t3);overflow:hidden}
+.huge{font:400 clamp(110px,24vw,380px)/1 var(--script);margin:0 0 20px;padding-bottom:.12em;color:var(--red2);opacity:.9;white-space:nowrap}
+.fr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 30px;font:700 10px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--t2)}
+.fr a{color:var(--t)}
+.zahr{opacity:.65}
+.cred{margin:22px 0 0;font:400 10px/1.6 var(--mono);color:rgba(243,234,217,.38);max-width:110ch}
+.cred a{color:rgba(243,234,217,.55);text-decoration:underline;text-underline-offset:2px}
+
+/* mobile action bar */
+.bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:none;grid-template-columns:1fr 1fr 1.35fr;gap:6px;padding:6px;background:rgba(20,13,15,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08);transform:translateY(140%);transition:transform .8s var(--e)}
+.bar.in{transform:none}
+.bar a{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;font:700 10px var(--mono);text-transform:uppercase;letter-spacing:.1em}
+.bar a svg{width:16px;height:16px;fill:currentColor}
+.bar a.p{background:var(--red);color:#fff}
+
+@media (max-width:900px){
+  .hnav,.hud,.scr{display:none}
+  .lg b{font-size:30px}.lg small{display:none}
+  .hdr{padding-top:16px}.cta{height:36px;padding:0 14px;margin-left:auto}
+  .ld3{top:74px}
+  .copy{left:var(--pad);right:var(--pad);width:auto;bottom:calc(92px + env(safe-area-inset-bottom))}
+  .ttl{font-size:clamp(38px,11vw,54px);margin-bottom:12px}
+  .lead,.quote{font-size:15px}
+  .tk{position:static;margin-top:16px;padding:0 0 0 12px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:10px}
+  .tk .st{font-size:22px}
+  .pick{margin-top:14px}
+  .pc,.jx,.ad{grid-template-columns:1fr}
+  .sleeve{width:78%}
+  .sleeve.in .disc{transform:translateX(26%)}
+  .col{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:44px calc(var(--pad)*-1) 0;padding:0 var(--pad);scrollbar-width:none}
+  .col::-webkit-scrollbar{display:none}
+  .ph{flex:0 0 78vw;scroll-snap-align:center;margin:0!important}
+  .ph .im{aspect-ratio:4/5!important}
+  .sal-q{flex:0 0 70vw;align-self:center;scroll-snap-align:center;font-size:36px}
+  .jb{border-radius:200px 200px 12px 12px}.jb:before{border-radius:206px 206px 16px 16px}
+  .jb-arch{padding:34px 18px 20px}.jb-arch:before{border-radius:190px 190px 0 0}.jb-arch:after{border-radius:180px 180px 0 0}
+  .keys{padding:4px 14px 0}.grill{margin:18px 14px 0}
+  .win{padding:14px;gap:12px}.win .code{font-size:46px}.mini{width:40px}
+  .fac{order:-1}.fac .im{aspect-ratio:1}.fac:after{display:none}
+  .cv-b{font-size:8.5px;gap:10px}.cv-b #cvn{max-width:48%}
+  .bar{display:grid}
+  footer{padding-bottom:120px}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="ld" aria-hidden="true"><div class="vin"></div></div>
+
+<header class="hdr" id="hdr">
+  <a class="lg" href="#" data-to="0" aria-label="Vintage barber 50's, accueil"><b>Vintage</b><small>barber 50's · Toulon</small></a>
+  <nav class="hnav" aria-label="Navigation">
+    <a href="#" data-to=".28">Le crew</a><a href="#carte">La carte</a><a href="#salon">Le salon</a><a href="#adresses">Nous trouver</a>
+  </nav>
+  <a class="cta" href="#jukebox"><i></i>Réserver</a>
+</header>
+
+<main>
+<div class="track" id="track"><div class="stage" id="stage">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <p class="ld3" id="ld3" aria-hidden="true">Platine en approche<i></i></p>
+
+  <section class="sc" id="s0" aria-labelledby="h0">
+    <p class="word w-script neon" aria-hidden="true" data-w="46" data-wm="90" data-x="64" data-y="25" data-ym="20">Vintage</p>
+    <div class="copy">
+      <span class="lab r8">Barbier <b>·</b> Toulon centre <b>·</b> années 50 &amp; hip-hop</span>
+      <h1 class="ttl" id="h0"><span class="hl"><span>Coupé net.</span></span><span class="hl"><span>Rasé à l'ancienne.</span></span><span class="hl"><span>Le son en plus.</span></span></h1>
+      <p class="small r8 d3">Fadi, Akram et Chris vous reçoivent dans un salon années 50, entre chrome, bois et néons, avec le hip-hop en fond.</p>
+      <div class="tk r8 d2"><span class="st">4,9 ★<small>620 avis Google</small></span><span>Lun au sam 9h-19h · Dim 10h-16h</span><span>10 rue d'Antrechaus · Toulon</span></div>
+    </div>
+    <p class="scr" aria-hidden="true">Gratte le vinyle · fais défiler</p>
+  </section>
+
+  <section class="sc" id="s1" aria-labelledby="h1">
+    <p class="word w-disp" aria-hidden="true" data-w="78" data-wm="96" data-y="47" data-ym="30">Fadi</p>
+    <div class="copy">
+      <span class="lab r8">Le crew <b>·</b> piste 01 <b>·</b> le patron</span>
+      <h2 class="ttl r8 d1" id="h1">Fadi<span class="s">la signature</span></h2>
+      <blockquote class="r8 d2" style="margin:0"><p class="quote"><q>Il ne fait pas que coiffer : il laisse sa signature. Et à Toulon, Fadi reste la référence.</q></p><span class="who">Avis Google</span></blockquote>
+      <a class="pick r8 d3" href="#jukebox" data-b="A"><b>A</b>Réserver avec Fadi</a>
+    </div>
+  </section>
+
+  <section class="sc" id="s2" aria-labelledby="h2">
+    <p class="word w-disp" aria-hidden="true" data-w="86" data-wm="96" data-y="47" data-ym="30">Akram</p>
+    <div class="copy">
+      <span class="lab r8">Le crew <b>·</b> piste 02</span>
+      <h2 class="ttl r8 d1" id="h2">Akram<span class="s">le minutieux</span></h2>
+      <blockquote class="r8 d2" style="margin:0"><p class="quote"><q>Un grand merci à Akram pour son professionnalisme, son accueil chaleureux et la qualité de son travail… minutieux et de très bon conseil.</q></p><span class="who">Enzo C. · avis Google</span></blockquote>
+      <a class="pick r8 d3" href="#jukebox" data-b="B"><b>B</b>Réserver avec Akram</a>
+    </div>
+  </section>
+
+  <section class="sc" id="s3" aria-labelledby="h3">
+    <p class="word w-disp" aria-hidden="true" data-w="82" data-wm="96" data-y="47" data-ym="30">Chris</p>
+    <div class="copy">
+      <span class="lab r8">Le crew <b>·</b> piste 03</span>
+      <h2 class="ttl r8 d1" id="h3">Chris<span class="s">la précision</span></h2>
+      <blockquote class="r8 d2" style="margin:0"><p class="quote"><q>Chris, c'est une précision redoutable… Ciseaux, rasoir, tondeuse : tout est manié avec une maîtrise de dingue.</q></p><span class="who">Julien P. · avis Google</span></blockquote>
+      <a class="pick r8 d3" href="#jukebox" data-b="C"><b>C</b>Réserver avec Chris</a>
+    </div>
+  </section>
+
+  <section class="sc" id="s4" aria-labelledby="h4">
+    <p class="word w-red" aria-hidden="true" data-w="60" data-wm="86" data-y="45" data-ym="30">4,9</p>
+    <div class="copy">
+      <span class="lab r8">Face B <b>·</b> ce qu'en dit Toulon</span>
+      <h2 class="ttl r8 d1" id="h4">620 avis,<span class="s">un seul refrain</span></h2>
+      <blockquote class="r8 d2" style="margin:0"><p class="quote"><q>Meilleur salon de coiffure que j'ai connu ! Fadi est un barbier exceptionnel. Je suis venu de Montréal en vacances…</q></p><span class="who">Elias F. · avis Google</span></blockquote>
+      <a class="pick r8 d3" href="https://www.google.com/maps/search/?api=1&amp;query=Vintage+barber+50%27s+10+Rue+d%27Antrechaus+83000+Toulon" target="_blank" rel="noopener"><b>★</b>Lire les avis sur Google ↗</a>
+    </div>
+  </section>
+</div></div>
+
+<section class="sec" id="carte" aria-labelledby="h-carte">
+  <div class="sal-h">
+    <div><span class="lab">La carte <b>·</b> face A et face B</span><h2 class="big rv" id="h-carte"><span class="s">la</span>Tracklist</h2></div>
+    <p class="intro rv" style="margin:0">Face A, la coupe. Face B, la barbe. Touche une piste pour la voir sur la pochette, puis passe au jukebox pour réserver.</p>
+  </div>
+  <div class="pc">
+    <div class="sleeve" id="sleeve">
+      <div class="disc" aria-hidden="true"><span><b>Vintage</b></span></div>
+      <div class="cover">
+        <img src="img/au-travail.webp" alt="Un barbier du salon en pleine coupe, client sous la cape rayée" loading="lazy" id="cvA">
+        <img src="img/au-travail.webp" alt="" aria-hidden="true" loading="lazy" id="cvB" class="off">
+        <span class="cv-t" aria-hidden="true">Vintage</span>
+        <span class="cv-st" aria-hidden="true"><span><b>4,9</b>620 avis</span></span>
+        <div class="cv-b" aria-hidden="true"><span><b>Barber 50's</b>Toulon · 83000</span><span id="cvn" style="text-align:right">A1<br>Coupe aux ciseaux</span></div>
+      </div>
+    </div>
+    <div class="tl" id="tl">
+      <h3><b>Face A</b> La coupe</h3>
+      <ol>
+        <li><button type="button" class="trk on" data-i="0"><span class="n">A1</span><span class="nm">Coupe aux ciseaux</span><span class="ld"></span><span class="eq"><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button></li>
+        <li><button type="button" class="trk" data-i="1"><span class="n">A2</span><span class="nm">Dégradé à la tondeuse</span><span class="ld"></span><span class="eq"><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button></li>
+        <li><button type="button" class="trk" data-i="2"><span class="n">A3</span><span class="nm">Coiffage rétro</span><span class="ld"></span><span class="eq"><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button></li>
+      </ol>
+      <h3><b>Face B</b> La barbe</h3>
+      <ol>
+        <li><button type="button" class="trk" data-i="3"><span class="n">B1</span><span class="nm">Taille et contours de barbe</span><span class="ld"></span><span class="eq"><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button></li>
+        <li><button type="button" class="trk" data-i="4"><span class="n">B2</span><span class="nm">Rasage au rasoir, serviette chaude</span><span class="ld"></span><span class="eq"><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button></li>
+        <li><button type="button" class="trk" data-i="5"><span class="n">B3</span><span class="nm">Coupe et barbe</span><span class="ld"></span><span class="eq"><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button></li>
+      </ol>
+      <p class="note"><span class="lab" style="margin:0;color:var(--red)">Tarifs</span><span>Prix et durées affichés sur <a href="https://www.planity.com/vintage-barber-50s-83000-toulon" target="_blank" rel="noopener">Planity</a>, au moment de choisir ton créneau.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="salon" aria-labelledby="h-salon">
+  <div class="sal-h">
+    <div><span class="lab">Le salon <b>·</b> centre de Toulon</span><h2 class="big rv" id="h-salon"><span class="s">bienvenue au</span>Salon</h2></div>
+    <p class="intro rv" style="margin:0">Fauteuils de barbier en chrome, bois patiné, néons et un piano dans un coin. Tu viens pour une coupe, tu restes pour l'ambiance.</p>
+  </div>
+  <div class="col">
+    <figure class="ph p1"><div class="im"><img src="img/salon.webp" alt="L'intérieur du salon : fauteuils de barbier vintage, miroirs ronds et parquet" loading="lazy"></div><figcaption><b>01</b>Bois, cuir et chrome</figcaption></figure>
+    <figure class="ph p2"><div class="im"><img src="img/neon-fauteuil.webp" alt="Fauteuil de barbier noir et or sous des néons violets, miroir doré baroque" loading="lazy"></div><figcaption><b>02</b>Le fauteuil, sous les néons</figcaption></figure>
+    <figure class="ph p3"><div class="im"><img src="img/barbe.webp" alt="Client à la barbe fournie, taillée et dessinée, devant le billard rouge" loading="lazy"></div><figcaption><b>03</b>Barbe taillée au cordeau</figcaption></figure>
+    <figure class="ph p4"><div class="im"><img src="img/moto.webp" alt="Moto noire garée devant la vitrine du Vintage barber" loading="lazy"></div><figcaption><b>04</b>Devant la vitrine</figcaption></figure>
+    <figure class="ph p5"><div class="im"><img src="img/serviette-chaude.webp" alt="Serviette chaude posée sur le visage d'un client avant le rasage" loading="lazy"></div><figcaption><b>05</b>La serviette chaude</figcaption></figure>
+    <p class="sal-q rv">Ciseaux, rasoir, tondeuse.<br><span>Et le son.</span></p>
+  </div>
+</section>
+
+<section class="sec" id="jukebox" aria-labelledby="h-jb">
+  <span class="lab">Réserver <b>·</b> le jukebox</span>
+  <h2 class="big rv" id="h-jb"><span class="s">mets une pièce</span>Ton créneau</h2>
+  <div class="jx">
+    <div class="jb" id="jb">
+      <div class="jb-arch">
+        <p class="jb-ttl neon" aria-hidden="true">Vintage</p>
+        <div class="win" id="win" aria-live="polite">
+          <span class="code" id="jcode">A1</span>
+          <div><span class="w-l">Ta sélection</span><div class="w-b" id="jb1">Fadi</div><div class="w-s" id="jb2">Coupe aux ciseaux</div></div>
+          <span class="mini" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="keys">
+        <div class="krow"><span class="lab">Ton barbier</span><div class="kk" role="group" aria-label="Ton barbier" id="kb">
+          <button type="button" class="key" data-b="A" aria-pressed="true"><b>A</b><span>Fadi</span></button>
+          <button type="button" class="key" data-b="B" aria-pressed="false"><b>B</b><span>Akram</span></button>
+          <button type="button" class="key" data-b="C" aria-pressed="false"><b>C</b><span>Chris</span></button>
+          <button type="button" class="key" data-b="D" aria-pressed="false"><b>D</b><span>Le 1er dispo</span></button>
+        </div></div>
+        <div class="krow"><span class="lab">Ta prestation</span><div class="kk six" role="group" aria-label="Ta prestation" id="ks"></div></div>
+      </div>
+      <div class="grill" aria-hidden="true"></div>
+    </div>
+    <div>
+      <p class="intro" style="margin:0;color:var(--t)">Une lettre pour le barbier, un chiffre pour la prestation. Comme au jukebox.</p>
+      <ol class="how">
+        <li><span><b>Choisis</b> ton barbier et ta prestation sur le jukebox.</span></li>
+        <li><span><b>Ouvre Planity</b> : les créneaux libres s'affichent en direct.</span></li>
+        <li><span><b>Ou écris au salon</b> sur WhatsApp, ta sélection est déjà dans le message.</span></li>
+      </ol>
+      <a class="go" id="jgo" href="https://www.planity.com/vintage-barber-50s-83000-toulon" target="_blank" rel="noopener"><span>Réserver sur Planity<small id="jsum">A1 · Fadi · Coupe aux ciseaux</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a>
+      <div class="alt">
+        <a id="jwa" href="https://wa.me/33666406049" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+        <a href="tel:+33666406049"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.25 1z"/></svg>06 66 40 60 49</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="adresses" aria-labelledby="h-ad">
+  <span class="lab">Nous trouver <b>·</b> deux adresses à Toulon</span>
+  <h2 class="sr" id="h-ad">Adresses et horaires</h2>
+  <div class="ad">
+    <div>
+      <p class="sign" id="sign" aria-hidden="true">Open</p>
+      <p class="now" id="now">Horaires du salon</p>
+      <ul class="hrs" id="hrs"></ul>
+      <div class="shop">
+        <h3><small>Le salon principal</small>Vintage barber 50's</h3>
+        <p>10 rue d'Antrechaus, 83000 Toulon · 06 66 40 60 49</p>
+        <div class="btns">
+          <a class="btn f" href="https://www.google.com/maps/dir/?api=1&amp;destination=10+Rue+d%27Antrechaus+83000+Toulon" target="_blank" rel="noopener">Itinéraire ↗</a>
+          <a class="btn" href="tel:+33666406049">Appeler</a>
+          <a class="btn" href="https://www.planity.com/vintage-barber-50s-83000-toulon" target="_blank" rel="noopener">Planity ↗</a>
+        </div>
+      </div>
+      <div class="shop">
+        <h3><small>La deuxième adresse</small>La Relève</h3>
+        <p>La Relève par le vintage barber · 11 place Pierre Puget, 83000 Toulon · 06 46 78 42 99</p>
+        <div class="btns">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=11+Place+Pierre+Puget+83000+Toulon" target="_blank" rel="noopener">Itinéraire ↗</a>
+          <a class="btn" href="tel:+33646784299">Appeler</a>
+        </div>
+      </div>
+    </div>
+    <figure class="fac rv" style="margin:0"><div class="im"><img src="img/facade.webp" alt="La façade du Vintage barber 50's, enseigne Vintage en lettres anglaises, rue d'Antrechaus" loading="lazy"></div><figcaption>10 rue d'Antrechaus · Toulon centre</figcaption></figure>
+  </div>
+</section>
+</main>
+
+<nav class="hud" id="hud" aria-label="Pistes">
+  <button type="button" data-to=".06"><i></i>01 Intro</button>
+  <button type="button" data-to=".28"><i></i>02 Fadi</button>
+  <button type="button" data-to=".48"><i></i>03 Akram</button>
+  <button type="button" data-to=".68"><i></i>04 Chris</button>
+  <button type="button" data-to=".92"><i></i>05 Les avis</button>
+</nav>
+
+<div class="bar" id="bar">
+  <a href="tel:+33666406049" aria-label="Appeler le salon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.25 1z"/></svg>Appeler</a>
+  <a href="https://wa.me/33666406049" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+  <a class="p" href="#jukebox">Réserver</a>
+</div>
+
+<footer>
+  <p class="huge" aria-hidden="true">Vintage</p>
+  <div class="fr">
+    <span>Vintage barber 50's · 10 rue d'Antrechaus, 83000 Toulon · <a href="tel:+33666406049">06 66 40 60 49</a></span>
+    <span>Lun au sam 9h-19h · Dim 10h-16h · <a href="https://www.planity.com/vintage-barber-50s-83000-toulon" target="_blank" rel="noopener">Planity ↗</a></span>
+    <span class="zahr">Site de démonstration réalisé par ZAHR · <a href="https://zahr.fr" target="_blank" rel="noopener">zahr.fr</a></span>
+  </div>
+  <p class="cred">Modèle 3D : <a href="https://sketchfab.com/3d-models/technics-sl-1210mk2-41f8370f7899443488a9263de55601c0" target="_blank" rel="noopener">Platine vinyle</a> par Geug, licence CC BY 4.0 (Sketchfab), modifié · Modèle 3D : <a href="https://sketchfab.com/3d-models/vintage-straight-razor-classic-barbers-tool-6810084303194949baa67eddf4c82301" target="_blank" rel="noopener">Vintage Straight Razor - Classic Barber's Tool</a> par OVROO, licence CC BY 4.0 (Sketchfab), modifié</p>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ss=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)},mob=()=>innerWidth<=900;
+const VB=window.VB={p:0,mx:0,my:0,st:0,ready:false};
+
+/* giant words fitted to the viewport */
+function words(){$$('.word').forEach(w=>{w.style.fontSize='100px';const m=mob(),k=(m?+w.dataset.wm:+w.dataset.w)/100*innerWidth/w.scrollWidth;let fs=Math.min(100*k,innerHeight*(m?.34:.62)),top=(m?+w.dataset.ym:+w.dataset.y)/100*innerHeight;
+  w.style.left=(!m&&w.dataset.x?w.dataset.x:50)+'%';
+  /* desktop : the neon word must stay clear of the kicker line (lab) and the rating ticket */
+  if(!m&&w.dataset.x){const cp=w.parentNode.querySelector('.copy'),lab=cp&&cp.querySelector('.lab'),rg=document.createRange(),tr=el=>{rg.selectNodeContents(el);return rg.getBoundingClientRect().right};
+    const txtR=lab?Math.max(...[lab,...cp.querySelectorAll('.hl>span')].map(tr)):0,wl=w.dataset.x/100*innerWidth-w.scrollWidth*fs/200;
+    if(lab&&wl<txtR+32){const lim=cp.offsetTop+lab.offsetTop-Math.max(28,innerHeight*.04),hb=86;
+    if(top+fs/2>lim)top=Math.max(hb+fs/2,lim-fs/2);if(top+fs/2>lim){fs=Math.max(120,lim-hb);top=lim-fs/2}}}
+  w.style.fontSize=fs+'px';w.style.top=top+'px'})}
+
+/* scenes driven by the scroll */
+const B=[0,.18,.38,.58,.78,1];
+const SC=$$('.sc'),HUD=$$('#hud button'),track=$('#track');
+let shown=0,last=performance.now(),loaded=false,mx=0,my=0,ppx=0,ppy=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const tgt=()=>{const r=track.getBoundingClientRect();return clamp(-r.top/(track.offsetHeight-innerHeight))};
+function frame(n){const dt=Math.min(.05,(n-last)/1000);last=n;const t=tgt();shown=RM?t:shown+(t-shown)*(1-Math.exp(-dt*7));const p=shown;
+  if(FINE&&!RM){ppx+=(mx-ppx)*.06;ppy+=(my-ppy)*.06}
+  VB.p=p;VB.mx=ppx;VB.my=ppy;
+  let st=0;for(let i=1;i<5;i++)if(p>=B[i])st=i;VB.st=st;
+  SC.forEach((s,i)=>{const a=B[i],b=B[i+1];const o=(i?ss(a-.015,a+.025,p):1)*(i===4?1:1-ss(b-.035,b-.005,p));s.style.opacity=o;s.style.visibility=o<=0?'hidden':'visible';s.classList.toggle('on',o>.6&&loaded);
+    const w=s.querySelector('.word');if(w)w.style.translate=`${ppx*-1.2}vw ${ppy*-1}vw`});
+  HUD.forEach((h,i)=>h.classList.toggle('on',i===st));
+  const r=track.getBoundingClientRect(),gone=r.bottom<innerHeight*.6;$('#hud').style.opacity=gone?0:1;$('#hud').style.pointerEvents=gone?'none':'auto';
+  $('#hdr').classList.toggle('solid',r.bottom<90);
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+const goP=p=>scrollTo({top:track.offsetTop+(track.offsetHeight-innerHeight)*p,behavior:RM?'auto':'smooth'});
+$$('[data-to]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goP(+a.dataset.to)}));
+
+/* reveal on view */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+$$('.rv,.ph,#sleeve').forEach(el=>io.observe(el));
+
+/* la tracklist : each track swaps the cover */
+const TR=[['A1','Coupe aux ciseaux','au-travail','Un barbier du salon en pleine coupe','Ciseaux'],['A2','Dégradé à la tondeuse','coupe-retro','Dégradé net et coiffage brillant, vu de profil','Dégradé'],['A3','Coiffage rétro','pompadour','Client souriant, banane rétro et dégradé, devant le piano du salon','Rétro'],['B1','Taille et contours de barbe','barbe','Barbe fournie taillée et dessinée','Barbe'],['B2','Rasage au rasoir, serviette chaude','serviette-chaude','Serviette chaude sur le visage avant le rasage','Rasoir'],['B3','Coupe et barbe','salon','Les fauteuils vintage du salon','Coupe + barbe']];
+let cvOn='A';
+function cover(i){const tr=TR[i],a=$('#cvA'),b=$('#cvB'),[on,off]=cvOn==='A'?[a,b]:[b,a];
+  off.src='img/'+tr[2]+'.webp';off.alt=tr[3];off.removeAttribute('aria-hidden');on.setAttribute('aria-hidden','true');on.alt='';
+  const sw=()=>{off.classList.remove('off');on.classList.add('off');cvOn=cvOn==='A'?'B':'A'};off.complete?sw():off.onload=sw;
+  $('#cvn').innerHTML=tr[0]+'<br>'+tr[1];
+  $$('.trk').forEach((t,j)=>t.classList.toggle('on',j===i));
+  const s=$('#sleeve');s.classList.add('fast');clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove('fast'),900)}
+$$('.trk').forEach(t=>{const i=+t.dataset.i;t.addEventListener('click',()=>{cover(i);setSvc(i)});if(FINE)t.addEventListener('mouseenter',()=>cover(i))});
+
+/* le jukebox */
+const BAR={A:'Fadi',B:'Akram',C:'Chris',D:'Le premier barbier dispo'};
+let jb='A',js=0;
+$('#ks').innerHTML=TR.map((t,i)=>`<button type="button" class="key" data-s="${i}" aria-pressed="${i?'false':'true'}"><b>${i+1}</b><span>${t[4]}</span></button>`).join('');
+function jRender(){const code=jb+(js+1),svc=TR[js][1];$('#jcode').textContent=code;$('#jb1').textContent=BAR[jb];$('#jb2').textContent=svc;
+  $('#jsum').textContent=`${code} · ${jb==='D'?'premier dispo':BAR[jb]} · ${svc}`;
+  $$('#kb .key').forEach(k=>k.setAttribute('aria-pressed',String(k.dataset.b===jb)));$$('#ks .key').forEach(k=>k.setAttribute('aria-pressed',String(+k.dataset.s===js)));
+  const msg=`Salut ! Je voudrais un créneau ${jb==='D'?'avec le premier barbier dispo':'avec '+BAR[jb]} pour : ${svc}. (sélection ${code} sur le site)`;
+  $('#jwa').href='https://wa.me/33666406049?text='+encodeURIComponent(msg);
+  const w=$('#win');w.classList.remove('ok');void w.offsetWidth;w.classList.add('ok')}
+function setSvc(i){js=i;jRender()}
+$$('#kb .key').forEach(k=>k.addEventListener('click',()=>{jb=k.dataset.b;jRender()}));
+$('#ks').addEventListener('click',e=>{const k=e.target.closest('.key');if(k){js=+k.dataset.s;jRender()}});
+$$('.pick[data-b]').forEach(a=>a.addEventListener('click',()=>{jb=a.dataset.b;jRender()}));
+jRender();
+
+/* open sign, computed with Toulon time */
+const H=[['Lundi',9,19],['Mardi',9,19],['Mercredi',9,19],['Jeudi',9,19],['Vendredi',9,19],['Samedi',9,19],['Dimanche',10,16]];
+function openNow(){let d,h;try{const f=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'long',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());const g=k=>(f.find(x=>x.type===k)||{}).value;d=g('weekday');h=+g('hour')+(+g('minute'))/60}catch(e){const n=new Date();d=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][n.getDay()];h=n.getHours()+n.getMinutes()/60}
+  const idx=H.findIndex(x=>x[0].toLowerCase()===String(d).toLowerCase()),row=H[idx]||H[0],open=h>=row[1]&&h<row[2];
+  $('#hrs').innerHTML=H.map((x,i)=>`<li class="${i===idx?'today':''}"><span>${x[0]}</span><span>${x[1]}h - ${x[2]}h</span></li>`).join('');
+  const s=$('#sign');s.textContent=open?'Open':'Closed';s.classList.toggle('lit',open);s.classList.toggle('ice',!open);
+  $('#now').textContent=open?`Ouvert maintenant · jusqu'à ${row[2]}h`:`Fermé pour le moment · ${h<row[1]?`ouverture à ${row[1]}h`:'réouverture demain'}`}
+openNow();setInterval(openNow,60000);
+
+addEventListener('resize',()=>{if(loaded)words()});
+Promise.all([document.fonts.ready,new Promise(r=>setTimeout(r,RM?0:800))]).then(()=>{words();loaded=true;$('#ld').classList.add('out');$('#hdr').classList.add('in');$('#bar').classList.add('in');VB.ready=true;window.dispatchEvent(new Event('vbfonts'))});
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js"></script>
+<script>
+{
+const cv=document.getElementById('gl'),stage=document.getElementById('stage');
+if(window.THREE&&cv){
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.08;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,.1,100);C.position.set(0,0,10);
+const mkC=(w,h=w)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+
+/* environment : a dark barbershop with neon tubes, softboxes and chrome, painted then prefiltered */
+const ec=mkC(2048,1024),e=ec.getContext('2d');
+const hz=e.createLinearGradient(0,0,0,1024);hz.addColorStop(0,'#070405');hz.addColorStop(.45,'#1a0c0f');hz.addColorStop(.55,'#0a0607');hz.addColorStop(1,'#020202');e.fillStyle=hz;e.fillRect(0,0,2048,1024);
+const blob=(x,y,r,c)=>{const g=e.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');e.fillStyle=g;e.fillRect(x-r,y-r,r*2,r*2)};
+blob(520,430,300,'rgba(255,46,67,.55)');blob(1560,560,260,'rgba(127,227,255,.28)');blob(1080,260,180,'rgba(255,214,170,.35)');blob(1850,300,180,'rgba(217,178,106,.3)');
+e.filter='blur(4px)';
+e.fillStyle='#fff4e6';[[180,230,420,70],[1180,150,60,520],[1700,420,280,40]].forEach(r=>e.fillRect(...r));
+e.fillStyle='#ff4458';[[640,330,620,20],[300,620,20,260],[1420,700,500,16]].forEach(r=>e.fillRect(...r));
+e.fillStyle='#9eeaff';[[1500,110,22,460],[880,560,360,14]].forEach(r=>e.fillRect(...r));
+e.filter='none';
+const et=new THREE.CanvasTexture(ec);et.mapping=THREE.EquirectangularReflectionMapping;et.encoding=THREE.sRGBEncoding;
+const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromEquirectangular(et).texture;pm.dispose();
+
+const key=new THREE.DirectionalLight(0xfff0e0,1.1);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=5;key.shadow.bias=-.0015;key.shadow.normalBias=.04;
+Object.assign(key.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:.5,far:24});S.add(key);S.add(key.target);
+const rim=new THREE.PointLight(0xff2e43,2.2,14);S.add(rim);
+/* soft cool fill from the front left, and a white edge light from behind for the product look */
+const fill=new THREE.DirectionalLight(0xdfe8ff,0);S.add(fill);S.add(fill.target);
+const back=new THREE.DirectionalLight(0xffffff,0);S.add(back);S.add(back.target);
+S.add(new THREE.HemisphereLight(0xffe6e0,0x200808,.25));
+
+/* materials */
+const chrome=new THREE.MeshStandardMaterial({color:0xffffff,metalness:1,roughness:.1,envMapIntensity:2.4});
+const ivory=new THREE.MeshPhysicalMaterial({color:0xefe2c4,roughness:.32,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:.9});
+
+/* groove maps for the vinyl : fine rings, glossy gaps between tracks */
+const gc=mkC(1024),gx=gc.getContext('2d');gx.fillStyle='#808080';gx.fillRect(0,0,1024,1024);
+for(let r=512*.34;r<512*.985;r+=1.25){const v=120+Math.random()*70|0;gx.strokeStyle=`rgb(${v},${v},${v})`;gx.lineWidth=1;gx.beginPath();gx.arc(512,512,r,0,7);gx.stroke()}
+[.47,.58,.68,.77,.86].forEach(f=>{gx.strokeStyle='#262626';gx.lineWidth=5;gx.beginPath();gx.arc(512,512,512*f,0,7);gx.stroke()});
+gx.strokeStyle='#1c1c1c';gx.lineWidth=12;gx.beginPath();gx.arc(512,512,512*.99,0,7);gx.stroke();
+const gT=new THREE.CanvasTexture(gc);gT.anisotropy=R.capabilities.getMaxAnisotropy();
+const vinyl=new THREE.MeshPhysicalMaterial({color:0x060606,roughness:.42,roughnessMap:gT,bumpMap:gT,bumpScale:.003,metalness:0,clearcoat:.7,clearcoatRoughness:.06,envMapIntensity:.95});
+const vEdge=new THREE.MeshPhysicalMaterial({color:0x111012,roughness:.3,clearcoat:.6});
+
+/* static "anisotropic" sheen : two bright lobes over the grooves, they stay still while the record turns */
+const shC=mkC(512),sx=shC.getContext('2d'),id=sx.createImageData(512,512);
+for(let y=0;y<512;y++)for(let x=0;x<512;x++){const dx=x-256,dy=y-256,r=Math.hypot(dx,dy)/256,i=(y*512+x)*4;let a=0;
+  if(r>.35&&r<.985){const ang=Math.atan2(dy,dx),lobe=Math.pow(Math.abs(Math.cos(ang-.75)),14)+.35*Math.pow(Math.abs(Math.cos(ang+.9)),30);a=lobe*(.55+.45*Math.sin(r*820))*Math.min(1,(r-.35)*8)*Math.min(1,(.985-r)*30)}
+  id.data[i]=255;id.data[i+1]=236;id.data[i+2]=226;id.data[i+3]=Math.min(255,a*170)}
+sx.putImageData(id,0,0);const shT=new THREE.CanvasTexture(shC);
+const sheenM=new THREE.MeshBasicMaterial({map:shT,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.8});
+
+/* record labels, one per scene, painted on canvas */
+const FS='Yellowtail',FD='Anton',FM='"Space Mono"';
+function circText(x,txt,r,size,col){x.save();x.font=`700 ${size}px ${FM},monospace`;x.fillStyle=col;x.textAlign='center';x.textBaseline='middle';const ch=[...txt],step=Math.PI*2/ch.length;ch.forEach((c,i)=>{const a=-Math.PI/2+i*step;x.save();x.translate(512+Math.cos(a)*r,512+Math.sin(a)*r);x.rotate(a+Math.PI/2);x.fillText(c,0,0);x.restore()});x.restore()}
+function fit(x,txt,font,size,maxW){do{x.font=font.replace('#',size)}while(x.measureText(txt).width>maxW&&(size-=4)>10)}
+function star(x,cx,cy,r){x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}x.closePath();x.fill()}
+const RED={bg:'#b8101c',bg2:'#e0222e',fg:'#f6ecd8',ring:'rgba(0,0,0,.08)'},CRM={bg:'#e6d6b6',bg2:'#fbf3e2',fg:'#b3121f',ring:'rgba(120,50,30,.07)'};
+const RINGTXT="VINTAGE BARBER 50'S · 10 RUE D'ANTRECHAUS · TOULON · 06 66 40 60 49 · ";
+const LBL=[
+  {c:RED,draw(x,c){x.fillStyle=c.fg;x.font=`700 30px ${FM}`;x.fillText('STÉRÉO · HI-FI',512,300);fit(x,'Vintage',`400 #px ${FS}`,230,660);x.fillStyle='rgba(0,0,0,.25)';x.fillText('Vintage',518,452);x.fillStyle=c.fg;x.fillText('Vintage',512,446);fit(x,"BARBER 50'S",`400 #px ${FD}`,104,560);x.fillText("BARBER 50'S",512,668);x.font=`700 28px ${FM}`;x.fillText('FACE A · 33 TOURS',512,740)}},
+  {c:CRM,crew:['FADI','la signature','PISTE 01 · LE PATRON']},
+  {c:RED,crew:['AKRAM','le minutieux','PISTE 02 · BARBIER']},
+  {c:CRM,crew:['CHRIS','la précision','PISTE 03 · BARBIER']},
+  {c:RED,draw(x,c){x.fillStyle=c.fg;x.font=`700 30px ${FM}`;x.fillText('FACE B · LES AVIS',512,268);fit(x,'4,9',`400 #px ${FD}`,250,520);x.fillText('4,9',512,468);for(let i=0;i<5;i++)star(x,512+(i-2)*58,580,22);x.font=`700 32px ${FM}`;x.fillText('620 AVIS GOOGLE',512,672);fit(x,'Merci Toulon',`400 #px ${FS}`,96,460);x.fillText('Merci Toulon',512,780)}}
+];
+function paintLabel(o,cnv){const x=cnv.getContext('2d'),c=o.c;x.clearRect(0,0,1024,1024);
+  const g=x.createRadialGradient(512,512,30,512,512,512);g.addColorStop(0,c.bg2);g.addColorStop(1,c.bg);x.fillStyle=g;x.fillRect(0,0,1024,1024);
+  x.strokeStyle=c.ring;x.lineWidth=1.5;for(let r=40;r<512;r+=6){x.beginPath();x.arc(512,512,r,0,7);x.stroke()}
+  x.strokeStyle=c.fg;x.globalAlpha=.7;x.lineWidth=3;[492,414].forEach(r=>{x.beginPath();x.arc(512,512,r,0,7);x.stroke()});x.globalAlpha=1;
+  circText(x,RINGTXT+RINGTXT.slice(0,30),453,25,c.fg);
+  x.textAlign='center';x.textBaseline='alphabetic';
+  if(o.crew){const [n,tag,sub]=o.crew;x.fillStyle=c.fg;x.font=`700 28px ${FM}`;x.fillText(sub,512,286);fit(x,n,`400 #px ${FD}`,236,600);x.fillText(n,512,478);fit(x,tag,`400 #px ${FS}`,118,600);x.fillText(tag,512,660);x.font=`700 26px ${FM}`;x.fillText('LE CREW · VINTAGE BARBER',512,742)}
+  else o.draw(x,c);
+  const h=x.createRadialGradient(512,512,0,512,512,40);h.addColorStop(0,'#000');h.addColorStop(.55,'#111');h.addColorStop(.6,'rgba(0,0,0,.25)');h.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=h;x.beginPath();x.arc(512,512,40,0,7);x.fill()}
+const LT=LBL.map(o=>{const c=mkC(1024);paintLabel(o,c);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return {o,c,t}});
+addEventListener('vbfonts',()=>{const fl=[`400 100px ${FS}`,`400 100px ${FD}`,`700 30px ${FM}`];Promise.all(fl.map(f=>document.fonts.load(f).catch(()=>{}))).then(()=>LT.forEach(l=>{paintLabel(l.o,l.c);l.t.needsUpdate=true}))});
+const labelM=[0,1].map(i=>new THREE.MeshPhysicalMaterial({map:LT[i].t,roughness:.55,clearcoat:.25,clearcoatRoughness:.4,envMapIntensity:.6}));
+
+/* the record */
+const G=new THREE.Group(),tilt=new THREE.Group(),flip=new THREE.Group(),spin=new THREE.Group();S.add(G);G.add(tilt);tilt.add(flip);flip.add(spin);
+const RAD=2,TH=.05,face=new THREE.CircleGeometry(RAD,128);
+const fr=new THREE.Mesh(face,vinyl);fr.position.z=TH/2;fr.receiveShadow=true;spin.add(fr);
+const bk=new THREE.Mesh(face,vinyl);bk.position.z=-TH/2;bk.rotation.y=Math.PI;bk.receiveShadow=true;spin.add(bk);
+const edge=new THREE.Mesh(new THREE.CylinderGeometry(RAD,RAD,TH,128,1,true),vEdge);edge.rotation.x=Math.PI/2;edge.castShadow=true;spin.add(edge);
+const lg=new THREE.CircleGeometry(.68,72);
+const lf=new THREE.Mesh(lg,labelM[0]);lf.position.z=TH/2+.0015;lf.receiveShadow=true;spin.add(lf);
+const lb=new THREE.Mesh(lg,labelM[1]);lb.position.z=-TH/2-.0015;lb.rotation.y=Math.PI;lb.receiveShadow=true;spin.add(lb);
+const spindle=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.34,20),chrome);spindle.rotation.x=Math.PI/2;spindle.castShadow=true;flip.add(spindle);
+const sheen=new THREE.Mesh(new THREE.CircleGeometry(RAD,96),sheenM);sheen.position.z=TH/2+.004;tilt.add(sheen);
+/* neon halo behind */
+const hc=mkC(256),hx=hc.getContext('2d'),hg=hx.createRadialGradient(128,128,0,128,128,128);hg.addColorStop(0,'rgba(255,60,80,.9)');hg.addColorStop(.35,'rgba(255,46,67,.35)');hg.addColorStop(1,'rgba(255,46,67,0)');hx.fillStyle=hg;hx.fillRect(0,0,256,256);
+const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(hc),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.5}));halo.scale.setScalar(8.5);halo.position.z=-2;G.add(halo);
+
+/* the tone arm is a straight razor : ivory scales, chrome blade, the pivot pin is the arm hinge */
+const arm=new THREE.Group();arm.position.set(2.35,1.2,0);tilt.add(arm);
+const base=new THREE.Mesh(new THREE.CylinderGeometry(.26,.3,.08,48),chrome);base.rotation.x=Math.PI/2;base.position.z=.04;base.castShadow=true;arm.add(base);
+const ringR=new THREE.Mesh(new THREE.TorusGeometry(.2,.018,12,48),new THREE.MeshStandardMaterial({color:0xff2e43,emissive:0xff2e43,emissiveIntensity:2.2}));ringR.position.z=.085;arm.add(ringR);
+const post=new THREE.Mesh(new THREE.CylinderGeometry(.06,.085,.46,24),chrome);post.rotation.x=Math.PI/2;post.position.z=.27;post.castShadow=true;arm.add(post);
+const hinge=new THREE.Group();hinge.position.z=.5;arm.add(hinge);
+const razor=new THREE.Group();razor.rotation.x=Math.PI/2;hinge.add(razor);
+const bs=new THREE.Shape();bs.moveTo(0,-.05);bs.lineTo(.27,-.05);bs.quadraticCurveTo(.34,-.05,.36,-.17);bs.lineTo(1.5,-.21);bs.quadraticCurveTo(1.64,-.21,1.64,-.07);bs.lineTo(1.61,.1);bs.quadraticCurveTo(1.59,.15,1.5,.15);bs.lineTo(.32,.1);bs.lineTo(0,.05);bs.lineTo(0,-.05);
+const bG=new THREE.ExtrudeGeometry(bs,{depth:.022,bevelEnabled:true,bevelThickness:.007,bevelSize:.006,bevelSegments:2,curveSegments:18});bG.translate(0,0,-.011);
+const blade=new THREE.Mesh(bG,chrome);blade.castShadow=true;razor.add(blade);
+const hs=new THREE.Shape();hs.moveTo(.06,.075);hs.quadraticCurveTo(.13,0,.06,-.075);hs.lineTo(-.68,-.062);hs.quadraticCurveTo(-.82,-.05,-.82,0);hs.quadraticCurveTo(-.82,.05,-.68,.062);hs.lineTo(.06,.075);
+const hG=new THREE.ExtrudeGeometry(hs,{depth:.02,bevelEnabled:true,bevelThickness:.012,bevelSize:.01,bevelSegments:3,curveSegments:16});
+[.024,-.044].forEach(z=>{const m=new THREE.Mesh(hG,ivory);m.position.z=z;m.castShadow=true;razor.add(m)});
+const pinG=new THREE.CylinderGeometry(.035,.035,.14,16);[0,-.72].forEach(px=>{const p=new THREE.Mesh(pinG,chrome);p.rotation.x=Math.PI/2;p.position.x=px;razor.add(p)});
+/* etched mark on the blade */
+const ecC=mkC(512,128),ex=ecC.getContext('2d');
+function etch(){ex.clearRect(0,0,512,128);ex.fillStyle='rgba(30,30,36,.55)';ex.font=`400 74px ${FS}`;ex.textAlign='center';ex.textBaseline='middle';ex.fillText("Vintage 50's",256,66)}
+etch();const eT=new THREE.CanvasTexture(ecC);addEventListener('vbfonts',()=>document.fonts.load(`400 74px ${FS}`).then(()=>{etch();eT.needsUpdate=true}));
+const eM=new THREE.MeshBasicMaterial({map:eT,transparent:true,depthWrite:false});
+[1,-1].forEach(sd=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.92,.23),eM);m.position.set(.95,-.03,sd*.0205);if(sd<0)m.rotation.y=Math.PI;razor.add(m)});
+
+/* ---- real scanned models : the turntable (brand marks removed, tone arm taken out) and the vintage razor as the arm ----
+   the code record above stays : it carries the salon labels. If a model fails, the code version keeps running. */
+const SD=2/.2262,PLAT=[-.0722,.0427];          /* scale : the platter mat gets the record radius ; platter centre in model units */
+const deck=new THREE.Group();deck.visible=false;tilt.add(deck);
+const ARMB=new THREE.Vector3((.227-PLAT[0])*SD,.127*SD,(.035-PLAT[1])*SD-TH/2); /* arm well of the turntable, in record space */
+const ld3=document.getElementById('ld3'),prog={p:0,r:0};
+const LP=()=>{if(ld3)ld3.style.setProperty('--p',Math.round(8+92*(prog.p+prog.r)/2)+'%')};
+const done3=()=>{if(ld3&&(D.ok||D.fail)&&(Rz.ok||Rz.fail))ld3.classList.add('out')};
+const D={ok:false,fail:false},Rz={ok:false,fail:false,L:2.6,g:null};
+/* remove the original tone arm (it is replaced by the razor) : drop the triangles that sit above the deck in the arm area */
+function cutArm(o){const g=o.geometry,pos=g.attributes.position,A=pos.array;if(!g.index)return;
+  const q=!pos.normalized?1:A instanceof Int16Array?1/32767:A instanceof Int8Array?1/127:A instanceof Uint16Array?1/65535:A instanceof Uint8Array?1/255:1;
+  const ix=g.index.array,keep=[],v=new THREE.Vector3(),M=o.matrixWorld;
+  for(let i=0;i<ix.length;i+=3){let x=0,y=0,z=0;for(let k=0;k<3;k++){v.fromBufferAttribute(pos,ix[i+k]).multiplyScalar(q).applyMatrix4(M);x+=v.x;y+=v.y;z+=v.z}x/=3;y/=3;z/=3;
+    if((Math.hypot(x-.227,z+.127)<.075&&y>.03)||(y>.045&&x>.12&&(x<.25||z<0)))continue;keep.push(ix[i],ix[i+1],ix[i+2])}
+  g.setIndex(keep)}
+/* soft contact shadow and a faint pool of light under the deck */
+function blobTex(inner,outer,a){const c=mkC(256),x=c.getContext('2d'),g=x.createRadialGradient(128,128,inner,128,128,outer);g.addColorStop(0,`rgba(0,0,0,${a})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)}
+const FLZ=-.094*SD-PLAT[1]*SD-TH/2;
+const pool=(()=>{const c=mkC(256),x=c.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'rgba(150,120,118,.22)');g.addColorStop(.5,'rgba(110,70,72,.08)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,256,256);
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(15,12),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));m.position.set(-PLAT[0]*SD,0,FLZ-.01);return m})();
+const cshadow=new THREE.Mesh(new THREE.PlaneGeometry(7.4,6.2),new THREE.MeshBasicMaterial({map:blobTex(60,128,.85),transparent:true,depthWrite:false}));cshadow.position.set(-PLAT[0]*SD,0,FLZ-.005);cshadow.scale.set(1,.92,1);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(12,10),new THREE.ShadowMaterial({opacity:.45}));floor.position.set(-PLAT[0]*SD,0,FLZ);floor.receiveShadow=true;
+deck.add(pool,cshadow,floor);
+/* cap on the arm well and the pivot for the razor */
+const brushed=new THREE.MeshStandardMaterial({color:0x17181c,metalness:.7,roughness:.48,envMapIntensity:.9});
+const cap=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.03,64),brushed);cap.rotation.x=Math.PI/2;cap.position.z=.012;cap.receiveShadow=true;cap.visible=false;arm.add(cap);
+if(THREE.GLTFLoader&&window.MeshoptDecoder){
+  const L=new THREE.GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);
+  L.load('3d/platine.glb',g=>{const m=g.scene;m.updateMatrixWorld(true);
+      m.traverse(o=>{if(!o.isMesh)return;cutArm(o);o.castShadow=true;o.receiveShadow=true;const mt=o.material;mt.envMapIntensity=.85;if(mt.map)mt.map.anisotropy=8});
+      const w=new THREE.Group();w.add(m);w.rotation.x=Math.PI/2;w.scale.setScalar(SD);w.position.set(-PLAT[0]*SD,0,-PLAT[1]*SD-TH/2);deck.add(w);
+      deck.visible=true;D.ok=true;spindle.visible=false;arm.position.copy(ARMB);cap.visible=true;prog.p=1;LP();done3()},
+    e=>{if(e.total){prog.p=e.loaded/e.total;LP()}},()=>{D.fail=true;done3()});
+  L.load('3d/rasoir.glb',g=>{const m=g.scene,tail=new THREE.Vector3(.0206,.0032,.1701),toe=new THREE.Vector3(-.1185,.0054,-.1426);
+      m.position.copy(tail).negate();m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material.envMapIntensity=1.8;o.material.roughness=.5}});
+      const a=new THREE.Group();a.rotation.x=Math.PI/2;a.add(m);
+      const rz=new THREE.Group();rz.rotation.z=-Math.atan2(-(toe.z-tail.z),toe.x-tail.x);rz.add(a);
+      const k=Rz.L/tail.distanceTo(toe);rz.scale.setScalar(k);rz.visible=false;hinge.add(rz);Rz.g=rz;Rz.ok=true;prog.r=1;LP();done3()},
+    e=>{if(e.total){prog.r=e.loaded/e.total;LP()}},()=>{Rz.fail=true;done3()});
+}else{D.fail=Rz.fail=true;done3()}
+/* swing angle that puts the razor point on a given groove radius */
+function armAngle(r,len){const P=arm.position;let best=-Math.PI/2;for(let th=-Math.PI/2;th>-Math.PI;th-=.002){const x=P.x+len*Math.cos(th),y=P.y+len*Math.sin(th);best=th;if(Math.hypot(x,y)<=r)break}return best}
+
+let mob=false;
+function size(){const W=cv.clientWidth,H=cv.clientHeight;R.setSize(W,H,false);C.aspect=W/H;mob=W<=900;C.position.z=mob?(W/H<.6?13.5:12):10;C.updateProjectionMatrix()}
+new ResizeObserver(size).observe(cv);size();
+
+/* per scene : x, y, scale, tilt x, tilt y */
+const KD=[[1.95,-.2,1.02,-1.02,.32],[2.05,.05,.98,-.34,-.28],[2.05,.05,.98,-.3,-.18],[2.05,.05,.98,-.34,-.28],[2.1,0,.92,-.62,.38]];
+const KM=[[-.35,1.05,.8,-1.0,.26],[-.35,1.3,.7,-.3,-.2],[-.35,1.3,.7,-.28,-.14],[-.35,1.3,.7,-.3,-.2],[-.35,1.25,.72,-.6,.3]];
+const Bd=[0,.18,.38,.58,.78,1],lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+/* with the real turntable : wide 3/4 product shot, then the crew labels, a slow close-up on the razor resting in the grooves */
+const KD2=[[1.92,-.08,.62,-1.0,.36],[1.85,-.02,.74,-.42,-.2],[1.3,-.35,1.25,-.8,-.55],[1.85,-.02,.74,-.4,-.1],[2.0,-.12,.66,-.86,.42]];
+const KM2=[[-.3,1.55,.46,-.9,.3],[-.4,1.3,.52,-.36,-.18],[-.6,1.35,.74,-.74,-.44],[-.4,1.3,.52,-.34,-.1],[-.32,1.25,.5,-.78,.32]];
+function kf(p){const K=D.ok?(mob?KM2:KD2):(mob?KM:KD),v=K[0].slice();for(let i=1;i<5;i++){const t=ss(Bd[i]-.05,Bd[i]+.02,p);for(let j=0;j<5;j++)v[j]=lerp(v[j],K[i][j],t)}
+  /* slow push-in inside each scene, back to rest at the scene edges */
+  if(D.ok&&!RM){let i=0;for(let j=1;j<5;j++)if(p>=Bd[j])i=j;const lt=Math.max(0,Math.min(1,(p-Bd[i])/(Bd[i+1]-Bd[i])));v[2]*=1+.06*Math.sin(Math.PI*lt)}
+  return v}
+let angK='',A0=-2.1,A1=-2.1;
+
+/* scratch : drag on the stage turns the record by hand */
+let drag=false,lx=0,vel=0,handV=0;
+stage.addEventListener('pointerdown',ev=>{if(ev.target.closest('a,button'))return;drag=true;lx=ev.clientX;handV=0});
+addEventListener('pointermove',ev=>{if(!drag)return;const dx=ev.clientX-lx;lx=ev.clientX;handV=dx*.013;spin.rotation.z-=handV},{passive:true});
+['pointerup','pointercancel','blur'].forEach(t=>addEventListener(t,()=>{if(drag){vel=-handV*45}drag=false}));
+
+let vis=true,last=performance.now(),cur=0,flipY=0,swing=-1.45,lift=-.15,shownSt=-1;
+new IntersectionObserver(([en])=>{vis=en.isIntersecting}).observe(cv);
+function frame(n){const dt=Math.min(.05,(n-last)/1000);last=n;const t=n/1000;
+  if(vis){const s=window.VB||{p:0,mx:0,my:0,st:0},k=kf(s.p),st=s.st;
+    if(st!==shownSt){const side=st%2;labelM[side].map=LT[st].t;labelM[side].needsUpdate=true;shownSt=st}
+    G.position.set(k[0],k[1]+(RM?0:Math.sin(t*.8)*.06),0);G.scale.setScalar(k[2]);
+    tilt.rotation.x=k[3]+s.my*.35;tilt.rotation.y=k[4]+s.mx*.6;tilt.rotation.z=RM?0:Math.sin(t*.5)*.03;
+    const ft=st*Math.PI;flipY=RM?ft:flipY+(ft-flipY)*(1-Math.exp(-dt*4.2));flip.rotation.y=flipY;
+    const flipping=Math.abs(ft-flipY)>.06;flip.position.z=Math.sin(Math.min(Math.PI,Math.abs(ft-flipY)))*(D.ok?2.25:.9);
+    sheen.material.opacity=(D.ok?.45:.8)*(1-Math.min(1,Math.abs(ft-flipY)*3));
+    /* motor 33 rpm, scratch momentum fades back to it */
+    const motor=RM?0:-(st===0?2.2:1.1);
+    if(!drag){vel+=(motor-vel)*(1-Math.exp(-dt*2.2));spin.rotation.z+=vel*dt}
+    /* arm : on the record when it plays, parked while flipping */
+    const play=!flipping&&s.p<.995;
+    let pA=-2.1,kA=-1.45,pL=.17,kL=-.2;
+    if(D.ok){const real=Rz.ok,len=real?Rz.L:1.64,kk=len+'';razor.visible=!real;if(Rz.g)Rz.g.visible=real;
+      if(angK!==kk){A0=armAngle(1.86,len);A1=armAngle(1.58,len);angK=kk}
+      /* the point drifts slowly towards the label while the record plays */
+      const sp=Math.max(0,Math.min(1,(s.p-Bd[st])/(Bd[st+1]-Bd[st])));pA=A0+(A1-A0)*sp;kA=-Math.PI/2+.06;
+      const hz=arm.position.z+.5;pL=Math.asin(Math.min(.9,(hz-(real?.034:.06))/len));kL=pL-.1}
+    swing+=((play?pA:kA)-swing)*(1-Math.exp(-dt*(D.ok?2.4:3.2)));lift+=((play?pL+(drag?.012*Math.sin(t*40):0):kL)-lift)*(1-Math.exp(-dt*(play?2.2:6)));
+    arm.rotation.z=swing+(play&&!RM?Math.sin(t*1.7)*.004:0);hinge.rotation.y=lift;
+    key.position.set(G.position.x+2.5,G.position.y+4.5,6);key.target.position.copy(G.position);
+    rim.position.set(G.position.x-3,G.position.y-1,-1.5);rim.intensity=D.ok?1.5:2.2;
+    fill.intensity=D.ok?.38:0;fill.position.set(G.position.x-6,G.position.y+1,7);fill.target.position.copy(G.position);
+    back.intensity=D.ok?.7:0;back.position.set(G.position.x+1,G.position.y+7,-5);back.target.position.copy(G.position);
+    halo.material.opacity=.42+.08*Math.sin(t*2.1);
+    R.render(S,C)}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>
