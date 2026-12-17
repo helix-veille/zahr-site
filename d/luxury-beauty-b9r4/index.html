@@ -262,6 +262,136 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;m
 footer .row a{color:var(--t2)}
 footer .row a:hover{color:var(--g)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.ws span b{transform:none}}
+
+/* ===== grandiose : hero ===== */
+#hero .shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(9,6,4,.75) 0,transparent 18%),linear-gradient(0deg,rgba(9,6,4,.92) 0%,rgba(9,6,4,.55) 32%,transparent 62%),linear-gradient(90deg,rgba(9,6,4,.55),transparent 45%)}
+#hero .cue{position:absolute;left:50%;bottom:2.6vh;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font:400 9px var(--sans);letter-spacing:.4em;text-transform:uppercase;color:var(--t3);pointer-events:auto}
+#hero .cue i{display:block;width:1px;height:46px;background:linear-gradient(var(--g),transparent);transform-origin:top;animation:cue 2.4s var(--e) infinite}
+@keyframes cue{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+@media(max-width:760px){#hero .cue{display:none}}
+
+/* ===== gold lacquer drip ===== */
+#mani{overflow:hidden;padding-top:calc(26vh + 70px)!important}
+#mani>*{position:relative;z-index:2}
+#mani>.drip{position:absolute;left:0;top:0;width:100%;height:26vh;z-index:1;pointer-events:none;overflow:visible}
+
+/* ===== stories ===== */
+#stories{position:relative;height:330vh;background:var(--bg);z-index:2}
+#stories .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:clamp(76px,10vh,110px) var(--pad) 0}
+#stories .pin:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 45% at 50% 62%,rgba(150,100,55,.22),transparent 70%),radial-gradient(30% 30% at 85% 20%,rgba(109,18,40,.25),transparent 70%);pointer-events:none}
+#stories .hd{position:relative;text-align:center}
+#stories .h2{font-size:clamp(40px,6vw,92px)}
+.rings{position:relative;display:flex;gap:clamp(14px,3vw,44px);justify-content:center;margin-top:clamp(16px,2.6vh,30px);flex-wrap:wrap}
+.ring{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:9px;font:400 9.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--t2);transition:color .4s}
+.ring:hover{color:var(--g2)}
+.ring .o{display:block;position:relative;width:clamp(54px,6.4vw,84px);height:clamp(54px,6.4vw,84px);border-radius:50%;padding:3px}
+.ring .o:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#8c6b43,#f6e6c6,#c9a36b,#fff3dc,#a98251,#e9d0a3,#8c6b43);animation:spin 7s linear infinite}
+.ring:hover .o:before{animation-duration:1.4s}
+.ring .o img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid var(--bg);transition:transform .6s var(--e)}
+.ring:hover .o img{transform:scale(.94)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.carousel{position:relative;flex:1;width:100%;perspective:1600px;display:grid;place-items:center;--cw:clamp(140px,14.5vw,232px)}
+.car{position:relative;width:var(--cw);height:calc(var(--cw)*1.778);transform-style:preserve-3d;will-change:transform}
+.car .c{position:absolute;inset:0;border-radius:16px;overflow:hidden;cursor:pointer;background:#1a110c;box-shadow:0 30px 60px -24px #000;border:1px solid rgba(216,189,143,.35);backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:0}
+.car .c img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.car .c:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 35%,rgba(255,236,200,.16) 48%,transparent 60%),linear-gradient(0deg,rgba(8,5,4,.75),transparent 38%)}
+.car .c span{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;font:400 9px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--g2);text-align:left}
+.car .c span b{display:block;font:400 26px/1 var(--script);letter-spacing:0;text-transform:none;color:#fff;margin-bottom:2px}
+#stories .tip{position:absolute;bottom:3.2vh;left:50%;transform:translateX(-50%);font:400 9.5px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--t3);white-space:nowrap}
+#stories .tip i{display:inline-block;width:60px;height:1px;background:var(--ln);vertical-align:middle;margin:0 12px;position:relative;overflow:hidden}
+#stories .tip i b{position:absolute;inset:0;background:var(--g);transform-origin:left;transform:scaleX(var(--p,0))}
+
+/* ===== story viewer ===== */
+#sv{position:fixed;inset:0;z-index:97;display:grid;place-items:center;background:rgba(5,3,2,.9);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+#sv.on{opacity:1;visibility:visible}
+#sv .bk{position:absolute;inset:-60px;background:center/cover no-repeat;filter:blur(50px) brightness(.32) saturate(1.2);transition:background-image .5s}
+#sv .fr{position:relative;height:min(92svh,calc(100vw*1.778));aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 50px 120px -20px #000,0 0 0 1px rgba(216,189,143,.25);transform:scale(.92);transition:transform .7s var(--e)}
+#sv.on .fr{transform:none}
+#sv .fr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#sv .fr>img.nx{animation:svin .55s var(--e)}
+@keyframes svin{from{opacity:0;transform:scale(1.06)}}
+#sv .fr.flip{animation:flip .7s var(--e)}
+@keyframes flip{0%{transform:perspective(1200px) rotateY(0)}45%{transform:perspective(1200px) rotateY(-70deg) scale(.9);opacity:.4}46%{transform:perspective(1200px) rotateY(70deg) scale(.9);opacity:.4}100%{transform:perspective(1200px) rotateY(0)}}
+#sv .bars{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:4px;z-index:3}
+#sv .bars i{flex:1;height:2px;background:rgba(255,255,255,.28);border-radius:2px;overflow:hidden}
+#sv .bars i b{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+#sv .bars i.d b{transform:none}
+#sv .top{position:absolute;left:12px;right:8px;top:22px;display:flex;align-items:center;gap:10px;z-index:4;font-size:12.5px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+#sv .top .av{display:block;flex:none;width:32px;height:32px;border-radius:50%;padding:2px;background:conic-gradient(#8c6b43,#f6e6c6,#c9a36b,#fff3dc,#8c6b43)}
+#sv .top .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #000}
+#sv .top b{font-weight:500}
+#sv .top em{font:400 22px/1 var(--script);color:var(--g2);margin-left:4px}
+#sv .top .x{margin-left:auto;background:none;border:0;color:#fff;font-size:30px;line-height:1;cursor:pointer;padding:4px 10px}
+#sv .nav{position:absolute;inset:0;display:flex;z-index:2}
+#sv .nav button{flex:1;background:none;border:0;cursor:pointer}
+#sv .nav button:last-child{flex:2}
+#sv .ig{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:4;font:400 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:12px 18px;border-radius:40px;background:rgba(10,7,5,.55);backdrop-filter:blur(8px);border:1px solid rgba(216,189,143,.4);color:var(--g2);white-space:nowrap}
+#sv .side{position:absolute;top:50%;z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid var(--ln);background:rgba(10,7,5,.4);color:var(--g2);font-size:18px;cursor:pointer;transform:translateY(-50%)}
+#sv .side.l{left:calc(50% - 26svh - 72px)}
+#sv .side.r{right:calc(50% - 26svh - 72px)}
+@media(max-width:760px){#sv .side{display:none}#sv .fr{border-radius:0;height:100svh;max-width:100vw}}
+
+/* ===== matière ===== */
+#mat{text-align:center;overflow:hidden}
+.mtt{position:relative;margin:34px auto 0;max-width:1400px;overflow:hidden;border-radius:8px;isolation:isolate}
+.mtt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transform:scale(1.15)}
+.mtt h2{margin:0;padding:.06em 0 .02em;font:300 clamp(80px,19.5vw,300px)/.9 var(--serif);letter-spacing:-.04em;text-transform:uppercase;background:var(--bg);color:#fff;mix-blend-mode:multiply}
+#mat .lead{max-width:560px;margin:28px auto 0;color:var(--t2);font:300 italic clamp(18px,1.6vw,22px)/1.45 var(--serif)}
+.mat{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.4vw,40px);margin:70px auto 0;max-width:1240px}
+.mat figure{margin:0;transition:transform .2s linear}
+.mat .v{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--ln),0 0 0 10px rgba(216,189,143,.05),0 40px 70px -30px #000}
+.mat .v:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 25%,rgba(255,240,215,.22),transparent 40%);pointer-events:none}
+.mat video{width:100%;height:100%;object-fit:cover}
+.mat figcaption{margin-top:20px;font:300 21px/1.1 var(--serif)}
+.mat figcaption small{display:block;margin-top:8px;font:400 9.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--g)}
+@media(max-width:760px){.mat{grid-template-columns:1fr 1fr;gap:26px 16px}.mat figcaption{font-size:17px}}
+
+/* ===== lookbook marquee (team) ===== */
+.lbk{margin-top:60px;display:grid;gap:14px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.lbk .row{display:flex;gap:14px;width:max-content;animation:mq 46s linear infinite}
+.lbk .row.b{animation-direction:reverse;animation-duration:54s}
+.lbk:hover .row{animation-play-state:paused}
+.lbk figure{margin:0;position:relative;width:clamp(170px,19vw,270px);aspect-ratio:3/4.3;overflow:hidden;border-radius:140px 140px 8px 8px;flex:none}
+.lbk .row.b figure{border-radius:8px 8px 140px 140px}
+.lbk img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--e)}
+.lbk figure:hover img{transform:scale(1.07)}
+.lbk figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;font:300 italic 15px var(--serif);background:linear-gradient(transparent,rgba(8,5,4,.85))}
+.lbk .row.b figcaption{top:0;bottom:auto;background:linear-gradient(rgba(8,5,4,.85),transparent)}
+.lbk figcaption a{color:var(--g2)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ===== academy : promo strip + CPF ===== */
+.fo.cpf{background:linear-gradient(100deg,rgba(216,189,143,.12),transparent 70%);padding-left:18px;padding-right:18px;border-left:1px solid var(--g)}
+.fo.cpf .st{grid-column:1/-1;font:400 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--g)}
+.promo{margin-top:clamp(70px,9vw,120px)}
+.promo .pt{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.promo .pt h3{margin:10px 0 0;font:300 clamp(34px,4.4vw,64px)/.95 var(--serif)}
+.promo .pt h3 i{font:400 1.2em/0 var(--script);color:var(--g);font-style:normal}
+.promo .pt p{max-width:340px;color:var(--t2);margin:0}
+.strip{overflow:hidden;padding:30px 0 40px;margin:0 calc(var(--pad)*-1);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.strip .tr{display:flex;gap:30px;width:max-content;animation:mq 60s linear infinite}
+.strip:hover .tr{animation-play-state:paused}
+.pol{margin:0;flex:none;width:clamp(180px,17vw,240px);background:#f2e6d3;padding:12px 12px 0;border-radius:3px;box-shadow:0 30px 50px -25px #000;transform:rotate(var(--r,-2deg));transition:transform .6s var(--e);cursor:pointer}
+.pol:hover{transform:rotate(0) translateY(-10px) scale(1.04)}
+.pol .im{aspect-ratio:4/5;overflow:hidden;background:#000}
+.pol img{width:100%;height:100%;object-fit:cover}
+.pol figcaption{font:400 30px/1 var(--script);color:#6c4c27;padding:10px 4px 14px;display:flex;justify-content:space-between;align-items:baseline}
+.pol figcaption small{font:400 8.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#9b7b52}
+
+/* ===== quotes ===== */
+.qt{max-width:1040px;margin:clamp(80px,10vw,130px) auto 0;position:relative}
+.qt:before{content:"“";position:absolute;left:50%;top:-.42em;transform:translateX(-50%);font:300 clamp(160px,18vw,260px)/1 var(--serif);color:rgba(216,189,143,.13);pointer-events:none}
+.qt .q{position:relative;min-height:3.7em;font:300 italic clamp(26px,3.4vw,50px)/1.22 var(--serif);display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.qt .q span{display:inline-block;margin:0 .14em;opacity:0;filter:blur(10px);transform:translateY(.35em);transition:opacity .9s var(--e),filter .9s var(--e),transform 1s var(--e)}
+.qt .q.in span{opacity:1;filter:none;transform:none}
+.qt .q.out span{opacity:0;filter:blur(8px);transform:translateY(-.25em);transition-duration:.5s;transition-delay:0s!important}
+.qt .qa{margin-top:22px;font:400 10px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--g);min-height:1em;transition:opacity .5s}
+.qt .qd{display:flex;gap:8px;justify-content:center;margin-top:26px}
+.qt .qd button{width:26px;height:2px;border:0;padding:0;background:var(--ln);cursor:pointer;transition:background .4s,width .4s}
+.qt .qd button.on{background:var(--g);width:46px}
+#avis .more{margin-top:44px}
+
+.pn .dm{margin:16px 0 0;font-size:13px;color:var(--t2)}.pn .dm a{color:var(--g2)}
 </style>
 </head>
 <body>
@@ -273,13 +403,14 @@ footer .row a:hover{color:var(--g)}
 
 <nav>
   <a class="lg" href="#hero">LUXURY <em>Beauty</em></a>
-  <div class="r"><a href="#rit">Rituels</a><a href="#studio">L'atelier</a><a href="#acad">Formations</a><a href="#lieu">Nous trouver</a><a class="cta" href="https://www.planity.com/luxury-beauty-brignoles-83170" target="_blank" rel="noopener">Réserver</a></div>
+  <div class="r"><a href="#rit">Rituels</a><a href="#stories">Stories</a><a href="#studio">L'atelier</a><a href="#acad">Formations</a><a href="#lieu">Nous trouver</a><a class="cta" href="https://www.planity.com/luxury-beauty-brignoles-83170" target="_blank" rel="noopener">Réserver</a></div>
 </nav>
 
 <div id="gl" aria-hidden="true"></div>
 
 <main>
 <section id="hero">
+  <div class="shade"></div><a class="cue" href="#mani"><span>Défiler</span><i></i></a>
   <div class="nm"><b><em>Brignoles</em></b>Institut de beauté<br>& centre de formation</div>
   <h1 class="ws"><span><b>Luxury</b></span><span class="s"><b class="gt">Beauty</b></span></h1>
   <div class="sub">
@@ -289,12 +420,22 @@ footer .row a:hover{color:var(--g)}
 </section>
 
 <section class="sec" id="mani">
+  <svg class="drip" id="drip" aria-hidden="true"></svg>
   <span class="k">La maison</span>
   <p class="txt" id="mtx">Une équipe de cinq passionnées, diplômée depuis sept ans, qui prend le temps. Le temps d'un regard, d'une pose, d'un rituel. Chaque cliente repart avec quelque chose de précieux : un peu de lumière en plus.</p>
   <div class="stats rv">
     <div><span class="gt" data-n="5.0">5,0</span><small>Note moyenne · Planity</small></div>
     <div><span class="gt" data-n="274">274</span><small>Avis clientes</small></div>
     <div><span class="gt" data-n="7">7</span><small>Années d'expérience</small></div>
+  </div>
+</section>
+
+<section id="stories" aria-label="Stories à la une">
+  <div class="pin">
+    <div class="hd"><span class="k">À la une</span><h2 class="h2">Nos <i class="gt">stories</i></h2></div>
+    <div class="rings" id="rings"></div>
+    <div class="carousel"><div class="car" id="car"></div></div>
+    <div class="tip">Défilez<i><b id="stp"></b></i>touchez une story</div>
   </div>
 </section>
 
@@ -318,7 +459,10 @@ footer .row a:hover{color:var(--g)}
       <div class="ct"><h3><i>Soins</i> du monde</h3><ul class="pr"><li><span>Kobido, lifting japonais</span><b>70 €</b></li><li><span>Soin hydratant</span><b>69 €</b></li><li><span>Soin détox</span><b>49 €</b></li><li><span>Massage évasion thaï</span><b>79 €</b></li><li><span>Réflexologie plantaire</span><b>40 €</b></li></ul></div></div>
     <div class="pn" tabindex="0"><div class="bg"><img src="img/formation-lashlift.jpg" alt="Brow lift" loading="lazy"></div>
       <div class="vt"><em>06</em>Sourcils & sourire</div>
-      <div class="ct"><h3><i>Les</i> détails</h3><ul class="pr"><li><span>Browlift</span><b>20 €</b></li><li><span>Brow lift + épilation + teinture</span><b>35 €</b></li><li><span>Microblading · microshading</span><b>sur devis</b></li><li><span>Blanchiment dentaire express</span><b>60 €</b></li><li><span>Strass Swarovski</span><b>30 €</b></li></ul></div></div>
+      <div class="ct"><h3><i>Les</i> détails</h3><ul class="pr"><li><span>Browlift</span><b>20 €</b></li><li><span>Brow lift + épilation + teinture</span><b>35 €</b></li><li><span>Blanchiment dentaire express</span><b>60 €</b></li><li><span>Strass Swarovski</span><b>30 €</b></li></ul></div></div>
+    <div class="pn" tabindex="0"><div class="bg"><img src="img/st/s30.jpg" alt="Microblading effet poil à poil" loading="lazy"></div>
+      <div class="vt"><em>07</em>Dermographie</div>
+      <div class="ct"><h3><i>La</i> dermo</h3><ul class="pr"><li><span>Microblading<small>effet poil à poil</small></span><b>sur devis</b></li><li><span>Microshading</span><b>sur devis</b></li><li><span>Taches de rousseur<small>semi-permanentes</small></span><b>sur devis</b></li></ul><p class="dm">Avec <a href="https://www.instagram.com/luxurydermo_83/" target="_blank" rel="noopener">@luxurydermo_83</a> · rendez-vous par téléphone ou en message</p></div></div>
   </div>
 </section>
 
@@ -336,16 +480,22 @@ footer .row a:hover{color:var(--g)}
   </div>
 </section>
 
+<section class="sec" id="mat">
+  <span class="k rv">Dans les coulisses</span>
+  <div class="mtt rv"><video src="vid/matiere-rose.mp4" muted loop playsinline preload="none" data-auto></video><h2>Matière</h2></div>
+  <p class="lead rv">Les gels et les poudres qu'on travaille chaque jour, filmés de près pendant le Vlogmas de l'équipe.</p>
+  <div class="mat">
+    <figure data-sp="-.06"><div class="v"><video src="vid/matiere-rose.mp4" muted loop playsinline preload="none" data-auto></video></div><figcaption>Gel 2-en-1 rose<small>Base rubber · construction</small></figcaption></figure>
+    <figure data-sp=".08"><div class="v"><video src="vid/matiere-blanc.mp4" muted loop playsinline preload="none" data-auto></video></div><figcaption>Polygel blanc pailleté<small>Construction régulière</small></figcaption></figure>
+    <figure data-sp="-.04"><div class="v"><video src="vid/matiere-rouge.mp4" muted loop playsinline preload="none" data-auto></video></div><figcaption>Gel sans limage rouge<small>Construction</small></figcaption></figure>
+    <figure data-sp=".1"><div class="v"><video src="vid/matiere-paillettes.mp4" muted loop playsinline preload="none" data-auto></video></div><figcaption>Color gel pailleté<small>Nail art · incrustations</small></figcaption></figure>
+  </div>
+</section>
+
 <section class="sec" id="team">
   <div class="rv"><span class="k">L'équipe</span><h2 class="h2">Cinq <i class="gt">signatures</i></h2></div>
   <div class="names" id="names"></div>
-  <div class="gal rv">
-    <figure><img src="img/ongles-emeraude.jpg" alt="" loading="lazy"><figcaption>par <a href="https://www.instagram.com/melinda.s_chez_luxurybeauty/" target="_blank" rel="noopener">Mélinda</a></figcaption></figure>
-    <figure><img src="img/ongles-nude-or.jpg" alt="" loading="lazy"><figcaption>par Vanina</figcaption></figure>
-    <figure><img src="img/ongles-noir.jpg" alt="" loading="lazy"><figcaption>par <a href="https://www.instagram.com/melinda.s_chez_luxurybeauty/" target="_blank" rel="noopener">Mélinda</a></figcaption></figure>
-    <figure><img src="img/ongles-bordeaux.jpg" alt="" loading="lazy"><figcaption>par Vanina</figcaption></figure>
-    <figure><img src="img/ongles-palmiers.jpg" alt="" loading="lazy"><figcaption>par <a href="https://www.instagram.com/melinda.s_chez_luxurybeauty/" target="_blank" rel="noopener">Mélinda</a></figcaption></figure>
-  </div>
+  <div class="lbk rv"><div class="row a"><figure><img src="img/ongles-emeraude.jpg" alt="" loading="lazy"><figcaption>par <a href="https://www.instagram.com/melinda.s_chez_luxurybeauty/" target="_blank" rel="noopener">Mélinda</a></figcaption></figure><figure><img src="img/ongles-nude-or.jpg" alt="" loading="lazy"><figcaption>par Vanina</figcaption></figure><figure><img src="img/ongles-noir.jpg" alt="" loading="lazy"><figcaption>par <a href="https://www.instagram.com/melinda.s_chez_luxurybeauty/" target="_blank" rel="noopener">Mélinda</a></figcaption></figure><figure><img src="img/ongles-bordeaux.jpg" alt="" loading="lazy"><figcaption>par Vanina</figcaption></figure><figure><img src="img/ongles-palmiers.jpg" alt="" loading="lazy"><figcaption>par <a href="https://www.instagram.com/melinda.s_chez_luxurybeauty/" target="_blank" rel="noopener">Mélinda</a></figcaption></figure><figure><img src="img/ongles-emeraude.jpg" alt="" loading="lazy"><figcaption>par <a href="https://www.instagram.com/melinda.s_chez_luxurybeauty/" target="_blank" rel="noopener">Mélinda</a></figcaption></figure><figure><img src="img/ongles-nude-or.jpg" alt="" loading="lazy"><figcaption>par Vanina</figcaption></figure><figure><img src="img/ongles-noir.jpg" alt="" loading="lazy"><figcaption>par <a href="https://www.instagram.com/melinda.s_chez_luxurybeauty/" target="_blank" rel="noopener">Mélinda</a></figcaption></figure><figure><img src="img/ongles-bordeaux.jpg" alt="" loading="lazy"><figcaption>par Vanina</figcaption></figure><figure><img src="img/ongles-palmiers.jpg" alt="" loading="lazy"><figcaption>par <a href="https://www.instagram.com/melinda.s_chez_luxurybeauty/" target="_blank" rel="noopener">Mélinda</a></figcaption></figure></div><div class="row b"><figure><img src="img/st/s19.jpg" alt="" loading="lazy"><figcaption>French cœurs</figcaption></figure><figure><img src="img/st/s21.jpg" alt="" loading="lazy"><figcaption>Nude moucheté & or</figcaption></figure><figure><img src="img/st/s20.jpg" alt="" loading="lazy"><figcaption>Paillettes rosées</figcaption></figure><figure><img src="img/st/s22.jpg" alt="" loading="lazy"><figcaption>Filets d’or</figcaption></figure><figure><img src="img/st/s23.jpg" alt="" loading="lazy"><figcaption>Dégradé sunset</figcaption></figure><figure><img src="img/st/s19.jpg" alt="" loading="lazy"><figcaption>French cœurs</figcaption></figure><figure><img src="img/st/s21.jpg" alt="" loading="lazy"><figcaption>Nude moucheté & or</figcaption></figure><figure><img src="img/st/s20.jpg" alt="" loading="lazy"><figcaption>Paillettes rosées</figcaption></figure><figure><img src="img/st/s22.jpg" alt="" loading="lazy"><figcaption>Filets d’or</figcaption></figure><figure><img src="img/st/s23.jpg" alt="" loading="lazy"><figcaption>Dégradé sunset</figcaption></figure></div></div>
 </section>
 
 <section class="sec" id="acad">
@@ -366,11 +516,14 @@ footer .row a:hover{color:var(--g)}
         <div class="fo"><h4>Brow lift</h4><div class="p"><small>1 à 2 jours</small>dès 500 €</div></div>
         <div class="fo"><h4>Blanchiment dentaire</h4><div class="p"><small>1 à 2 jours</small>dès 500 €</div></div>
         <div class="fo"><h4>Perfectionnement cils / ongles</h4><div class="p"><small>Nail art</small>dès 250 €</div></div>
+        <div class="fo cpf"><span class="st">Sur Mon Compte Formation · ★ 5/5 (4 avis)</span><h4>Extension ou rehaussement de cils</h4><div class="p"><small>21 h</small>1 500 €</div></div>
       </div>
       <div class="badges"><span>Qualiopi</span><span>CPF</span><span>FAFCEA</span><span>Paiement en plusieurs fois</span></div>
       <div class="btns" style="margin-top:30px"><a class="btn f" href="tel:+33688256908">S'inscrire · 06 88 25 69 08</a><a class="btn" href="https://www.instagram.com/stories/highlights/18021265898265053/" target="_blank" rel="noopener">Voir les formations ↗</a></div>
     </div>
   </div>
+  <div class="promo rv"><div class="pt"><div><span class="k">En session</span><h3>La <i>promo</i> du moment</h3></div><p>Les journées de formation, telles qu'elles passent en story. Touchez une photo pour l'ouvrir.</p></div>
+  <div class="strip"><div class="tr"><figure class="pol" data-i="7" style="--r:-3.2deg"><div class="im"><img src="img/st/s07.jpg" alt="" loading="lazy"></div><figcaption>Jour 1<small>Draguignan</small></figcaption></figure><figure class="pol" data-i="9" style="--r:2.2deg"><div class="im"><img src="img/st/s09.jpg" alt="" loading="lazy"></div><figcaption>Jour 2<small>Draguignan</small></figcaption></figure><figure class="pol" data-i="8" style="--r:-1.5999999999999999deg"><div class="im"><img src="img/st/s08.jpg" alt="" loading="lazy"></div><figcaption>Jour 3<small>Draguignan</small></figcaption></figure><figure class="pol" data-i="10" style="--r:1.4000000000000001deg"><div class="im"><img src="img/st/s10.jpg" alt="" loading="lazy"></div><figcaption>Dernier jour<small>Cils</small></figcaption></figure><figure class="pol" data-i="13" style="--r:-2.4deg"><div class="im"><img src="img/st/s13.jpg" alt="" loading="lazy"></div><figcaption>Jour 1 sur 5<small>Ongles</small></figcaption></figure><figure class="pol" data-i="6" style="--r:3deg"><div class="im"><img src="img/st/s06.jpg" alt="" loading="lazy"></div><figcaption>Cil à cil<small>Courbure D</small></figcaption></figure><figure class="pol" data-i="15" style="--r:-3.2deg"><div class="im"><img src="img/st/s15.jpg" alt="" loading="lazy"></div><figcaption>Journée 1<small>Ongles</small></figcaption></figure><figure class="pol" data-i="5" style="--r:2.2deg"><div class="im"><img src="img/st/s05.jpg" alt="" loading="lazy"></div><figcaption>Extension<small>Cils</small></figcaption></figure><figure class="pol" data-i="16" style="--r:-1.5999999999999999deg"><div class="im"><img src="img/st/s16.jpg" alt="" loading="lazy"></div><figcaption>Journée 1<small>Ongles</small></figcaption></figure><figure class="pol" data-i="18" style="--r:1.4000000000000001deg"><div class="im"><img src="img/st/s18.jpg" alt="" loading="lazy"></div><figcaption>Modèles<small>Après-midi</small></figcaption></figure><figure class="pol" data-i="14" style="--r:-2.4deg"><div class="im"><img src="img/st/s14.jpg" alt="" loading="lazy"></div><figcaption>En session<small>Ongles</small></figcaption></figure><figure class="pol" data-i="7" style="--r:3deg"><div class="im"><img src="img/st/s07.jpg" alt="" loading="lazy"></div><figcaption>Jour 1<small>Draguignan</small></figcaption></figure><figure class="pol" data-i="9" style="--r:-3.2deg"><div class="im"><img src="img/st/s09.jpg" alt="" loading="lazy"></div><figcaption>Jour 2<small>Draguignan</small></figcaption></figure><figure class="pol" data-i="8" style="--r:2.2deg"><div class="im"><img src="img/st/s08.jpg" alt="" loading="lazy"></div><figcaption>Jour 3<small>Draguignan</small></figcaption></figure><figure class="pol" data-i="10" style="--r:-1.5999999999999999deg"><div class="im"><img src="img/st/s10.jpg" alt="" loading="lazy"></div><figcaption>Dernier jour<small>Cils</small></figcaption></figure><figure class="pol" data-i="13" style="--r:1.4000000000000001deg"><div class="im"><img src="img/st/s13.jpg" alt="" loading="lazy"></div><figcaption>Jour 1 sur 5<small>Ongles</small></figcaption></figure><figure class="pol" data-i="6" style="--r:-2.4deg"><div class="im"><img src="img/st/s06.jpg" alt="" loading="lazy"></div><figcaption>Cil à cil<small>Courbure D</small></figcaption></figure><figure class="pol" data-i="15" style="--r:3deg"><div class="im"><img src="img/st/s15.jpg" alt="" loading="lazy"></div><figcaption>Journée 1<small>Ongles</small></figcaption></figure><figure class="pol" data-i="5" style="--r:-3.2deg"><div class="im"><img src="img/st/s05.jpg" alt="" loading="lazy"></div><figcaption>Extension<small>Cils</small></figcaption></figure><figure class="pol" data-i="16" style="--r:2.2deg"><div class="im"><img src="img/st/s16.jpg" alt="" loading="lazy"></div><figcaption>Journée 1<small>Ongles</small></figcaption></figure><figure class="pol" data-i="18" style="--r:-1.5999999999999999deg"><div class="im"><img src="img/st/s18.jpg" alt="" loading="lazy"></div><figcaption>Modèles<small>Après-midi</small></figcaption></figure><figure class="pol" data-i="14" style="--r:1.4000000000000001deg"><div class="im"><img src="img/st/s14.jpg" alt="" loading="lazy"></div><figcaption>En session<small>Ongles</small></figcaption></figure></div></div></div>
 </section>
 
 <section class="sec" id="avis">
@@ -384,6 +537,8 @@ footer .row a:hover{color:var(--g)}
     <div>Cadre & ambiance <b>4,9</b><i style="--v:98%"></i></div>
     <div>Qualité <b>5,0</b><i style="--v:100%"></i></div>
   </div>
+  <div class="qt"><div class="q" id="qq"></div><div class="qa" id="qa"></div><div class="qd" id="qd"></div></div>
+  <button class="btn more" type="button" id="qret">Lire les retours en story</button>
 </section>
 
 <section class="sec" id="lieu">
@@ -490,6 +645,86 @@ $('#go').onclick=()=>{const S=summary();$('#tkd').innerHTML=S.slice(0,5).map(([a
 $('#tkx').onclick=()=>$('#tk').classList.remove('on');$('#tk').onclick=e=>{if(e.target.id==='tk')$('#tk').classList.remove('on')};
 $('#cp').onclick=()=>{const t='Bonjour, je voudrais réserver cette pose chez Luxury Beauty :\n'+summary().map(([a,b])=>a+' : '+b).join('\n');navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{$('#cp').textContent='Copié ✓';setTimeout(()=>$('#cp').textContent='Copier ma pose',1800)})};
 
+/* ---------- gold lacquer drip ---------- */
+{const sec=$('#mani'),svg=$('#drip');let W=0,H=0;
+ const D=[[.035,.022,.5],[.1,.012,.26],[.16,.03,.86],[.245,.016,.4],[.31,.026,1],[.405,.013,.32],[.47,.022,.66],[.56,.032,.92],[.64,.014,.38],[.71,.024,.74],[.8,.017,.5],[.87,.03,.96],[.945,.015,.42]];
+ const size=()=>{W=svg.clientWidth;H=svg.clientHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`)};
+ const path=(k,t,o)=>{const b=12+o*6;let d=`M0,-2 L${W},-2 L${W},${b}`;
+  for(let i=D.length-1;i>=0;i--){const[x,w0,l]=D[i];const w=Math.max(5,w0*Math.min(W,1400)*(1+o*.16))/2,cx=x*W,wob=Math.sin(t*1.3+i*1.7)*4*k;
+   const L=b+w+Math.max(0,(l*(H-60)*Math.pow(k,1.25)+wob+o*7)),r=w*1.18;
+   d+=` L${cx+w*2.4},${b} C${cx+w*1.1},${b} ${cx+w},${b+w*.6} ${cx+w*.92},${b+w*1.6} L${cx+w*.88},${Math.max(b+w*1.6,L-r*1.3)} C${cx+r*1.05},${L-r*.6} ${cx+r},${L+r*.9} ${cx},${L+r*.95} C${cx-r},${L+r*.9} ${cx-r*1.05},${L-r*.6} ${cx-w*.88},${Math.max(b+w*1.6,L-r*1.3)} L${cx-w*.92},${b+w*1.6} C${cx-w},${b+w*.6} ${cx-w*1.1},${b} ${cx-w*2.4},${b}`}
+  return d+` L0,${b} Z`};
+ svg.innerHTML=`<defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="#8c6b43"/><stop offset=".22" stop-color="#f6e6c6"/><stop offset=".4" stop-color="#c49a5e"/><stop offset=".58" stop-color="#fff2d6"/><stop offset=".78" stop-color="#a47d4c"/><stop offset="1" stop-color="#ecd3a4"/></linearGradient>
+  <linearGradient id="db" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c0d1f"/><stop offset="1" stop-color="#2a0510"/></linearGradient>
+  <linearGradient id="dh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+  <path id="dp0" fill="url(#db)"/><path id="dp1" fill="url(#dg)"/><path id="dp2" fill="url(#dh)" style="mix-blend-mode:screen"/>`;
+ const p0=$('#dp0'),p1=$('#dp1'),p2=$('#dp2');size();addEventListener('resize',size);
+ let on=false;new IntersectionObserver(e=>on=e[0].isIntersecting).observe(sec);
+ (function lp(t){requestAnimationFrame(lp);if(!on)return;const r=sec.getBoundingClientRect();let k=Math.min(1,Math.max(0,(innerHeight*1.02-r.top)/(innerHeight*.95)));if(RM)k=1;k=k*k*(3-2*k);const s=t/1000;
+  p0.setAttribute('d',path(Math.min(1,k*1.08),s+1,1));p1.setAttribute('d',path(k,s,0));p2.setAttribute('d',path(k,s,0))})(0)}
+
+/* ---------- stories ---------- */
+const SG=[{n:'Vos retours',hl:'17929902087150557',c:28,a:0,b:4},{n:'Formations',hl:'18021265898265053',c:11,a:5,b:18},{n:'Ongles',hl:'17932561472062898',c:23,a:19,b:24},{n:'Extensions cils',hl:'17941003699792341',c:26,a:25,b:28},{n:'Dermographie',hl:'18131033953396742',c:30,a:29,b:31}];
+const sImg=i=>`img/st/s${String(i).padStart(2,'0')}.jpg`,gOf=i=>SG.findIndex(g=>i>=g.a&&i<=g.b);
+$('#rings').innerHTML=SG.map((g,k)=>`<button type="button" class="ring" data-g="${k}"><span class="o"><img src="${sImg(g.c)}" alt="" loading="lazy"></span>${g.n}</button>`).join('');
+$$('#rings .ring').forEach(b=>b.onclick=()=>openSV(SG[+b.dataset.g].a));
+{const PICK=[23,21,26,30,22,15,28,19,31,10,20,27,16,8];const car=$('#car');
+ car.innerHTML=PICK.map(i=>`<button type="button" class="c" data-i="${i}"><img src="${sImg(i)}" alt="" loading="lazy"><span><b>${SG[gOf(i)].n}</b>À la une</span></button>`).join('');
+ const cs=[...car.children],n=cs.length,sec=$('#stories');let R=600,ang=0,cur=0;
+ cs.forEach(c=>c.onclick=()=>openSV(+c.dataset.i));
+ const lay=()=>{const cw=cs[0].offsetWidth;R=Math.round((cw+34)*n/(2*Math.PI));cs.forEach((c,i)=>c.style.transform=`rotateY(${i*360/n}deg) translateZ(${R}px)`)};
+ lay();addEventListener('resize',lay);
+ let on=false;new IntersectionObserver(e=>on=e[0].isIntersecting).observe(sec);
+ (function lp(){requestAnimationFrame(lp);if(!on)return;const r=sec.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+  ang+=((p*(360-360/n)+(RM?0:Math.sin(performance.now()/2400)*2))-ang)*.08;
+  car.style.transform=`translateZ(${-R}px) rotateX(-5deg) rotateY(${-ang}deg)`;$('#stp').parentNode.style.setProperty('--p',p);
+  cs.forEach((c,i)=>{const a=((i*360/n-ang)%360+540)%360-180,v=Math.cos(a*Math.PI/180);c.style.filter=`brightness(${(.28+.72*Math.max(0,v)**2).toFixed(3)})`})})()}
+
+/* ---------- story viewer ---------- */
+document.body.insertAdjacentHTML('beforeend',`<div id="sv" role="dialog" aria-modal="true" aria-label="Stories Luxury Beauty"><div class="bk"></div><button class="side l" type="button" aria-label="Précédente">‹</button><div class="fr"><div class="bars"></div><div class="top"><span class="av"><img alt=""></span><b>luxury_beauty_brignoles</b><em></em><button class="x" type="button" aria-label="Fermer">×</button></div><img class="im" alt=""><div class="nav"><button type="button" aria-label="Story précédente"></button><button type="button" aria-label="Story suivante"></button></div><a class="ig" target="_blank" rel="noopener">Voir sur Instagram ↗</a></div><button class="side r" type="button" aria-label="Suivante">›</button></div>`);
+const SV={i:0,g:-1,el:0,hold:false,open:false},sv=$('#sv'),svFr=sv.querySelector('.fr'),DUR=5200;
+function svRender(flip){const g=SG[SV.g],im=sv.querySelector('.im');
+ sv.querySelector('.bars').innerHTML=Array.from({length:g.b-g.a+1},(_,k)=>`<i class="${g.a+k<SV.i?'d':''}"><b></b></i>`).join('');
+ im.src=sImg(SV.i);im.classList.remove('nx');void im.offsetWidth;im.classList.add('nx');
+ sv.querySelector('.bk').style.backgroundImage=`url(${sImg(SV.i)})`;sv.querySelector('.av img').src=sImg(g.c);sv.querySelector('.top em').textContent=g.n;
+ sv.querySelector('.ig').href=`https://www.instagram.com/stories/highlights/${g.hl}/`;
+ if(flip){svFr.classList.remove('flip');void svFr.offsetWidth;svFr.classList.add('flip')}
+ if(SV.i<31){const p=new Image();p.src=sImg(SV.i+1)}SV.el=0}
+function svGo(i){if(i<0)i=0;if(i>31)return closeSV();const g=gOf(i),fl=g!==SV.g&&SV.open;SV.i=i;SV.g=g;svRender(fl)}
+function openSV(i){SV.g=-1;SV.open=false;svGo(i);SV.open=true;sv.classList.add('on');document.documentElement.style.overflow='hidden'}
+function closeSV(){SV.open=false;sv.classList.remove('on');document.documentElement.style.overflow=''}
+sv.querySelector('.x').onclick=closeSV;sv.onclick=e=>{if(e.target===sv||e.target.classList.contains('bk'))closeSV()};
+const [nb0,nb1]=sv.querySelectorAll('.nav button');let hd=0;
+[nb0,nb1].forEach((b,k)=>{b.addEventListener('pointerdown',()=>{SV.hold=true;hd=performance.now()});b.addEventListener('pointerup',()=>{SV.hold=false;if(performance.now()-hd<260)svGo(SV.i+(k?1:-1))});b.addEventListener('pointerleave',()=>SV.hold=false)});
+sv.querySelector('.side.l').onclick=()=>svGo(SV.i-1);sv.querySelector('.side.r').onclick=()=>svGo(SV.i+1);
+addEventListener('keydown',e=>{if(!SV.open)return;if(e.key==='Escape')closeSV();if(e.key==='ArrowRight')svGo(SV.i+1);if(e.key==='ArrowLeft')svGo(SV.i-1)});
+{let last=performance.now();(function lp(t){requestAnimationFrame(lp);const dt=t-last;last=t;if(!SV.open)return;if(!SV.hold)SV.el+=Math.min(dt,60);
+ const g=SG[SV.g],bar=sv.querySelectorAll('.bars i')[SV.i-g.a];if(bar)bar.firstChild.style.transform=`scaleX(${Math.min(1,SV.el/DUR)})`;if(SV.el>=DUR)svGo(SV.i+1)})(last)}
+
+/* ---------- autoplay videos in view ---------- */
+{const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.preload==='none')v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.15});$$('video[data-auto]').forEach(v=>vo.observe(v))}
+
+/* ---------- parallax ---------- */
+{const els=$$('[data-sp]');const up=()=>els.forEach(el=>{const r=el.getBoundingClientRect();el.style.transform=`translateY(${((r.top+r.height/2-innerHeight/2)*+el.dataset.sp).toFixed(1)}px)`});if(!RM){addEventListener('scroll',up,{passive:true});up()}}
+
+/* ---------- quotes ---------- */
+{const Q=[['Je viens de Paris pour que Fiona s’occupe de mes cils une fois par mois !','Avis Planity'],
+ ['Des expériences absolument parfaites ! Chaque prestation est réalisée avec un professionnalisme irréprochable.','Avis Planity'],
+ ['Elle m’a mise à l’aise. Avec Fiona, je reviendrai sans hésiter.','Message d’une cliente'],
+ ['Merci à Cyndie pour son superbe travail. Je suis ravie, mes ongles sont magnifiques.','Avis Planity'],
+ ['Super formatrice ! J’ai beaucoup appris en n’ayant jamais touché une pince. J’ai adoré.','Tiffany · formation cils avec Vanina'],
+ ['Elle m’a donné bien plus qu’une formation : confiance, force, et la certitude que j’étais capable.','Tiph’à Cil · ancienne stagiaire']];
+ const q=$('#qq'),a=$('#qa'),d=$('#qd');let i=-1,tm=0,on=false;
+ d.innerHTML=Q.map((_,k)=>`<button type="button" aria-label="Avis ${k+1}"></button>`).join('');
+ const show=k=>{i=(k+Q.length)%Q.length;q.classList.add('out');a.style.opacity=0;
+  setTimeout(()=>{q.classList.remove('out','in');q.innerHTML=Q[i][0].split(' ').map((w,j)=>`<span style="transition-delay:${(j*.045).toFixed(2)}s">${w}</span>`).join(' ');a.textContent=Q[i][1];void q.offsetWidth;q.classList.add('in');a.style.opacity=1},i===0&&!q.children.length?0:480);
+  [...d.children].forEach((b,j)=>b.classList.toggle('on',j===i));clearTimeout(tm);tm=setTimeout(()=>on&&show(i+1),7200)};
+ [...d.children].forEach((b,k)=>b.onclick=()=>show(k));
+ new IntersectionObserver(e=>{const w=on;on=e[0].isIntersecting;if(on&&!w)show(i<0?0:i+1)}).observe(q);
+ $('#qret').onclick=()=>openSV(0)}
+$$('.pol[data-i]').forEach(p=>p.onclick=()=>openSV(+p.dataset.i));
+
+
 /* ---------- 3D hand ---------- */
 let HAND=null;
 (function(){
@@ -512,6 +747,24 @@ let HAND=null;
   vertexShader:'attribute float seed;uniform float t,px;varying float a;void main(){vec3 p=position;p.y+=mod(t*.012+seed,1.)*.2-.1;p.x+=sin(t*.3+seed*40.)*.02;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;a=.35+.65*pow(.5+.5*sin(t*1.7+seed*60.),4.);gl_PointSize=(1.5+seed*3.)*px*(.9/-mv.z);}',
   fragmentShader:'varying float a;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(1.,.84,.58,a*smoothstep(.5,0.,d));}'});
  const dust=new THREE.Points(pg,pm);S.add(dust);
+ // satin drape behind the hand (hero)
+ const mobS=innerWidth<760,SU={uT:{value:0}};
+ const sat=new THREE.MeshPhysicalMaterial({color:new THREE.Color(0x6a4026).convertSRGBToLinear(),roughness:.27,metalness:.62,clearcoat:.22,clearcoatRoughness:.35,sheen:new THREE.Color(0xd9a066),envMapIntensity:.75,transparent:true});
+ sat.onBeforeCompile=sh=>{sh.uniforms.uT=SU.uT;
+  sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
+   uniform float uT;
+   float sH(vec2 p){vec2 q=p*6.2;
+    return .032*sin(q.x*1.05+q.y*.5+uT*.21)
+     +.02*sin(q.x*2.2-q.y*1.15-uT*.29+1.7)
+     +.008*sin(q.x*4.3+q.y*2.4+uT*.4+.4)
+     +.03*pow(.5+.5*sin(q.x*.78-q.y*1.6+uT*.17),7.)
+     -.022*pow(.5+.5*sin(q.x*1.85+q.y*.85-uT*.24+2.),9.);}`)
+   .replace('#include <beginnormal_vertex>','float e=.0025;vec2 P=position.xy;float h0=sH(P);vec3 objectNormal=normalize(vec3(-(sH(P+vec2(e,0.))-h0)/e,-(sH(P+vec2(0.,e))-h0)/e,1.));')
+   .replace('#include <begin_vertex>','vec3 transformed=vec3(position.xy,h0);')};
+ const satin=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.7,mobS?150:260,mobS?100:170),sat);satin.position.set(0,-.06,-.4);satin.rotation.x=-.4;satin.renderOrder=-1;S.add(satin);
+ const sweep=new THREE.PointLight(0xffd29a,1,1.3,2);S.add(sweep);
+ let INTRO=RM?1:0;
+
  const piv=new THREE.Group(),rot=new THREE.Group();piv.add(rot);S.add(piv);
  const U={uA:{value:[]},uD:{value:[]},uN:{value:[]},uLen:{value:0},uShape:{value:0},uSt:{value:0},uC1:{value:new THREE.Color()},uC2:{value:new THREE.Color()},uT:{value:0},uMix:{value:1},uNext:{value:new THREE.Color()}};
  const tg={len:0,shape:0};
@@ -634,10 +887,11 @@ let HAND=null;
   if(!drag){vy*=.94;dragY+=vy;if(Math.abs(vy)<.0005)dragY+=(0-dragY)*.01}
   auto+=dt;rot.rotation.y=dragY+Math.sin(auto*.45)*.38+mx*.3;rot.rotation.x=-.18+Math.sin(auto*.3)*.05+my*.12;rot.rotation.z=(w||mob?0:-.32)+Math.sin(auto*.5)*.03;
   pul*=.92;rot.scale.setScalar(1+pul*.03);
-  C.position.set(0,0,mob?.95:.8);C.lookAt(0,0,0);dust.rotation.y=t*.02;
+  if(window.__go)INTRO=Math.min(1,INTRO+dt*.4);const ci=1-Math.pow(1-INTRO,3);C.position.set(0,(1-ci)*.06,(mob?.95:.8)+(1-ci)*1.1);C.lookAt(0,0,0);
+  SU.uT.value=t;const so=Math.max(0,Math.min(1,st.hero*1.6-.25));sat.opacity=so;satin.visible=so>.01;sweep.intensity=.9*so;sweep.position.set(Math.sin(t*.23)*.75,.16+Math.cos(t*.16)*.12,.06);dust.rotation.y=t*.02;
   R.render(S,C)});
 })();
-function finish(){$('#ldb').style.transform='scaleX(1)';setTimeout(()=>{$('#ld').classList.add('out');$$('#hero .ws').forEach(e=>e.classList.add('in'))},RM?0:900)}
+function finish(){window.__go=1;$('#ldb').style.transform='scaleX(1)';setTimeout(()=>{$('#ld').classList.add('out');$$('#hero .ws').forEach(e=>e.classList.add('in'))},RM?0:900)}
 sync();
 setTimeout(()=>{if(!$('#ld').classList.contains('out'))finish()},9000);
 </script>
