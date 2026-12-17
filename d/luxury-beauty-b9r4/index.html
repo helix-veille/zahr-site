@@ -161,7 +161,7 @@ main{position:relative;z-index:2}
 .tot .n{max-width:200px;text-align:right;font-size:12px;color:var(--t3)}
 .panel .btns{margin-top:22px}
 .credit{font:300 italic 14px var(--serif);color:var(--t3);margin-top:-4px}
-@media(max-width:960px){#studio{display:block;padding-bottom:0}.stage{position:sticky;top:0;height:44svh;margin-top:10px}.stage .tag{left:0;right:auto;top:84px;text-align:left}.stage .tag b{font-size:36px}.panel{height:56svh;overflow-y:auto;overscroll-behavior:contain;border-radius:26px 26px 0 0;padding:26px 20px 30px;-webkit-overflow-scrolling:touch}.panel:before{display:none}.ch{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}.ch::-webkit-scrollbar{display:none}.ch button{flex:none}.st{margin-bottom:18px}.tot .p{font-size:42px}}
+@media(max-width:960px){#studio{display:block;padding-bottom:0}.stage{position:sticky;top:0;height:44svh;margin-top:10px}.stage .tag{left:auto;right:0;top:auto;bottom:26px;text-align:right}.stage .tag b{font-size:36px}.panel{height:56svh;overflow-y:auto;overscroll-behavior:contain;border-radius:26px 26px 0 0;padding:26px 20px 30px;-webkit-overflow-scrolling:touch}.panel:before{display:none}.ch{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}.ch::-webkit-scrollbar{display:none}.ch button{flex:none}.st{margin-bottom:18px}.tot .p{font-size:42px}}
 
 /* ticket */
 #tk{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(6,4,3,.78);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;padding:20px}
@@ -402,7 +402,7 @@ footer .row a:hover{color:var(--g)}
 
 <footer>
   <div class="big gt">Luxury Beauty</div>
-  <div class="row"><span><a href="https://www.instagram.com/luxury_beauty_brignoles/" target="_blank" rel="noopener">Instagram ↗</a> · <a href="https://www.planity.com/luxury-beauty-brignoles-83170" target="_blank" rel="noopener">Planity ↗</a></span><span>11 bis avenue Dréo · Brignoles</span><span>Site imaginé par <a href="https://zahr.fr" target="_blank" rel="noopener">ZAHR</a></span></div>
+  <div class="row"><span><a href="https://www.instagram.com/luxury_beauty_brignoles/" target="_blank" rel="noopener">Instagram ↗</a> · <a href="https://www.planity.com/luxury-beauty-brignoles-83170" target="_blank" rel="noopener">Planity ↗</a></span><span>11 bis avenue Dréo · Brignoles</span><span>Site imaginé par <a href="https://zahr.fr" target="_blank" rel="noopener">ZAHR</a></span></div><div class="row" style="margin-top:14px;font-size:11px"><span>Main 3D : « <a href="https://sketchfab.com/3d-models/female-hand-0144539af191427fb6b8185a17bac675" target="_blank" rel="noopener">Female Hand</a> » par yanix, licence <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span></div>
 </footer>
 
 <div id="tk" role="dialog" aria-modal="true" aria-label="Votre pose">
@@ -457,7 +457,7 @@ $('#stars').innerHTML=Array.from({length:5},(_,i)=>`<svg viewBox="0 0 24 24" sty
 
 /* ---------- nail studio data ---------- */
 const STY=[
- {n:'Émeraude',f:'Émeraude pailletée',by:'Mélinda',sw:'radial-gradient(circle at 35% 30%,#3d9b70,#0b4d34 55%,#05261a)',c1:[.03,.25,.16],c2:[.75,.85,.8],k:0},
+ {n:'Émeraude',f:'Émeraude pailletée',by:'Mélinda',sw:'radial-gradient(circle at 35% 30%,#3d9b70,#0b4d34 55%,#05261a)',c1:[.008,.1,.06],c2:[.75,.85,.8],k:0},
  {n:'Bordeaux',f:'Bordeaux œil-de-chat',by:'Vanina',sw:'linear-gradient(115deg,#3a0613 30%,#c34d6b 50%,#3a0613 70%)',c1:[.075,.004,.014],c2:[.8,.2,.3],k:1},
  {n:'Noir laqué',f:'Noir laqué',by:'Mélinda',sw:'radial-gradient(circle at 35% 30%,#555,#050505 55%)',c1:[.006,.006,.007],c2:[1,1,1],k:2},
  {n:'Nude & or',f:'Nude & filet d\'or',by:'Vanina',sw:'linear-gradient(180deg,#d4a35b 0 18%,#e8b9a6 18%)',c1:[.78,.5,.42],c2:[.85,.62,.28],k:3},
@@ -495,16 +495,16 @@ let HAND=null;
 (function(){
  if(!window.THREE)return finish();
  const box=$('#gl');let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){return finish()}
- R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.08;R.physicallyCorrectLights=false;box.appendChild(R.domElement);
+ R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.92;R.physicallyCorrectLights=false;box.appendChild(R.domElement);
  const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(26,innerWidth/innerHeight,.01,20);
  // studio environment for reflections : dark room with warm softboxes
  {const es=new THREE.Scene();es.add(new THREE.Mesh(new THREE.BoxGeometry(10,10,10),new THREE.MeshBasicMaterial({color:0x0e0907,side:THREE.BackSide})));
   const pl=(w,h,c,p,r)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));m.position.set(...p);m.lookAt(0,0,0);es.add(m)};
   pl(3,1.2,0xfff2dd,[0,4,2]);pl(1.2,4,0xffd9a8,[-4.5,0,1]);pl(1,3,0xffffff,[4.5,1,-1]);pl(6,.5,0x8a5a3a,[0,-4.6,0]);
   const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(es,.03).texture}
- S.add(new THREE.HemisphereLight(0xffeedd,0x2a1810,.55));
- const key=new THREE.DirectionalLight(0xfff0dc,1.6);key.position.set(1.5,2.5,3);S.add(key);
- const rim=new THREE.DirectionalLight(0xffc48a,1.4);rim.position.set(-3,1,-2);S.add(rim);
+ S.add(new THREE.HemisphereLight(0xffe6d2,0x1a0d08,.22));
+ const key=new THREE.DirectionalLight(0xfff0dc,2.3);key.position.set(-2.2,2.6,1.6);S.add(key);const fill=new THREE.DirectionalLight(0xffd8c0,.35);fill.position.set(2,-.5,2);S.add(fill);
+ const rim=new THREE.DirectionalLight(0xffb978,1.8);rim.position.set(2.6,1.4,-2.2);S.add(rim);
  // gold dust
  const pg=new THREE.BufferGeometry(),N=420,pp=new Float32Array(N*3),ps=new Float32Array(N);for(let i=0;i<N;i++){pp[i*3]=(Math.random()-.5)*1.4;pp[i*3+1]=(Math.random()-.5)*1.1;pp[i*3+2]=(Math.random()-.5)*.8-.1;ps[i]=Math.random()}
  pg.setAttribute('position',new THREE.BufferAttribute(pp,3));pg.setAttribute('seed',new THREE.BufferAttribute(ps,1));
@@ -519,12 +519,32 @@ let HAND=null;
  const gl=new THREE.GLTFLoader();gl.setDRACOLoader(dl);
  let ready=false,J;
  const prog=k=>{$('#ldb').style.transform='scaleX('+k+')'};
- fetch('3d/main.json').then(r=>r.json()).then(j=>{J=j;gl.load('3d/main.glb',g=>build(g),e=>prog(e.total?e.loaded/e.total:.5),()=>finish())}).catch(()=>finish());
+ fetch('3d/scan.json').then(r=>r.json()).then(j=>{J=j;gl.load('3d/scan.glb',g=>build(g),e=>prog(e.total?e.loaded/e.total:.5),()=>finish())}).catch(()=>finish());
  function build(g){
   const V=a=>new THREE.Vector3(...a);
-  for(let f=1;f<=5;f++){const o=J[f];const a=V(o.a),b=V(o.b),d=b.clone().sub(a).normalize(),n=V(o.n);n.sub(d.clone().multiplyScalar(n.dot(d))).normalize();U.uA.value.push(a);U.uD.value.push(d);U.uN.value.push(n)}
-  const skin=new THREE.MeshPhysicalMaterial({color:new THREE.Color(0xd39a80).convertSRGBToLinear(),roughness:.5,metalness:0,clearcoat:.12,clearcoatRoughness:.6,sheen:new THREE.Color(0x5a2418),envMapIntensity:.5});
-  skin.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nfloat rimS=pow(1.-abs(dot(normalize(vViewPosition),normal)),2.2);totalEmissiveRadiance+=vec3(.55,.16,.08)*rimS*.22;')};
+  for(let f=1;f<=5;f++){const o=J.f[f];const a=V(o.a),b=V(o.b),d=b.clone().sub(a).normalize(),n=V(o.n);n.sub(d.clone().multiplyScalar(n.dot(d))).normalize();U.uA.value.push(a);U.uD.value.push(d);U.uN.value.push(n)}
+  const skin=new THREE.MeshPhysicalMaterial({color:new THREE.Color(0xc98d72).convertSRGBToLinear(),roughness:.46,metalness:0,clearcoat:.18,clearcoatRoughness:.45,sheen:new THREE.Color(0x6a2a1c),envMapIntensity:.55,transparent:true});
+  skin.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{uA:U.uA});
+   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n#ifndef USE_COLOR\nattribute vec3 color;\n#endif\nvarying vec3 vO;varying float vAO;').replace('#include <begin_vertex>','#include <begin_vertex>\nvO=position;vAO=color.b;');
+   sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
+    uniform vec3 uA[5];uniform mat4 modelMatrix;varying vec3 vO;varying float vAO;
+    float h3(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+    float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}`)
+   .replace('#include <color_fragment>',`#include <color_fragment>
+    float tipd=1e3;for(int i=0;i<5;i++)tipd=min(tipd,distance(vO,uA[i]));
+    float ao=smoothstep(.15,1.,vAO);
+    float blot=n3(vO*180.)*.5+n3(vO*45.)*.5;
+    vec3 base=diffuseColor.rgb*(.92+.16*blot);
+    base=mix(base,base*vec3(1.05,.72,.66),smoothstep(.028,.004,tipd)*.55);
+    base=mix(base*vec3(.86,.6,.56),base,ao);
+    diffuseColor.rgb=base;`)
+   .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+    {vec3 q=vO*2600.;float e=.35;vec3 g=vec3(n3(q+vec3(e,0,0))-n3(q-vec3(e,0,0)),n3(q+vec3(0,e,0))-n3(q-vec3(0,e,0)),n3(q+vec3(0,0,e))-n3(q-vec3(0,0,e)));
+     vec3 gv=(viewMatrix*modelMatrix*vec4(g,0.)).xyz;normal=normalize(normal-gv*.09);}`)
+   .replace('#include <dithering_fragment>','#include <dithering_fragment>\ngl_FragColor.a*=smoothstep(.004,.05,vO.y);').replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(.62,.4,smoothstep(.3,1.,vAO))+n3(vO*900.)*.08;')
+   .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+    float wrap=pow(1.-abs(dot(normalize(vViewPosition),normal)),2.4);
+    totalEmissiveRadiance+=vec3(.62,.17,.09)*wrap*.16*ao+vec3(.5,.12,.08)*smoothstep(.03,.0,tipd)*.06;`)};
   const nail=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.12,metalness:0,clearcoat:1,clearcoatRoughness:.04,side:THREE.DoubleSide,envMapIntensity:.9});
   nail.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
    sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
@@ -572,7 +592,7 @@ let HAND=null;
   };
   g.scene.traverse(o=>{if(o.isMesh){o.material=o.material.name==='nail'?nail:skin;o.frustumCulled=false}});
   // orient : fingers up, back of the hand toward the camera
-  const hand=V(J.hand),tip=V(J['3'].b),ctr=hand.clone().lerp(tip,.45);
+  const hand=V(J.wrist),tip=V(J.f[3].b),ctr=hand.clone().lerp(tip,.5);
   const up=tip.clone().sub(hand).normalize();
   let bk=U.uN.value[1].clone().add(U.uN.value[2]).add(U.uN.value[3]);bk.sub(up.clone().multiplyScalar(bk.dot(up))).normalize();
   const rx=new THREE.Vector3().crossVectors(up,bk);
@@ -609,7 +629,7 @@ let HAND=null;
   if(st.hero>.6&&cyc===-1&&st.studio<.2){cyc=ST.s}
   const mob=innerWidth<760,w=st.studio>st.hero?1:0,cd=mob?.95:.8,hH=cd*Math.tan(13*Math.PI/180),hW=hH*innerWidth/innerHeight;
   let tx=mob?0:.15,ty=mob?.09:.012,sc=mob?.82:1.05;
-  if(w){const r=stage.getBoundingClientRect();tx=((r.left+r.width/2)/innerWidth*2-1)*hW;ty=-((r.top+r.height*(mob?.6:.68))/innerHeight*2-1)*hH;sc=mob?1.05:1.3}
+  if(w){const r=stage.getBoundingClientRect();tx=((r.left+r.width/2)/innerWidth*2-1)*hW;ty=-((r.top+r.height*(mob?.78:.68))/innerHeight*2-1)*hH;sc=mob?.88:1.3}
   piv.position.x+=(tx-piv.position.x)*.06;piv.position.y+=(ty-piv.position.y)*.06;const k=piv.scale.x+(sc-piv.scale.x)*.06;piv.scale.setScalar(k);
   if(!drag){vy*=.94;dragY+=vy;if(Math.abs(vy)<.0005)dragY+=(0-dragY)*.01}
   auto+=dt;rot.rotation.y=dragY+Math.sin(auto*.45)*.38+mx*.3;rot.rotation.x=-.18+Math.sin(auto*.3)*.05+my*.12;rot.rotation.z=(w||mob?0:-.32)+Math.sin(auto*.5)*.03;
