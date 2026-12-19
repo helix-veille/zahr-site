@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ZAHR"><link rel="manifest" href="/manifest.webmanifest">
 <base href="/monde/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0E1813">
@@ -33,6 +34,8 @@ canvas{display:block;touch-action:none}button{font:inherit;color:inherit;cursor:
 @keyframes tourne{to{transform:rotate(360deg)}}
 #bar{position:fixed;top:12px;left:14px;right:14px;display:flex;gap:8px;align-items:center;pointer-events:none;z-index:3}
 #bar b{letter-spacing:.25em;font-weight:500;margin-right:auto;text-shadow:0 1px 6px #000;text-transform:uppercase;font-size:12px}
+#pe-aide{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 40px));background:#0f0c09f2;border:1px solid #6a5238;border-radius:14px;padding:16px 18px;z-index:20;backdrop-filter:blur(8px)}#pe-aide.on{display:block}#pe-aide b{font-weight:500}#pe-aide p{margin:8px 0;opacity:.9}#pe-aide ol{margin:0;padding-left:20px;opacity:.9}#pe-aide .x{position:absolute;top:6px;right:8px;background:none;border:0;font-size:22px;opacity:.7}
+#bar button{white-space:nowrap}
 #bar button,.cta{pointer-events:auto;background:#14100ccc;border:1px solid #6a5238;border-radius:9px;padding:8px 12px;backdrop-filter:blur(6px)}
 #bar button:hover,.cta:hover{border-color:#d9b27a}
 #aide{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);opacity:.75;text-shadow:0 1px 4px #000;font-size:12px;text-align:center;pointer-events:none;white-space:nowrap}
@@ -84,7 +87,7 @@ canvas{filter:contrast(1.16) saturate(1.06)}
 </head><body><noscript><h1>ZAHR Digital · Agence web dans le Var</h1><p>Sites internet sur mesure, outils de gestion et automatisations. La Maison ZAHR est une visite privée en 3D qui demande JavaScript.</p><p><a href="https://zahr.fr/classique.html">Voir la version classique du site</a></p></noscript>
 <div id="voile"><div><svg viewBox="0 0 256 256"><path fill="#E4D1AB" d="M128.0 120.0L103.73 82.87A29 29 0 1 1 152.27 82.87Z M136.0 128.0L173.13 103.73A29 29 0 1 1 173.13 152.27Z M128.0 136.0L152.27 173.13A29 29 0 1 1 103.73 173.13Z M120.0 128.0L82.87 152.27A29 29 0 1 1 82.87 103.73Z"/></svg><b>Maison ZAHR</b><i id="charge">Chargement…</i><u id="jauge"><s></s></u><button id="entrerVilla" hidden>Entrer dans la villa</button><a id="classique" href="https://zahr.fr/classique.html">Version classique</a></div></div>
 
-<div id="bar"><svg id="logo" viewBox="40 40 176 176" aria-hidden="true"><path fill="#E4D1AB" d="M128.0 120.0L103.73 82.87A29 29 0 1 1 152.27 82.87Z M136.0 128.0L173.13 103.73A29 29 0 1 1 173.13 152.27Z M128.0 136.0L152.27 173.13A29 29 0 1 1 103.73 173.13Z M120.0 128.0L82.87 152.27A29 29 0 1 1 82.87 103.73Z"/></svg><b id="nom"></b><button id="decouvrir">Découvrir</button><button id="zones">Se téléporter</button><button id="vue" hidden></button><button id="perso" hidden>Vestiaire</button><button id="qual"></button></div>
+<div id="bar"><svg id="logo" viewBox="40 40 176 176" aria-hidden="true"><path fill="#E4D1AB" d="M128.0 120.0L103.73 82.87A29 29 0 1 1 152.27 82.87Z M136.0 128.0L173.13 103.73A29 29 0 1 1 173.13 152.27Z M128.0 136.0L152.27 173.13A29 29 0 1 1 103.73 173.13Z M120.0 128.0L82.87 152.27A29 29 0 1 1 82.87 103.73Z"/></svg><b id="nom"></b><button id="decouvrir">Découvrir</button><button id="zones">Se téléporter</button><button id="vue" hidden></button><button id="perso" hidden>Vestiaire</button><button id="pe" hidden>Plein écran</button><button id="qual"></button></div><div id="pe-aide" role="dialog"><button class="x" aria-label="Fermer">×</button><b>Plein écran sur iPhone</b><p>Safari ne met en plein écran que les sites ajoutés à l'écran d'accueil :</p><ol><li>touchez <b>Partager</b> (le carré avec la flèche) ;</li><li>choisissez <b>« Sur l'écran d'accueil »</b> ;</li><li>ouvrez ZAHR depuis la nouvelle icône : la visite s'affiche en plein écran.</li></ol></div>
 <div id="liste"></div>
 <div id="vestiaire"></div><div id="grille"></div>
 <div id="carte" class="off"></div><div id="fondu"></div>
@@ -494,11 +497,16 @@ function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/10
 requestAnimationFrame(frame)
 </script>
 <script>
-// Téléphone : au premier toucher, plein écran verrouillé en paysage (Android). iPhone ne le permet pas : l'écran « Tournez » reste.
-(()=>{const coarse=matchMedia('(pointer:coarse)').matches,el=document.documentElement,ok=coarse&&el.requestFullscreen&&screen.orientation&&screen.orientation.lock;if(!ok)return
- const b=document.getElementById('coucher');b.hidden=false;document.getElementById('tourner-aide').textContent='Ou touchez le bouton : la visite se met en paysage toute seule.'
- let fait=false;const coucher=async()=>{try{if(!document.fullscreenElement)await el.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape');fait=true;window.zahrPaysage=true}catch(e){window.zahrPaysageErreur=String(e&&e.name||e)}}
- addEventListener('pointerup',()=>{if(!fait||!document.fullscreenElement)coucher()},true);b.onclick=coucher
- document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)fait=false})})()
+// Plein écran : au premier toucher sur téléphone et tablette (Android, iPad), puis via le bouton « Plein écran ».
+// iPhone : Safari ne le permet qu'aux sites ajoutés à l'écran d'accueil ; le bouton explique comment faire.
+(()=>{const el=document.documentElement,b=$('pe'),aide=$('pe-aide'),c=$('coucher'),req=el.requestFullscreen||el.webkitRequestFullscreen,
+ fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement,appli=navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches
+ if(appli||!matchMedia('(pointer:coarse)').matches)return
+ aide.querySelector('.x').onclick=()=>aide.classList.remove('on')
+ if(!req){b.hidden=false;b.onclick=()=>aide.classList.toggle('on');return}
+ const plein=async()=>{try{if(!fsEl())await req.call(el,{navigationUI:'hide'})}catch(e){}try{await screen.orientation.lock('landscape');window.zahrPaysage=true}catch(e){}}
+ let auto=true;addEventListener('pointerup',()=>{if(auto&&!fsEl()){auto=false;plein()}},true)
+ b.onclick=plein;c.hidden=false;c.onclick=plein;$('tourner-aide').textContent='Ou touchez le bouton : la visite passe en plein écran.'
+ const maj=()=>{b.hidden=!!fsEl()};maj();document.addEventListener('fullscreenchange',maj);document.addEventListener('webkitfullscreenchange',maj)})()
 </script><script src="jeu.js"></script><script src="atmosphere.js"></script><script src="v1-donnees.js"></script><script src="v1.js"></script></body></html>
 
