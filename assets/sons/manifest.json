@@ -1,0 +1,304 @@
+{
+ "theme": "glass",
+ "format": "ogg",
+ "formats": [
+  "ogg"
+ ],
+ "sounds": [
+  {
+   "name": "pas_1",
+   "file": "pas_1.ogg",
+   "files": [
+    "pas_1.ogg"
+   ],
+   "sound": "step/heels",
+   "dur_s": 0.483,
+   "lufs_max": -19.2,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 3,
+    "recording": "recording 2 of 3"
+   }
+  },
+  {
+   "name": "pas_2",
+   "file": "pas_2.ogg",
+   "files": [
+    "pas_2.ogg"
+   ],
+   "sound": "step/heels",
+   "dur_s": 0.462,
+   "lufs_max": -19.6,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 3,
+    "recording": "recording 1 of 3"
+   }
+  },
+  {
+   "name": "pas_3",
+   "file": "pas_3.ogg",
+   "files": [
+    "pas_3.ogg"
+   ],
+   "sound": "step/heels",
+   "dur_s": 0.475,
+   "lufs_max": -19.3,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 3,
+    "recording": "recording 2 of 3"
+   }
+  },
+  {
+   "name": "pas_4",
+   "file": "pas_4.ogg",
+   "files": [
+    "pas_4.ogg"
+   ],
+   "sound": "step/heels",
+   "dur_s": 0.485,
+   "lufs_max": -19.6,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 3,
+    "recording": "recording 1 of 3"
+   }
+  },
+  {
+   "name": "pas_5",
+   "file": "pas_5.ogg",
+   "files": [
+    "pas_5.ogg"
+   ],
+   "sound": "step/heels",
+   "dur_s": 0.483,
+   "lufs_max": -19.2,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 3,
+    "recording": "recording 2 of 3"
+   }
+  },
+  {
+   "name": "pas_gravier_1",
+   "file": "pas_gravier_1.ogg",
+   "files": [
+    "pas_gravier_1.ogg"
+   ],
+   "sound": "step/pebbles",
+   "dur_s": 0.577,
+   "lufs_max": -17.1,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 6,
+    "of": 9,
+    "recording": "recording 6 of 9"
+   }
+  },
+  {
+   "name": "pas_gravier_2",
+   "file": "pas_gravier_2.ogg",
+   "files": [
+    "pas_gravier_2.ogg"
+   ],
+   "sound": "step/pebbles",
+   "dur_s": 0.492,
+   "lufs_max": -15.8,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 7,
+    "of": 9,
+    "recording": "recording 7 of 9"
+   }
+  },
+  {
+   "name": "pas_gravier_3",
+   "file": "pas_gravier_3.ogg",
+   "files": [
+    "pas_gravier_3.ogg"
+   ],
+   "sound": "step/pebbles",
+   "dur_s": 0.645,
+   "lufs_max": -16.7,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 8,
+    "of": 9,
+    "recording": "recording 8 of 9"
+   }
+  },
+  {
+   "name": "pas_gravier_4",
+   "file": "pas_gravier_4.ogg",
+   "files": [
+    "pas_gravier_4.ogg"
+   ],
+   "sound": "step/pebbles",
+   "dur_s": 0.509,
+   "lufs_max": -16.2,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 9,
+    "of": 9,
+    "recording": "recording 9 of 9"
+   }
+  },
+  {
+   "name": "saut",
+   "file": "saut.ogg",
+   "files": [
+    "saut.ogg"
+   ],
+   "sound": "whoosh/cloth",
+   "dur_s": 0.4,
+   "lufs_max": -16.8,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 1,
+    "recording": "recording 1 of 1"
+   }
+  },
+  {
+   "name": "reception",
+   "file": "reception.ogg",
+   "files": [
+    "reception.ogg"
+   ],
+   "sound": "person/fall",
+   "dur_s": 1.998,
+   "lufs_max": -15.1,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 2,
+    "recording": "recording 2 of 2"
+   }
+  },
+  {
+   "name": "trefle",
+   "file": "trefle.ogg",
+   "files": [
+    "trefle.ogg"
+   ],
+   "sound": "pickup/blip",
+   "dur_s": 0.584,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true,
+   "pitch": "D6"
+  },
+  {
+   "name": "victoire",
+   "file": "victoire.ogg",
+   "files": [
+    "victoire.ogg"
+   ],
+   "sound": "win/fanfare",
+   "dur_s": 2.5,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true,
+   "pitch": "D5"
+  },
+  {
+   "name": "porte",
+   "file": "porte.ogg",
+   "files": [
+    "porte.ogg"
+   ],
+   "sound": "whoosh/deep",
+   "dur_s": 2.119,
+   "lufs_max": -14.3,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 4,
+    "recording": "recording 2 of 4"
+   }
+  },
+  {
+   "name": "clic",
+   "file": "clic.ogg",
+   "files": [
+    "clic.ogg"
+   ],
+   "sound": "keyboard/mechanical",
+   "dur_s": 0.395,
+   "lufs_max": -18.4,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 2,
+    "recording": "recording 2 of 2"
+   }
+  },
+  {
+   "name": "amb_interieur",
+   "file": "amb_interieur.ogg",
+   "files": [
+    "amb_interieur.ogg"
+   ],
+   "sound": "room_tone/quiet",
+   "dur_s": 20.0,
+   "lufs_max": -30.0,
+   "loop": true,
+   "ok": true
+  },
+  {
+   "name": "amb_jardin",
+   "file": "amb_jardin.ogg",
+   "files": [
+    "amb_jardin.ogg"
+   ],
+   "sound": "wind/trees",
+   "dur_s": 24.0,
+   "lufs_max": -30.0,
+   "loop": true,
+   "ok": true
+  },
+  {
+   "name": "amb_garage",
+   "file": "amb_garage.ogg",
+   "files": [
+    "amb_garage.ogg"
+   ],
+   "sound": "room_tone/quiet",
+   "dur_s": 20.0,
+   "lufs_max": -30.0,
+   "loop": true,
+   "ok": true
+  },
+  {
+   "name": "feu",
+   "file": "feu.ogg",
+   "files": [
+    "feu.ogg"
+   ],
+   "sound": "fire/small",
+   "dur_s": 12.0,
+   "lufs_max": -30.0,
+   "loop": true,
+   "ok": true
+  }
+ ]
+}

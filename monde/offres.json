@@ -1,0 +1,261 @@
+{
+ "hall": {
+  "num": "Pièce 01",
+  "nom": "Le hall",
+  "role": "Accueil",
+  "titre": "Ici, la chance se construit.",
+  "texte": "ZAHR, c’est la fleur et le coup de chance. Je m’appelle Redha : je crée des sites internet sur mesure, des automatisations et des outils de gestion pour les commerces, les artisans et les entreprises qui veulent plus de clients et moins de paperasse.",
+  "puces": [
+   "<a href=\"#\" data-va=\"ga1\"><b>Tarifs</b></a> : dans le garage, dès 1 200 €",
+   "<a href=\"#\" data-va=\"g1\"><b>Sites internet</b></a> : dans la galerie, 24 exemples",
+   "<a href=\"#\" data-va=\"b1\"><b>Outil de gestion</b></a> : dans le bureau",
+   "<a href=\"#\" data-va=\"o1\"><b>Automatisations</b></a> : dans l’observatoire",
+   "<a href=\"#\" data-va=\"a1\"><b>Identité de marque</b></a> : dans l’atelier"
+  ],
+  "ctas": [
+   [
+    "Voir les tarifs",
+    "va:ga1"
+   ],
+   [
+    "Voir les sites",
+    "va:g1"
+   ],
+   [
+    "Parlons de votre projet",
+    "contact"
+   ],
+   [
+    "Le nom ZAHR",
+    "plus:nom"
+   ]
+  ]
+ },
+ "galerie": {
+  "num": "Pièce 02",
+  "nom": "La galerie",
+  "role": "Sites internet",
+  "titre": "Des sites qui donnent envie d’appeler.",
+  "texte": "Chaque tableau est un site exemple, fait sur mesure pour un métier : pensé d’abord pour le téléphone, visible sur Google, avec réservation ou contact en un geste.",
+  "puces": [
+   "24 sites exemples, du burger au cabinet dentaire : touchez un tableau pour l’ouvrir",
+   "En 3D et en animations pour les offres Signature et Prestige",
+   "En ligne en une semaine"
+  ],
+  "prix": "Sites dès 1 200 €, payés une seule fois.",
+  "ctas": [
+   [
+    "Parcourir les 24 sites",
+    "parcours"
+   ],
+   [
+    "Voir la liste",
+    "sites"
+   ],
+   [
+    "Demander un devis",
+    "contact"
+   ]
+  ]
+ },
+ "couloir": {
+  "num": "Le couloir",
+  "nom": "Le couloir",
+  "role": "Vers les pièces",
+  "titre": "Une porte par métier.",
+  "texte": "Avancez dans le couloir : chaque porte ouvre sur un métier de ZAHR.",
+  "couloir": true,
+  "ctas": [
+   [
+    "Parlons de votre projet",
+    "contact"
+   ]
+  ]
+ },
+ "bureau": {
+  "num": "Pièce 03",
+  "nom": "Le bureau",
+  "role": "Outil de gestion",
+  "titre": "Votre entreprise, pilotée depuis un seul écran.",
+  "texte": "L’outil de gestion ZAHR Pilote réunit vos devis, vos factures et vos clients, pour tenir vos comptes sans y passer vos soirées.",
+  "puces": [
+   "<b>Devis et factures</b> en quelques clics, avec acomptes",
+   "<b>Relances</b> qui partent au bon moment",
+   "<b>Banque et trésorerie</b> d’un seul coup d’œil",
+   "<b>TVA et URSSAF</b> calculées, avec les dates à ne pas rater",
+   "<b>Clients</b> : fichier et suivi de chaque projet"
+  ],
+  "prix": "Sur devis, puis 100 €/an dès la 2ᵉ année.",
+  "ctas": [
+   [
+    "Essayer la démo",
+    "demo:/pilote.html"
+   ],
+   [
+    "Demander un devis",
+    "contact"
+   ],
+   [
+    "Les deux versions",
+    "plus:versions"
+   ]
+  ]
+ },
+ "observatoire": {
+  "num": "Pièce 04",
+  "nom": "L’observatoire",
+  "role": "Automatisations",
+  "titre": "Après le site, les robots.",
+  "texte": "Une automatisation fait le travail répétitif à votre place : elle surveille, trie, prévient et prépare les réponses. Elle tourne jour et nuit.",
+  "puces": [
+   "<b>Veille et alertes</b> : appels d’offres, annonces, prix des concurrents",
+   "<b>Rappels clients</b> la veille d’un rendez-vous",
+   "<b>Devis et relances</b> pré-remplis",
+   "<b>Avis Google</b> demandés au bon moment"
+  ],
+  "prix": "Automatisation sur mesure : 2 000 à 2 500 €, puis 100 €/an.",
+  "ctas": [
+   [
+    "Voir un robot en action",
+    "vit:veille"
+   ],
+   [
+    "Quel robot pour mon entreprise ?",
+    "contact"
+   ],
+   [
+    "Pour quels métiers ?",
+    "plus:robots"
+   ]
+  ]
+ },
+ "atelier": {
+  "num": "Pièce 05",
+  "nom": "L’atelier",
+  "role": "Identité de marque",
+  "titre": "Une marque qu’on reconnaît au premier coup d’œil.",
+  "texte": "Logo, couleurs, kit Instagram et cartes de visite : tout se tient, du site aux réseaux.",
+  "puces": [
+   "<b>Logo et charte</b> : vos couleurs, prêtes à servir partout",
+   "<b>Instagram</b> : un avatar et neuf visuels prêts à publier",
+   "<b>Cartes de visite</b> avec QR code et puce NFC"
+  ],
+  "prix": "Identité et Instagram : 290 €.",
+  "ctas": [
+   [
+    "Voir les logos",
+    "vit:logo"
+   ],
+   [
+    "Cartes de visite",
+    "vit:cartes"
+   ],
+   [
+    "Kit Instagram",
+    "vit:insta"
+   ],
+   [
+    "Demander un devis",
+    "contact"
+   ]
+  ]
+ },
+ "garage": {
+  "num": "Pièce 06",
+  "nom": "Le garage",
+  "role": "Tarifs",
+  "titre": "Des prix clairs, sans surprise.",
+  "texte": "Le site se paie une seule fois et la première année d’hébergement est incluse. Trois formules, comme trois voitures : touchez-les pour le détail.",
+  "puces": [
+   "<b>Essentiel · 1 200 €</b> : une page soignée, pensée pour le téléphone",
+   "<b>Signature · 1 690 €</b> : le plus choisi, site complet en 3D, réservation sur WhatsApp",
+   "<b>Prestige · 2 490 €</b> : votre produit ou votre lieu modélisé en 3D, plusieurs pages"
+  ],
+  "prix": "Ensuite 100 €/an : hébergement, sécurité et suivi. Acompte de 30 %.",
+  "ctas": [
+   [
+    "Demander mon devis",
+    "contact"
+   ],
+   [
+    "Bon à savoir",
+    "plus:savoir"
+   ],
+   [
+    "Conditions de vente",
+    "legal:cgv"
+   ]
+  ]
+ },
+ "zen": {
+  "num": "Le passage",
+  "nom": "Le passage",
+  "role": "Vers le jardin",
+  "titre": "On respire, on avance.",
+  "texte": "Au bout du passage, le jardin : la méthode, pas à pas, et de quoi m’écrire.",
+  "ctas": [
+   [
+    "Aller au jardin",
+    "va:j1"
+   ]
+  ]
+ },
+ "jardin": {
+  "num": "Pièce 07",
+  "nom": "Le jardin",
+  "role": "Méthode et contact",
+  "titre": "Simple, du premier message à la mise en ligne.",
+  "texte": "Derrière ZAHR, il y a Redha : un seul interlocuteur, du sur-mesure, et rien n’est mis en ligne sans votre accord.",
+  "puces": [
+   "<b>Le comptoir des commandes</b>, au fond du jardin : composez votre demande de devis sur l’écran",
+   "<b>1 · On en parle</b> : un message ou un appel pour comprendre votre activité",
+   "<b>2 · Je vous montre</b> : une maquette ou une démo, avec un devis clair",
+   "<b>3 · Je construis</b> : vous testez au fur et à mesure",
+   "<b>4 · On lance</b> : mise en ligne, et je reste joignable"
+  ],
+  "ctas": [
+   [
+    "Composer mon devis",
+    "devis"
+   ],
+   [
+    "Écrire sur WhatsApp",
+    "lien:https://wa.me/33613424327"
+   ],
+   [
+    "Qui est Redha",
+    "plus:redha"
+   ],
+   [
+    "Questions fréquentes",
+    "plus:questions"
+   ]
+  ]
+ },
+ "salon": {
+  "num": "Le salon",
+  "nom": "Le salon",
+  "role": "Une pause",
+  "titre": "Un moment au coin du feu.",
+  "texte": "Ici, on ne vend rien : on s’assoit, on regarde le feu. Quand vous voulez, la visite continue par le couloir, ou par la suite juste à côté.",
+  "ctas": [
+   [
+    "Parlons de votre projet",
+    "contact"
+   ]
+  ]
+ },
+ "suite": {
+  "num": "La suite",
+  "nom": "La suite",
+  "role": "Suite privée",
+  "titre": "Au calme, à l’écart de la visite.",
+  "texte": "Une chambre et un petit salon, pour montrer le soin du détail jusque dans les pièces qu’on ne visite pas d’habitude.",
+  "ctas": [
+   [
+    "Parlons de votre projet",
+    "contact"
+   ]
+  ]
+ }
+}
