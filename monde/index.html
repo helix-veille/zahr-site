@@ -12,8 +12,11 @@ canvas{display:block;touch-action:none}button{font:inherit;color:inherit;cursor:
 #bar{position:fixed;top:12px;left:14px;right:14px;display:flex;gap:8px;align-items:center;pointer-events:none;z-index:3}
 #bar b{letter-spacing:.25em;font-weight:500;margin-right:auto;text-shadow:0 1px 6px #000;text-transform:uppercase;font-size:12px}
 #pe-aide{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 40px));background:#0f0c09f2;border:1px solid #6a5238;border-radius:14px;padding:16px 18px;z-index:20;backdrop-filter:blur(8px)}#pe-aide.on{display:block}#pe-aide b{font-weight:500}#pe-aide p{margin:8px 0;opacity:.9}#pe-aide ol{margin:0;padding-left:20px;opacity:.9}#pe-aide .x{position:absolute;top:6px;right:8px;background:none;border:0;font-size:22px;opacity:.7}
-#bar button{white-space:nowrap}
-@media (max-height:520px){#bar{top:max(6px,env(safe-area-inset-top));gap:6px}#bar button{padding:5px 9px;font-size:12px;border-radius:8px}#bar b{font-size:11px;letter-spacing:.18em}#logo{width:22px;height:22px;margin-right:6px}#liste{top:42px}
+#bar button{white-space:nowrap}#menuBtn,#tiroir{display:none}
+#tiroir{position:fixed;top:0;bottom:0;left:0;width:min(300px,52vw);background:#0f0c09f2;border-right:1px solid #6a5238;z-index:12;padding:56px 14px 20px;overflow:auto;transform:translateX(-102%);transition:transform .3s;backdrop-filter:blur(8px)}#tiroir.on{transform:none}#tiroir small{display:block;letter-spacing:.2em;text-transform:uppercase;color:#d9b27a;font-size:11px;margin:4px 0 12px}#tiroir nav button{display:block;width:100%;text-align:left;background:#14100ccc;border:1px solid #6a5238;border-radius:9px;padding:10px 12px;margin-bottom:8px}#tiroir .x{position:absolute;top:52px;right:8px;background:none;border:0;font-size:22px;opacity:.7}
+@media (max-height:520px){#menuBtn{display:block;order:-1}#tiroir{display:block}#bar button:not(#menuBtn){display:none}#liste{left:14px;right:auto;top:46px}
+ #carte{top:0!important;bottom:0!important;left:0!important;max-height:none!important;height:100dvh;width:min(340px,56vw);max-width:none!important;border-radius:0 14px 14px 0;box-sizing:border-box;padding:52px 16px 24px!important;z-index:11}#bar{z-index:13}#carte .x{top:50px}#carte.off{transform:translateX(-102%)!important}
+ #bar{top:max(6px,env(safe-area-inset-top));gap:6px}#bar button{padding:5px 9px;font-size:12px;border-radius:8px}#bar b{font-size:11px;letter-spacing:.18em}#logo{width:22px;height:22px;margin-right:6px}#liste{top:42px}
  #carte{top:46px;bottom:auto;left:14px;max-width:min(330px,46vw);max-height:calc(100dvh - 60px);overflow:auto;padding:10px 12px;font-size:12.5px}#carte h2{font-size:15px}#carte .cta{padding:5px 8px;font-size:12px}
  #manette{width:96px;height:96px;left:18px;bottom:16px}#saut{width:62px;height:62px;right:20px;bottom:20px;font-size:24px}#pe-aide{font-size:13px;padding:12px 14px}}
 #bar button,.cta{pointer-events:auto;background:#14100ccc;border:1px solid #6a5238;border-radius:9px;padding:8px 12px;backdrop-filter:blur(6px)}
@@ -67,10 +70,10 @@ canvas{filter:contrast(1.16) saturate(1.06)}
 </head><body>
 <div id="voile"><div><svg viewBox="0 0 256 256"><path fill="#E4D1AB" d="M128.0 120.0L103.73 82.87A29 29 0 1 1 152.27 82.87Z M136.0 128.0L173.13 103.73A29 29 0 1 1 173.13 152.27Z M128.0 136.0L152.27 173.13A29 29 0 1 1 103.73 173.13Z M120.0 128.0L82.87 152.27A29 29 0 1 1 82.87 103.73Z"/></svg><b>Maison ZAHR</b><i id="charge">Chargement…</i><u id="jauge"><s></s></u><button id="entrerVilla" hidden>Entrer dans la villa</button><a id="classique" href="https://zahr.fr/classique.html">Version classique</a></div></div>
 
-<div id="bar"><svg id="logo" viewBox="40 40 176 176" aria-hidden="true"><path fill="#E4D1AB" d="M128.0 120.0L103.73 82.87A29 29 0 1 1 152.27 82.87Z M136.0 128.0L173.13 103.73A29 29 0 1 1 173.13 152.27Z M128.0 136.0L152.27 173.13A29 29 0 1 1 103.73 173.13Z M120.0 128.0L82.87 152.27A29 29 0 1 1 82.87 103.73Z"/></svg><b id="nom"></b><button id="decouvrir">Découvrir</button><button id="zones">Se téléporter</button><button id="vue" hidden></button><button id="perso" hidden>Vestiaire</button><button id="pe" hidden>Plein écran</button><button id="qual"></button></div><div id="pe-aide" role="dialog"><button class="x" aria-label="Fermer">×</button><b>Plein écran sur iPhone</b><p>Safari ne met en plein écran que les sites ajoutés à l'écran d'accueil :</p><ol><li>touchez <b>Partager</b> (le carré avec la flèche) ;</li><li>choisissez <b>« Sur l'écran d'accueil »</b> ;</li><li>ouvrez ZAHR depuis la nouvelle icône : la visite s'affiche en plein écran.</li></ol></div>
+<div id="bar"><svg id="logo" viewBox="40 40 176 176" aria-hidden="true"><path fill="#E4D1AB" d="M128.0 120.0L103.73 82.87A29 29 0 1 1 152.27 82.87Z M136.0 128.0L173.13 103.73A29 29 0 1 1 173.13 152.27Z M128.0 136.0L152.27 173.13A29 29 0 1 1 103.73 173.13Z M120.0 128.0L82.87 152.27A29 29 0 1 1 82.87 103.73Z"/></svg><button id="menuBtn" aria-label="Menu">☰ Menu</button><b id="nom"></b><button id="decouvrir">Découvrir</button><button id="zones">Se téléporter</button><button id="vue" hidden></button><button id="perso" hidden>Vestiaire</button><button id="pe" hidden>Plein écran</button><button id="qual"></button></div><div id="pe-aide" role="dialog"><button class="x" aria-label="Fermer">×</button><b>Plein écran sur iPhone</b><p>Safari ne met en plein écran que les sites ajoutés à l'écran d'accueil :</p><ol><li>touchez <b>Partager</b> (le carré avec la flèche) ;</li><li>choisissez <b>« Sur l'écran d'accueil »</b> ;</li><li>ouvrez ZAHR depuis la nouvelle icône : la visite s'affiche en plein écran.</li></ol></div>
 <div id="liste"></div>
 <div id="vestiaire"></div><div id="grille"></div>
-<div id="carte" class="off"></div><div id="fondu"></div>
+<div id="tiroir"><button class="x" aria-label="Fermer">×</button><small>Menu</small><nav></nav></div><div id="carte" class="off"></div><div id="fondu"></div>
 <div id="titre"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128.0 120.0L103.73 82.87A29 29 0 1 1 152.27 82.87Z M136.0 128.0L173.13 103.73A29 29 0 1 1 173.13 152.27Z M128.0 136.0L152.27 173.13A29 29 0 1 1 103.73 173.13Z M120.0 128.0L82.87 152.27A29 29 0 1 1 82.87 103.73Z"/></svg><b>Maison ZAHR</b><i>Visite privée</i></div><button id="passer">Passer</button><div id="tourner"><div><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="20" y="6" width="24" height="52" rx="5"/><path d="M29 50h6" stroke-linecap="round"/></svg><b>Tournez votre téléphone</b>La visite de la Maison ZAHR se joue en format paysage.<br><i id="tourner-aide">Pensez à désactiver le verrouillage de la rotation.</i><button id="coucher" hidden>Passer en plein écran</button></div></div><video id="film" src="../assets/intro/drone.mp4" muted playsinline preload="auto"></video>
 <div id="manette"><i></i></div><button id="saut" aria-label="Sauter">⤒</button><div id="viseur"></div>
 <div id="aide">ZQSD / WASD ou flèches · Espace : sauter · Maj : courir · E : découvrir la pièce · T : se téléporter · M : son · Clic : regarder à la souris</div>
@@ -245,7 +248,7 @@ async function go(z,at){if(leaving||!ZONES[z])return;leaving=true;$('liste').cla
  if(!R.pret){ATTENTE=z;$('voile').classList.remove('off');jauge((R.prog||0)*.9,ZONES[z].nom);await R.promesse;jauge(1,ZONES[z].nom);await new Promise(a=>setTimeout(a,500))}else{$('fondu').classList.add('on');await new Promise(a=>setTimeout(a,280))}
  const c=R.cfg;if(at){pos.set(at[0],1.62,-at[1]);yaw=at[2]}else{pos.set(c.spawn[0],1.62,-c.spawn[1]);yaw=c.yaw}pitch=0;if(cine){cine=null;document.body.classList.remove('cine');$('titre').classList.remove('on')}
  entrer(R);$('voile').classList.add('off');$('fondu').classList.remove('on');leaving=false}
-function entrer(R,doux){ici=R;setTimeout(()=>alleger(R),0);zone=R.nom;Z=R.Z;MIR=Z.miroir;cfg=R.cfg;solids=R.solids;montrer(R);r.toneMappingExposure=cfg.exposure*1.1;$('nom').textContent='ZAHR · '+Z.nom;document.title='Maison ZAHR • '+Z.nom
+function entrer(R,doux){ici=R;if(MOBILE&&!R.env)setTimeout(()=>{if(ici===R&&!R.env)capture(R)},1200);setTimeout(()=>alleger(R),0);zone=R.nom;Z=R.Z;MIR=Z.miroir;cfg=R.cfg;solids=R.solids;montrer(R);r.toneMappingExposure=cfg.exposure*1.1;$('nom').textContent='ZAHR · '+Z.nom;document.title='Maison ZAHR • '+Z.nom
  for(const b of [...$('liste').children])b.innerHTML=ZONES[b.dataset.z].nom+(b.dataset.z===zone?'<small>ici</small>':'');history.replaceState(null,'','?zone='+zone);$('carte').classList.add('off')
  window.jeu&&jeu.piece&&jeu.piece(doux);if(!sessionStorage.getItem('zahr-fiche-'+zone)&&!cine&&!(CINE_ON&&!window.ready)){sessionStorage.setItem('zahr-fiche-'+zone,'1');setTimeout(()=>{if(zone===R.nom&&!cine)fiche()},900)}}
 // Liste des pièces et fiche commerciale
@@ -332,7 +335,8 @@ function charger(nom){if(ROOMS[nom])return ROOMS[nom];const R=ROOMS[nom]={nom,Z:
    const mirror=R.mirror=new T.Reflector(mg,{textureWidth:384,textureHeight:384,color:0xffffff,shader:SOFT});mirror.rotation.x=-Math.PI/2;mirror.position.set(ctr.x,(c.sol||0)-.004,ctr.z);R.g.add(mirror)}
 
   for(const e of c.exits||[])if(ZONES[e.to]&&BATI.includes(e.to))porte(R,e);poteau(R)
-  window.atmo&&atmo.init(R);window.jeu&&jeu.init&&jeu.init(R);window.v1&&v1.init(R);R.pret=true;setTimeout(()=>capture(R),1500);setTimeout(()=>capture(R),6000);return R})();return R}
+  window.atmo&&atmo.init(R);window.jeu&&jeu.init&&jeu.init(R);window.v1&&v1.init(R);if(ici&&ici!==R){const S=new Set;R.g.traverse(o=>{for(const m of o.material?[].concat(o.material):[])for(const v of Object.values(m))if(v&&v.isTexture&&v.image)S.add(v)});for(const x of S){try{r.initTexture(x)}catch(e){}await new Promise(a=>setTimeout(a,MOBILE?40:10))}}
+  R.pret=true;if(!MOBILE){setTimeout(()=>capture(R),1500);setTimeout(()=>capture(R),6000)}else if(ici===R)setTimeout(()=>capture(R),1500);return R})();return R}
 let BATI=[]
 ;(async()=>{BATI=await fetch('zones.json').then(a=>a.json()).catch(()=>[zone]);for(const b of [...$('liste').children])if(!BATI.includes(b.dataset.z))b.remove()
  const R=charger(zone);await R.promesse;await new Promise(ok=>{const t0=performance.now();(function v(){const f=LM[1]?LM[0]/LM[1]:1;jauge(.9+.1*f,Z.nom);if(f>=1||performance.now()-t0>15000)ok();else setTimeout(v,120)})()});const at=(Q.get('at')||ICI||'').split(',').map(Number),c=R.cfg;if(at.length===3&&at.every(isFinite)){pos.set(at[0],1.62,-at[1]);yaw=at[2]}else{pos.set(c.spawn[0],1.62,-c.spawn[1]);yaw=c.yaw}
@@ -483,6 +487,12 @@ function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/10
 requestAnimationFrame(frame)
 </script>
 <script>
+// Petits écrans : les boutons de la barre passent dans un menu qui glisse depuis la gauche.
+;(()=>{const t=$('tiroir'),nav=t.querySelector('nav'),fermer=()=>t.classList.remove('on')
+ $('menuBtn').onclick=e=>{e.stopPropagation();nav.innerHTML='';const f=document.createElement('button');f.textContent='La pièce · '+Z.nom;f.onclick=()=>{fermer();fiche()};nav.append(f)
+  for(const b of $('bar').querySelectorAll('button'))if(b.id!=='menuBtn'&&!b.hidden&&b.textContent.trim()){const c=document.createElement('button');c.textContent=b.textContent;c.onclick=ev=>{ev.stopPropagation();fermer();$('carte').classList.add('off');b.click()};nav.append(c)}
+  $('carte').classList.add('off');t.classList.add('on')}
+ t.querySelector('.x').onclick=fermer})();
 // Plein écran : au premier toucher sur téléphone et tablette (Android, iPad), puis via le bouton « Plein écran ».
 // iPhone : Safari ne le permet qu'aux sites ajoutés à l'écran d'accueil ; le bouton explique comment faire.
 (()=>{const el=document.documentElement,b=$('pe'),aide=$('pe-aide'),c=$('coucher'),req=el.requestFullscreen||el.webkitRequestFullscreen,
