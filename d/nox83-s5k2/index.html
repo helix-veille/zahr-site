@@ -1,0 +1,883 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOX83 · Ciel étoilé auto</title>
+<meta name="description" content="NOX83 installe des ciels étoilés à fibre optique dans votre voiture, dans le Var et alentours. Étoiles filantes, couleurs au choix, devis gratuit.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Audiowide&family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: nocturne, sûr de lui, luxe accessible — comme ses TikTok, mais en version showroom.
+IDEA: le site est un ciel de toit : il est éteint, et c'est le visiteur qui l'allume.
+PICTURE: habitacles la nuit, fibres violettes et blanches, toit 3D qui s'allume au défilement.
+COLOUR and TYPE: noir habitacle, violet néon, bleu NOX (#5560e6) du logo ; Audiowide (logo), Sora, Manrope.
+LAYOUT: plein écran, sections cinéma, carrousel façon Shining Cars, constellation du Var.
+*/
+:root{--gold:#e8c56b;--gold2:#b8862f;color-scheme:dark;--bg:#04040a;--bg2:#0a0a16;--ink:#f2f1fb;--mute:#a7a6c2;--line:rgba(255,255,255,.09);--v:#8b5cff;--v2:#b48cff;--b:#5560e6;--glass:rgba(255,255,255,.05);--r:22px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(32px,5vw,58px);font-weight:800}
+h2 em,h1 em{font-style:normal;background:linear-gradient(90deg,#fff,var(--v2) 60%,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.kick{display:inline-flex;align-items:center;gap:8px;font:600 14px Sora;color:var(--v2);margin-bottom:16px}
+.kick::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--v2);box-shadow:0 0 12px var(--v2)}
+.lede{color:var(--mute);font-size:17px;max-width:60ch;margin-top:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:#fff;color:#000;padding:10px 14px;border-radius:10px}.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--v2);outline-offset:3px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px Sora;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-v{background:linear-gradient(135deg,var(--v),var(--b));color:#fff;box-shadow:0 10px 40px -10px var(--v)}
+.btn-v:hover{box-shadow:0 14px 50px -8px var(--v)}
+.btn-g{background:var(--glass);border-color:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(12px)}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:400 24px Audiowide;letter-spacing:.02em}
+.logo b{font-weight:400;color:var(--b);text-shadow:0 0 18px rgba(85,96,230,.6)}
+.logo img{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2)}
+
+
+/* film d'ouverture */
+#intro{position:fixed;inset:0;z-index:400;background:#000;overflow:hidden;transition:clip-path 1.3s cubic-bezier(.7,0,.2,1),opacity .4s;clip-path:inset(0 0 0 0)}
+#intro.out{clip-path:inset(50% 0 50% 0)}
+#intro.gone{display:none}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:iz 14s ease-out forwards}
+@keyframes iz{to{transform:scale(1.14)}}
+.ibar{position:absolute;left:0;right:0;height:9vh;background:#000;z-index:2;transition:height 1.2s cubic-bezier(.7,0,.2,1)}.ib1{top:0}.ib2{bottom:0}
+#intro.wide .ibar{height:0}
+.ishade{position:absolute;inset:0;background:radial-gradient(80% 70% at 50% 50%,transparent 40%,rgba(0,0,0,.7));z-index:1}
+.ilogo{position:absolute;top:calc(9vh + 18px);left:max(4vw,18px);z-index:3;font-size:22px;opacity:0;animation:fi 1s .6s forwards}
+.iskip{position:absolute;top:calc(9vh + 14px);right:max(4vw,18px);z-index:3;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.4);color:#fff;font:600 13px Sora;cursor:pointer;backdrop-filter:blur(6px)}
+.isound{position:absolute;top:calc(9vh + 14px);left:50%;translate:-50% 0;z-index:3;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(180,140,255,.6);background:rgba(139,92,255,.35);color:#fff;font:600 13px Sora;cursor:pointer;backdrop-filter:blur(6px);animation:pulse 2s infinite}
+.isound[aria-pressed=true]{animation:none;background:rgba(0,0,0,.4);border-color:rgba(255,255,255,.3)}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(139,92,255,.18)}}
+.icap{position:absolute;left:max(4vw,18px);bottom:calc(9vh + 28px);z-index:3;font:600 clamp(16px,2vw,22px) Sora;color:#e9e6ff;opacity:0;animation:fi 1s 1.2s forwards,fo .8s 7s forwards}
+@keyframes fi{to{opacity:1}}@keyframes fo{to{opacity:0}}
+.ititle{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;text-align:center;gap:16px;opacity:0;transform:translateY(24px) scale(.98);transition:opacity 1.2s,transform 1.6s cubic-bezier(.2,.7,.2,1);pointer-events:none;padding:0 20px}
+#intro.show .ititle{opacity:1;transform:none;pointer-events:auto}
+.iwm{font:400 clamp(54px,11vw,150px)/1 Audiowide;color:#fff;letter-spacing:.02em;text-shadow:0 0 30px rgba(139,92,255,.8),0 0 90px rgba(85,96,230,.6)}
+.iwm span{font-size:.38em;color:var(--b);margin-left:.1em}
+.ititle p{font:600 clamp(17px,2.2vw,26px) Sora;color:#efeaff;max-width:30ch;text-shadow:0 2px 20px #000}
+.iprog{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;background:rgba(255,255,255,.12)}.iprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--v),var(--b))}
+body.locked{overflow:hidden}
+/* barre de navigation façon showroom */
+.nav{padding:26px 56px!important;font-family:Archivo,sans-serif}.nav nav{order:-1;gap:30px!important}.nav nav a{padding:0 0 3px!important;border-radius:0!important;font:500 14px Archivo,sans-serif;color:rgba(255,255,255,.82);background:none!important}.nav nav a:hover{color:#fff}.nav nav a.act{color:#fff;border-bottom:2px solid #fff}
+.nav .logo{margin-left:42px;margin-right:auto;font-size:24px}
+.nbtn{display:inline-flex;gap:10px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#FAF9F5;font:600 14px Archivo,sans-serif;padding:11px 20px;border-radius:10px;text-decoration:none;transition:background .3s,color .3s}.nbtn span{font-size:15px}.nbtn:hover{background:#e9e9ec;color:#0a0a0b}
+@media(max-width:900px){.nav{padding:16px 18px}.nav .logo{margin-left:0}}
+/* héros vidéo façon showroom */
+html,body{overflow-x:clip;max-width:100vw}
+.vhero{position:relative;width:100%;height:100vh;height:100svh;min-height:720px;overflow:hidden;background:#0a0a0b;font-family:Archivo,Manrope,sans-serif}
+.vhero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;pointer-events:none}
+.vh-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,.55) 0%,rgba(8,8,10,.15) 30%,rgba(8,8,10,.25) 55%,rgba(8,8,10,.92) 100%)}
+.vh-giant{position:absolute;top:92px;left:0;right:0;text-align:center;z-index:2;font:800 13.3vw/.9 Archivo,sans-serif;letter-spacing:-.03em;white-space:nowrap;background:linear-gradient(180deg,#fff 55%,#b8b8bd 100%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translateY(30px);animation:vg 1.4s .2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes vg{to{opacity:1;transform:none}}
+.vh-copy{position:absolute;left:56px;bottom:56px;z-index:3;max-width:620px;opacity:0;animation:vg 1.2s .6s forwards}
+.vh-copy h2{color:#fff;font:600 clamp(38px,5.8vw,66px)/.98 Archivo,sans-serif;letter-spacing:-.02em}
+.vh-copy p{color:rgba(255,255,255,.82);font:400 15px/1.5 Archivo,sans-serif;max-width:480px;margin-top:18px}
+.vh-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.vh-btn{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(6px);color:#fff;font:600 14px Archivo,sans-serif;letter-spacing:.04em;padding:13px 24px;border-radius:10px;cursor:pointer;text-decoration:none;transition:background .3s,color .3s,border-color .3s}
+.vh-btn span{font-size:15px}
+.vh-btn:hover{background:#fff;color:#0a0a0b;border-color:#fff}
+.vh-snd[aria-pressed=false]{animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,255,255,.12)}}
+@media(max-width:700px){.vh-copy{left:20px;right:20px;bottom:32px}.vh-giant{top:110px}}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(4vw,16px);transition:background .3s,backdrop-filter .3s}
+.nav.solid{background:rgba(4,4,10,.72);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav nav a{padding:10px 14px;border-radius:999px;text-decoration:none;font:500 14px Sora;color:var(--mute)}
+.nav nav a:hover{color:#fff;background:var(--glass)}
+@media(max-width:900px){.nav nav{display:none}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;perspective:1200px;background:#000}
+.hero .layer{position:absolute;inset:-4%;transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.hero .layer img{width:100%;height:100%;object-fit:cover;animation:zoom 18s ease-out both}
+@keyframes zoom{from{transform:scale(1.15)}to{transform:scale(1)}}
+.hero canvas{position:absolute;inset:-4%;width:108%;height:108%;pointer-events:none;mix-blend-mode:screen;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,4,10,.35),rgba(4,4,10,0) 30%,rgba(4,4,10,.2) 55%,rgba(4,4,10,.95)),radial-gradient(120% 80% at 50% 110%,rgba(4,4,10,.9),transparent 60%)}
+.hero .txt{position:absolute;left:0;right:0;bottom:0;padding:0 max(5vw,18px) clamp(40px,8vh,90px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;max-width:1340px;margin:0 auto}
+.hero .h1{font-size:clamp(40px,7vw,96px);font-weight:800}
+.hero .h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-60deg);transform-origin:bottom;animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.hero .r p{color:#d6d4ec;font-size:17px;margin-bottom:22px;max-width:44ch}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.badge{display:inline-flex;gap:10px;align-items:center;padding:8px 14px 8px 8px;border-radius:999px;background:var(--glass);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);font:500 13px Sora;margin-bottom:22px}
+.badge i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--v),var(--b));font-style:normal}
+.scrollhint{position:absolute;left:50%;bottom:18px;translate:-50% 0;width:24px;height:38px;border:1.5px solid rgba(255,255,255,.4);border-radius:14px}
+.scrollhint::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:3px;background:#fff;translate:-50% 0;animation:sh 1.8s infinite}
+@keyframes sh{0%{opacity:0;top:6px}40%{opacity:1}100%{opacity:0;top:20px}}
+@media(max-width:760px){.hero .txt{grid-template-columns:1fr;gap:18px}.scrollhint{display:none}}
+
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg2)}
+.mq div{display:flex;gap:48px;width:max-content;animation:mq 30s linear infinite;font:600 18px Sora;color:var(--mute)}
+.mq span{display:inline-flex;align-items:center;gap:48px}.mq span::after{content:"✦";color:var(--v2)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* pose 3D */
+#pose{position:relative;height:420vh}
+#pose .stick{position:sticky;top:0;height:100svh;overflow:hidden}
+#pose .pscene{position:absolute;inset:0;transform-origin:50% 30%;will-change:transform}
+#pose .pscene canvas{position:absolute;inset:0;width:100%;height:100%}
+.doors{position:absolute;inset:0;display:flex;perspective:1400px;z-index:3;pointer-events:none}
+.door{flex:1;position:relative;background:#09090c;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1.2px),linear-gradient(90deg,#0b0b10,#050507);background-size:5px 5px,100% 100%;display:flex;align-items:center;box-shadow:inset 0 0 120px rgba(0,0,0,.9);will-change:transform;backface-visibility:hidden}
+.door span{font:800 clamp(44px,8vw,120px)/1 Sora;letter-spacing:-.03em;color:#f2f1fb;padding:0 4vw}
+.dl{transform-origin:left center;justify-content:flex-end;border-right:1px solid rgba(180,140,255,.35)}
+.dr{transform-origin:right center;justify-content:flex-start;border-left:1px solid rgba(180,140,255,.35)}
+.dl::after,.dr::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,rgba(180,140,255,.9),transparent);box-shadow:0 0 24px 6px rgba(139,92,255,.5)}
+.dl::after{right:-1px}.dr::after{left:-1px}
+.scrollcue{position:absolute;left:50%;bottom:26px;translate:-50% 0;z-index:4;padding:9px 16px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid var(--line);font:600 13px Sora;transition:opacity .4s}
+#pose .head,#pose .cap,#pose .steps{transition:opacity .5s}
+#pose .pglow{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 12%,rgba(139,92,255,.35),transparent 70%);opacity:0;mix-blend-mode:screen}
+#pose .pshade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,4,10,.75),transparent 45%),linear-gradient(0deg,rgba(4,4,10,.85),transparent 35%);pointer-events:none}
+#pose .cap{position:absolute;left:max(5vw,18px);bottom:clamp(30px,8vh,80px);max-width:480px;z-index:2}
+#pose .count{font:800 clamp(56px,10vw,120px)/1 Sora;letter-spacing:-.04em;color:#fff;text-shadow:0 0 40px rgba(139,92,255,.6)}
+#pose .count small{font:600 16px Sora;letter-spacing:0;color:var(--mute);display:block;margin-top:8px;text-shadow:none}
+#pose .steps{position:absolute;right:max(5vw,18px);top:50%;translate:0 -50%;display:grid;gap:12px;z-index:2;width:min(340px,40vw)}
+#pose .st{padding:16px 18px;border-radius:16px;background:rgba(10,10,22,.55);border:1px solid var(--line);backdrop-filter:blur(10px);opacity:.35;transition:opacity .4s,border-color .4s,transform .4s}
+#pose .st.on{opacity:1;border-color:rgba(180,140,255,.45);transform:translateX(-8px)}
+#pose .st b{font:700 16px Sora;display:block}#pose .st span{color:var(--mute);font-size:14px}
+#pose .head{position:absolute;top:clamp(90px,14vh,140px);left:max(5vw,18px);z-index:2;max-width:620px}
+@media(max-width:760px){#pose .steps{left:18px;right:18px;top:auto;bottom:20px;translate:none;width:auto;grid-template-columns:1fr 1fr;gap:8px}#pose .st{padding:10px 12px}#pose .st span{display:none}#pose .cap{bottom:auto;top:42%}}
+
+/* avant apres */
+.band{padding:clamp(70px,10vw,140px) 0}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,70px);align-items:center}
+.ba-stage{position:relative;aspect-ratio:896/1200;max-height:82vh;margin-inline:auto;width:100%;max-width:620px;border-radius:28px;overflow:hidden;box-shadow:0 40px 120px -40px rgba(139,92,255,.6),0 0 0 1px rgba(255,255,255,.08);cursor:none;touch-action:none;transform-style:preserve-3d;transition:transform .5s}
+.ba-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.ba-stage .tag{position:absolute;top:16px;padding:7px 12px;border-radius:999px;font:600 12px Sora;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);z-index:3}
+.ba-stage .t1{left:16px}.ba-stage .t2{right:16px;color:var(--v2)}
+.ba-stage .hint{position:absolute;left:50%;bottom:22px;translate:-50% 0;z-index:3;padding:10px 16px;border-radius:999px;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);font:600 14px Sora;white-space:nowrap;transition:opacity .5s;pointer-events:none}
+.ba-stage .cur{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:1px solid rgba(200,170,255,.6);box-shadow:0 0 40px rgba(139,92,255,.5),inset 0 0 30px rgba(139,92,255,.25);pointer-events:none;z-index:3;opacity:0;transition:opacity .3s}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:var(--glass);color:#fff;font:600 14px Sora;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{border-color:var(--v2);background:rgba(139,92,255,.18)}
+.chip .dot{width:12px;height:12px;border-radius:50%}
+@media(max-width:860px){.ba{grid-template-columns:1fr}}
+
+/* realisations */
+.reals-top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.row{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(5vw,18px) 30px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.car{flex:0 0 min(400px,78vw);scroll-snap-align:center;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:671/898;background:#000;border:1px solid var(--line);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;cursor:pointer}
+.car img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .8s}
+.car .real{opacity:0}
+.car.show-real .real{opacity:1}
+.car:hover img.gen{transform:scale(1.05)}
+.car::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.9));pointer-events:none}
+.car .info{position:absolute;left:0;right:0;bottom:0;padding:22px;z-index:2;transform:translateZ(40px)}
+.car h3{font-size:26px}
+.car .meta{color:var(--mute);font-size:14px;margin:6px 0 14px}
+.car .acts{display:flex;gap:8px;flex-wrap:wrap}
+.car .acts .btn{min-height:42px;padding:0 16px;font-size:13px}
+.car .lbl{position:absolute;top:14px;left:14px;z-index:2;padding:6px 11px;border-radius:999px;background:rgba(0,0,0,.6);font:600 12px Sora;backdrop-filter:blur(6px)}
+.car.on{box-shadow:0 30px 90px -30px var(--v)}
+.rnav{display:flex;gap:10px}
+.rnav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:var(--glass);color:#fff;font-size:18px;cursor:pointer}
+.tt-wrap{position:relative;margin-top:20px}.real-strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px}.real-strip::-webkit-scrollbar{display:none}.real-strip a{flex:0 0 clamp(150px,18vw,210px);scroll-snap-align:start}.tt-wrap .vnav{width:46px;height:46px;font-size:28px}.tt-wrap .vp{left:-10px}.tt-wrap .vn{right:-10px}
+.real-strip figure{margin:0;border-radius:16px;overflow:hidden;position:relative;aspect-ratio:3/4;border:1px solid var(--line)}
+.real-strip img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
+.real-strip figcaption{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.65);font:600 12px Sora}
+@media(max-width:700px){.real-strip{grid-template-columns:1fr 1fr}}
+
+/* configurateur */
+.cfg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,50px);align-items:stretch;margin-top:40px}
+.cfg-view{position:relative;min-height:560px;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#151530,#030308);border:1px solid var(--line)}
+.cfg-view canvas{position:absolute;inset:0;width:100%;height:100%}
+.cfg-view .sum{position:absolute;left:18px;bottom:18px;right:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 14px Sora}
+.cfg-view .sum span{padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(8px)}
+.cfg-panel{display:grid;gap:22px;align-content:start}
+.cfg-panel fieldset{border:0;padding:0;margin:0}
+.cfg-panel legend{font:700 15px Sora;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opts span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:var(--glass);font:600 14px Sora;cursor:pointer}
+.opts input:checked+span{border-color:var(--v2);background:rgba(139,92,255,.2);box-shadow:0 0 24px -6px var(--v)}
+.opts input:focus-visible+span{outline:2px solid var(--v2);outline-offset:2px}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:20px;border-radius:20px;background:linear-gradient(135deg,rgba(139,92,255,.16),rgba(85,96,230,.08));border:1px solid rgba(180,140,255,.3)}
+.price b{font:800 40px Sora}
+.price small{color:var(--mute);font-size:13px;flex-basis:100%}
+@media(max-width:900px){.cfg{grid-template-columns:1fr}.cfg-view{min-height:360px}}
+
+.show{position:relative;aspect-ratio:16/9;max-height:78vh;width:100%;border-radius:32px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 40px 120px -50px rgba(139,92,255,.7)}
+.vids video,.vids img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s,transform 8s linear;transform:scale(1.06)}
+.vids .on{opacity:1;transform:scale(1)}
+.vids video.por{object-fit:contain;transform:none}.vids .pbg{filter:blur(28px) brightness(.55) saturate(1.4);transform:scale(1.2)!important}.vids .pbg.on{opacity:1}
+.vshade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 40%);pointer-events:none}
+.vcap{position:absolute;left:clamp(16px,3vw,34px);bottom:clamp(20px,3vw,36px);display:grid;gap:10px;justify-items:start}
+.vcap h3{font-size:clamp(28px,4.4vw,56px)}
+.vnav{position:absolute;top:50%;translate:0 -50%;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.45);backdrop-filter:blur(8px);color:#fff;font:400 34px/1 Sora;cursor:pointer;display:grid;place-items:center;transition:background .3s,transform .3s;z-index:2}
+.vnav:hover{background:rgba(139,92,255,.5);transform:scale(1.08)}.vp{left:16px}.vn{right:16px}
+.vdots{position:absolute;right:clamp(16px,3vw,34px);bottom:clamp(22px,3vw,38px);display:flex;gap:8px;z-index:2}
+.vdots button{width:10px;height:10px;border-radius:999px;border:0;background:rgba(255,255,255,.35);cursor:pointer;padding:0;transition:width .3s,background .3s}
+.vdots button[aria-current=true]{width:28px;background:linear-gradient(90deg,var(--v),var(--b))}
+.vprog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12)}.vprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--v),var(--b))}
+@media(max-width:700px){.show{aspect-ratio:4/5}}
+.bar{display:grid;grid-template-columns:56px minmax(0,1.4fr) minmax(0,1fr) auto 56px;gap:10px;margin-top:14px}
+.tile{border-radius:18px;background:var(--bg2);border:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tile.arrow{justify-content:center;font-size:20px;color:#fff;cursor:pointer;padding:0}
+.tile.arrow:hover{border-color:var(--v2)}
+.t-name{display:block}.t-name .nm{font:800 22px Sora}.t-name .ds{color:var(--mute);font-size:14px}
+.pill{padding:7px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font:600 13px Sora}
+.t-cta .btn{min-height:44px;padding:0 16px;font-size:14px}
+.swap{animation:sw .5s}@keyframes sw{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:860px){.bar{grid-template-columns:48px minmax(0,1fr) 48px}.t-pills,.t-cta{grid-column:1/-1}.t-name{grid-column:2;grid-row:1}#sNext{grid-column:3;grid-row:1}.show{height:56vh}}
+.cfg-scene{position:absolute;inset:-6%;transition:transform .7s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.cfg-scene img,.cfg-scene canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cfg-view{perspective:900px;cursor:crosshair;touch-action:pan-y}
+.cfg-real{position:absolute;inset:0;z-index:1;background:#000;animation:fi .6s}.cfg-real video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cfg-real .pill{position:absolute;left:16px;top:16px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+.cfg-hint{position:absolute;left:50%;top:16px;translate:-50% 0;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);font:600 13px Sora;white-space:nowrap;transition:opacity .6s;z-index:2}
+.cfg-view .sum{z-index:2}
+.logoF{display:grid;gap:12px;margin-top:12px;padding:14px;border-radius:18px;background:rgba(139,92,255,.08);border:1px solid rgba(180,140,255,.25)}
+.reallogo{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px;align-items:center}.reallogo span{font:600 13px Sora;color:var(--mute);grid-column:1/-1}.reallogo a{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line)}.reallogo a:nth-of-type(1){grid-column:1/2}.reallogo img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}.reallogo i{position:absolute;left:6px;bottom:6px;font:600 11px Sora;font-style:normal;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.7)}
+.reallogo{grid-template-columns:1fr 1fr}
+.lp{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:#0b0a14;color:#fff;font:700 13px Sora;letter-spacing:.06em;cursor:pointer}
+.lp[aria-pressed=true]{border-color:var(--v2);box-shadow:0 0 22px -6px var(--v);background:rgba(139,92,255,.2)}
+.tarifs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.tar{position:relative;text-align:left;display:grid;gap:6px;padding:28px 24px;border-radius:24px;background:linear-gradient(160deg,#141022,#07060d);border:1px solid rgba(232,197,107,.28);color:#fff;cursor:pointer;font:inherit;transition:transform .4s,border-color .4s,box-shadow .4s}
+.tar:hover{transform:translateY(-6px) perspective(800px) rotateX(3deg);border-color:var(--gold);box-shadow:0 30px 80px -30px rgba(232,197,107,.45)}
+.tar b{font:800 48px/1 Sora;background:linear-gradient(180deg,#fff3c4,var(--gold) 45%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tar>span{font:600 16px Sora}.tar small{color:var(--mute);font-size:14px}.tar em{font-style:normal;color:var(--gold);font:600 14px Sora;margin-top:8px}
+.tprev{width:100%;height:120px;border-radius:14px;background:radial-gradient(120% 100% at 50% 0%,#1b1530,#050409);margin-bottom:10px;display:block}
+.st5{color:var(--gold);letter-spacing:3px;font-size:13px}
+.tar-top{border-color:var(--gold);background:linear-gradient(160deg,#21183a,#0a0812)}
+.tag-top{position:absolute;top:-12px;right:18px;padding:5px 11px;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206;font:700 12px Sora}
+@media(max-width:800px){.tarifs{grid-template-columns:1fr}}
+.real-strip a{display:block;text-decoration:none;color:#fff;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:9/16;border:1px solid var(--line);transition:transform .35s,border-color .35s}
+.real-strip a:hover{transform:translateY(-4px);border-color:var(--v2)}
+.real-strip a img{width:100%;height:100%;object-fit:cover}
+.real-strip a .pl{position:absolute;left:10px;bottom:10px;right:10px;display:flex;justify-content:space-between;align-items:center;font:600 12px Sora;text-shadow:0 1px 6px #000}
+.real-strip a .pl i{font-style:normal;white-space:nowrap;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.6)}
+.real-strip a .ic{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55);font-size:12px}
+/* chiffres */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.stat{padding:26px;border-radius:20px;background:var(--bg2);border:1px solid var(--line)}
+.stat b{display:block;font:800 clamp(36px,5vw,54px)/1 Sora;letter-spacing:-.03em}
+.stat span{color:var(--mute)}
+@media(max-width:700px){.stats{grid-template-columns:1fr}}
+
+/* zone */
+.zone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,60px);align-items:center}
+.map{position:relative;aspect-ratio:4/3;border-radius:28px;overflow:hidden;background:radial-gradient(80% 80% at 40% 60%,#12122a,#04040a);border:1px solid var(--line)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .pin{position:absolute;width:62px;height:62px;translate:-50% -100%;filter:drop-shadow(0 8px 24px rgba(139,92,255,.7))}
+.map .pin img{width:46px;height:46px;border-radius:50%;margin:3px auto 0;border:2px solid #fff}
+.map .pin::after{content:"";position:absolute;left:50%;bottom:0;translate:-50% 0;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+@media(max-width:860px){.zone{grid-template-columns:1fr}}
+
+/* devis */
+.devis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,70px)}
+form{display:grid;gap:16px;padding:clamp(20px,3vw,34px);border-radius:28px;background:var(--bg2);border:1px solid var(--line)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label.f{display:grid;gap:6px;font:600 14px Sora}
+.f input,.f select,.f textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:#07070f;color:#fff;font:16px Manrope}
+.f textarea{min-height:90px;resize:vertical}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute)}
+.consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--v)}
+.sendrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.out{display:none;padding:16px;border-radius:16px;background:#07070f;border:1px dashed rgba(180,140,255,.4);font-size:14px;white-space:pre-wrap}
+.out.on{display:block}
+.contacts{display:grid;gap:12px;margin-top:28px}
+.contacts a,.contacts div{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:var(--glass);border:1px solid var(--line);text-decoration:none}
+.contacts i{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--v),var(--b));font-style:normal;font-weight:700;flex:none}
+.contacts small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:860px){.devis{grid-template-columns:1fr}.f2,.sendrow{grid-template-columns:1fr}}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font:600 18px Sora;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--v2);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin-top:10px;max-width:70ch}
+
+footer{border-top:1px solid var(--line);padding:50px 0 34px;background:#020205}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.foot nav button,.foot nav a{background:none;border:0;color:var(--mute);font:500 14px Manrope;cursor:pointer;padding:6px 0;text-decoration:none}
+.foot nav button:hover{color:#fff}
+.tiny{color:#6d6c86;font-size:13px;margin-top:22px}
+
+/* dialogs */
+dialog{max-width:min(760px,92vw);max-height:86vh;border:1px solid var(--line);border-radius:24px;background:#0b0b16;color:var(--ink);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
+dialog .dh{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b0b16}
+dialog .db{padding:20px 24px 28px;color:#cfcde6;font-size:15px}
+dialog h3{font-size:22px}dialog h4{font:700 16px Sora;margin:20px 0 6px;color:#fff}
+dialog .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:#fff;font-size:20px;cursor:pointer}
+
+/* cookies */
+#ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:150;max-width:560px;margin-left:auto;padding:20px;border-radius:20px;background:rgba(12,12,24,.94);border:1px solid var(--line);backdrop-filter:blur(14px);display:none}
+#ck.on{display:block}
+#ck p{font-size:14px;color:#cfcde6;margin-bottom:14px}
+#ck .b{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#ck .b .btn{width:100%}
+#ck .lk{background:none;border:0;color:var(--v2);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero h1 .w{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#devis">Aller au devis</a>
+
+
+<header class="nav" id="nav">
+ <a class="logo" href="#top" aria-label="NOX83, retour en haut"><img src="img/logo-rond.jpg" alt="Logo NOX83 : une Audi RS3 noire dans un anneau de lumière">nox<b>83</b></a>
+ <nav aria-label="Navigation principale"><a href="#top" class="act">Accueil</a><a href="#avant-apres">Avant / après</a><a href="#realisations">Réalisations</a><a href="#configurateur">Votre ciel</a><a href="#zone">Zone</a><a href="#faq">FAQ</a></nav>
+ <a class="nbtn" href="#devis">Devis gratuit <span>→</span></a>
+</header>
+
+<main id="top">
+<section class="vhero" id="vhero" aria-label="Accueil NOX83">
+ <video id="hv" muted loop playsinline preload="auto" autoplay poster="film/nox-film.jpg" src="film/nox-film.mp4" aria-hidden="true"></video>
+ <div class="vh-ov"></div>
+ <h1 class="vh-giant" aria-label="Ciel étoilé">CIEL ÉTOILÉ</h1>
+ <div class="vh-copy">
+  <h2>Le ciel étoilé, dans votre voiture.</h2>
+  <p>Des centaines de fibres optiques posées une à une dans votre ciel de toit. Étoiles filantes, logo, couleurs au choix : dans tout le Var.</p>
+  <div class="vh-btns"><a class="vh-btn" href="#pose">DÉCOUVRIR <span>↗</span></a><button class="vh-btn vh-snd" id="hSound" type="button" aria-pressed="false">🔊 <span>Le son</span></button></div>
+ </div>
+</section>
+
+<section class="hero" aria-label="Le ciel étoilé dans votre voiture">
+ <div class="layer" id="hL"><img src="img/hero.jpg" alt="Habitacle d'une berline la nuit, ciel de toit couvert d'étoiles violettes et blanches et d'étoiles filantes"></div>
+ <canvas id="hC" aria-hidden="true"></canvas>
+ <div class="shade"></div>
+ <div class="txt">
+  <div>
+   <div class="badge"><i>✦</i>Installation pro · Var &amp; alentours</div>
+   <h2 id="h1" class="h1"><span class="w">Le</span> <span class="w">ciel</span> <span class="w">étoilé,</span><br><span class="w"><em>dans</em></span> <span class="w"><em>votre</em></span> <span class="w"><em>voiture.</em></span></h2>
+  </div>
+  <div class="r">
+   <p>Des centaines de fibres optiques posées une à une dans votre ciel de toit. Étoiles filantes, couleurs au choix, effet Rolls-Royce garanti au premier regard.</p>
+   <div class="cta"><a class="btn btn-v" href="#avant-apres">Allumer le ciel ✦</a><a class="btn btn-g" href="#devis">Devis gratuit en 1 clic</a></div>
+  </div>
+ </div>
+ <div class="scrollhint" aria-hidden="true"></div>
+</section>
+
+<div class="mq" aria-hidden="true"><div><span>Volkswagen Scirocco</span><span>Audi A4</span><span>BMW Série 1</span><span>Étoiles filantes</span><span>Fibre optique</span><span>Toulon</span><span>Saint-Cyr-sur-Mer</span><span>Var</span><span>Volkswagen Scirocco</span><span>Audi A4</span><span>BMW Série 1</span><span>Étoiles filantes</span><span>Fibre optique</span><span>Toulon</span><span>Saint-Cyr-sur-Mer</span><span>Var</span></div></div>
+
+<!-- POSE 3D -->
+<section id="pose" aria-labelledby="pose-t">
+ <div class="stick">
+  <div class="pscene" id="pS"><canvas id="poseC" role="img" aria-label="Habitacle de coupé de luxe en cuir rouge au plafond noir qui s'allume étoile par étoile"></canvas><div class="pglow" id="pG"></div></div>
+  <div class="pshade" id="pSh"></div>
+  <div class="doors" id="doors" aria-hidden="true"><div class="door dl"><span>Un toit</span></div><div class="door dr"><span>noir.</span></div></div>
+  <div class="head" id="pHead"><div class="kick">La pose</div><h2 id="pose-t">Un toit noir.<br><em>Puis, étoile par étoile.</em></h2></div>
+  <div class="cap"><div class="count"><span id="cnt">0</span><small>étoiles allumées</small></div></div>
+  <div class="steps">
+   <div class="st" data-s="0"><b>On ouvre</b><span>Le ciel de toit est déposé proprement, avant de toucher à quoi que ce soit.</span></div>
+   <div class="st" data-s="1"><b>Fibre par fibre</b><span>Chaque fibre optique traverse le tissu à la main, pour une répartition naturelle.</span></div>
+   <div class="st" data-s="2"><b>Les étoiles filantes</b><span>Des fibres animées qui traversent le toit, comme sur nos vidéos.</span></div>
+   <div class="st" data-s="3"><b>On rallume</b><span>Couleurs, scintillement, télécommande : vous reprenez la route sous les étoiles.</span></div>
+  </div>
+  <div class="scrollcue" id="pCue">Faites défiler pour ouvrir ↓</div>
+ </div>
+</section>
+
+<!-- AVANT APRES -->
+<section class="band" id="avant-apres" aria-labelledby="ba-t">
+ <div class="wrap ba">
+  <div class="reveal">
+   <div class="kick">Avant / après</div>
+   <h2 id="ba-t">Passez la main.<br><em>Le ciel apparaît.</em></h2>
+   <p class="lede">Promenez la souris (ou le doigt) sur ce plafond d'origine : les étoiles se révèlent derrière le tissu, exactement comme quand on allume un ciel NOX83 pour la première fois.</p>
+   <div class="ctrls">
+    <button class="chip" id="allOn" type="button" aria-pressed="false">✦ Tout allumer</button>
+    <button class="chip" id="trailBtn" type="button" aria-pressed="true">Traînée d'étoiles</button>
+   </div>
+  </div>
+  <div class="ba-stage reveal" id="baS" role="img" aria-label="Plafond de voiture d'origine qui révèle un ciel étoilé sous le curseur">
+   <canvas id="baC"></canvas>
+   <span class="tag t1">Avant</span><span class="tag t2">Après ✦</span>
+   <div class="cur" id="baCur"></div>
+   <div class="hint" id="baHint">Passez la souris sur le toit ✦</div>
+  </div>
+ </div>
+</section>
+
+<!-- REALISATIONS -->
+<section class="band" id="realisations" aria-labelledby="re-t" style="padding-top:0">
+ <div class="wrap reals-top">
+  <div class="reveal"><div class="kick">Réalisations</div><h2 id="re-t">Choisissez une voiture.<br><em>Elle est passée chez NOX83.</em></h2><p class="lede">Chaque modèle ci-dessous a reçu son ciel étoilé dans le Var. Cliquez sur une carte pour voir la vraie photo, ou ouvrez la vidéo TikTok.</p></div>
+  <div class="rnav"><button id="rPrev" type="button" aria-label="Voiture précédente">←</button><button id="rNext" type="button" aria-label="Voiture suivante">→</button></div>
+ </div>
+ <div class="wrap">
+  <div class="show reveal" id="show">
+   <div class="vids" id="vids"></div>
+   <div class="vshade"></div>
+   <div class="vcap"><span class="pill" id="vTag">Saint-Cyr-sur-Mer</span><h3 id="vName">Volkswagen Scirocco</h3></div>
+   <div class="vprog"><i id="vProg"></i></div>
+   <button class="vnav vp" id="vPrev" type="button" aria-label="Film précédent">‹</button><button class="vnav vn" id="vNext" type="button" aria-label="Film suivant">›</button>
+   <div class="vdots" id="vDots"></div>
+  </div>
+  <div class="bar" id="bar">
+   <button class="tile arrow" id="sPrev" type="button" aria-label="Voiture précédente">←</button>
+   <div class="tile t-name"><div class="nm" id="cName">Volkswagen Scirocco</div><div class="ds" id="cDesc">Ciel multicolore autour du toit ouvrant</div></div>
+   <div class="tile t-pills"><span class="pill" id="cTag">Saint-Cyr-sur-Mer</span><span class="pill">Fibre optique</span></div>
+   <div class="tile t-cta"><a class="btn btn-g" id="cVid" href="#" target="_blank" rel="noopener">▶ La vidéo</a><a class="btn btn-v" href="#devis" id="cBook">Le même ciel</a></div>
+   <button class="tile arrow" id="sNext" type="button" aria-label="Voiture suivante">→</button>
+  </div>
+  <p class="tiny">Les films de chaque voiture sont des mises en scène animées par intelligence artificielle (Google Gemini) d'après nos réalisations ; les vraies voitures sont dans les photos et vidéos TikTok ci-dessous.</p>
+ </div>
+ <div class="row" id="row" role="group" aria-roledescription="carrousel" aria-label="Voitures équipées par NOX83" tabindex="0"></div>
+ <div class="wrap">
+  <h3 style="font-size:22px;margin-top:30px">Toutes nos vidéos TikTok, sans retouche</h3><p class="lede" style="margin-top:6px">28 publications, du perçage du ciel de toit à la livraison. Faites défiler avec les flèches, touchez-en une pour l'ouvrir sur TikTok.</p>
+  <div class="tt-wrap"><button class="vnav vp" id="tPrev" type="button" aria-label="Publications précédentes">‹</button><div class="real-strip" id="strip"></div><button class="vnav vn" id="tNext" type="button" aria-label="Publications suivantes">›</button></div>
+  <p class="tiny">Les grandes images des cartes sont des mises en scène générées par intelligence artificielle à partir des voitures réalisées ; les photos « sur le terrain » sont celles de nos vidéos TikTok.</p>
+ </div>
+</section>
+
+<!-- TARIFS -->
+<section class="band" id="tarifs" aria-labelledby="ta-t">
+ <div class="wrap">
+  <div class="reveal"><div class="kick">Nos tarifs</div><h2 id="ta-t">Le luxe se cache dans les détails.<br><em>Nous les créons.</em></h2><p class="lede">Trois formules, selon la densité de votre ciel. Bicolore, scintillant, étoiles filantes ou logo personnalisé : tout se règle sur devis.</p></div>
+  <div class="tarifs">
+   <button class="tar reveal" type="button" data-p="p600"><canvas class="tprev" data-n="550" aria-hidden="true"></canvas><span class="st5">★★★★★</span><b>600&nbsp;€</b><span>550 étoiles</span><small>L'effet étoilé premium, rendu ultra réaliste.</small><em>Choisir cette formule →</em></button>
+   <button class="tar tar-top reveal" type="button" data-p="p800"><canvas class="tprev" data-n="780" aria-hidden="true"></canvas><span class="tag-top">La plus demandée</span><span class="st5">★★★★★</span><b>800&nbsp;€</b><span>780 étoiles</span><small>Un ciel dense, idéal avec les étoiles filantes.</small><em>Choisir cette formule →</em></button>
+   <button class="tar reveal" type="button" data-p="p1200"><canvas class="tprev" data-n="1200" aria-hidden="true"></canvas><span class="st5">★★★★★</span><b>1&nbsp;200&nbsp;€</b><span>1 200 étoiles</span><small>La galaxie complète, façon Rolls-Royce.</small><em>Choisir cette formule →</em></button>
+  </div>
+  <p class="tiny">Prix affichés par NOX83. Le prix final dépend du véhicule et des options choisies ; il est toujours confirmé par un devis gratuit avant l'intervention. <a href="#devis">Devis sur mesure →</a></p>
+ </div>
+</section>
+
+<!-- CONFIGURATEUR -->
+<section class="band" id="configurateur" aria-labelledby="cf-t" style="background:var(--bg2);border-block:1px solid var(--line)">
+ <div class="wrap">
+  <div class="reveal"><div class="kick">Votre ciel</div><h2 id="cf-t">Composez-le.<br><em>On le pose.</em></h2><p class="lede">Couleur, densité, étoiles filantes : réglez votre ciel et regardez-le s'allumer au-dessus de vous, puis envoyez la configuration avec votre demande de devis.</p></div>
+  <div class="cfg">
+   <div class="cfg-view" id="cfgV" role="img" aria-label="Habitacle de limousine au plafond noir, avec le ciel étoilé configuré"><div class="cfg-scene" id="cfgS"><img src="img/avant.jpg" alt="" id="cfgI"><canvas id="cfgC"></canvas></div><div class="cfg-real" id="cfgR" hidden><video muted loop playsinline preload="none" src="film/classea.mp4" poster="film/classea.jpg"></video><span class="pill">Vraie pose NOX83 · logo AMG dans une Mercedes Classe A</span></div><div class="cfg-hint" id="cfgH">Bougez la souris : vous êtes assis à l'arrière ✦</div><div class="sum"><span id="sumA">Violet · Dense</span><span id="sumB">Étoiles filantes</span></div></div>
+   <div class="cfg-panel">
+    <fieldset><legend>Couleur</legend><div class="opts" id="oCol">
+     <label><input type="radio" name="col" value="blanc"><span><i class="dot" style="width:12px;height:12px;border-radius:50%;background:#fff"></i>Blanc</span></label>
+     <label><input type="radio" name="col" value="glacier"><span><i style="width:12px;height:12px;border-radius:50%;background:#7fd3ff"></i>Bleu glacier</span></label>
+     <label><input type="radio" name="col" value="violet" checked><span><i style="width:12px;height:12px;border-radius:50%;background:#a77bff"></i>Violet</span></label>
+     <label><input type="radio" name="col" value="bicolore"><span><i style="width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,#a77bff 50%,#6fa8ff 50%)"></i>Bicolore</span></label>
+     <label><input type="radio" name="col" value="multi"><span><i style="width:12px;height:12px;border-radius:50%;background:conic-gradient(#ff5ad1,#7b5cff,#4fd1ff,#fff,#ff5ad1)"></i>Multicolore</span></label>
+    </div></fieldset>
+    <fieldset><legend>Nombre d'étoiles</legend><div class="opts" id="oDen">
+     <label><input type="radio" name="den" value="p600"><span>550 étoiles</span></label>
+     <label><input type="radio" name="den" value="p800" checked><span>780 étoiles</span></label>
+     <label><input type="radio" name="den" value="p1200"><span>1 200 étoiles</span></label>
+    </div></fieldset>
+    <fieldset><legend>Effets</legend><div class="opts">
+     <label><input type="checkbox" id="oFil" checked><span>Étoiles filantes</span></label>
+     <label><input type="checkbox" id="oTw" checked><span>Scintillant</span></label>
+     <label><input type="checkbox" id="oLogo"><span>Logo dans le ciel</span></label>
+    </div>
+    <div id="logoF" hidden class="logoF">
+     <div class="opts" id="lgP" role="group" aria-label="Logos proposés"><button type="button" class="lp" data-t="NOX83.AUTO">NOX83.AUTO</button><button type="button" class="lp" data-t="AMG">AMG ▶ vraie pose</button><button type="button" class="lp" data-t="RS">RS</button><button type="button" class="lp" data-t="S LINE">S line</button><button type="button" class="lp" data-t="M POWER">M</button><button type="button" class="lp" data-t="GTI">GTI</button></div>
+     <div class="reallogo"><span>Déjà posés par NOX83 :</span><a href="https://www.tiktok.com/@nox83.auto/video/7692915243147644192" target="_blank" rel="noopener"><img src="img/tt/20.jpg" alt="Mercedes Classe A avec logo AMG en étoiles, posé par NOX83"><i>Classe A, logo AMG ▶</i></a><a href="https://www.tiktok.com/@nox83.auto/video/7691416890941377825" target="_blank" rel="noopener"><img src="img/tt/23.jpg" alt="Découpe d'un logo personnalisé à l'atelier NOX83"><i>Logo sur mesure ▶</i></a></div>
+     <label class="f">Ou votre texte (prénom, marque, date…)<input id="oLogoT" maxlength="14" value="NOX83.AUTO"></label>
+     <p class="tiny" style="margin:0">Le logo prend automatiquement la couleur de votre ciel : blanc, bleu glacier, violet, bicolore ou multicolore.</p>
+    </div></fieldset>
+    <div class="price"><span>Votre formule</span><b id="pP">800&nbsp;€</b><span id="pN">780 étoiles</span><small id="pS">Tarifs NOX83. Les options (bicolore, logo, étoiles filantes) et le prix final sont confirmés dans un devis gratuit, avant toute intervention.</small></div>
+    <a class="btn btn-v" href="#devis" id="useCfg">Demander un devis avec ce ciel →</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CHIFFRES -->
+<section class="band" aria-labelledby="st-t">
+ <div class="wrap">
+  <div class="reveal"><div class="kick">La communauté</div><h2 id="st-t">Le Var regarde <em>vers le plafond.</em></h2></div>
+  <div class="stats">
+   <div class="stat reveal"><b data-n="1065">0</b><span>abonnés sur TikTok</span></div>
+   <div class="stat reveal"><b data-n="9223">0</b><span>j'aime sur nos vidéos</span></div>
+   <div class="stat reveal"><b data-n="35000" data-s="+">0</b><span>vues sur une seule vidéo</span></div>
+  </div>
+  <p class="tiny">Chiffres du compte @nox83.auto, relevés en novembre 2026.</p>
+ </div>
+</section>
+
+<!-- ZONE -->
+<section class="band" id="zone" aria-labelledby="zo-t" style="padding-top:0">
+ <div class="wrap zone">
+  <div class="reveal">
+   <div class="kick">Zone d'intervention</div>
+   <h2 id="zo-t">Tout le Var.<br><em>Et ses alentours.</em></h2>
+   <p class="lede">De Saint-Cyr-sur-Mer à Hyères, de Toulon à Brignoles, jusqu'aux Alpes-Maritimes : dites-nous où vous êtes, on s'organise pour la pose.</p>
+   <div class="ctrls"><a class="btn btn-g" href="https://www.google.com/maps/search/?api=1&query=Toulon%2083000" target="_blank" rel="noopener">Ouvrir dans Google Maps ↗</a></div>
+  </div>
+  <div class="map reveal" id="map" role="img" aria-label="Carte du Var dessinée comme une constellation, avec Toulon, Hyères, Saint-Cyr-sur-Mer, La Seyne, Brignoles, Draguignan, Fréjus et Nice"></div>
+ </div>
+</section>
+
+<!-- DEVIS -->
+<section class="band" id="devis" aria-labelledby="dv-t" style="background:radial-gradient(80% 60% at 20% 0%,rgba(139,92,255,.16),transparent),var(--bg)">
+ <div class="wrap devis">
+  <div class="reveal">
+   <div class="kick">Devis gratuit</div>
+   <h2 id="dv-t">Votre ciel,<br><em>en 1 clic.</em></h2>
+   <p class="lede">Remplissez, on prépare votre message : vous l'envoyez sur WhatsApp ou par SMS, et on vous répond avec un prix. Rien n'est payé en ligne.</p>
+   <div class="contacts">
+    <a href="https://wa.me/33757489874" target="_blank" rel="noopener"><i>W</i><span>WhatsApp<small>+33 7 57 48 98 74</small></span></a>
+    <a href="https://www.tiktok.com/@nox83.auto" target="_blank" rel="noopener"><i>♪</i><span>TikTok, en message privé<small>@nox83.auto</small></span></a>
+    <a href="https://www.snapchat.com/add/d_13k83" target="_blank" rel="noopener"><i>S</i><span>Snapchat<small>d_13k83</small></span></a>
+   </div>
+  </div>
+  <form id="form" novalidate class="reveal">
+   <div class="f2">
+    <label class="f">Prénom<input id="fN" autocomplete="given-name" required></label>
+    <label class="f">Téléphone<input id="fT" type="tel" autocomplete="tel" inputmode="tel" required></label>
+   </div>
+   <div class="f2">
+    <label class="f">Votre voiture<input id="fV" placeholder="Ex. Audi A4, 2016" required></label>
+    <label class="f">Ville<input id="fC" autocomplete="address-level2" placeholder="Ex. Toulon"></label>
+   </div>
+   <label class="f">Votre ciel<input id="fCfg" readonly></label>
+   <label class="f">Message (facultatif)<textarea id="fM"></textarea></label>
+   <label class="consent"><input type="checkbox" id="fOk" required><span>J'accepte que NOX83 utilise ces informations uniquement pour me répondre au sujet de mon devis. <button type="button" class="lk" data-d="conf" style="background:none;border:0;color:var(--v2);text-decoration:underline;cursor:pointer;padding:0;font:inherit">En savoir plus</button></span></label>
+   <p id="fErr" role="alert" style="color:#ff9bb8;font-size:14px;min-height:1em"></p>
+   <div class="sendrow"><button class="btn btn-v" type="submit" data-via="wa">Envoyer sur WhatsApp</button><button class="btn btn-g" type="submit" data-via="sms">Envoyer par SMS</button></div>
+   <div class="out" id="out" aria-live="polite"></div>
+  </form>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section class="band" id="faq" aria-labelledby="fq-t" style="padding-top:0">
+ <div class="wrap" style="max-width:900px">
+  <div class="kick">Questions</div><h2 id="fq-t">Avant de <em>lever les yeux.</em></h2>
+  <div style="margin-top:28px">
+   <details><summary>Est-ce que ça marche sur ma voiture ?</summary><p>Envoyez-nous le modèle et l'année dans le formulaire : on regarde votre ciel de toit et on vous dit ce qui est possible, avec le prix.</p></details>
+   <details><summary>Je peux choisir les couleurs ?</summary><p>Oui : blanc, bleu, violet ou multicolore, comme sur nos vidéos. Utilisez le configurateur plus haut pour nous montrer ce que vous voulez.</p></details>
+   <details><summary>Combien ça coûte ?</summary><p>600 € pour 550 étoiles, 800 € pour 780 étoiles, 1 200 € pour 1 200 étoiles. Bicolore, scintillant, étoiles filantes ou logo personnalisé : on vous fait un devis sur mesure, gratuit, avant toute intervention.</p></details>
+   <details><summary>Je peux mettre un logo dans le ciel ?</summary><p>Oui : un logo, un prénom ou un motif dessiné en étoiles. Essayez-le dans le configurateur, puis demandez votre devis.</p></details>
+   <details><summary>Où se fait l'installation ?</summary><p>Dans le Var et les alentours. On convient ensemble du lieu et du créneau au moment du devis.</p></details>
+   <details><summary>Comment se passe le paiement ?</summary><p>Rien n'est payé sur ce site. Le prix et les modalités sont fixés dans le devis, avant toute intervention.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="foot">
+   <div><span class="logo">nox<b>83</b></span><p style="color:var(--gold);margin-top:10px;font:600 13px Sora;letter-spacing:.04em">L'excellence dans chaque détail.</p><p style="color:var(--mute);margin-top:6px;max-width:36ch">Ciels étoilés à fibre optique pour voitures, dans le Var et alentours.</p></div>
+   <nav aria-label="Informations légales"><button data-d="ml">Mentions légales</button><button data-d="conf">Confidentialité</button><button data-d="cgv">CGV</button><button data-d="remb">Remboursement</button><button data-d="ck">Cookies</button></nav>
+  </div>
+  <p class="tiny">© 2026 NOX83 · Site réalisé par <a href="https://zahr.fr" target="_blank" rel="noopener">ZAHR</a> · Certaines images sont générées par intelligence artificielle.</p>
+ </div>
+</footer>
+
+<div id="ck" role="dialog" aria-label="Cookies" aria-live="polite">
+ <p>Ce site n'utilise aucun cookie publicitaire ni de mesure d'audience. Seul votre choix ci-dessous est mémorisé dans votre navigateur. <button class="lk" data-d="ck">Politique cookies</button></p>
+ <div class="b"><button class="btn btn-g" id="ckNo" type="button">Refuser</button><button class="btn btn-g" id="ckYes" type="button">Accepter</button></div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dh"><h3 id="dlgT"></h3><button class="x" type="button" id="dlgX" aria-label="Fermer">×</button></div><div class="db" id="dlgB"></div></dialog>
+
+<template id="t-ml"><h3>Mentions légales</h3>
+<h4>Éditeur du site</h4><p>NOX83 — Ciel étoilé auto. Entreprise individuelle. Nom du responsable, adresse, numéro SIRET et e-mail de contact à compléter avant la mise en ligne. Téléphone : +33 7 57 48 98 74.</p>
+<h4>Directeur de la publication</h4><p>Le responsable de NOX83.</p>
+<h4>Conception</h4><p>ZAHR — zahr.fr.</p>
+<h4>Hébergement</h4><p>GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+<h4>Propriété intellectuelle</h4><p>Textes, logo et photos de NOX83 : tous droits réservés. Certaines images du site sont générées par intelligence artificielle (Google Gemini) et présentées comme des mises en scène. Polices : Audiowide, Sora et Manrope, sous licence SIL Open Font License, servies par Google Fonts.</p></template>
+<template id="t-conf"><h3>Politique de confidentialité</h3>
+<h4>Données collectées</h4><p>Uniquement ce que vous saisissez dans le formulaire de devis : prénom, téléphone, voiture, ville, configuration et message. Le formulaire n'envoie rien à un serveur : il prépare un message que vous envoyez vous-même par WhatsApp ou SMS.</p>
+<h4>Finalité</h4><p>Vous répondre et établir votre devis. Aucune revente, aucune prospection.</p>
+<h4>Durée</h4><p>Les échanges sont conservés le temps de traiter votre demande et, en cas de prestation, la durée légale de conservation des documents comptables.</p>
+<h4>Vos droits</h4><p>Accès, rectification, suppression, opposition : écrivez-nous par WhatsApp au +33 7 57 48 98 74 ou par message privé TikTok, et vos données sont supprimées. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+<h4>Mineurs</h4><p>Si vous avez moins de 15 ans, demandez l'accord d'un parent avant d'envoyer une demande.</p>
+<h4>Services tiers</h4><p>Google Fonts (polices) peut recevoir votre adresse IP lors du chargement de la page. Les liens WhatsApp, TikTok, Snapchat et Google Maps ouvrent ces services, soumis à leurs propres politiques.</p></template>
+<template id="t-cgv"><h3>Conditions générales de vente</h3>
+<h4>Devis</h4><p>Toute prestation fait l'objet d'un devis gratuit, détaillé et sans engagement, précisant le prix TTC, les options (couleurs, densité, étoiles filantes) et le lieu d'intervention. Les tarifs cités dans nos vidéos sont donnés à titre d'exemple.</p>
+<h4>Commande</h4><p>La commande est ferme à l'acceptation écrite du devis (message ou signature). Un acompte peut être demandé ; il est indiqué sur le devis.</p>
+<h4>Exécution</h4><p>La date est fixée d'un commun accord. Le véhicule est remis avec le ciel étoilé en état de fonctionnement, testé devant le client.</p>
+<h4>Paiement</h4><p>Selon les modalités du devis. Aucun paiement n'est demandé sur ce site.</p>
+<h4>Garanties légales</h4><p>Le client bénéficie de la garantie légale de conformité et de la garantie des vices cachés, dans les conditions prévues par la loi.</p>
+<h4>Litiges</h4><p>En cas de désaccord, une solution amiable est recherchée en priorité. Le client consommateur peut recourir gratuitement à un médiateur de la consommation (coordonnées à compléter).</p></template>
+<template id="t-remb"><h3>Politique de remboursement</h3>
+<p>Avant le début de l'intervention, toute commande peut être annulée et l'acompte éventuel est remboursé sous 14 jours. Une fois le ciel de toit percé, la prestation étant réalisée sur mesure sur votre véhicule, elle ne peut plus être annulée. En cas de défaut d'une fibre ou du boîtier, NOX83 intervient pour le réparer dans le cadre des garanties légales. Pour toute demande : WhatsApp +33 7 57 48 98 74.</p></template>
+<template id="t-ck"><h3>Politique cookies</h3>
+<p>Ce site ne dépose aucun cookie de suivi, de publicité ou de statistiques. Il mémorise seulement, dans votre navigateur, votre réponse au bandeau cookies. Les services ouverts par nos liens (WhatsApp, TikTok, Snapchat, Google Maps) peuvent déposer leurs propres cookies sur leurs sites. Vous pouvez changer votre choix à tout moment ici :</p>
+<p style="margin-top:14px"><button class="btn btn-g" type="button" onclick="try{localStorage.removeItem('nox-ck')}catch(e){};document.getElementById('ck').classList.add('on');document.getElementById('dlg').close()">Revoir mon choix</button></p></template>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* ---------- héros vidéo : ne s'arrête jamais, musique au clic ---------- */
+(()=>{const v=$('#hv');const go=()=>{const p=v.play();if(p)p.catch(()=>{})};
+ ['pause','ended','loadedmetadata','canplay'].forEach(e=>v.addEventListener(e,go));document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});setInterval(()=>{if(v.paused)go()},1000);go();
+ $$('#h1 .w').forEach((w,i)=>w.style.animationDelay=(.2+i*.09)+'s');
+ /* le film porte sa propre musique : chaque coupe est déjà calée sur le morceau */
+ let on=false;const b=$('#hSound');
+ const ui=()=>{b.setAttribute('aria-pressed',on);b.innerHTML=on?'🔇 <span>Couper</span>':'🔊 <span>Le son</span>'};
+ b.onclick=()=>{on=!on;ui();if(on){v.currentTime=0;v.volume=.85;v.muted=false}else v.muted=true;go()};
+ /* le son baisse quand on quitte le haut du site */
+ new IntersectionObserver(es=>{if(!on)return;const vis=es[0].intersectionRatio;v.volume=Math.max(.15,.85*vis)},{threshold:[0,.25,.5,.75,1]}).observe($('#vhero'));
+})();
+
+/* ---------- nav ---------- */
+addEventListener('scroll',()=>$('#nav').classList.toggle('solid',scrollY>40),{passive:true});
+
+/* ---------- héros : on retrouve les étoiles de la photo et on les fait scintiller ---------- */
+(()=>{const img=$('#hL img'),c=$('#hC'),x=c.getContext('2d');let pts=[],sh=[],W,H;
+ const scan=()=>{const lim=160;const n=document.createElement('canvas'),w=344,h=192;n.width=w;n.height=h;const g=n.getContext('2d');g.drawImage(img,0,0,w,h);const d=g.getImageData(0,0,w,h).data;pts=[];
+  for(let y=2;y<h*.45;y++)for(let X=2;X<w-2;X++){const i=(y*w+X)*4,l=d[i]+d[i+1]+d[i+2];if(l>660){let m=true;for(let dy=-1;dy<=1&&m;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const j=((y+dy)*w+X+dx)*4;if(d[j]+d[j+1]+d[j+2]>l){m=false;break}}if(m)pts.push({u:X/w,v:y/h,p:Math.random()*6.28,s:rnd(.6,1.6),c:d[i+2]>d[i]+20?'190,170,255':'255,255,255'})}}pts.sort(()=>Math.random()-.5);pts=pts.slice(0,lim)};
+ const sz=()=>{const r=c.getBoundingClientRect();W=c.width=r.width*Math.min(2,devicePixelRatio);H=c.height=r.height*Math.min(2,devicePixelRatio)};
+ const cover=()=>{const iw=1376,ih=768,s=Math.max(W/iw,H/ih);return{s,ox:(W-iw*s)/2,oy:(H-ih*s)/2}};
+ const go=()=>{try{scan()}catch(e){pts=[]}sz();addEventListener('resize',sz);if(!RM)requestAnimationFrame(f)};
+ if(img.complete)go();else img.addEventListener('load',go);
+ function f(t){x.clearRect(0,0,W,H);const k=cover();
+  for(const p of pts){const a=Math.max(0,Math.sin(t/900*p.s+p.p));if(a<.8)continue;const X=k.ox+p.u*1376*k.s,Y=k.oy+p.v*768*k.s,r=(1.2+2.4*(a-.8)*5)*k.s;const g=x.createRadialGradient(X,Y,0,X,Y,r*3);g.addColorStop(0,`rgba(${p.c},${a*.9})`);g.addColorStop(1,`rgba(${p.c},0)`);x.fillStyle=g;x.fillRect(X-r*3,Y-r*3,r*6,r*6);x.strokeStyle=`rgba(${p.c},${(a-.8)*3})`;x.lineWidth=1;x.beginPath();x.moveTo(X-r*3,Y);x.lineTo(X+r*3,Y);x.moveTo(X,Y-r*3);x.lineTo(X,Y+r*3);x.stroke()}
+  if(Math.random()<.012&&sh.length<2)sh.push({x:rnd(.1,.8)*W,y:rnd(.02,.22)*H,vx:rnd(6,10)*(W/1400),vy:rnd(1.5,3)*(W/1400),l:1});
+  sh=sh.filter(s=>(s.l-=.018)>0);for(const s of sh){s.x+=s.vx;s.y+=s.vy;const g=x.createLinearGradient(s.x,s.y,s.x-s.vx*14,s.y-s.vy*14);g.addColorStop(0,`rgba(255,255,255,${s.l})`);g.addColorStop(1,'rgba(180,140,255,0)');x.strokeStyle=g;x.lineWidth=2;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-s.vx*14,s.y-s.vy*14);x.stroke()}
+  requestAnimationFrame(f)}
+ const hero=$('.hero');hero.addEventListener('pointermove',e=>{if(RM)return;const r=hero.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;const tr=`rotateY(${dx*4}deg) rotateX(${-dy*3}deg) translate3d(${-dx*20}px,${-dy*14}px,0)`;$('#hL').style.transform=tr;c.style.transform=tr});
+ hero.addEventListener('pointerleave',()=>{$('#hL').style.transform='';c.style.transform=''});
+})();
+
+/* ---------- ciel posé sur une vraie photo ---------- */
+function photoSky(img,c,o){const x=c.getContext('2d');const IW=o.w,IH=o.h;let cand=[],stars=[],sh=[],W=0,H=0;const api={on:0,col:o.col||['255,255,255','190,150,255','150,190,255'],n:o.n||700,fil:true,tw:true,build};
+ const scan=()=>{const w=200,h=Math.round(200*IH/IW),n=document.createElement('canvas');n.width=w;n.height=h;const g=n.getContext('2d');g.drawImage(img,0,0,w,h);const d=g.getImageData(0,0,w,h).data;cand=[];for(let y=0;y<h*o.maxV;y++)for(let X=0;X<w;X++){const i=(y*w+X)*4;if(d[i]+d[i+1]+d[i+2]<(o.thr||70))cand.push([X/w,y/h])}};
+ function build(){stars=[];if(!cand.length)return;for(let i=0;i<api.n;i++){let p;for(let k=0;k<4;k++){const q=cand[(Math.random()*cand.length)|0];if(!p||q[1]>p[1])p=q;if(Math.random()<.5)break}const near=1-p[1]/o.maxV;stars.push({u:p[0]+(Math.random()-.5)/200,v:p[1]+(Math.random()-.5)/200,r:(.6+near*1.8)*(Math.random()<.07?1.9:1)*rnd(.7,1.2),c:api.col[(Math.random()*api.col.length)|0],ph:Math.random()*6.3,sp:rnd(.6,1.8),d:Math.random()})}stars.sort((a,b)=>a.d-b.d)}
+ const sz=()=>{const r=c.getBoundingClientRect(),k=Math.min(2,devicePixelRatio);W=c.width=r.width*k;H=c.height=r.height*k};
+ const go=()=>{try{scan()}catch(e){}sz();new ResizeObserver(sz).observe(c);build();requestAnimationFrame(f)};if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go);
+ let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(c);
+ function f(t){requestAnimationFrame(f);if(!vis||!W)return;x.clearRect(0,0,W,H);const s=Math.max(W/IW,H/IH),ox=(W-IW*s)/2,oy=(H-IH*s)/2;x.globalCompositeOperation='lighter';
+  const lim=stars.length*api.on;for(let i=0;i<lim;i++){const p=stars[i];const fade=Math.min(1,lim-i);const tw=(api.tw&&!RM?.55+.45*Math.sin(t/1000*p.sp*1.7+p.ph):1)*fade;const X=ox+p.u*IW*s,Y=oy+p.v*IH*s,R=p.r*s*(o.k||1.25);
+   const g=x.createRadialGradient(X,Y,0,X,Y,R*3.2);g.addColorStop(0,`rgba(${p.c},${tw})`);g.addColorStop(.25,`rgba(${p.c},${tw*.55})`);g.addColorStop(1,`rgba(${p.c},0)`);x.fillStyle=g;x.fillRect(X-R*3.2,Y-R*3.2,R*6.4,R*6.4);
+   if(p.r>2.4&&tw>.8){x.strokeStyle=`rgba(${p.c},${(tw-.8)*2.5})`;x.lineWidth=s;x.beginPath();x.moveTo(X-R*6,Y);x.lineTo(X+R*6,Y);x.moveTo(X,Y-R*6);x.lineTo(X,Y+R*6);x.stroke()}}
+  if(api.fil&&api.on>.6&&!RM&&Math.random()<.012&&sh.length<2&&cand.length){const p=cand[(Math.random()*cand.length)|0];sh.push({u:p[0],v:Math.min(p[1],o.maxV*.5),du:rnd(.005,.009)*(Math.random()<.5?-1:1),dv:rnd(.002,.005),l:1})}
+  sh=sh.filter(q=>(q.l-=.016)>0);for(const q of sh){q.u+=q.du;q.v+=q.dv;if(q.v>o.maxV){q.l=0;continue}const X=ox+q.u*IW*s,Y=oy+q.v*IH*s,X2=X-q.du*IW*s*12,Y2=Y-q.dv*IH*s*12;const g=x.createLinearGradient(X,Y,X2,Y2);g.addColorStop(0,`rgba(255,255,255,${Math.sin(q.l*3.14)})`);g.addColorStop(1,'rgba(200,170,255,0)');x.strokeStyle=g;x.lineWidth=2*s;x.beginPath();x.moveTo(X,Y);x.lineTo(X2,Y2);x.stroke()}
+  x.globalCompositeOperation='source-over'}
+ return api}
+
+/* ---------- section pose : le toit s'ouvre, puis s'allume étoile par étoile ---------- */
+(()=>{const sec=$('#pose'),steps=$$('#pose .st'),c=$('#poseC'),x=c.getContext('2d');const A=new Image(),B=new Image();A.src='img/roof-avant.jpg';B.src='img/roof-apres.jpg';
+ const IW=1376,IH=768;let stars=[],W=0,H=0,acc=document.createElement('canvas'),ax=acc.getContext('2d'),shown=0,ready=false,prog=0;
+ const detect=()=>{const w=688,h=384,n=document.createElement('canvas');n.width=w;n.height=h;const g=n.getContext('2d');g.drawImage(A,0,0,w,h);const a=g.getImageData(0,0,w,h).data;g.drawImage(B,0,0,w,h);const b=g.getImageData(0,0,w,h).data;
+  const L=i=>b[i]+b[i+1]+b[i+2]-(a[i]+a[i+1]+a[i+2]);stars=[];
+  for(let y=2;y<h-2;y++)for(let X=2;X<w-2;X++){const i=(y*w+X)*4,l=L(i);if(l<150)continue;let m=true;for(let dy=-2;dy<=2&&m;dy++)for(let dx=-2;dx<=2;dx++){if(!dx&&!dy)continue;if(L(((y+dy)*w+X+dx)*4)>l){m=false;break}}if(m)stars.push({u:X/w,v:y/h,l})}
+  /* ordre d'allumage : du centre du toit vers les bords, avec du hasard */
+  stars.forEach(p=>p.o=Math.hypot(p.u-.5,(p.v-.28)*1.6)+Math.random()*.25);stars.sort((p,q)=>p.o-q.o)};
+ const sz=()=>{const r=c.getBoundingClientRect(),k=Math.min(2,devicePixelRatio);W=c.width=acc.width=r.width*k;H=c.height=acc.height=r.height*k;shown=0;ax.clearRect(0,0,W,H)};
+ const cover=()=>{const s=Math.max(W/IW,H/IH);return{s,ox:(W-IW*s)/2,oy:(H-IH*s)/2}};
+ const patch=(p,k)=>{const X=k.ox+p.u*IW*k.s,Y=k.oy+p.v*IH*k.s,r=Math.max(4,5.5*k.s);ax.save();ax.beginPath();ax.arc(X,Y,r,0,7);ax.clip();ax.drawImage(B,k.ox,k.oy,IW*k.s,IH*k.s);ax.restore()};
+ /* clamp avant start() : si les images sont déjà en cache, start() tourne tout de suite */
+ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+ let go=0;const start=()=>{if(++go<2)return;try{detect()}catch(e){stars=[]}sz();new ResizeObserver(sz).observe(c);ready=true;up();requestAnimationFrame(f)};A.onload=start;B.onload=start;if(A.complete)start();if(B.complete&&go<2)start();
+ function up(){const r=sec.getBoundingClientRect();prog=clamp(-r.top/(r.height-innerHeight));const p=prog;
+  /* 1. les deux panneaux du toit s'ouvrent comme des portes */
+  const o=clamp(p/.2),e=1-Math.pow(1-o,3);$('#doors').querySelector('.dl').style.transform=`rotateY(${-e*96}deg) translateX(${-e*12}%)`;$('#doors').querySelector('.dr').style.transform=`rotateY(${e*96}deg) translateX(${e*12}%)`;$('#doors').style.opacity=o>.98?0:1;
+  $('#pCue').style.opacity=p>.03?0:1;$('#pHead').style.opacity=o>.6?1:0;$('.cap').style.opacity=o>.6?1:0;$('#pose .steps').style.opacity=o>.6?1:0;
+  /* 2. la caméra lève les yeux vers le plafond */
+  if(!RM)$('#pS').style.transform=`scale(${1.32-e*.16-clamp((p-.2)/.7)*.06}) translateY(${8-e*4+clamp((p-.2)/.7)*5}%)`;
+  $('#pG').style.opacity=clamp((p-.75)/.2)*.9;
+  const k2=p<.3?0:p<.55?1:p<.8?2:3;steps.forEach((s,i)=>s.classList.toggle('on',i===k2))}
+ addEventListener('scroll',up,{passive:true});
+ /* sur téléphone l'événement scroll arrive en retard (défilement à inertie) : on suit aussi la position à chaque image */
+ (function lp(){requestAnimationFrame(lp);const r=sec.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)up()})();
+ function f(t){requestAnimationFrame(f);if(!ready||!W)return;const r=sec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const k=cover();
+  const lit=clamp((prog-.22)/.58),target=Math.round(lit*stars.length);
+  if(target<shown){ax.clearRect(0,0,W,H);shown=0}
+  for(;shown<target;shown++)patch(stars[shown],k);
+  x.globalCompositeOperation='source-over';x.drawImage(A,k.ox,k.oy,IW*k.s,IH*k.s);x.drawImage(acc,0,0);
+  /* à la fin, la vraie photo allumée prend le relais (étoiles filantes comprises) */
+  const fin=clamp((prog-.8)/.12);if(fin>0){x.globalAlpha=fin;x.drawImage(B,k.ox,k.oy,IW*k.s,IH*k.s);x.globalAlpha=1}
+  /* les dernières étoiles allumées brillent un instant */
+  x.globalCompositeOperation='lighter';const from=Math.max(0,shown-40);for(let i=from;i<shown;i++){const p=stars[i],a=(i-from)/40,X=k.ox+p.u*IW*k.s,Y=k.oy+p.v*IH*k.s,R=(4+7*a)*k.s;const g=x.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,`rgba(235,225,255,${.45*a})`);g.addColorStop(1,'rgba(160,120,255,0)');x.fillStyle=g;x.fillRect(X-R,Y-R,R*2,R*2)}
+  if(!RM&&lit>0){for(let i=0;i<Math.min(shown,90);i+=1){const p=stars[(i*37+((t/90)|0))%shown];const a=.35+.35*Math.sin(t/300+i);const X=k.ox+p.u*IW*k.s,Y=k.oy+p.v*IH*k.s,R=7*k.s;const g=x.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,`rgba(255,255,255,${a*.5})`);g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(X-R,Y-R,R*2,R*2)}}
+  x.globalCompositeOperation='source-over';
+  $('#cnt').textContent=Math.round(lit*1000).toLocaleString('fr-FR')}
+})();
+
+/* ---------- avant / après : les étoiles derrière le tissu ---------- */
+(()=>{const S=$('#baS'),c=$('#baC'),x=c.getContext('2d'),cur=$('#baCur'),hint=$('#baHint');
+ const A=new Image(),B=new Image();A.src='img/avant.jpg';B.src='img/apres.jpg';
+ const m=document.createElement('canvas'),mx=m.getContext('2d'),t=document.createElement('canvas'),tx=t.getContext('2d');
+ let W=0,H=0,pts=[],sparks=[],all=false,trail=true,last=null,moved=false;
+ const sz=()=>{const r=S.getBoundingClientRect(),d=Math.min(2,devicePixelRatio);W=c.width=m.width=t.width=Math.round(r.width*d);H=c.height=m.height=t.height=Math.round(r.height*d)};
+ const paint=(X,Y,rad)=>{const g=mx.createRadialGradient(X,Y,0,X,Y,rad);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.55,'rgba(0,0,0,.85)');g.addColorStop(1,'rgba(0,0,0,0)');mx.fillStyle=g;mx.beginPath();mx.arc(X,Y,rad,0,7);mx.fill()};
+ const at=e=>{const r=S.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H,e.clientX-r.left,e.clientY-r.top]};
+ S.addEventListener('pointerdown',e=>S.setPointerCapture&&S.setPointerCapture(e.pointerId));
+ S.addEventListener('pointermove',e=>{const[X,Y,cx,cy]=at(e);cur.style.left=cx+'px';cur.style.top=cy+'px';cur.style.opacity=1;if(!moved){moved=true;hint.style.opacity=0}
+  const rad=W*.17;if(last){const dx=X-last[0],dy=Y-last[1],n=Math.ceil(Math.hypot(dx,dy)/(rad*.25));for(let i=1;i<=n;i++)paint(last[0]+dx*i/n,last[1]+dy*i/n,rad)}else paint(X,Y,rad);last=[X,Y];
+  if(!RM)for(let i=0;i<3;i++)sparks.push({x:X+rnd(-rad*.6,rad*.6),y:Y+rnd(-rad*.6,rad*.6),l:1,r:rnd(1,2.6)*(W/600)});
+  const r=S.getBoundingClientRect(),dx2=(e.clientX-r.left)/r.width-.5,dy2=(e.clientY-r.top)/r.height-.5;if(!RM)S.style.transform=`perspective(1000px) rotateY(${dx2*6}deg) rotateX(${-dy2*6}deg)`});
+ S.addEventListener('pointerleave',()=>{cur.style.opacity=0;last=null;S.style.transform=''});
+ $('#allOn').addEventListener('click',e=>{all=!all;e.currentTarget.setAttribute('aria-pressed',all);e.currentTarget.textContent=all?'Éteindre':'✦ Tout allumer';hint.style.opacity=0});
+ $('#trailBtn').addEventListener('click',e=>{trail=!trail;e.currentTarget.setAttribute('aria-pressed',trail)});
+ let ready=0;const go=()=>{if(++ready<2)return;sz();new ResizeObserver(sz).observe(S);requestAnimationFrame(f)};A.onload=go;B.onload=go;if(A.complete)go();if(B.complete&&ready<2)go();
+ let auto=0;
+ function f(tm){requestAnimationFrame(f);if(!W)return;
+  /* démo automatique tant que personne n'a touché */
+  if(!moved&&!RM){auto+=.012;const X=W*(.5+.32*Math.sin(auto)),Y=H*(.28+.12*Math.sin(auto*2));paint(X,Y,W*.15)}
+  mx.globalCompositeOperation='destination-out';mx.fillStyle=`rgba(0,0,0,${trail?.018:.12})`;mx.fillRect(0,0,W,H);mx.globalCompositeOperation='source-over';
+  x.globalCompositeOperation='source-over';x.drawImage(A,0,0,W,H);
+  tx.globalCompositeOperation='source-over';tx.clearRect(0,0,W,H);tx.drawImage(B,0,0,W,H);
+  if(!all){tx.globalCompositeOperation='destination-in';tx.drawImage(m,0,0)}
+  x.drawImage(t,0,0);
+  /* paillettes */
+  sparks=sparks.filter(s=>(s.l-=.03)>0);x.globalCompositeOperation='lighter';for(const s of sparks){x.fillStyle=`rgba(200,180,255,${s.l})`;x.beginPath();x.arc(s.x,s.y-=.4,s.r*s.l,0,7);x.fill()}
+  x.globalCompositeOperation='source-over'}
+})();
+
+/* ---------- réalisations façon Shining Cars ---------- */
+const CARS=[
+ {n:'BMW Série 1',c:'blanche',d:'Ciel violet et blanc, ambiance néon',img:'bmw.jpg',real:'vrai-bmw.jpg',v:'7710198392273620257',vt:'photo',tag:'Var · 06',film:'film/bmw.mp4',paint:0xf3f3f1,pn:'Blanc Alpin',rough:.2,star:'violet'},
+ {n:'Mercedes Classe A',c:'noire',d:'Logo AMG en étoiles violettes, puis la vraie vidéo NOX83',img:'tt/20.jpg',real:'tt/20.jpg',v:'7692915243147644192',tag:'Vraie vidéo NOX83',film:'film/classea16.mp4',paint:0x111111,pn:'Noir',rough:.2,star:'violet'},
+ {n:'Audi A4',c:'blanche',d:"Ciel dense et étoiles filantes, l'effet Rolls-Royce",img:'audi.jpg',real:'vrai-audi.jpg',v:'7705616728272702752',tag:'Var',film:'film/audi.mp4',paint:0xe9ecef,pn:'Blanc Glacier',rough:.22,star:'glacier'},
+ {n:'Volkswagen Scirocco',c:'verte',d:'Ciel multicolore autour du toit ouvrant',img:'scirocco.jpg',real:'vrai-scirocco.jpg',v:'7701443999357291809',vt:'photo',tag:'Saint-Cyr-sur-Mer',film:'film/scirocco.mp4',paint:0x2f9416,pn:'Vert Viper',rough:.28,star:'multi'}];
+(()=>{const row=$('#row');const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+ row.innerHTML=CARS.map((c,i)=>`<article class="car" data-i="${i}" tabindex="0" aria-label="${esc(c.n)} ${esc(c.c)}">
+  <img class="gen" src="img/${c.img}" alt="Habitacle de ${esc(c.n)} avec ciel étoilé allumé, mise en scène" loading="lazy">
+  <img class="real" src="img/${c.real}" alt="Photo réelle de la ${esc(c.n)} ${esc(c.c)} équipée par NOX83" loading="lazy">
+  <span class="lbl">${esc(c.tag)}</span>
+  <div class="info"><h3>${esc(c.n)}</h3><p class="meta">${esc(c.c[0].toUpperCase()+c.c.slice(1))} · ${esc(c.d)}</p>
+  <div class="acts"><a class="btn btn-v" href="https://www.tiktok.com/@nox83.auto/${c.vt||'video'}/${c.v}" target="_blank" rel="noopener">▶ Voir la vidéo</a><button class="btn btn-g" type="button" data-real>Photo réelle</button></div></div></article>`).join('')+'<div style="flex:0 0 1px"></div>';
+ const cards=$$('.car');
+ cards.forEach(cd=>{cd.addEventListener('pointermove',e=>{if(RM)return;const r=cd.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;cd.style.transform=`perspective(900px) rotateY(${dx*12}deg) rotateX(${-dy*10}deg) translateZ(10px)`});
+  cd.addEventListener('pointerleave',()=>cd.style.transform='');cd.addEventListener('click',()=>{if(window.__setCar){__setCar(+cd.dataset.i);$('#show').scrollIntoView({behavior:'smooth',block:'center'})}});
+  cd.querySelector('[data-real]').addEventListener('click',e=>{e.stopPropagation();const on=cd.classList.toggle('show-real');e.currentTarget.textContent=on?'Mise en scène':'Photo réelle'})});
+ const go=d=>{const w=cards[0].getBoundingClientRect().width+22;row.scrollBy({left:d*w,behavior:'smooth'})};
+ $('#rPrev').onclick=()=>go(-1);$('#rNext').onclick=()=>go(1);row.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+ 
+ const TT=[["tt/00.jpg", "video/7697402117912300833", "Scirocco, l'installation", "22 K"], ["tt/01.jpg", "video/7687596181832158496", "La pose du ciel de toit", "35 K"], ["tt/02.jpg", "photo/7710198392273620257", "BMW Série 1", "2 784"], ["tt/03.jpg", "video/7708505080328129825", "Audi A4 S line", "2 773"], ["tt/04.jpg", "video/7708150524859780384", "Audi A4, de nuit", "4 779"], ["tt/05.jpg", "video/7707438692092218656", "Fibres allumées", "3 136"], ["tt/06.jpg", "photo/7706279098724732193", "« C'est vrai ?! »", "2 272"], ["tt/07.jpg", "video/7705850985100447009", "Étoiles filantes", "2 041"], ["tt/08.jpg", "video/7705616728272702752", "Audi A4 « Rolls-Royce »", "10,1 K"], ["tt/09.jpg", "video/7702120428038409504", "Scirocco verte", "2 140"], ["tt/10.jpg", "video/7701675053502450977", "Le patron à 18 ans", "18,1 K"], ["tt/11.jpg", "video/7701674512122760480", "Les coulisses", "4 054"], ["tt/12.jpg", "video/7701474521865358625", "Scirocco, la livraison", "5 523"], ["tt/13.jpg", "video/7701450770947820833", "Le câblage", "2 330"], ["tt/14.jpg", "photo/7701443999357291809", "Scirocco, ciel multicolore", "2 525"], ["tt/15.jpg", "video/7700978922976021792", "Formé en Allemagne", "11,1 K"], ["tt/16.jpg", "video/7698901070260587808", "L'atelier NOX83", "2 636"], ["tt/17.jpg", "video/7695749920954846497", "Le ciel de toit percé", "23,3 K"], ["tt/18.jpg", "video/7694811666835344672", "Des étoiles dans la vie des gens", "2 647"], ["tt/19.jpg", "video/7693166061079776545", "BMW Série 1", "2 539"], ["tt/20.jpg", "video/7692915243147644192", "Classe A, logo AMG", "2 560"], ["tt/21.jpg", "video/7692854342403067168", "Le n°1 du ciel étoilé", "1 789"], ["tt/22.jpg", "video/7691610825865399585", "La fibre en lumière", "2 401"], ["tt/23.jpg", "video/7691416890941377825", "Logo personnalisé", "6 542"], ["tt/24.jpg", "video/7690726860530978081", "BMW, le devis", "3 239"], ["tt/25.jpg", "video/7690523237821795616", "NOX83", "10,7 K"], ["tt/26.jpg", "video/7690343406761020705", "La préparation", "4 841"], ["tt/27.jpg", "video/7682932831651138848", "Le test de la feuille", "4 616"]];
+ const stp=$('#strip');$('#tPrev').onclick=()=>stp.scrollBy({left:-stp.clientWidth*.8,behavior:'smooth'});$('#tNext').onclick=()=>stp.scrollBy({left:stp.clientWidth*.8,behavior:'smooth'});
+ $('#strip').innerHTML=TT.map(([f,u,t,v])=>`<a href="https://www.tiktok.com/@nox83.auto/${u}" target="_blank" rel="noopener" aria-label="${esc(t)} : voir sur TikTok"><img src="img/${f}" alt="${esc(t)}, publication TikTok de NOX83" loading="lazy"><span class="ic">${u.startsWith('video')?'▶':'▦'}</span><span class="pl"><i>${esc(t)}</i>${v?`<i>▷ ${esc(v)}</i>`:''}</span></a>`).join('');
+})();
+
+/* ---------- configurateur : vous êtes assis à l'arrière ---------- */
+(()=>{const V=$('#cfgV'),Sc=$('#cfgS'),img=$('#cfgI'),c=$('#cfgC'),x=c.getContext('2d');const DEN={p600:470,p800:680,p1200:1080};const NM={blanc:'Blanc',glacier:'Bleu glacier',violet:'Violet',bicolore:'Bicolore',multi:'Multicolore'},DN={p600:'550 étoiles',p800:'780 étoiles',p1200:'1 200 étoiles'},PR={p600:'600 €',p800:'800 €',p1200:'1 200 €'};let logo=[];
+ const COL={blanc:['255,255,255','255,246,230'],glacier:['170,225,255','255,255,255','120,190,255'],violet:['190,150,255','255,255,255','150,120,255','225,200,255'],multi:['255,110,215','150,120,255','110,215,255','255,255,255','160,255,210'],bicolore:['180,130,255','110,160,255']};
+ let cand=[],stars=[],sh=[],W=0,H=0,st={col:'violet',den:'dense',fil:true,tw:true},on=0;
+ const scan=()=>{const w=180,h=241,n=document.createElement('canvas');n.width=w;n.height=h;const g=n.getContext('2d');g.drawImage(img,0,0,w,h);const d=g.getImageData(0,0,w,h).data;cand=[];
+  for(let y=0;y<h*.47;y++)for(let X=0;X<w;X++){const i=(y*w+X)*4;if(d[i]+d[i+1]+d[i+2]<70)cand.push([X/w,y/h])}};
+ const build=()=>{const n=DEN[st.den],pal=COL[st.col];stars=[];if(!cand.length)return;for(let i=0;i<n;i++){let p;for(let k=0;k<4;k++){const q=cand[(Math.random()*cand.length)|0];if(!p||q[1]>p[1])p=q;if(Math.random()<.5)break}
+  const near=1-p[1]/.47;stars.push({u:p[0]+(Math.random()-.5)/180,v:p[1]+(Math.random()-.5)/241,r:(.6+near*1.9)*(Math.random()<.07?1.9:1)*rnd(.7,1.2),c:pal[(Math.random()*pal.length)|0],ph:Math.random()*6.3,sp:rnd(.6,1.8),d:Math.random()})}stars.sort((a,b)=>a.d-b.d);on=0;buildLogo()};
+ let logoT0=0,logoC='200,160,255';const LOGOIMG={RS:'img/logos/rs.png','S LINE':'img/logos/sline.png','M POWER':'img/logos/m.png',M:'img/logos/m.png',GTI:'img/logos/gti.png'},LIMG={};for(const k in LOGOIMG){const im=new Image();im.src=LOGOIMG[k];im.onload=()=>{if($('#oLogo').checked)buildLogo()};LIMG[k]=im}
+ const mixc=(a,b,t)=>{const A=a.split(',').map(Number),B=b.split(',').map(Number);return A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')};
+ const LPAL={blanc:['255,255,255','255,255,255'],glacier:['150,215,255','215,240,255'],violet:['185,140,255','225,205,255'],bicolore:['185,130,255','110,170,255'],multi:['255,110,215','150,120,255','110,215,255','160,255,210']};
+ const pickC=(sx,src)=>{const P=LPAL[st.col]||LPAL.violet;if(st.col==='multi'){if(false){const [r,g,b]=src;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx-mn<45)return '255,255,255';let h=0;if(mx===r)h=((g-b)/(mx-mn))%6;else if(mx===g)h=(b-r)/(mx-mn)+2;else h=(r-g)/(mx-mn)+4;return P[(Math.floor((h+6)%6/1.5))%P.length]}const f=Math.max(0,Math.min(.999,sx))*(P.length-1),i=Math.floor(f);return mixc(P[i],P[i+1],f-i)}
+  if(st.col==='bicolore'){if(src&&window.__lgMix){const mx=Math.max(...src),mn=Math.min(...src);return mx-mn>55?P[0]:P[1]}return mixc(P[0],P[1],Math.max(0,Math.min(1,sx)))}
+  if(src){const mx=Math.max(...src),mn=Math.min(...src);return mx-mn>55?P[0]:P[1]}return P[0]};
+ const buildLogo=()=>{logo=[];if(!$('#oLogo').checked)return;const t=($('#oLogoT').value||'NOX83').toUpperCase().slice(0,14);logoC=(LPAL[st.col]||LPAL.violet)[0];
+  const LI=LIMG[t];if(LI&&LI.complete&&LI.naturalWidth){const w=300,h=Math.round(300*LI.naturalHeight/LI.naturalWidth),n=document.createElement('canvas');n.width=w;n.height=h;const g=n.getContext('2d');g.drawImage(LI,0,0,w,h);const d=g.getImageData(0,0,w,h).data;{let sa=0,gr=0;for(let q=0;q<d.length;q+=16){const mx=Math.max(d[q],d[q+1],d[q+2]),mn=Math.min(d[q],d[q+1],d[q+2]);if(mx<70)continue;mx-mn>55?sa++:gr++}window.__lgMix=sa>20&&gr>20}const step=3,v0=.2,hh=Math.min(.1,.6*h/w*.75),wT=.5,wB=.42;
+   for(let y=0;y<h;y+=step)for(let X=0;X<w;X+=step){const o=(y*w+X)*4,r=d[o],gg=d[o+1],b=d[o+2],mx=Math.max(r,gg,b);if(mx<70)continue;const ty=y/h,sx=X/w-.5,wd=wT+(wB-wT)*ty,k=255/mx;logo.push({u:.5+sx*wd,v:v0+ty*hh,r:1.05-.3*ty,s:X/w,ph:Math.random()*6.3,c:pickC(X/w,[r,gg,b])})}
+   logoT0=performance.now();return}
+  const n=document.createElement('canvas'),w=520,h=110;n.width=w;n.height=h;const g=n.getContext('2d');g.fillStyle='#fff';const fs=t.length<=3?96:t.length<=6?82:64;g.font=`800 ${fs}px Audiowide, Sora, Arial, sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(t,w/2,h/2,w-16);
+  const d=g.getImageData(0,0,w,h).data,step=4,v0=.205,hh=.075,wT=.6,wB=.47;
+  for(let y=0;y<h;y+=step)for(let X=0;X<w;X+=step){const o=((y+(X/step%2?step/2:0)|0)*w+X)*4;if(d[o+3]>150){const ty=y/h,sx=X/w-.5,wd=wT+(wB-wT)*ty;logo.push({u:.5+sx*wd,v:v0+ty*hh,r:1.25-.35*ty,s:X/w,ph:Math.random()*6.3,c:pickC(X/w)})}}
+  logoT0=performance.now()};
+ const sz=()=>{const r=c.getBoundingClientRect(),k=Math.min(2,devicePixelRatio);W=c.width=r.width*k;H=c.height=r.height*k};
+ const cover=()=>{const s=Math.max(W/896,H/1200);return{s,ox:(W-896*s)/2,oy:(H-1200*s)/2}};
+ let lastK='';const read=()=>{st.col=$('input[name=col]:checked').value;st.den=$('input[name=den]:checked').value;st.fil=$('#oFil').checked;st.tw=$('#oTw').checked;const key=st.col+st.den;if(key!==lastK){lastK=key;build()}else buildLogo();
+  $('#sumA').textContent=NM[st.col]+' · '+DN[st.den];$('#pP').textContent=PR[st.den];$('#pN').textContent=DN[st.den];$('#logoF').hidden=!$('#oLogo').checked;$('#sumB').textContent=st.fil?'Étoiles filantes':'Sans étoiles filantes';
+  $('#fCfg').value=`Formule ${DN[st.den]} (${PR[st.den]}), ${NM[st.col].toLowerCase()}${st.fil?', étoiles filantes':''}${st.tw?', scintillant':''}${$('#oLogo').checked?', logo « '+($('#oLogoT').value||'')+' »':''}`};
+ $('#oLogoT').addEventListener('input',()=>{$$('.lp').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===$('#oLogoT').value.toUpperCase()));read()});
+ $$('.lp').forEach(b=>b.addEventListener('click',()=>{$('#oLogoT').value=b.dataset.t;$$('.lp').forEach(q=>q.setAttribute('aria-pressed',q===b));read()}));
+ 
+ const realChk=()=>{const on=$('#oLogo').checked&&$('#oLogoT').value.trim().toUpperCase()==='AMG';const R=$('#cfgR'),rv=R.querySelector('video');R.hidden=!on;if(on)rv.play().catch(()=>{});else rv.pause()};
+ $$('.lp').forEach(b=>b.addEventListener('click',realChk));$('#oLogoT').addEventListener('input',realChk);$('#oLogo').addEventListener('change',realChk);
+ $$('.tar').forEach(b=>b.addEventListener('click',()=>{const r=$('input[name=den][value='+b.dataset.p+']');r.checked=true;read();$('#configurateur').scrollIntoView({behavior:'smooth'})}));
+ $$('.cfg-panel input').forEach(i=>i.addEventListener('change',read));
+ /* la tête bouge : la scène suit le regard */
+ let tx=0,ty=0,cx=0,cy=0,touched=false;
+ V.addEventListener('pointermove',e=>{const r=V.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;if(!touched){touched=true;$('#cfgH').style.opacity=0}});
+ V.addEventListener('pointerleave',()=>{tx=0;ty=0});
+ let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(V);
+ const go=()=>{try{scan()}catch(e){cand=[]}sz();new ResizeObserver(sz).observe(c);read();requestAnimationFrame(f)};
+ if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go);
+ function f(t){requestAnimationFrame(f);if(!vis||!W)return;
+  if(!touched&&!RM){tx=Math.sin(t/2600)*.35;ty=Math.sin(t/3700)*.25}
+  cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;if(!RM)Sc.style.transform=`rotateY(${cx*-9}deg) rotateX(${cy*7}deg) translate3d(${cx*-34}px,${cy*-26}px,0) scale(1.02)`;
+  on=Math.min(1,on+.012);x.clearRect(0,0,W,H);const k=cover();x.globalCompositeOperation='lighter';
+  const lim=stars.length*on;for(let i=0;i<lim;i++){const p=stars[i];const tw=st.tw&&!RM?.55+.45*Math.sin(t/1000*p.sp*1.7+p.ph):1;const X=k.ox+p.u*896*k.s,Y=k.oy+p.v*1200*k.s,R=p.r*k.s*1.25;
+   const g=x.createRadialGradient(X,Y,0,X,Y,R*3.2);g.addColorStop(0,`rgba(${p.c},${tw})`);g.addColorStop(.25,`rgba(${p.c},${tw*.55})`);g.addColorStop(1,`rgba(${p.c},0)`);x.fillStyle=g;x.fillRect(X-R*3.2,Y-R*3.2,R*6.4,R*6.4);
+   if(p.r>2.4&&tw>.8){x.strokeStyle=`rgba(${p.c},${(tw-.8)*2.5})`;x.lineWidth=k.s;x.beginPath();x.moveTo(X-R*6,Y);x.lineTo(X+R*6,Y);x.moveTo(X,Y-R*6);x.lineTo(X,Y+R*6);x.stroke()}}
+  if(logo.length){const age=(t-logoT0)/900;/* halo doux derrière le logo */const hx=k.ox+.5*896*k.s,hy=k.oy+.243*1200*k.s,hg=x.createRadialGradient(hx,hy,0,hx,hy,190*k.s);hg.addColorStop(0,`rgba(${logoC},${.10*Math.min(1,age)})`);hg.addColorStop(1,`rgba(${logoC},0)`);x.fillStyle=hg;x.fillRect(hx-200*k.s,hy-200*k.s,400*k.s,400*k.s);
+   for(const p of logo){const lit=RM?1:Math.max(0,Math.min(1,(age-p.s*.8)*4));if(!lit)continue;const X=k.ox+p.u*896*k.s,Y=k.oy+p.v*1200*k.s,R=p.r*k.s,a=lit*(st.tw&&!RM?.8+.2*Math.sin(t/420+p.ph):1);const g=x.createRadialGradient(X,Y,0,X,Y,R*3.4);g.addColorStop(0,`rgba(${mixc(p.c||logoC,'255,255,255',.45)},${a})`);g.addColorStop(.3,`rgba(${p.c||logoC},${a*.85})`);g.addColorStop(1,`rgba(${p.c||logoC},0)`);x.fillStyle=g;x.fillRect(X-R*3.4,Y-R*3.4,R*6.8,R*6.8)}}
+  if(st.fil&&!RM&&Math.random()<.01&&sh.length<2&&cand.length){const p=cand[(Math.random()*cand.length)|0];sh.push({u:p[0],v:Math.min(p[1],.25),du:rnd(.006,.01)*(Math.random()<.5?-1:1),dv:rnd(.003,.006),l:1})}
+  sh=sh.filter(s=>(s.l-=.016)>0);for(const s of sh){s.u+=s.du;s.v+=s.dv;if(s.v>.46){s.l=0;continue}const X=k.ox+s.u*896*k.s,Y=k.oy+s.v*1200*k.s,X2=X-s.du*896*k.s*12,Y2=Y-s.dv*1200*k.s*12;const g=x.createLinearGradient(X,Y,X2,Y2);g.addColorStop(0,`rgba(255,255,255,${Math.sin(s.l*3.14)})`);g.addColorStop(1,'rgba(200,170,255,0)');x.strokeStyle=g;x.lineWidth=2*k.s;x.beginPath();x.moveTo(X,Y);x.lineTo(X2,Y2);x.stroke()}
+  x.globalCompositeOperation='source-over'}
+})();
+
+/* ---------- films des voitures, façon Shining Cars ---------- */
+(()=>{const box=$('#vids');let cur=0,timer=null;
+ box.innerHTML=CARS.map((c,i)=>(c.portrait?`<img class="pbg" data-i="${i}" src="${c.film.replace('.mp4','.jpg')}" alt="">`:'')+(c.film?`<video class="it${c.portrait?' por':''}" muted playsinline preload="${i?'metadata':'auto'}" poster="${c.film.replace('.mp4','.jpg')}" src="${c.film}" aria-hidden="true"></video>`:`<img class="it" src="img/${c.img}" alt="">`)).join('');
+ const els=[...box.querySelectorAll('.it')];
+ const setCar=i=>{cur=(i+CARS.length)%CARS.length;const c=CARS[cur];['cName','cDesc','cTag','vName','vTag'].forEach(id=>{const e=$('#'+id);e.classList.remove('swap');void e.offsetWidth;e.classList.add('swap')});
+  $('#cName').textContent=$('#vName').textContent=c.n;$('#cDesc').textContent=c.c[0].toUpperCase()+c.c.slice(1)+' · '+c.d;$('#cTag').textContent=$('#vTag').textContent=c.tag;$('#cVid').href='https://www.tiktok.com/@nox83.auto/'+(c.vt||'video')+'/'+c.v;
+  $$('#vids .pbg').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur));els.forEach((e,j)=>{e.classList.toggle('on',j===cur);if(e.tagName==='VIDEO'){if(j===cur){e.currentTime=0;e.play().catch(()=>{})}else e.pause()}});
+  $$('.car').forEach((k,j)=>k.classList.toggle('on',j===cur));$$('#vDots button').forEach((b,j)=>b.setAttribute('aria-current',j===cur));clearTimeout(timer);
+  const el=els[cur];const dur=el.tagName==='VIDEO'&&el.duration?el.duration*1000:7000;if(!RM)timer=setTimeout(()=>setCar(cur+1),dur)};
+ els.forEach(e=>{if(e.tagName==='VIDEO')e.addEventListener('ended',()=>{if(e===els[cur])setCar(cur+1)})});
+ (function pr(){requestAnimationFrame(pr);const e=els[cur];let p=0;if(e&&e.tagName==='VIDEO'&&e.duration)p=e.currentTime/e.duration;$('#vProg').style.width=(p*100)+'%'})();
+ window.__setCar=setCar;$('#sPrev').onclick=$('#vPrev').onclick=()=>setCar(cur-1);$('#sNext').onclick=$('#vNext').onclick=()=>setCar(cur+1);
+ $('#vDots').innerHTML=CARS.map((c,i)=>`<button type="button" aria-label="${c.n}"></button>`).join('');$$('#vDots button').forEach((b,i)=>b.onclick=()=>setCar(i));
+ let sx=null;const sh=$('#show');sh.addEventListener('pointerdown',e=>{sx=e.clientX});sh.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)setCar(cur+(e.clientX<sx?1:-1));sx=null});
+ sh.tabIndex=0;sh.addEventListener('keydown',e=>{if(e.key==='ArrowRight')setCar(cur+1);if(e.key==='ArrowLeft')setCar(cur-1)});
+ new IntersectionObserver(es=>{const e=els[cur];if(e&&e.tagName==='VIDEO'){es[0].isIntersecting?e.play().catch(()=>{}):e.pause()}}).observe(box);
+ setCar(0);clearTimeout(timer);els.forEach(e=>{if(e.tagName==='VIDEO')e.pause()});
+ let first=true;new IntersectionObserver(es=>{if(es[0].isIntersecting&&first){first=false;setCar(0)}},{threshold:.35}).observe(box);
+})();
+
+/* ---------- aperçu des formules ---------- */
+(()=>{const cs=$$('.tprev');const data=cs.map(c=>{const n=+c.dataset.n;return{c,x:c.getContext('2d'),p:Array.from({length:n},()=>({u:Math.random(),v:Math.pow(Math.random(),.8),r:Math.random()<.06?1.6:rnd(.4,1),ph:Math.random()*6.3,h:Math.random()<.5?'200,170,255':'255,255,255'}))}});
+ let vis=false;new IntersectionObserver(es=>vis=es.some(e=>e.isIntersecting)).observe($('#tarifs'));
+ (function f(t){requestAnimationFrame(f);if(!vis)return;for(const d of data){const w=d.c.clientWidth,h=d.c.clientHeight,k=Math.min(2,devicePixelRatio);if(d.c.width!==w*k){d.c.width=w*k;d.c.height=h*k}const x=d.x;x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,w,h);for(const p of d.p){const a=RM?.9:.5+.5*Math.sin(t/700+p.ph);x.fillStyle=`rgba(${p.h},${a})`;x.beginPath();x.arc(p.u*w,p.v*h,p.r,0,7);x.fill()}}})();
+})();
+
+/* ---------- compteurs ---------- */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const b=e.target,n=+b.dataset.n,s=b.dataset.s||'';cio.unobserve(b);const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1600),v=Math.round(n*(1-Math.pow(1-p,3)));b.textContent=(n>=10000?Math.round(v/1000)+'K':v.toLocaleString('fr-FR'))+(p===1?s:'');if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.5});
+$$('.stat b').forEach(b=>cio.observe(b));
+
+/* ---------- constellation du Var ---------- */
+(()=>{const T=[['Saint-Cyr-sur-Mer',14,55,1],['La Seyne',27,65,1],['Toulon',36,58,0],['Hyères',50,66,0],['Brignoles',38,30,0],['Draguignan',60,22,0],['Fréjus',72,40,0],['Nice',86,16,1]];const L=[[0,1],[1,2],[2,3],[2,4],[4,5],[5,6],[3,6],[6,7]];
+ const bg=Array.from({length:120},()=>`<circle cx="${(Math.random()*100).toFixed(1)}" cy="${(Math.random()*75).toFixed(1)}" r="${(Math.random()*.25+.05).toFixed(2)}" fill="#fff" opacity="${(Math.random()*.5+.1).toFixed(2)}"/>`).join('');
+ $('#map').innerHTML=`<svg viewBox="0 0 100 75" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><radialGradient id="gl"><stop offset="0" stop-color="#c7b0ff"/><stop offset="1" stop-color="#8b5cff" stop-opacity="0"/></radialGradient></defs>${bg}
+  <path d="M6 60 Q18 54 26 68 T46 72 Q60 74 68 56 T90 30" fill="none" stroke="rgba(85,96,230,.35)" stroke-width=".4" stroke-dasharray="1 1.4"/>
+  ${L.map(([a,b])=>`<line x1="${T[a][1]}" y1="${T[a][2]}" x2="${T[b][1]}" y2="${T[b][2]}" stroke="rgba(180,140,255,.45)" stroke-width=".25"><animate attributeName="stroke-opacity" values=".2;.7;.2" dur="${4+a}s" repeatCount="indefinite"/></line>`).join('')}
+  ${T.map(([n,x,y,e])=>`<circle cx="${x}" cy="${y}" r="3" fill="url(#gl)" opacity=".6"/><circle cx="${x}" cy="${y}" r=".8" fill="#fff"/><text x="${e?x-1.6:x+1.8}" y="${y+ (e?3.6:-1.6)}" text-anchor="${e?'end':'start'}" fill="#e9e6ff" font-size="2.6" font-family="Sora">${n}</text>`).join('')}
+  <text x="4" y="8" fill="#7f7ea0" font-size="2.4" font-family="Sora">Var · 83</text><text x="88" y="8" fill="#7f7ea0" font-size="2.4" font-family="Sora">06</text></svg>
+  <div class="pin" style="left:36%;top:${58/75*100-1.5}%"><img src="img/logo-rond.jpg" alt=""></div>`;
+})();
+
+/* ---------- devis ---------- */
+(()=>{const f=$('#form');let via='wa';$$('#form [type=submit]').forEach(b=>b.addEventListener('click',()=>via=b.dataset.via));
+ f.addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value.trim();const err=$('#fErr');
+  if(!v('#fN')||!v('#fT')||!v('#fV')){err.textContent='Indiquez votre prénom, votre téléphone et votre voiture.';return}
+  if(!$('#fOk').checked){err.textContent='Cochez la case d\'accord pour que l\'on puisse vous répondre.';return}err.textContent='';
+  const msg=`Bonjour NOX83 ✨ je voudrais un devis pour un ciel étoilé.\nPrénom : ${v('#fN')}\nTéléphone : ${v('#fT')}\nVoiture : ${v('#fV')}${v('#fC')?'\nVille : '+v('#fC'):''}\nMon ciel : ${v('#fCfg')}${v('#fM')?'\nMessage : '+v('#fM'):''}`;
+  const url=via==='wa'?'https://wa.me/33757489874?text='+encodeURIComponent(msg):'sms:+33757489874?&body='+encodeURIComponent(msg);
+  const o=$('#out');o.textContent='';o.classList.add('on');const p=document.createElement('p');p.textContent=msg;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.className='btn btn-v';a.style.marginTop='12px';a.textContent=via==='wa'?'Ouvrir WhatsApp avec ce message':'Ouvrir les SMS avec ce message';
+  const cp=document.createElement('button');cp.type='button';cp.className='btn btn-g';cp.style.margin='12px 0 0 8px';cp.textContent='Copier le message';cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(msg).then(()=>cp.textContent='Copié ✓',()=>cp.textContent='Copie impossible')};
+  const n=document.createElement('small');n.style.cssText='display:block;margin-top:10px;color:#a7a6c2';n.textContent='Si rien ne s\'ouvre, copiez le message et envoyez-le au +33 7 57 48 98 74.';
+  o.append(p,a,cp,n);try{window.open(url,'_blank')}catch(x){}});
+})();
+
+/* ---------- reveal ---------- */
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.15});$$('.reveal').forEach(r=>rio.observe(r));
+
+/* ---------- pages légales + cookies ---------- */
+(()=>{const d=$('#dlg');const open=k=>{const t=$('#t-'+k);if(!t)return;const fr=t.content.cloneNode(true);const h=fr.querySelector('h3');$('#dlgT').textContent=h.textContent;h.remove();$('#dlgB').replaceChildren(fr);if(d.showModal)d.showModal();else d.setAttribute('open','')};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){e.preventDefault();open(b.dataset.d)}});
+ $('#dlgX').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()});
+ let seen=null;try{seen=localStorage.getItem('nox-ck')}catch(e){}if(!seen)$('#ck').classList.add('on');
+ const set=v=>{try{localStorage.setItem('nox-ck',v)}catch(e){}$('#ck').classList.remove('on')};$('#ckNo').onclick=()=>set('refus');$('#ckYes').onclick=()=>set('ok');
+})();
+}
+</script>
+</body>
+</html>
+
+</body></html>
