@@ -79,12 +79,14 @@ const ZONES={jardin:{nom:'Jardin',fiche:'jardin',miroir:['MarbreNoir',.8],ciel:t
  salon:{sombre:/^(Mat3d66|3333$|material(_\d)?$)/,nom:'Salon',fiche:'salon',miroir:['MarbreNoir',.8],lueur:.2},bureau:{nom:'Bureau',fiche:'bureau',miroir:['MarbreNoir',.8],lueur:.2},atelier:{nom:'Atelier',fiche:'atelier',miroir:['MarbreNoir',.8],lueur:.2},observatoire:{nom:'Observatoire',fiche:'observatoire',miroir:['MarbreNoir',.8],lueur:.2},galerie:{nom:'Galerie',fiche:'galerie',miroir:['MarbreNoir',.8],lueur:.2},suite:{nom:'Suite',fiche:'suite',miroir:['MarbreNoir',.8],lueur:.2},warehouse:{nom:'Warehouse',fiche:'garage',miroir:['BetonPoli',.74],boite:[-16,16,-14,12,8.6]}}
 let ICI='';try{const n=performance.getEntriesByType('navigation')[0],s=(sessionStorage.getItem('zahr-ici')||'').split(',');if(n&&(n.type==='back_forward'||n.type==='reload')&&!Q.get('at')&&ZONES[s[0]]&&(!Q.get('zone')||Q.get('zone')===s[0])){ICI=s.slice(1).join(',');Q.set('zone',s[0])}}catch(e){}
 let zone=ZONES[Q.get('zone')]?Q.get('zone'):'jardin',Z=ZONES[zone],MIR=Z.miroir;const SITE='../index.html'
-let quality=localStorage.getItem('zahr-qualite')||'high'
+const MOBILE=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform))
+// Téléphones et tablettes : mémoire limitée (Safari ferme l'onglet au-delà), on démarre en qualité basse et on ne garde que la pièce et ses voisines.
+let quality=localStorage.getItem('zahr-qualite')||(MOBILE?'low':'high');if(MOBILE&&quality==='high')quality='low'
 const r=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});r.toneMapping=T.AgXToneMapping;document.body.prepend(r.domElement)
 const scene=new T.Scene,cam=new T.PerspectiveCamera(58,1,.03,400),tex=new T.TextureLoader;cam.layers.enable(1)
 // Monde ouvert : chaque pièce est un groupe, une seule est affichée à la fois ; les portes montrent la pièce voisine en direct.
-const ROOMS={},PRT=[0,1,2].map(()=>new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4})),PRES=new T.Vector2(4,4);let ici=null
-function map(file,srgb,rep=true){const t=tex.load(file);if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;if(srgb)t.colorSpace=T.SRGBColorSpace;return t}
+const ROOMS={},PRT=[0,1,2].map(()=>new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:MOBILE?0:4})),PRES=new T.Vector2(4,4);let ici=null
+function map(file,srgb,rep=true){const t=tex.load(file,MOBILE?x=>{const i=x.image,M=2048;if(i&&Math.max(i.width,i.height)>M){const k=M/Math.max(i.width,i.height),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);x.image=c;x.needsUpdate=true}}:undefined);if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=MOBILE?2:8;if(srgb)t.colorSpace=T.SRGBColorSpace;return t}
 // Textures projetées en coordonnées monde : les UV du modèle sont réservés à la lumière cuite. grain : fil du bois vertical.
 // Matières à lumière cuite : l'environnement capturé ne leur apporte que les reflets ; leur éclairage diffus vient déjà de la cuisson.
 function reflets(sh){sh.fragmentShader=sh.fragmentShader.replace('#include <lights_fragment_maps>','#include <lights_fragment_maps>\n#if defined(USE_ENVMAP)&&defined(STANDARD)&&defined(ENVMAP_TYPE_CUBE_UV)\niblIrradiance=vec3(0.);\n#endif')}
@@ -174,7 +176,7 @@ function resize(){const w=innerWidth,h=innerHeight,q=quality;r.setPixelRatio(q==
  const s=r.getDrawingBufferSize(new T.Vector2);composer=null
  for(const k in ROOMS){const fm=ROOMS[k].floorMat;if(fm){fm.transparent=q!=='low';fm.envMapIntensity=q==='low'?1:0;fm.needsUpdate=true}}for(const p of PRT)p.setSize(s.x,s.y);PRES.set(s.x,s.y);if(ici)montrer(ici)
  $('qual').textContent='Qualité · '+({high:'Haute',medium:'Moyenne',low:'Légère'})[q];if(q==='low')return
- composer=new T.EffectComposer(r,new T.WebGLRenderTarget(s.x,s.y,{type:T.HalfFloatType,samples:q==='high'?4:2}))
+ composer=new T.EffectComposer(r,new T.WebGLRenderTarget(s.x,s.y,{type:T.HalfFloatType,samples:MOBILE?0:q==='high'?4:2}))
  composer.addPass(new T.RenderPass(scene,cam))
  if(q==='high'&&Q.get('ao')!=='0'&&T.GTAOPass)try{const ao=new T.GTAOPass(scene,cam,s.x,s.y);ao.blendIntensity=.85;ao.updateGtaoMaterial({radius:.45,distanceExponent:1.4,thickness:1.2,scale:1.1,samples:12});// hors occlusion : sprites, halos, vitres, feuillages découpés et miroir du sol (sinon ils projettent des carrés sombres)
   ao.overrideVisibility=function(){const c=this._visibilityCache;this.scene.traverse(o=>{c.set(o,o.visible);const m=o.material;if(o.isPoints||o.isLine||o.isSprite||o.isReflector||(m&&!Array.isArray(m)&&(m.alphaTest>0||m.blending===T.AdditiveBlending||(m.transparent&&m.opacity<.5))))o.visible=false})}
@@ -200,7 +202,7 @@ function avecBoite(m){if(m.userData.boite||!m.isMeshStandardMaterial||(m.defines
 function montrer(R,brut){for(const k in ROOMS){const o=ROOMS[k];o.g.visible=o===R}scene.background=R.bg;scene.environment=R.env||null;scene.fog=R.fog||null;if(R.mirror)R.mirror.visible=!brut&&quality!=='low'
  const b=R.Z.boite;if(b){BU.zbMin.value.set(b[0],-.02,-b[3]);BU.zbMax.value.set(b[1],b[4],-b[2]);BU.zbP0.value.set(R.p0.x,1.6,R.p0.z)}else BU.zbMax.value.set(0,0,0)}
 // Reflets : la pièce est photographiée une fois depuis le point de départ et sert d'environnement aux matières brillantes (voitures, métal, verre).
-function capture(R){if(!R||!R.pret)return;const rt=new T.WebGLCubeRenderTarget(1024,{type:T.HalfFloatType}),cc=new T.CubeCamera(.1,300,rt);cc.position.set(R.p0.x,1.6,R.p0.z)
+function capture(R){if(!R||!R.pret)return;const rt=new T.WebGLCubeRenderTarget(MOBILE?256:1024,{type:T.HalfFloatType}),cc=new T.CubeCamera(.1,300,rt);cc.position.set(R.p0.x,1.6,R.p0.z)
  montrer(R,true);scene.environment=null;R.labels.visible=false;for(const m of R.hdr){m.userData.ldr=m.color.clone();m.color.copy(m.userData.hdr)}cc.update(r,scene);for(const m of R.hdr)m.color.copy(m.userData.ldr);R.labels.visible=true
  const pm=new T.PMREMGenerator(r),e=R.env;R.env=pm.fromCubemap(rt.texture).texture;pm.dispose();rt.dispose();if(e)e.dispose();if(ici)montrer(ici)}
 // Signalétique : le nom de la pièce suivante, en lettres dorées au-dessus de chaque porte.
@@ -234,7 +236,7 @@ async function go(z,at){if(leaving||!ZONES[z])return;leaving=true;$('liste').cla
  if(!R.pret){ATTENTE=z;$('voile').classList.remove('off');jauge((R.prog||0)*.9,ZONES[z].nom);await R.promesse;jauge(1,ZONES[z].nom);await new Promise(a=>setTimeout(a,500))}else{$('fondu').classList.add('on');await new Promise(a=>setTimeout(a,280))}
  const c=R.cfg;if(at){pos.set(at[0],1.62,-at[1]);yaw=at[2]}else{pos.set(c.spawn[0],1.62,-c.spawn[1]);yaw=c.yaw}pitch=0;if(cine){cine=null;document.body.classList.remove('cine');$('titre').classList.remove('on')}
  entrer(R);$('voile').classList.add('off');$('fondu').classList.remove('on');leaving=false}
-function entrer(R,doux){ici=R;zone=R.nom;Z=R.Z;MIR=Z.miroir;cfg=R.cfg;solids=R.solids;montrer(R);r.toneMappingExposure=cfg.exposure*1.1;$('nom').textContent='ZAHR · '+Z.nom;document.title='Maison ZAHR • '+Z.nom
+function entrer(R,doux){ici=R;setTimeout(()=>alleger(R),0);zone=R.nom;Z=R.Z;MIR=Z.miroir;cfg=R.cfg;solids=R.solids;montrer(R);r.toneMappingExposure=cfg.exposure*1.1;$('nom').textContent='ZAHR · '+Z.nom;document.title='Maison ZAHR • '+Z.nom
  for(const b of [...$('liste').children])b.innerHTML=ZONES[b.dataset.z].nom+(b.dataset.z===zone?'<small>ici</small>':'');history.replaceState(null,'','?zone='+zone);$('carte').classList.add('off')
  window.jeu&&jeu.piece&&jeu.piece(doux);if(!sessionStorage.getItem('zahr-fiche-'+zone)&&!cine&&!(CINE_ON&&!window.ready)){sessionStorage.setItem('zahr-fiche-'+zone,'1');setTimeout(()=>{if(zone===R.nom&&!cine)fiche()},900)}}
 // Liste des pièces et fiche commerciale
@@ -280,6 +282,9 @@ function passer(p){const q=p.pair,D=ROOMS[p.to],v=new T.Vector3(pos.x,0,pos.z).a
  v.addScaledVector(q.t,dl).addScaledVector(q.n,-.07);pos.x=v.x;pos.z=v.z;yaw+=p.phi;entrer(D,true)}
 let POIDS={},ATTENTE=zone;const LM=[0,0];T.DefaultLoadingManager.onProgress=(u,l,n)=>{LM[0]=l;LM[1]=n};fetch('poids.json').then(a=>a.json()).then(j=>POIDS=j).catch(()=>{})
 function jauge(p,txt){p=Math.max(0,Math.min(1,p));$('jauge').firstChild.style.width=(p*100).toFixed(1)+'%';$('charge').textContent=(txt?txt+' · ':'')+Math.round(p*100)+' %'}
+// Mobile : on libère les pièces qui ne touchent pas la pièce actuelle, puis on charge ses voisines (pour passer les portes).
+function alleger(R){if(!MOBILE||ici!==R)return;const garde=new Set([R.nom,...((R.cfg&&R.cfg.exits)||[]).map(e=>e.to)]);for(const k of Object.keys(ROOMS)){if(garde.has(k))continue;const D=ROOMS[k];if(!D.pret)continue;scene.remove(D.g);D.g.traverse(o=>{if(o.isReflector&&o.dispose)try{o.dispose()}catch(x){}if(o.geometry)o.geometry.dispose();for(const m of o.material?[].concat(o.material):[]){for(const v of Object.values(m))if(v&&v.isTexture)v.dispose();m.dispose()}});if(D.env&&D.env.dispose)D.env.dispose();delete ROOMS[k];for(const j in ROOMS)for(const p of ROOMS[j].portes||[])if(p.to===k)p.pair=null}
+ setTimeout(async()=>{for(const e of (R.cfg&&R.cfg.exits)||[]){if(ici!==R)return;if(ZONES[e.to]&&BATI.includes(e.to))try{await charger(e.to).promesse}catch(x){}}},2500)}
 function charger(nom){if(ROOMS[nom])return ROOMS[nom];const R=ROOMS[nom]={nom,Z:ZONES[nom],g:new T.Group,labels:new T.Group,hdr:[],portes:[],pret:false},RZ=R.Z,RM=RZ.miroir;R.g.visible=false;R.g.add(R.labels);scene.add(R.g)
  R.promesse=(async()=>{const c=R.cfg=await fetch(nom+'.json').then(a=>a.json());if(c.ombres){const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');g.filter='blur(22px)';g.fillStyle='rgba(0,0,0,.92)';g.fillRect(46,46,164,164);const tx=new T.CanvasTexture(cv);for(const[ox,oy,deg,dx,dy]of c.ombres){const pm=new T.Mesh(new T.PlaneGeometry(dx*1.28,dy*1.28),new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));pm.rotation.set(-Math.PI/2,0,deg*Math.PI/180);pm.position.set(ox,(c.sol||0)+.012,-oy);pm.renderOrder=3;R.g.add(pm)}}   /* ombres de contact sous les voitures */R.solids=c.colliders.concat(RZ.murs||[]);R.p0=new T.Vector3(c.spawn[0],1.62,-c.spawn[1]);R.bg=new T.Color().setRGB(...c.sky)
   const mats={};for(const n in c.materials)if(c.materials[n].kind!=='picture')mats[n]=material(R,n,c.materials[n])
@@ -318,7 +323,7 @@ let BATI=[]
  const R=charger(zone);await R.promesse;await new Promise(ok=>{const t0=performance.now();(function v(){const f=LM[1]?LM[0]/LM[1]:1;jauge(.9+.1*f,Z.nom);if(f>=1||performance.now()-t0>15000)ok();else setTimeout(v,120)})()});const at=(Q.get('at')||ICI||'').split(',').map(Number),c=R.cfg;if(at.length===3&&at.every(isFinite)){pos.set(at[0],1.62,-at[1]);yaw=at[2]}else{pos.set(c.spawn[0],1.62,-c.spawn[1]);yaw=c.yaw}
  entrer(R);resize();setTimeout(()=>{capture(R);window.ready=true;t0=performance.now();const ouvrir=()=>{$('voile').classList.add('off');if(CINE_ON)filmStart()};if(CINE_ON&&Q.get('film')!=='0'){$('jauge').style.display='none';$('charge').textContent='Avec le son, c\'est mieux';const b=$('entrerVilla');b.hidden=false;b.onclick=()=>{b.hidden=true;ouvrir()}}else ouvrir()},1200)
  // les autres pièces se chargent ensuite en arrière-plan, des plus proches aux plus lointaines
- const file=[zone],vu=new Set(file);while(file.length){const n=file.shift();for(const e of ROOMS[n].cfg.exits||[])if(ZONES[e.to]&&BATI.includes(e.to)&&!vu.has(e.to)){vu.add(e.to);try{await charger(e.to).promesse}catch(x){}file.push(e.to)}}window.toutPret=true})()
+ if(MOBILE){window.toutPret=true;return}const file=[zone],vu=new Set(file);while(file.length){const n=file.shift();for(const e of ROOMS[n].cfg.exits||[])if(ZONES[e.to]&&BATI.includes(e.to)&&!vu.has(e.to)){vu.add(e.to);try{await charger(e.to).promesse}catch(x){}file.push(e.to)}}window.toutPret=true})()
 function free(x,z){const y=-z;if(ici)for(const p of ici.portes){if(!lien(p))continue;const s=(x-p.c.x)*p.n.x+(z-p.c.z)*p.n.z,l=(x-p.c.x)*p.t.x+(z-p.c.z)*p.t.z;if(s>-1.4&&s<.6&&Math.abs(l)<p.pas/2-.3)return true}for(const b of solids)if(x>b[0]-.3&&x<b[1]+.3&&y>b[2]-.3&&y<b[3]+.3)return false;return true}
 onkeydown=e=>{keys[e.key.toLowerCase()]=true;if(e.key==='Escape'){$('carte').classList.add('off');$('liste').classList.remove('on')}};onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>{for(const k in keys)keys[k]=false}
 // Souris : glisser pour regarder. Tactile : moitié gauche = manette de déplacement, le reste = regard.
