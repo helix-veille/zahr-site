@@ -89,15 +89,15 @@ const ZONES={jardin:{nom:'Jardin',fiche:'jardin',miroir:['MarbreNoir',.8],ciel:t
 let ICI='';try{const n=performance.getEntriesByType('navigation')[0],s=(sessionStorage.getItem('zahr-ici')||'').split(',');if(n&&n.type==='back_forward'&&!Q.get('at')&&ZONES[s[0]]&&(!Q.get('zone')||Q.get('zone')===s[0])){ICI=s.slice(1).join(',');Q.set('zone',s[0])}}catch(e){}
 let zone=ZONES[Q.get('zone')]?Q.get('zone'):'jardin',Z=ZONES[zone],MIR=Z.miroir;const SITE='../index.html'
 // Mobile : toutes les pièces se chargent (visite continue). Si un chargement complet a déjà fait fermer l'onglet sur cet appareil, on repasse au chargement par proximité.
-const TOUT=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform))?(()=>{try{if(localStorage.getItem('zahr-encours'))localStorage.setItem('zahr-proche','1');return !localStorage.getItem('zahr-proche')}catch(e){return true}})():false
+const TOUT=(()=>{try{if(localStorage.getItem('zahr-encours'))localStorage.setItem('zahr-proche','1');return !localStorage.getItem('zahr-proche')}catch(e){return true}})()
 let DPR_M=1,ECH=1;const MOBILE=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform))
 // Téléphones et tablettes : mémoire limitée (Safari ferme l'onglet au-delà), on démarre en qualité basse et on ne garde que la pièce et ses voisines.
 let quality=localStorage.getItem('zahr-qualite')||(MOBILE?'low':'high');if(MOBILE&&quality==='high')quality='low'
 const r=new T.WebGLRenderer({antialias:!MOBILE,powerPreference:'high-performance'});r.toneMapping=T.AgXToneMapping;document.body.prepend(r.domElement)
 const scene=new T.Scene,cam=new T.PerspectiveCamera(58,1,.03,400),tex=new T.TextureLoader;cam.layers.enable(1)
 // Monde ouvert : chaque pièce est un groupe, une seule est affichée à la fois ; les portes montrent la pièce voisine en direct.
-const ROOMS={},PRT=[0,1,2].map(()=>new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:MOBILE?0:4})),PRES=new T.Vector2(4,4);let ici=null
-function map(file,srgb,rep=true){const t=tex.load(file,MOBILE?x=>{const i=x.image,M=512;if(i&&Math.max(i.width,i.height)>M){const k=M/Math.max(i.width,i.height),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);x.image=c;x.needsUpdate=true}}:undefined);if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=MOBILE?2:8;if(srgb)t.colorSpace=T.SRGBColorSpace;return t}
+const ROOMS={},PRT=[],PRES=new T.Vector2(4,4);let ici=null
+function map(file,srgb,rep=true){const t=tex.load(file,MOBILE||TOUT?x=>{const i=x.image,M=MOBILE?512:1024;if(i&&Math.max(i.width,i.height)>M){const k=M/Math.max(i.width,i.height),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);x.image=c;x.needsUpdate=true}}:undefined);if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=MOBILE?2:8;if(srgb)t.colorSpace=T.SRGBColorSpace;return t}
 // Textures projetées en coordonnées monde : les UV du modèle sont réservés à la lumière cuite. grain : fil du bois vertical.
 // Matières à lumière cuite : l'environnement capturé ne leur apporte que les reflets ; leur éclairage diffus vient déjà de la cuisson.
 function reflets(sh){sh.fragmentShader=sh.fragmentShader.replace('#include <lights_fragment_maps>','#include <lights_fragment_maps>\n#if defined(USE_ENVMAP)&&defined(STANDARD)&&defined(ENVMAP_TYPE_CUBE_UV)\niblIrradiance=vec3(0.);\n#endif')}
@@ -185,7 +185,7 @@ function material(R,name,d){NOM=name;const cfg=R.cfg,MIR=R.Z.miroir,HDR=R.hdr;if
   if(d.kind==='glass')return new T.MeshStandardMaterial({color:'#9fb4c8',transparent:true,opacity:.08,roughness:0,depthWrite:false,envMapIntensity:1.5})}
 function resize(){const w=innerWidth,h=innerHeight,q=quality;r.setPixelRatio(q==='high'?Math.min(Math.max(devicePixelRatio,1.25),2):q==='medium'?Math.min(devicePixelRatio,1.25):MOBILE?DPR_M:1);if(!MOBILE)r.setPixelRatio(r.getPixelRatio()*ECH);r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()
  const s=r.getDrawingBufferSize(new T.Vector2);composer=null
- for(const k in ROOMS){const fm=ROOMS[k].floorMat;if(fm){fm.transparent=q!=='low';fm.envMapIntensity=q==='low'?1:0;fm.needsUpdate=true}}for(const p of PRT)p.setSize(MOBILE?s.x>>1:s.x,MOBILE?s.y>>1:s.y);PRES.set(s.x,s.y);if(ici)montrer(ici)
+ for(const k in ROOMS){const fm=ROOMS[k].floorMat;if(fm){fm.transparent=q!=='low';fm.envMapIntensity=q==='low'?1:0;fm.needsUpdate=true}}PRES.set(s.x,s.y);if(ici)montrer(ici)
  $('qual').textContent='Qualité · '+({high:'Haute',medium:'Moyenne',low:'Légère'})[q];if(q==='low')return
  composer=new T.EffectComposer(r,new T.WebGLRenderTarget(s.x,s.y,{type:T.HalfFloatType,samples:MOBILE?0:q==='high'?4:2}))
  composer.addPass(new T.RenderPass(scene,cam))
@@ -250,7 +250,7 @@ async function go(z,at){if(leaving||!ZONES[z])return;leaving=true;$('liste').cla
  if(!R.pret){ATTENTE=z;$('voile').classList.remove('off');jauge((R.prog||0)*.9,ZONES[z].nom);await R.promesse;jauge(1,ZONES[z].nom);await new Promise(a=>setTimeout(a,500))}else{$('fondu').classList.add('on');await new Promise(a=>setTimeout(a,280))}
  const c=R.cfg;if(at){pos.set(at[0],1.62,-at[1]);yaw=at[2]}else{pos.set(c.spawn[0],1.62,-c.spawn[1]);yaw=c.yaw}pitch=0;if(cine){cine=null;document.body.classList.remove('cine');$('titre').classList.remove('on')}
  entrer(R);$('voile').classList.add('off');$('fondu').classList.remove('on');leaving=false}
-function entrer(R,doux){ici=R;if(MOBILE&&!R.env)setTimeout(()=>{if(ici===R&&!R.env)capture(R)},1200);setTimeout(()=>alleger(R),0);zone=R.nom;Z=R.Z;MIR=Z.miroir;cfg=R.cfg;solids=R.solids;montrer(R);r.toneMappingExposure=cfg.exposure*1.1;$('nom').textContent='ZAHR · '+Z.nom;document.title='Maison ZAHR • '+Z.nom
+function entrer(R,doux){ici=R;for(const p of R.portes)p.vu=false;if(MOBILE&&!R.env)setTimeout(()=>{if(ici===R&&!R.env)capture(R)},1200);setTimeout(()=>alleger(R),0);zone=R.nom;Z=R.Z;MIR=Z.miroir;cfg=R.cfg;solids=R.solids;montrer(R);r.toneMappingExposure=cfg.exposure*1.1;$('nom').textContent='ZAHR · '+Z.nom;document.title='Maison ZAHR • '+Z.nom
  for(const b of [...$('liste').children])b.innerHTML=ZONES[b.dataset.z].nom+(b.dataset.z===zone?'<small>ici</small>':'');history.replaceState(null,'','?zone='+zone);$('carte').classList.add('off')
  window.jeu&&jeu.piece&&jeu.piece(doux);if(!sessionStorage.getItem('zahr-fiche-'+zone)&&!cine&&!(CINE_ON&&!window.ready)){sessionStorage.setItem('zahr-fiche-'+zone,'1');setTimeout(()=>{if(zone===R.nom&&!cine)fiche()},900)}}
 // Liste des pièces et fiche commerciale
@@ -285,15 +285,18 @@ const camV=new T.PerspectiveCamera,PM=new T.Matrix4,PM2=new T.Matrix4,FR=new T.F
 // Porte dont la pièce voisine n'est pas chargée : un voile de lumière chaude plutôt que le vide.
 let PH_T=null,PF=0;function voileTex(){if(PH_T)return PH_T;const c=document.createElement('canvas');c.width=64;c.height=128;const g=c.getContext('2d'),l=g.createLinearGradient(0,0,0,128);l.addColorStop(0,'#24160d');l.addColorStop(.6,'#8a5a34');l.addColorStop(1,'#2e1d12');g.fillStyle=l;g.fillRect(0,0,64,128);const h=g.createRadialGradient(32,84,4,32,84,72);h.addColorStop(0,'#ffd49a70');h.addColorStop(1,'#ffd49a00');g.fillStyle=h;g.fillRect(0,0,64,128);PH_T=new T.CanvasTexture(c);PH_T.colorSpace=T.SRGBColorSpace;return PH_T}
 function voile(p){if(!p.ph){const q=p.quad;p.ph=new T.Mesh(q.geometry,new T.MeshBasicMaterial({map:voileTex(),side:T.DoubleSide,fog:false,toneMapped:false}));p.ph.position.copy(q.position);p.ph.rotation.copy(q.rotation);p.ph.layers.set(1);q.parent.add(p.ph)}return p.ph}
-function portails(){const R=ici;if(!R)return;if(MOBILE&&(++PF%2))return;const max=quality==='high'?3:quality==='medium'?2:1;cam.updateMatrixWorld();cam.matrixWorldInverse.copy(cam.matrixWorld).invert();FR.setFromProjectionMatrix(PM.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse))
- const L=[];for(const p of R.portes){p.quad.visible=false;if(!lien(p)){voile(p).visible=true;continue}if(p.ph)p.ph.visible=false;const s=(cam.position.x-p.c.x)*p.n.x+(cam.position.z-p.c.z)*p.n.z;if(s>.02||s<-45)continue;p.quad.updateMatrixWorld();if(!FR.intersectsObject(p.quad))continue;p.d=-s;L.push(p)}
- if(!L.length)return;L.sort((a,b)=>a.d-b.d);L.length=Math.min(L.length,max)
- L.forEach((p,i)=>{const D=ROOMS[p.to],q=p.pair,rt=PRT[i];camV.fov=cam.fov;camV.aspect=cam.aspect;camV.near=cam.near;camV.far=cam.far;camV.updateProjectionMatrix()
+function rtPorte(p,petit){const k=(MOBILE?.5:1)*(petit?.5:1),w=Math.max(4,PRES.x*k|0),h=Math.max(4,PRES.y*k|0);if(!p.rt)p.rt=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,samples:MOBILE||petit?0:4});else if(p.rt.width!==w||p.rt.height!==h)p.rt.setSize(w,h);return p.rt}
+// Toutes les portes visibles montrent la pièce voisine : la plus proche est recalculée en continu, les autres à tour de rôle (une par image).
+function portails(){const R=ici;if(!R)return;PF++;const nmax=quality==='high'?2:1;cam.updateMatrixWorld();cam.matrixWorldInverse.copy(cam.matrixWorld).invert();FR.setFromProjectionMatrix(PM.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse))
+ const L=[];for(const p of R.portes){p.quad.visible=false;if(!lien(p)){voile(p).visible=true;continue}const s=(cam.position.x-p.c.x)*p.n.x+(cam.position.z-p.c.z)*p.n.z;if(s>.02||s<-80){if(p.ph)p.ph.visible=false;continue}p.quad.updateMatrixWorld();if(!FR.intersectsObject(p.quad)){if(p.ph)p.ph.visible=false;continue}p.d=-s;L.push(p)}
+ if(!L.length)return;L.sort((a,b)=>a.d-b.d)
+ const A=[],reste=L.slice(nmax);L.slice(0,nmax).forEach(p=>{if(!MOBILE||PF%2||!p.vu)A.push(p)});if(reste.length){const neuf=reste.find(p=>!p.vu);A.push(neuf||reste[PF%reste.length])}
+ for(const p of A){const D=ROOMS[p.to],q=p.pair,rt=rtPorte(p,L.indexOf(p)>=nmax);camV.fov=cam.fov;camV.aspect=cam.aspect;camV.near=cam.near;camV.far=cam.far;camV.updateProjectionMatrix()
   PM2.multiplyMatrices(p.M,cam.matrixWorld).decompose(camV.position,camV.quaternion,camV.scale);camV.updateMatrixWorld();camV.matrixWorldInverse.copy(camV.matrixWorld).invert()
   CP.copy(q.plan).applyMatrix4(camV.matrixWorldInverse);CV.set(CP.normal.x,CP.normal.y,CP.normal.z,CP.constant);const e=camV.projectionMatrix.elements
   CQ.x=(Math.sign(CV.x)+e[8])/e[0];CQ.y=(Math.sign(CV.y)+e[9])/e[5];CQ.z=-1;CQ.w=(1+e[10])/e[14];CV.multiplyScalar(2/CV.dot(CQ));e[2]=CV.x;e[6]=CV.y;e[10]=CV.z+1;e[14]=CV.w
-  montrer(D);D.labels.visible=false;r.setRenderTarget(rt);r.clear();r.render(scene,camV);D.labels.visible=true;p.quad.material.uniforms.t.value=rt.texture;p.quad.material.uniforms.k.value=D.cfg.exposure/R.cfg.exposure})
- r.setRenderTarget(null);montrer(R);for(const p of L)p.quad.visible=true}
+  montrer(D);D.labels.visible=false;r.setRenderTarget(rt);r.clear();r.render(scene,camV);D.labels.visible=true;p.vu=true;p.quad.material.uniforms.t.value=rt.texture;p.quad.material.uniforms.k.value=D.cfg.exposure/R.cfg.exposure}
+ if(A.length){r.setRenderTarget(null);montrer(R)}for(const p of L){if(p.vu){p.quad.visible=true;if(p.ph)p.ph.visible=false}else voile(p).visible=true}}
 // Passage d'une porte : même transformation que la vue, donc aucune coupure à l'image.
 function passer(p){const q=p.pair,D=ROOMS[p.to],v=new T.Vector3(pos.x,0,pos.z).applyMatrix4(p.M);let l=(v.x-q.c.x)*q.t.x+(v.z-q.c.z)*q.t.z;const lim=q.pw/2-.34,dl=Math.max(-lim,Math.min(lim,l))-l
  v.addScaledVector(q.t,dl).addScaledVector(q.n,-.07);pos.x=v.x;pos.z=v.z;yaw+=p.phi;entrer(D,true)}
@@ -308,7 +311,7 @@ setInterval(alleger,1500)
 function charger(nom){if(ROOMS[nom])return ROOMS[nom];const R=ROOMS[nom]={nom,Z:ZONES[nom],g:new T.Group,labels:new T.Group,hdr:[],portes:[],pret:false},RZ=R.Z,RM=RZ.miroir;R.g.visible=false;R.g.add(R.labels);scene.add(R.g)
  R.promesse=(async()=>{const c=R.cfg=await fetch(nom+'.json').then(a=>a.json());if(c.ombres){const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');g.filter='blur(22px)';g.fillStyle='rgba(0,0,0,.92)';g.fillRect(46,46,164,164);const tx=new T.CanvasTexture(cv);for(const[ox,oy,deg,dx,dy]of c.ombres){const pm=new T.Mesh(new T.PlaneGeometry(dx*1.28,dy*1.28),new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));pm.rotation.set(-Math.PI/2,0,deg*Math.PI/180);pm.position.set(ox,(c.sol||0)+.012,-oy);pm.renderOrder=3;R.g.add(pm)}}   /* ombres de contact sous les voitures */R.solids=c.colliders.concat(RZ.murs||[]);R.p0=new T.Vector3(c.spawn[0],1.62,-c.spawn[1]);R.bg=new T.Color().setRGB(...c.sky)
   const mats={};for(const n in c.materials)if(c.materials[n].kind!=='picture')mats[n]=material(R,n,c.materials[n])
-  const g=await new Promise((ok,ko)=>new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder).load(nom+(MOBILE?'.m':'')+'.glb',x=>{if(MOBILE)x.scene.traverse(o=>{if(o.isMesh)o.userData.leger=1});ok(x)},e=>{const tt=e.total||POIDS[nom]||0;R.prog=tt?Math.min(1,e.loaded/tt):0;if(ATTENTE===nom)jauge(R.prog*.9,ZONES[nom].nom)},ko));const box=new T.Box3
+  const g=await new Promise((ok,ko)=>new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder).load(nom+(MOBILE?'.m':TOUT?'.d':'')+'.glb',x=>{if(MOBILE||TOUT)x.scene.traverse(o=>{if(o.isMesh)o.userData.leger=1});ok(x)},e=>{const tt=e.total||POIDS[nom]||0;R.prog=tt?Math.min(1,e.loaded/tt):0;if(ATTENTE===nom)jauge(R.prog*.9,ZONES[nom].nom)},ko));const box=new T.Box3
   g.scene.traverse(o=>{if(!o.isMesh)return;const n=o.material.name,m=o.material
    if(mats[n]){o.material=mats[n];if(/^Feu\d?$/.test(n)){o.geometry.computeBoundingBox();const bb=o.geometry.boundingBox;mats[n].userData.yb=[bb.min.y,bb.max.y]}if(RM&&RM[0]===n)box.expandByObject(o)}
    else if(c.materials[n]&&c.materials[n].kind==='picture'){o.material=new T.MeshBasicMaterial({map:m.map||m.emissiveMap,color:new T.Color(1,1,1).multiplyScalar((.5+c.materials[n].power)*1.2/c.exposure)});o.material.userData.hdr=new T.Color(1,1,1).multiplyScalar(c.materials[n].power+.15);R.hdr.push(o.material)}
@@ -339,9 +342,9 @@ function charger(nom){if(ROOMS[nom])return ROOMS[nom];const R=ROOMS[nom]={nom,Z:
   for(const e of c.exits||[])if(ZONES[e.to]&&BATI.includes(e.to))porte(R,e);poteau(R)
   window.atmo&&atmo.init(R);window.jeu&&jeu.init&&jeu.init(R);window.v1&&v1.init(R);if(ici&&ici!==R){const S=new Set;R.g.traverse(o=>{for(const m of o.material?[].concat(o.material):[])for(const v of Object.values(m))if(v&&v.isTexture&&v.image)S.add(v)});for(const x of S){try{r.initTexture(x)}catch(e){}await new Promise(a=>setTimeout(a,MOBILE?40:10))}}
   if(ici&&ici!==R)try{montrer(R);r.compile(scene,cam)}catch(e){}finally{montrer(ici)}
-  if(MOBILE)R.g.traverse(o=>{const G=o.geometry;if(!o.userData.leger||!G||G.userData.leger)return;G.userData.leger=1;if(!G.boundingSphere)G.computeBoundingSphere();if(!G.boundingBox)G.computeBoundingBox();const lib=function(){this.array=null};for(const k in G.attributes){const a=G.attributes[k];if(!a.isInterleavedBufferAttribute)a.onUpload(lib)}if(G.index)G.index.onUpload(lib)})
-  if(MOBILE)R.g.traverse(o=>{for(const m of o.material?[].concat(o.material):[])for(const v of Object.values(m))if(v&&v.isTexture&&v.image&&v.image.close&&!v.onUpdate){if(r.properties.get(v).__webglInit){try{v.image.close()}catch(e){}}else v.onUpdate=function(){try{this.image.close()}catch(e){}this.onUpdate=null}}})
-  R.pret=true;if(!MOBILE){setTimeout(()=>capture(R),1500);setTimeout(()=>capture(R),6000)}else if(ici===R)setTimeout(()=>capture(R),1500);return R})();return R}
+  if(MOBILE||TOUT)R.g.traverse(o=>{const G=o.geometry;if(!o.userData.leger||!G||G.userData.leger)return;G.userData.leger=1;if(!G.boundingSphere)G.computeBoundingSphere();if(!G.boundingBox)G.computeBoundingBox();const lib=function(){this.array=null};for(const k in G.attributes){const a=G.attributes[k];if(!a.isInterleavedBufferAttribute)a.onUpload(lib)}if(G.index)G.index.onUpload(lib)})
+  if(MOBILE||TOUT)R.g.traverse(o=>{for(const m of o.material?[].concat(o.material):[])for(const v of Object.values(m))if(v&&v.isTexture&&v.image&&v.image.close&&!v.onUpdate){if(r.properties.get(v).__webglInit){try{v.image.close()}catch(e){}}else v.onUpdate=function(){try{this.image.close()}catch(e){}this.onUpdate=null}}})
+  R.pret=true;if(!MOBILE){setTimeout(()=>capture(R),1500);setTimeout(()=>capture(R),6000)}else setTimeout(()=>capture(R),1500);return R})();return R}
 let BATI=[]
 ;(async()=>{BATI=await fetch('zones.json').then(a=>a.json()).catch(()=>[zone]);for(const b of [...$('liste').children])if(!BATI.includes(b.dataset.z))b.remove()
  const R=charger(zone);await R.promesse;await new Promise(ok=>{const t0=performance.now();(function v(){const f=LM[1]?LM[0]/LM[1]:1;jauge(.9+.1*f,Z.nom);if(f>=1||performance.now()-t0>15000)ok();else setTimeout(v,120)})()});const at=(Q.get('at')||ICI||'').split(',').map(Number),c=R.cfg;if(at.length===3&&at.every(isFinite)){pos.set(at[0],1.62,-at[1]);yaw=at[2]}else{pos.set(c.spawn[0],1.62,-c.spawn[1]);yaw=c.yaw}
@@ -459,7 +462,7 @@ const CINE_ON=zone==='jardin'&&!Q.get('at')&&!ICI&&Q.get('cine')!=='0';let cine=
 const B3=(x,y,z)=>new T.Vector3(x,z,-y)
 const CINE_POS=new T.CatmullRomCurve3([B3(-10,-21,8.5),B3(-7.5,-16,5.6),B3(-3.2,-10.5,2.7),B3(0,-4,1.8),B3(0,4.5,1.7),B3(0,11.4,1.85)],false,'centripetal')
 const CINE_VISEE=new T.CatmullRomCurve3([B3(1,6,3.5),B3(0,11,4.4),B3(0,14,4.8),B3(0,14.5,4.2),B3(0,14.5,3.4),B3(0,15,2.7)],false,'centripetal')
-function cineStart(sansTitre){if(cine||!CINE_ON||leaving)return;sessionStorage.setItem('zahr-cine','1');cine={t:0,d:16};document.body.classList.add('cine');$('carte').classList.add('off');if(sansTitre)return;setTimeout(()=>$('titre').classList.add('on'),900);setTimeout(()=>$('titre').classList.remove('on'),7200)}
+function cineStart(sansTitre){return;if(cine||!CINE_ON||leaving)return;sessionStorage.setItem('zahr-cine','1');cine={t:0,d:16};document.body.classList.add('cine');$('carte').classList.add('off');if(sansTitre)return;setTimeout(()=>$('titre').classList.add('on'),900);setTimeout(()=>$('titre').classList.remove('on'),7200)}
 function cineFin(){if(!cine)return;cine.fin=true;go('hall',[0,-7.2,0])}
 // film d'ouverture (plan drone généré, assets/intro/drone.mp4) : il précède la cinématique 3D ; « Passer » mène droit au hall. ?film=0 le saute.
 let film=false
