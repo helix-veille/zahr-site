@@ -300,7 +300,7 @@ function jauge(p,txt){p=Math.max(0,Math.min(1,p));$('jauge').firstChild.style.wi
 // Mobile : on libère les pièces qui ne touchent pas la pièce actuelle, puis on charge ses voisines (pour passer les portes).
 function liberer(k){const D=ROOMS[k];scene.remove(D.g);D.g.traverse(o=>{if(o.isReflector&&o.dispose)try{o.dispose()}catch(x){}if(o.geometry)o.geometry.dispose();for(const m of o.material?[].concat(o.material):[]){for(const v of Object.values(m))if(v&&v.isTexture)v.dispose();m.dispose()}});if(D.env&&D.env.dispose)D.env.dispose();delete ROOMS[k];for(const j in ROOMS)for(const p of ROOMS[j].portes||[])if(p.to===k)p.pair=null}
 // Mobile : seule la pièce actuelle reste en mémoire ; une pièce voisine se charge quand on approche de sa porte et se libère quand on s'en éloigne.
-function alleger(){if(!ici||leaving)return;const R=ici,proche=[],garde=new Set([R.nom]);const P=(R.portes||[]).map(p=>[Math.hypot(pos.x-p.c.x,pos.z-p.c.z),p.to]).sort((u,v)=>u[0]-v[0]);if(P[0]&&P[0][0]<16)garde.add(P[0][1]);if(P[0]&&P[0][0]<9)proche.push(P[0][1])
+function alleger(){if(!ici||leaving)return;const R=ici,proche=[],garde=new Set([R.nom]);const P=(R.portes||[]).map(p=>[Math.hypot(pos.x-p.c.x,pos.z-p.c.z),p.to]).sort((u,v)=>u[0]-v[0]);for(const [d,k] of P.slice(0,2)){if(d<36)garde.add(k);if(d<30)proche.push(k)}
  for(const k of Object.keys(ROOMS))if(!garde.has(k)&&ROOMS[k].pret)try{liberer(k)}catch(x){}for(const k of proche)if(!ROOMS[k]&&ZONES[k]&&BATI.includes(k)){charger(k);break}}
 setInterval(alleger,1500)
 function charger(nom){if(ROOMS[nom])return ROOMS[nom];const R=ROOMS[nom]={nom,Z:ZONES[nom],g:new T.Group,labels:new T.Group,hdr:[],portes:[],pret:false},RZ=R.Z,RM=RZ.miroir;R.g.visible=false;R.g.add(R.labels);scene.add(R.g)
@@ -336,6 +336,7 @@ function charger(nom){if(ROOMS[nom])return ROOMS[nom];const R=ROOMS[nom]={nom,Z:
 
   for(const e of c.exits||[])if(ZONES[e.to]&&BATI.includes(e.to))porte(R,e);poteau(R)
   window.atmo&&atmo.init(R);window.jeu&&jeu.init&&jeu.init(R);window.v1&&v1.init(R);if(ici&&ici!==R){const S=new Set;R.g.traverse(o=>{for(const m of o.material?[].concat(o.material):[])for(const v of Object.values(m))if(v&&v.isTexture&&v.image)S.add(v)});for(const x of S){try{r.initTexture(x)}catch(e){}await new Promise(a=>setTimeout(a,MOBILE?40:10))}}
+  if(ici&&ici!==R)try{montrer(R);r.compile(scene,cam)}catch(e){}finally{montrer(ici)}
   R.pret=true;if(!MOBILE){setTimeout(()=>capture(R),1500);setTimeout(()=>capture(R),6000)}else if(ici===R)setTimeout(()=>capture(R),1500);return R})();return R}
 let BATI=[]
 ;(async()=>{BATI=await fetch('zones.json').then(a=>a.json()).catch(()=>[zone]);for(const b of [...$('liste').children])if(!BATI.includes(b.dataset.z))b.remove()
