@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>ZAHR Hôtel — Atteignez le sommet</title>
+<meta name="description" content="ZAHR Hôtel, hôtel fictif accroché à la falaise, au sommet de la montagne : six étages au-dessus des lumières de la vallée, piscine suspendue, spa, cinéma. Visitez-le en faisant défiler la page. Démo réalisée par ZAHR.">
+<meta name="theme-color" content="#070a12">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/frames/a/s/000.webp" as="image">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+<a class="skip" href="#hotel">Passer le film</a>
+
+<!-- ============ CHARGEMENT : le logo 3D ZAHR ============ -->
+<div id="loader" aria-hidden="true">
+  <video id="introVid" src="assets/zahr-intro.mp4" muted playsinline preload="auto"></video>
+  <div class="ld-bar"><i id="ldBar"></i></div>
+  <p class="ld-txt"><span id="ldPct">0</span> % · <span>On monte au sommet</span></p>
+  <button class="ld-skip" type="button" id="ldSkip" tabindex="-1">Passer</button>
+</div>
+
+<!-- ============ EN-TÊTE ============ -->
+<header id="hdr" class="hdr">
+  <a class="logo" href="#top" aria-label="ZAHR Hôtel, retour en haut">
+    <span class="mark" id="mark"><svg viewBox="36 36 184 184" aria-hidden="true"><path class="pg" d="M128 120L103.73 82.87A29 29 0 1 1 152.27 82.87Z"/><path d="M136 128L173.13 103.73A29 29 0 1 1 173.13 152.27Z M128 136L152.27 173.13A29 29 0 1 1 103.73 173.13Z M120 128L82.87 152.27A29 29 0 1 1 82.87 103.73Z"/></svg></span>
+    <span class="wm" id="wm">ZAHR <b>HÔTEL</b></span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#hotel">L’hôtel</a>
+    <a href="#chambres">Chambres</a>
+    <a href="#experiences">Expériences</a>
+    <a href="#film">Le film</a>
+  </nav>
+  <div class="hdr-r">
+    <button class="play" id="play" type="button" aria-pressed="false" aria-label="Lancer la visite automatique"><i class="ic" aria-hidden="true"></i><span>Visite</span></button>
+    <a class="pill pill-cream" href="#reserver">Réserver</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ FILM 1 : L'ARRIVÉE ============ -->
+<section id="top" class="film-villa" aria-label="Film : arrivée à l’hôtel ZAHR, au sommet de la montagne">
+  <div class="stage" id="vStage">
+    <div class="band">
+      <canvas id="vCanvas" aria-hidden="true"></canvas>
+      <div class="veil" aria-hidden="true"></div>
+    </div>
+
+    <div class="blk hero" data-in="-1,-1" data-out="0.32,0.7">
+      <span class="tag">Alpes · Hôtel au sommet</span>
+      <h1 id="vTitle" aria-label="Atteignez le sommet.">Atteignez<br>le sommet.</h1>
+      <p class="lede">Six étages accrochés à la falaise, au-dessus des lumières de la vallée. Faites défiler : on vous y emmène.</p>
+    </div>
+
+    <div class="blk cue" data-in="-1,-1" data-out="0.08,0.3" aria-hidden="true"><span>Défilez pour monter</span><i></i></div>
+
+    <div class="blk mid" data-in="1.45,1.7" data-out="2.05,2.3">
+      <p class="eyebrow">Au sommet de la montagne</p>
+      <p class="h-arr">L’hôtel ZAHR</p>
+    </div>
+
+    <div class="blk step" data-in="2.7,2.95" data-out="3.35,3.6"><span class="tag tag-dark">Entrez</span></div>
+
+    <div class="blk arrived" data-in="4.1,4.45" data-out="9,9">
+      <p class="eyebrow">Bienvenue</p>
+      <p class="h-arr">La piscine vous attend</p>
+    </div>
+
+    <div class="caps caps-v" aria-hidden="true">
+      <p class="cap" data-show="0.55,0.75,1.25,1.4">Au-dessus des lumières<br>de la vallée.</p>
+      <p class="cap" data-show="2.35,2.5,2.65,2.75">Une cour.<br>Une fontaine.</p>
+      <p class="cap" data-show="3.6,3.75,4.0,4.1">Le salon,<br>face à la vallée.</p>
+    </div>
+
+    <div class="odo-wrap odo-v" id="vOdoWrap" aria-hidden="true">
+      <div class="odo" id="vOdo"></div>
+      <span class="odo-lbl">Altitude</span>
+    </div>
+
+    <ol class="rail" id="rail" aria-hidden="true">
+      <li>La montagne</li><li>L’entrée</li><li>Le salon</li><li>La piscine</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ L'HÔTEL EN CHIFFRES ============ -->
+<section id="hotel" class="sec">
+  <div class="sec-head">
+    <p class="lbl">L’hôtel</p>
+    <h2>Un hôtel accroché à la falaise, ouvert sur la vallée.</h2>
+  </div>
+  <div class="intro-grid">
+    <div class="intro-txt">
+      <p>ZAHR Hôtel tient sur la crête comme une étagère de lumière : six étages en terrasses, une piscine à débordement sur le toit, et toutes les chambres tournées vers la vallée. La nuit, la ville en bas ressemble à un second ciel.</p>
+      <p>À l’intérieur, un escalier en colimaçon sous un lustre de cristal, un grand salon, un spa, un cinéma, une salle de jeux et un garage où dort une GT3. Tout ce qu’il faut pour ne plus redescendre.</p>
+      <dl class="facts">
+        <div><dt>Étages</dt><dd>6</dd></div>
+        <div><dt>Chambres et suites</dt><dd>48</dd></div>
+        <div><dt>Piscine sur le toit</dt><dd>32 m</dd></div>
+        <div><dt>Altitude</dt><dd>2 140 m</dd></div>
+      </dl>
+      <p class="muted small">Chiffres d’exemple : ZAHR Hôtel est un hôtel imaginaire.</p>
+    </div>
+    <figure class="photo intro-photo">
+      <img src="assets/pics/facade.webp" width="1400" height="788" alt="L’hôtel ZAHR la nuit : la piscine, et le trèfle ZAHR sur le toit" loading="lazy">
+      <figcaption>La piscine du toit, sous l’enseigne ZAHR</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ FILM 2 : PENSÉ AVANT LA PREMIÈRE PIERRE (3D + plan) ============ -->
+<section id="plan" class="film-refuge" aria-label="Film : l’hôtel en 3D et son plan, à la même seconde">
+  <div class="stage rstage" id="rStage" data-ink="light">
+    <div class="layer" id="layReal"><canvas id="cReal" aria-hidden="true"></canvas></div>
+    <div class="layer" id="layWire"><canvas id="cWire" aria-hidden="true"></canvas></div>
+    <div class="rveil" id="rVeil" aria-hidden="true"></div>
+
+    <h2 class="rtitle" id="rTitle" aria-label="Pensé avant la première pierre">
+      <span class="rt-n" aria-hidden="true">/2140</span>
+      <span class="rt-w" aria-hidden="true"><span class="ln">Pensé avant la</span><span class="ln">première pierre</span></span>
+    </h2>
+
+    <div class="relev" id="rElev" aria-hidden="true">
+      <div class="odo" id="rOdo"></div>
+      <span class="odo-lbl">Altitude du toit</span>
+    </div>
+
+    <div class="caps caps-r" aria-hidden="true">
+      <p class="cap" data-show="-1,-1,0.115,0.135" data-enter>Cet hôtel<br>n’existe pas encore.</p>
+      <p class="cap" data-show="0.13,0.15,0.265,0.29">Six étages,<br>accrochés à la falaise.</p>
+      <p class="cap" data-show="0.30,0.32,0.40,0.42">Tout commence<br>par un plan.</p>
+      <p class="cap" data-show="0.415,0.435,0.53,0.555">Dessiné<br>au millimètre.</p>
+      <p class="cap" data-show="0.565,0.585,0.665,0.685">Il ne manque plus<br>que la lumière.</p>
+      <p class="cap" data-show="0.68,0.70,0.785,0.805">Une chambre<br>face à la vallée.</p>
+      <p class="cap" data-show="0.80,0.82,0.865,0.885">Un spa<br>au-dessus du vide.</p>
+      <p class="cap" data-show="0.88,0.90,9,9">On donne vie à vos projets<br>avant qu’ils existent.</p>
+    </div>
+
+    <a class="seefirst" id="seeFirst" href="#reserver">Réserver une chambre</a>
+  </div>
+</section>
+
+<!-- ============ CHAMBRES ============ -->
+<section id="chambres" class="sec">
+  <div class="sec-head">
+    <p class="lbl">Les chambres</p>
+    <h2>Choisissez votre étage.</h2>
+  </div>
+  <div class="rooms">
+    <div class="room-view">
+      <div class="room-pics" id="roomPics">
+        <img src="assets/pics/chambre.webp" data-r="0" class="on" width="1400" height="788" alt="Chambre Vallée : grand lit, bandeau lumineux, baignoire en pierre noire" loading="lazy">
+        <img src="assets/pics/bain.webp" data-r="1" width="1400" height="788" alt="Suite Cheminée : baignoire îlot fumante devant la baie" loading="lazy">
+        <img src="assets/pics/salon.webp" data-r="2" width="1400" height="788" alt="Penthouse Sommet : grand salon blanc face à la vallée" loading="lazy">
+      </div>
+      <div class="floor" aria-hidden="true"><span class="odo-lbl">Étage</span><div class="odo" id="floorOdo"></div></div>
+    </div>
+    <div class="room-list" role="tablist" aria-label="Chambres">
+      <button class="room on" role="tab" aria-selected="true" data-r="0" data-floor="2">
+        <span class="r-top"><b>Chambre Vallée</b><em>dès 189 € la nuit</em></span>
+        <span class="r-txt">La vallée juste sous la fenêtre. Un lit de 180, une baignoire en pierre noire, la ville allumée en bas.</span>
+        <span class="r-tags"><i>28 m²</i><i>Vue vallée</i><i>Lit 180</i></span>
+      </button>
+      <button class="room" role="tab" aria-selected="false" data-r="1" data-floor="4">
+        <span class="r-top"><b>Suite Cheminée</b><em>dès 329 € la nuit</em></span>
+        <span class="r-txt">À mi-hauteur, dans la falaise. Un salon avec cheminée, une baignoire îlot face à la baie vitrée.</span>
+        <span class="r-tags"><i>46 m²</i><i>Cheminée</i><i>Baignoire îlot</i></span>
+      </button>
+      <button class="room" role="tab" aria-selected="false" data-r="2" data-floor="6">
+        <span class="r-top"><b>Penthouse Sommet</b><em>dès 690 € la nuit</em></span>
+        <span class="r-txt">Le dernier étage, au-dessus des nuages. Terrasse privée et accès direct à la piscine du toit.</span>
+        <span class="r-tags"><i>84 m²</i><i>Terrasse privée</i><i>Accès piscine</i></span>
+      </button>
+      <a class="pill pill-cream pill-big" href="#reserver" id="roomBook">Réserver la Chambre Vallée</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPÉRIENCES (défilement horizontal) ============ -->
+<section id="experiences" class="hscroll" aria-labelledby="h-exp">
+  <div class="hs-stage">
+    <div class="hs-head">
+      <p class="lbl">Expériences</p>
+      <h2 id="h-exp">Tout ce qu’il faut pour ne plus redescendre.</h2>
+      <div class="hs-count" aria-hidden="true"><span id="hsN">01</span> / 08</div>
+    </div>
+    <div class="hs-track" id="hsTrack">
+      <figure class="xp"><img src="assets/pics/piscine.webp" alt="La piscine à débordement, fumante dans la nuit" loading="lazy" width="1400" height="788"><figcaption><b>La piscine</b><span>Chauffée toute l’année, à débordement sur la vallée.</span></figcaption></figure>
+      <figure class="xp"><img src="assets/pics/spa.webp" alt="Le spa : jacuzzi fumant face à la vallée" loading="lazy" width="1400" height="788"><figcaption><b>Le spa</b><span>Un bain chaud face aux lumières de la vallée.</span></figcaption></figure>
+      <figure class="xp"><img src="assets/pics/cinema.webp" alt="La salle de cinéma, fauteuils en cuir" loading="lazy" width="1400" height="788"><figcaption><b>Le cinéma</b><span>Douze fauteuils en cuir, la séance quand vous voulez.</span></figcaption></figure>
+      <figure class="xp"><img src="assets/pics/diner.webp" alt="La table d’hôtes, longue table face à la baie" loading="lazy" width="1400" height="788"><figcaption><b>La table</b><span>Le dîner servi face à la baie, sur réservation.</span></figcaption></figure>
+      <figure class="xp"><img src="assets/pics/babyfoot.webp" alt="La salle de jeux : baby-foot et billard" loading="lazy" width="1400" height="788"><figcaption><b>La salle de jeux</b><span>Baby-foot, billard, et la montagne derrière la vitre.</span></figcaption></figure>
+      <figure class="xp"><img src="assets/pics/garage.webp" alt="Le garage, une GT3 garée sous les néons" loading="lazy" width="1400" height="788"><figcaption><b>Le garage</b><span>Votre voiture au chaud, à côté de la nôtre.</span></figcaption></figure>
+      <figure class="xp"><img src="assets/pics/basket.webp" alt="Le terrain de basket intérieur" loading="lazy" width="1400" height="788"><figcaption><b>Le terrain</b><span>Un parquet de basket, ouvert jour et nuit.</span></figcaption></figure>
+      <figure class="xp"><img src="assets/pics/brasero.webp" alt="Le brasero sur la terrasse, au-dessus de la vallée" loading="lazy" width="1400" height="788"><figcaption><b>Le brasero</b><span>Le dernier verre autour du feu, au bord du vide.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LE FILM ============ -->
+<section id="film" class="sec">
+  <div class="sec-head">
+    <p class="lbl">Le film</p>
+    <h2>Trente secondes au sommet.</h2>
+  </div>
+  <div class="player" id="player">
+    <video id="filmVid" src="assets/video/film-hotel-zahr.mp4" poster="assets/video/film-poster.webp" preload="none" playsinline></video>
+    <button class="pl-btn" id="plBtn" type="button" aria-label="Lire le film avec le son"><i aria-hidden="true"></i><span>Lire le film · avec le son</span></button>
+  </div>
+  <p class="muted small film-note">Le film de l’hôtel, tel qu’il tourne sur TikTok et Instagram.</p>
+</section>
+
+<!-- ============ UN PEU DE CHANCE ============ -->
+<section id="chance" class="sec chance">
+  <div class="chance-grid">
+    <div class="chance-txt">
+      <p class="lbl">Un peu de chance</p>
+      <h2>Un trèfle<br>sur le toit.</h2>
+      <p>Zahr veut dire « fleur » et « chance ». À l’hôtel, le trèfle est partout : allumé sur le toit, au fond de la piscine, et gravé sur chaque clé de chambre. Gardez la vôtre, elle porte bonheur.</p>
+            <figure class="bronze">
+        <img src="assets/pics/trefle-bronze.webp" width="1400" height="788" alt="L’enseigne ZAHR en bronze, rétroéclairée" loading="lazy">
+        <figcaption>L’enseigne en bronze du hall</figcaption>
+      </figure>
+    </div>
+    <div class="logo-still"><img src="assets/logo-zahr.webp" width="538" height="705" alt="Le logo ZAHR : un trèfle de quatre gouttes, dont une verte" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- ============ RÉSERVER ============ -->
+<section id="reserver" class="sec res-sec">
+  <div class="res-bg" aria-hidden="true">
+    <img src="assets/pics/piscine.webp" alt="" loading="lazy" width="1400" height="788">
+    <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+  </div>
+  <div class="sec-head">
+    <p class="lbl">Réservation</p>
+    <h2>Votre clé vous attend.</h2>
+  </div>
+  <div class="res-grid">
+    <div class="res-main">
+      <form id="form" class="glass" novalidate>
+        <span class="glare" aria-hidden="true"></span>
+        <div class="g-top">
+          <button type="button" class="g-back" id="stBack" aria-label="Question précédente" disabled>←</button>
+          <ol class="g-dots" id="stDots" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li><li></li></ol>
+          <span class="g-n" id="stN" aria-live="polite">1 / 5</span>
+        </div>
+        <p class="g-trail" id="trail" aria-live="polite"></p>
+        <div class="steps" id="steps">
+
+          <fieldset class="qs on" data-step="0">
+            <legend class="q">Quel étage vous tente&nbsp;?</legend>
+            <p class="q-sub">Touchez une chambre, on passe à la suite.</p>
+            <div class="houses three">
+              <label class="house"><input type="radio" name="room" value="0" checked><span class="h-card"><img src="assets/pics/chambre.webp" alt="" width="1400" height="788"><span class="h-t"><b>Chambre Vallée</b><small>Étage 2 · 2 pers.</small><em>189 € / nuit</em></span></span></label>
+              <label class="house"><input type="radio" name="room" value="1"><span class="h-card"><img src="assets/pics/bain.webp" alt="" width="1400" height="788"><span class="h-t"><b>Suite Cheminée</b><small>Étage 4 · 3 pers.</small><em>329 € / nuit</em></span></span></label>
+              <label class="house"><input type="radio" name="room" value="2"><span class="h-card"><img src="assets/pics/salon.webp" alt="" width="1400" height="788"><span class="h-t"><b>Penthouse Sommet</b><small>Étage 6 · 4 pers.</small><em>690 € / nuit</em></span></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="qs" data-step="1">
+            <legend class="q">Quand montez-vous&nbsp;?</legend>
+            <div class="dboxes">
+              <div class="dbox"><span>Arrivée</span><b id="dIn">Choisir un jour</b></div>
+              <div class="dbox"><span>Départ</span><b id="dOut">—</b></div>
+            </div>
+            <div class="cal" id="cal">
+              <button type="button" class="cal-nav prev" id="calPrev" aria-label="Mois précédent">‹</button>
+              <button type="button" class="cal-nav next" id="calNext" aria-label="Mois suivant">›</button>
+              <div class="months" id="months"></div>
+            </div>
+            <p class="hint" id="hint" aria-live="polite">Deux nuits minimum. Choisissez le jour d’arrivée, puis celui du départ.</p>
+            <p class="err" id="eDates"></p>
+            <button type="button" class="pill pill-glass g-next">Continuer</button>
+          </fieldset>
+
+          <fieldset class="qs" data-step="2">
+            <legend class="q" id="gLbl">Vous serez combien&nbsp;?</legend>
+            <div class="stepper big" role="group" aria-labelledby="gLbl">
+              <button type="button" id="gMinus" aria-label="Un voyageur de moins">−</button>
+              <output id="gVal" aria-live="polite">2</output>
+              <button type="button" id="gPlus" aria-label="Un voyageur de plus">+</button>
+            </div>
+            <p class="q-sub" id="gNote">La Chambre Vallée accueille deux personnes.</p>
+            <button type="button" class="pill pill-glass g-next">Continuer</button>
+          </fieldset>
+
+          <fieldset class="qs" data-step="3">
+            <legend class="q">À quel nom on prépare la clé&nbsp;?</legend>
+            <div class="f-two">
+              <label class="fld"><span class="f-lbl">Votre nom</span><input id="fName" name="name" autocomplete="name" type="text" placeholder="Prénom Nom"><span class="err" id="eName"></span></label>
+              <label class="fld"><span class="f-lbl">Votre e-mail</span><input id="fMail" name="email" autocomplete="email" type="email" inputmode="email" placeholder="vous@exemple.fr"><span class="err" id="eMail"></span></label>
+            </div>
+            <label class="fld"><span class="f-lbl">Une demande particulière (facultatif)</span><textarea id="fMsg" rows="2" placeholder="Arrivée tardive, place au garage, dîner…"></textarea></label>
+            <label class="consent"><input type="checkbox" id="fOk"><span>J’accepte que ZAHR Hôtel utilise mon nom et mon e-mail uniquement pour traiter cette demande. <button type="button" class="lnk" data-open="zl-conf">Confidentialité</button></span></label>
+            <p class="err" id="eOk"></p>
+            <button type="button" class="pill pill-glass g-next">Voir le récapitulatif</button>
+          </fieldset>
+
+          <fieldset class="qs" data-step="4">
+            <legend class="q">On récapitule.</legend>
+            <div class="recap" id="recap"></div>
+            <p class="summary" id="summary" aria-live="polite">Choisissez vos dates pour voir la durée du séjour.</p>
+            <button class="pill pill-cream pill-big" type="submit">Demander ma clé</button>
+          </fieldset>
+        </div>
+      </form>
+
+      <div class="confirm glass" id="confirm" tabindex="-1" hidden>
+        <span class="glare" aria-hidden="true"></span>
+        <div class="key" aria-hidden="true">
+          <img src="assets/logo-zahr.webp" alt="" width="538" height="705">
+          <div><span>ZAHR HÔTEL · ÉTAGE</span><b id="keyFloor">02</b><small id="keyName">Votre nom</small></div>
+        </div>
+        <span class="tag">Demande notée</span>
+        <p class="c-h" id="cH">Merci.</p>
+        <p id="cTxt"></p>
+        <p class="c-ref" id="cRef"></p>
+        <p class="muted small">Cette page est une démonstration : rien n’a été envoyé.</p>
+        <button type="button" class="pill pill-line" id="cBack">Modifier la demande</button>
+      </div>
+    </div>
+
+    <ul class="contact">
+      <li><span>Écrire</span><a href="mailto:accueil@zahr-hotel.example">accueil@zahr-hotel.example</a><small>adresse d’exemple</small></li>
+      <li><span>Appeler</span><a href="tel:+33400000000">04 00 00 00 00</a><small>numéro d’exemple</small></li>
+      <li><span>L’adresse</span><p>Route du Sommet, 2 140 m<br>Alpes (adresse fictive)</p></li>
+      <li><span>Accueil</span><p>24 h/24, toute l’année</p></li>
+      <li><span>Accès</span><p>Navette depuis la vallée, garage chauffé pour votre voiture</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ FIN ============ -->
+<section id="fin" class="fin">
+  <video class="fin-bg" src="assets/video/film-hotel-zahr.mp4#t=20" muted playsinline loop preload="none" aria-hidden="true" id="finVid"></video>
+  <span class="tag tag-faint">Ouverture prochaine</span>
+  <h2>Le scroll s’arrête ici.<br>La montée, pas forcément.</h2>
+  <p>Six étages, une seule vue. Venez la voir en vrai.</p>
+  <div class="fin-btns">
+    <a class="pill pill-cream pill-big glow" href="#reserver">Réserver une chambre</a>
+    <a class="pill pill-line pill-big" href="#top">Revoir la montée</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 ZAHR Hôtel</span>
+  <nav class="zl-foot" aria-label="Informations légales"><button type="button" data-open="zl-ment">Mentions légales</button><button type="button" data-open="zl-conf">Confidentialité</button><button type="button" data-open="zl-cgv">CGV</button><button type="button" data-open="zl-remb">Remboursement</button><button type="button" data-open="zl-cook">Cookies</button></nav>
+  <span class="zl-demo">Marque fictive · Démo réalisée par ZAHR</span>
+  <a href="#top">Retour au sommet ↑</a>
+</footer>
+
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+
+<dialog class="zl-dlg" id="zl-ment" aria-labelledby="zl-ment-t"><div class="in"><button class="x" type="button" data-close aria-label="Fermer">×</button><h2 id="zl-ment-t">Mentions légales</h2><p><b>ZAHR Hôtel</b> est une marque fictive créée par <b>ZAHR</b> pour montrer un exemple de site. Aucun produit n’est réellement vendu sur cette page et aucune commande n’est enregistrée.</p><h3>Éditeur</h3><p>ZAHR, entreprise individuelle de Redha HADJAZI, Puget-Ville (Var). SIRET 133 187 070 00015. Contact : contact.zahrdigital@gmail.com</p><h3>Hébergement</h3><p>GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p><h3>Propriété</h3><p>Textes, logo ZAHR et mise en page : Redha HADJAZI. Images, films et rendus 3D de l’hôtel : créations ZAHR. Polices sous licence libre (SIL Open Font License).</p></div></dialog>
+<dialog class="zl-dlg" id="zl-conf" aria-labelledby="zl-conf-t"><div class="in"><button class="x" type="button" data-close aria-label="Fermer">×</button><h2 id="zl-conf-t">Politique de confidentialité</h2><p><b>ZAHR Hôtel</b> est une marque fictive créée par <b>ZAHR</b> pour montrer un exemple de site. Aucun produit n’est réellement vendu sur cette page et aucune commande n’est enregistrée.</p><p>Cette page de démonstration ne crée aucun compte et n’enregistre aucune donnée sur un serveur. Les formulaires restent dans votre navigateur : rien n’est envoyé.</p><h3>Services tiers</h3><ul><li>Aucune ressource n’est chargée depuis un service tiers.</li><li>Les polices sont hébergées sur le site, sans appel à Google.</li></ul><h3>Vos droits</h3><p>Accès, rectification, effacement, opposition : écrivez à contact.zahrdigital@gmail.com. Vous pouvez aussi saisir la CNIL (cnil.fr).</p></div></dialog>
+<dialog class="zl-dlg" id="zl-cgv" aria-labelledby="zl-cgv-t"><div class="in"><button class="x" type="button" data-close aria-label="Fermer">×</button><h2 id="zl-cgv-t">Conditions générales de vente</h2><p><b>ZAHR Hôtel</b> est une marque fictive créée par <b>ZAHR</b> pour montrer un exemple de site. Aucun produit n’est réellement vendu sur cette page et aucune commande n’est enregistrée.</p><p>Sur un vrai site, cette page présente les conditions de vente : prix TTC, moyens de paiement, livraison, garanties légales de conformité et contre les vices cachés, médiation de la consommation.</p><p>Ici, la marque est fictive : aucune vente n’est conclue.</p></div></dialog>
+<dialog class="zl-dlg" id="zl-remb" aria-labelledby="zl-remb-t"><div class="in"><button class="x" type="button" data-close aria-label="Fermer">×</button><h2 id="zl-remb-t">Politique de remboursement</h2><p><b>ZAHR Hôtel</b> est une marque fictive créée par <b>ZAHR</b> pour montrer un exemple de site. Aucun produit n’est réellement vendu sur cette page et aucune commande n’est enregistrée.</p><p>Sur un vrai site : droit de rétractation de 14 jours à compter de la réception (articles L221-18 et suivants du Code de la consommation), remboursement sous 14 jours par le même moyen de paiement, frais de retour indiqués avant l’achat.</p><p>Ici, la marque est fictive : rien n’est encaissé, donc rien à rembourser.</p></div></dialog>
+<dialog class="zl-dlg" id="zl-cook" aria-labelledby="zl-cook-t"><div class="in"><button class="x" type="button" data-close aria-label="Fermer">×</button><h2 id="zl-cook-t">Politique cookies</h2><p>Aucun cookie sur cette page : ni publicité, ni mesure d’audience, ni carte tierce.</p></div></dialog>
+
+<script src="js/main.js"></script>
+</body>
+</html>
