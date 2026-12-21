@@ -934,7 +934,7 @@ body.in-hall #hall .guide{opacity:1}
     const gap=target-cur
     cur=reduced.matches||Math.abs(gap)<.009?target:cur+gap*(1-Math.exp(-dt/(Math.abs(gap)>5?52:105)))
     if(cur!==target)schedule()
-    if(film.readyState>=2&&!film.seeking&&Math.abs(film.currentTime-cur)>(cur===target ? .06 : .025))film.currentTime=cur
+    if(film.readyState>=1&&!film.seeking&&Math.abs(film.currentTime-cur)>(cur===target ? .06 : .025))film.currentTime=cur
     let resting=false
     intro.style.opacity = Math.max(0, 1 - vh / 70);
     prog.style.height = Math.min(100, vh / TOTAL * 100) + '%';
@@ -1069,6 +1069,7 @@ body.in-hall #hall .guide{opacity:1}
   function ready(){loader.classList.add('ready')}
   document.getElementById('enter').addEventListener('click',e=>{
     const b=e.target.closest('[data-sound]');if(!b)return
+    try{const p=film.play();if(p)p.then(()=>{film.pause();film.currentTime=cur||0}).catch(()=>{})}catch(_){}
     dispatchEvent(new CustomEvent('zahr-enter',{detail:b.dataset.sound==='on'}));unlock()
   })
   film.addEventListener('progress',progress)
@@ -1238,7 +1239,7 @@ body.in-hall #hall .guide{opacity:1}
     document.body.classList.add('tv-booting','tv-on');
     zoomIn();
     if (!quick) boot3d(officeQuad.querySelector('.tv-boot canvas'), 3600);
-    if (document.body.classList.contains('music-on')) { const b = new Audio('audio/boot.mp3'), m = document.getElementById('music'), was = m.volume; b.volume = Math.min(1, .25 + (document.getElementById('vol').value / 100) * .6); m.volume = was * .2; b.play().catch(() => {}); b.addEventListener('ended', () => { if (document.body.classList.contains('music-on')) m.volume = was; }); }
+    if (document.body.classList.contains('music-on')) { const b = new Audio('audio/boot.mp3'), m = document.getElementById('music'), was = m.volume; b.volume = Math.min(1, .25 + (document.getElementById('vol').value / 100) * .6); if (window.zahrMusicDuck) zahrMusicDuck(.2); else m.volume = was * .2; b.play().catch(() => {}); b.addEventListener('ended', () => { if (window.zahrMusicDuck) zahrMusicDuck(1); else if (document.body.classList.contains('music-on')) m.volume = was; }); }
     setTimeout(() => officeQuad.classList.add('on'), quick ? 0 : 3000);
     setTimeout(() => { officeQuad.classList.remove('booting'); document.body.classList.remove('tv-booting'); tvBusy = false; }, quick ? 150 : 3700);
   }
@@ -1268,7 +1269,7 @@ body.in-hall #hall .guide{opacity:1}
       VOL=base()*(document.querySelector('.on .card:is(:hover,:focus-within),.on .screen:is(:hover,:focus-within)') ? .6 : 1)
       if(wanted&&!m.paused)fade(VOL)
     }
-    vol.addEventListener('input',()=>{localStorage.setItem('zahr-vol',vol.value);VOL=base();clearInterval(fadeT);if(wanted&&!m.paused)m.volume=Math.min(1,VOL)})
+    vol.addEventListener('input',()=>{localStorage.setItem('zahr-vol',vol.value);VOL=base();clearInterval(fadeT);if(wanted&&!m.paused){if(gain)gain.gain.setTargetAtTime(Math.min(1,VOL)*duckF,ctx.currentTime,.05);else m.volume=Math.min(1,VOL)}})
     for(const el of document.querySelectorAll('.card,.screen'))for(const ev of ['pointerenter','pointerleave','focusin','focusout'])el.addEventListener(ev,()=>requestAnimationFrame(duck))
     document.addEventListener('click',e=>{
       if(!wanted||btn.contains(e.target)||!e.target.closest('a,button')||!window.AudioContext)return
@@ -1282,9 +1283,12 @@ body.in-hall #hall .guide{opacity:1}
       g.gain.exponentialRampToValueAtTime(.0001,t+(office ? .45 : .09))
       o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.5)
     },true)
-    let wanted = localStorage.getItem('zahr-music') !== 'off', fadeT;
-    const fade = to => { clearInterval(fadeT); fadeT = setInterval(() => { const d = to - m.volume; if (Math.abs(d) < .02) { m.volume = to; clearInterval(fadeT); if (!to) m.pause(); } else {const before=m.volume;m.volume += d * .12;if(before===m.volume){clearInterval(fadeT);if(!to)m.pause()}} }, 60); };
-    const play = () => { m.volume = m.volume || 0; m.play().then(() => { document.body.classList.add('music-on'); fade(VOL); }).catch(() => {}); };
+    let wanted = localStorage.getItem('zahr-music') !== 'off', fadeT, gain=null, stopT;
+    const graph=()=>{ if(gain||!window.AudioContext)return gain; try{ ctx??=new AudioContext(); const src=ctx.createMediaElementSource(m); gain=ctx.createGain(); gain.gain.value=0; src.connect(gain).connect(ctx.destination); m.volume=1 }catch(_){gain=null} return gain };
+    let duckF=1; window.zahrMusicDuck=f=>{duckF=f;if(gain&&wanted&&!m.paused)gain.gain.setTargetAtTime(Math.min(1,VOL)*duckF,ctx.currentTime,.15)};
+    const fadeLegacy = to => { clearInterval(fadeT); fadeT = setInterval(() => { const d = to - m.volume; if (Math.abs(d) < .02) { m.volume = to; clearInterval(fadeT); if (!to) m.pause(); } else {const before=m.volume;m.volume += d * .12;if(before===m.volume){clearInterval(fadeT);if(!to)m.pause()}} }, 60); };
+    const fade = to => { clearTimeout(stopT); if(!gain) return fadeLegacy(to); if(ctx.state==='suspended')ctx.resume().catch(()=>{}); gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.setTargetAtTime(to*duckF,ctx.currentTime,to?.35:.12); if(!to) stopT=setTimeout(()=>m.pause(),700) };
+    const play = () => { graph(); if(gain&&ctx.state==='suspended')ctx.resume().catch(()=>{}); if(!gain) m.volume = m.volume || 0; m.play().then(() => { document.body.classList.add('music-on'); fade(VOL); }).catch(() => {}); };
     const stop = () => { document.body.classList.remove('music-on'); fade(0); };
     addEventListener('zahr-enter', e => { removeFirst(); wanted = e.detail; localStorage.setItem('zahr-music', wanted ? 'on' : 'off'); wanted ? play() : stop(); });
     const removeFirst = () => ['pointerdown','keydown','touchstart'].forEach(t => removeEventListener(t, first, true));
