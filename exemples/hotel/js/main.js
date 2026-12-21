@@ -441,37 +441,21 @@ function frame(now) {
   hooks.forEach(f => f(now, y));
 }
 
-/* ================= CHARGEMENT ================= */
-const loader = $('#loader'), vid = $('#introVid'), ldBar = $('#ldBar'), ldPct = $('#ldPct');
-let vidDone = false;
+/* ================= DÉPART ================= */
+// pas d'écran d'introduction : le titre arrive dès que la première image du film est là
 const t0 = performance.now();
-function finishLoader() {
+function startIntro() {
   if (loaderDone) return;
+  if (!VILLA.ok[0] && performance.now() - t0 < 2500) { setTimeout(startIntro, 60); return; }
   loaderDone = true; introStart = performance.now();
-  loader.classList.add('out');
   document.body.classList.remove('is-loading');
   measure();
-  setTimeout(() => { try { vid.pause(); } catch (e) {} vid.removeAttribute('src'); vid.load(); }, 1000);
 }
-function loaderTick() {
-  if (loaderDone) return;
-  const k = clamp(vLoaded / INTRO_SET);
-  ldBar.style.transform = `scaleX(${k})`; ldPct.textContent = Math.round(k * 100);
-  const elapsed = performance.now() - t0;
-  if ((vidDone && VILLA.ok[0] && (k >= 1 || elapsed > 9000)) || elapsed > 14000) { finishLoader(); return; }
-  setTimeout(loaderTick, 100);
-}
-vid.addEventListener('ended', () => { vidDone = true; });
-vid.addEventListener('error', () => { vidDone = true; });
-$('#ldSkip').addEventListener('click', () => { vidDone = true; if (VILLA.ok[0]) finishLoader(); });
-loader.addEventListener('click', () => { vidDone = true; if (VILLA.ok[0]) finishLoader(); });
-if (RM) vidDone = true;
-else vid.play().catch(() => { vidDone = true; });
 
 measure();
 scrollTo(0, 0);
 pump();
-loaderTick();
+startIntro();
 requestAnimationFrame(t => { last = t; frame(t); });
 addEventListener('load', measure);
 if (document.fonts) document.fonts.ready.then(measure);
