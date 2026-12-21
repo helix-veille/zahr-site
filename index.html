@@ -1067,11 +1067,17 @@ body.in-hall #hall .guide{opacity:1}
     txt.textContent='Ouverture de la villa · '+p+' %'
     if(p===100&&film.readyState>=2)ready()
   }
+  // iPhone: the film only decodes after a play(); redo it after a return from another page (back/forward cache)
+  let filmUnlocked=false
+  function unlockFilm(){try{const p=film.play();if(p)p.then(()=>{film.pause();filmUnlocked=true;film.currentTime=cur||0;schedule()}).catch(()=>{})}catch(_){}}
+  addEventListener('pageshow',e=>{if(e.persisted){filmUnlocked=false;unlockFilm();schedule()}})
+  for(const ev of ['touchstart','pointerdown','wheel'])addEventListener(ev,()=>{if(!filmUnlocked&&loader.classList.contains('gone'))unlockFilm()},{capture:true,passive:true})
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){filmUnlocked=false;unlockFilm();schedule()}})
   function unlock(){loader.classList.add('gone');document.body.classList.remove('locked');schedule()}
   function ready(){loader.classList.add('ready')}
   document.getElementById('enter').addEventListener('click',e=>{
     const b=e.target.closest('[data-sound]');if(!b)return
-    try{const p=film.play();if(p)p.then(()=>{film.pause();film.currentTime=cur||0}).catch(()=>{})}catch(_){}
+    unlockFilm()
     dispatchEvent(new CustomEvent('zahr-enter',{detail:b.dataset.sound==='on'}));unlock()
   })
   film.addEventListener('progress',progress)
