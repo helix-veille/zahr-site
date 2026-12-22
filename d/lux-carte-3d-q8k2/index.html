@@ -143,7 +143,8 @@ function ouvrir([nom, prix, desc, photo, modele]) {
       etat.remove();
       if (v !== mv) return;
       $('ar').hidden = !v.canActivateAR;
-      if (!v.canActivateAR) $('note').textContent = 'Pour le voir sur votre table, ouvrez cette page avec un téléphone compatible.';
+      if (v.canActivateAR) $('note').textContent = 'Sur la table : un doigt pour déplacer, deux doigts pour faire pivoter. Aperçu 3D indicatif.';
+      else $('note').textContent = 'Pour le voir sur votre table, ouvrez cette page avec un téléphone compatible.';
     });
     v.addEventListener('error', () => { etat.textContent = 'La 3D n’a pas pu se charger. Fermez et réessayez.'; });
     v.addEventListener('ar-status', e => { if (e.detail.status === 'failed') $('note').textContent = 'La caméra n’a pas pu s’ouvrir. Autorisez-la, puis réessayez.'; });
