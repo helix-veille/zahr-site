@@ -97,7 +97,7 @@ const CARTE = {
     ['Camembert cœur coulant', 17, 'Camembert croustillant au cœur coulant, pommes de terre grenailles, salade fraîche et croûtons à l’ail.', 'd-camembert'],
     ['Burger montagnard', 22, 'Pain burger, steak façon bouchère, reblochon fondant, poitrine fumée et oignons rouges. Frites nature ou au parmesan.', 'ig-montagnard2'],
     ['Grandi Mezzelune aux cèpes et truffe d’été', 24, 'Ravioles demi-lune aux cèpes et truffe d’été, sauce crémeuse aux morilles et truffe fraîchement râpée.', 'd-mezzelune'],
-    ['LUX Burger', 25, 'Pain burger, steak haché façon bouchère, cheddar affiné, oignons confits et foie gras. Frites nature ou au parmesan.', 'ig-luxburger2'],
+    ['LUX Burger', 25, 'Pain burger, steak haché façon bouchère, cheddar affiné, oignons confits et foie gras. Frites nature ou au parmesan.', 'ig-luxburger2', 'burger'],
     ['Pièce de bœuf, sauce aux morilles', 25, 'Pavé de rumsteck grillé, sauce crémeuse aux morilles et frites de patates douces.', 'd-boeuf'],
     ['Souris d’agneau confite', 32, 'Souris d’agneau lentement confite dans son jus, écrasé de pommes de terre à la provençale.', '066'],
     ['Menu enfant', 12, 'Steak haché avec frites et une boule de glace au choix.', 'd-enfant']] },
@@ -128,14 +128,14 @@ let mv = null;
 function ouvrir([nom, prix, desc, photo, modele]) {
   $('nom').textContent = nom; $('prix').textContent = prix + ' €'; $('desc').textContent = desc;
   $('ar').hidden = true; mv = null;
-  $('note').textContent = !modele && /^[cv]-/.test(photo) ? 'Image d’illustration.' : '';
+  $('note').textContent = modele ? 'Aperçu 3D indicatif.' : /^[cv]-/.test(photo) ? 'Image d’illustration.' : '';
   if (modele) {
-    const etat = el('p', { className: 'etat', textContent: 'Préparation du cocktail…' });
+    const etat = el('p', { className: 'etat', textContent: 'Préparation en cours…' });
     const v = mv = document.createElement('model-viewer');
     const a = { src: modele + '.glb', 'ios-src': modele + '.usdz', alt: nom + ' en 3D', ar: '', 'ar-modes': 'webxr scene-viewer quick-look',
       'ar-scale': 'fixed', 'ar-placement': 'floor', 'camera-controls': '', 'disable-pan': '', 'auto-rotate': '', 'auto-rotate-delay': '800',
-      'rotation-per-second': '22deg', 'interaction-prompt': 'none', 'camera-target': 'auto auto auto', 'camera-orbit': '-8deg 76deg 0.5m',
-      'min-camera-orbit': 'auto 35deg 0.25m', 'max-camera-orbit': 'auto 88deg 0.7m', 'field-of-view': '26deg', 'environment-image': 'bar.hdr',
+      'rotation-per-second': '22deg', 'interaction-prompt': 'none', 'camera-target': 'auto auto auto', 'camera-orbit': '-8deg 76deg 105%',
+      'min-camera-orbit': 'auto 35deg 50%', 'max-camera-orbit': 'auto 88deg 150%', 'field-of-view': '26deg', 'environment-image': 'bar.hdr',
       'tone-mapping': 'neutral', exposure: '1.2', 'shadow-intensity': '1.2', 'shadow-softness': '.7' };
     for (const k in a) v.setAttribute(k, a[k]);
     v.append(el('div', { slot: 'progress-bar' }), el('span', { slot: 'ar-button' }));
