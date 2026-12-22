@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c0805">
+<title>LUX · La carte</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&display=swap">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/model-viewer.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--or:#cfae78;--fond:#0c0805;--texte:#f1e6d6;--doux:#b8a68e}
+body{background:var(--fond);color:var(--texte);font-family:Tinos,"Times New Roman",serif;font-size:17px;line-height:1.4;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+body:has(dialog[open]){overflow:hidden}
+button{font-family:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px 10px}
+header img{height:48px}
+#table{color:var(--or);font-size:19px}
+nav{position:sticky;top:0;z-index:2;background:var(--fond);border-bottom:1px solid #35271a}
+nav div{display:flex;gap:24px;max-width:760px;margin:auto;padding:0 18px;overflow-x:auto;scrollbar-width:none}
+nav button{background:none;border:0;border-bottom:2px solid transparent;padding:14px 0 12px;font-size:19px;color:var(--doux);white-space:nowrap}
+nav button[aria-current=true]{color:var(--texte);border-color:var(--or)}
+main{max-width:760px;margin:auto;padding:0 18px}
+h2{font-size:25px;font-weight:400;margin:28px 0 14px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:22px 14px}
+.plat{background:none;border:0;padding:0;text-align:left;display:block}
+.vue{display:block;position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#1f1110}
+.vue img{width:100%;height:100%;object-fit:cover;display:block}
+.vue b{position:absolute;right:8px;top:8px;background:var(--or);color:#170d06;border-radius:6px;padding:4px 9px;font-size:15px;line-height:1.1}
+.nom{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font-size:18px;line-height:1.2}
+.nom span+span{color:var(--or);white-space:nowrap}
+dialog{border:0;padding:0;color:inherit;background:#17100b;width:100%;max-width:520px;max-height:none;height:min(94dvh,860px);margin:auto auto 0;border-radius:20px 20px 0 0;overflow:hidden}
+dialog::backdrop{background:rgba(5,3,2,.78)}
+dialog[open]{display:flex;flex-direction:column;animation:monte .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes monte{from{transform:translateY(60px);opacity:0}}
+#scene{flex:1;min-height:0;position:relative;background:radial-gradient(ellipse 80% 55% at 50% 60%,#5a2a10 0,#2b0f12 48%,#17100b 100%)}
+#scene>img{width:100%;height:100%;object-fit:cover;display:block}
+model-viewer{width:100%;height:100%;--poster-color:transparent}
+.etat{position:absolute;inset:auto 0 24px;text-align:center;color:var(--doux);pointer-events:none}
+#fermer{position:absolute;z-index:3;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(12,8,5,.72);font-size:26px;line-height:1}
+#fiche{padding:18px 22px calc(22px + env(safe-area-inset-bottom))}
+#fiche h3{font-size:29px;font-weight:400;line-height:1.15;display:flex;justify-content:space-between;gap:14px}
+#fiche h3 span+span{color:var(--or);white-space:nowrap}
+#fiche p{margin-top:7px;color:#d6c6b0}
+#fiche .note{font-size:15px;color:var(--doux)}
+#ar{display:block;width:100%;margin-top:16px;border:0;border-radius:12px;background:var(--or);color:#170d06;font-size:20px;font-weight:700;padding:16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt="LUX Lounge Bar"><span id="table"></span></header>
+<nav aria-label="Rubriques de la carte"><div id="onglets"></div></nav>
+<main id="carte"></main>
+<dialog id="dlg" aria-labelledby="nom">
+  <button id="fermer" aria-label="Fermer">×</button>
+  <div id="scene"></div>
+  <div id="fiche">
+    <h3><span id="nom"></span><span id="prix"></span></h3>
+    <p id="desc"></p>
+    <p id="note" class="note"></p>
+    <button id="ar" hidden>Voir sur ma table</button>
+  </div>
+</dialog>
+<script type="module">
+// [nom, prix, description, photo, modele 3D] — pour ajouter un plat en 3D : deposer nom.glb et nom.usdz ici, puis mettre 'nom'
+const CARTE = {
+  Cocktails: {
+    'Signatures': [
+      ['El Patrón', 15, 'Rhum, Cointreau, crème de pêche, basilic, citron, pomme, cranberry.', 'c-patron'], ['El Diablo', 15, 'Tequila, ananas, mangue, passion, citron, grenadine.', 'c-diablo'], ['Mamacita', 15, 'Vodka, sirop de barbe à papa, purée de framboise, citron, cranberry, limonade.', 'c-mamacita'], ['Beso Prohibido', 15, 'Vodka, purée de fraise, purée de passion, vanille, citron, ananas.', 'c-beso']],
+    'Classiques': [
+      ['Blue Lagoon', 10, 'Vodka, curaçao bleu, limonade, citron.', 'c-blue', 'blue'],
+      ['Mojito classique', 11, 'Rhum, menthe fraîche, citron vert, cassonade, eau pétillante.', 'c-mojito'],
+      ['Mojito au fruit', 12, 'Le Mojito, version fruits rouges.', 'c-mojitofruit'],
+      ['Pornstar Martini', 12, 'Vodka vanille, passion, servi en coupe.', '047'],
+      ['Espresso Martini', 12, 'Vodka, liqueur de café, expresso serré.', 'c-espresso'],
+      ['Mai Tai', 12, 'Rhums ambré et brun, orgeat, citron vert.', 'c-maitai'],
+      ['Hugo Spritz', 10, 'Liqueur de sureau, prosecco, menthe, citron vert.', 'c-hugo'],
+      ['Spritz', 10, 'Apéritif à l’orange, prosecco, eau gazeuse.', 'c-spritz'],
+      ['Piña Colada', 10, 'Rhum, crème de coco, ananas.', 'c-pina'],
+      ['Moscow Mule', 10, 'Vodka, ginger beer, citron vert, en tasse cuivre.', 'c-mule'],
+      ['London Mule', 10, 'Gin, ginger beer, citron vert, concombre.', 'c-london'],
+      ['Sex on the Beach', 11, 'Vodka, liqueur de pêche, orange, cranberry.', 'c-sotb']],
+    'Sans alcool': [
+      ['Bisou', 7, 'Nectar de pêche, citron, sirop de basilic maison.', 'v-bisou'], ['Virgin Piña Colada', 7, 'Crème de coco, ananas.', 'v-pina'],
+      ['Ladies', 7, 'Jus de mangue, crème de coco, nectar de pêche.', 'v-ladies'], ['Virgin Mojito', 7, 'Menthe, citron vert, cassonade, eau pétillante.', 'v-mojito'],
+      ['Virgin Banana Colada', 7, 'Jus de banane, crème de coco.', 'v-banana']]
+  },
+  Planches: { 'À partager': [
+    ['Planche de la Mer', 18, 'Moules farcies, encornets frits, crevettes tempura.', '129'],
+    ['Planche de Tapas', 20, 'Nems poulet, nems porc, gyoza légumes, samoussas poulet.', 'd-tapas'],
+    ['Planche du Lux', 24, 'Nos spécialités, charcuterie, fromage.', '051']] },
+  Plats: { 'Plats': [
+    ['Salade d’hiver', 15, 'Salade de saison, œuf poché, croustillants de chèvre au miel, oignons confits et croûtons à l’ail.', 'd-salade'],
+    ['Camembert cœur coulant', 17, 'Camembert croustillant au cœur coulant, pommes de terre grenailles, salade fraîche et croûtons à l’ail.', 'd-camembert'],
+    ['Burger montagnard', 22, 'Pain burger, steak façon bouchère, reblochon fondant, poitrine fumée et oignons rouges. Frites nature ou au parmesan.', 'ig-montagnard2'],
+    ['Grandi Mezzelune aux cèpes et truffe d’été', 24, 'Ravioles demi-lune aux cèpes et truffe d’été, sauce crémeuse aux morilles et truffe fraîchement râpée.', 'd-mezzelune'],
+    ['LUX Burger', 25, 'Pain burger, steak haché façon bouchère, cheddar affiné, oignons confits et foie gras. Frites nature ou au parmesan.', 'ig-luxburger2'],
+    ['Pièce de bœuf, sauce aux morilles', 25, 'Pavé de rumsteck grillé, sauce crémeuse aux morilles et frites de patates douces.', 'd-boeuf'],
+    ['Souris d’agneau confite', 32, 'Souris d’agneau lentement confite dans son jus, écrasé de pommes de terre à la provençale.', '066'],
+    ['Menu enfant', 12, 'Steak haché avec frites et une boule de glace au choix.', 'd-enfant']] },
+  Desserts: { 'Desserts': [
+    ['La Gaufre du Lux', 11, 'Noisette, pistache, chocolat blanc et crème de marrons. Un concentré de gourmandise à partager… ou pas.', 'd-gaufre'],
+    ['Brioche perdue', 9, 'Brioche dorée et fondante, coulis aux notes de noisette, chantilly légère et boule de glace vanille.', 'd-brioche'],
+    ['Fromage blanc', 7, 'Frais et onctueux, au choix avec un coulis de fraises ou de fruits exotiques.', 'd-fblanc'],
+    ['Assiette de fromage', 9, 'Une sélection choisie au fil des saisons par notre fromager.', 'd-fromages']] }
+};
+const $ = id => document.getElementById(id), carte = $('carte'), onglets = $('onglets'), dlg = $('dlg'), scene = $('scene');
+const el = (t, p = {}, ...c) => { const e = Object.assign(document.createElement(t), p); e.append(...c); return e; };
+
+const t = new URLSearchParams(location.search).get('t');
+if (/^\d{1,3}$/.test(t || '')) $('table').textContent = 'Table ' + t;
+
+function rubrique(nom) {
+  for (const b of onglets.children) b.setAttribute('aria-current', b.textContent === nom);
+  carte.replaceChildren(...Object.entries(CARTE[nom]).flatMap(([titre, plats]) => [
+    el('h2', { textContent: titre }),
+    el('div', { className: 'grille' }, ...plats.map(p => {
+      const vue = el('span', { className: 'vue' }, el('img', { src: `img/${p[3]}.webp`, alt: '', loading: 'lazy' }));
+      if (p[4]) vue.append(el('b', { textContent: '3D' }));
+      return el('button', { className: 'plat', onclick: () => ouvrir(p) }, vue,
+        el('span', { className: 'nom' }, el('span', { textContent: p[0] }), el('span', { textContent: p[1] + ' €' })));
+    }))]));
+}
+let mv = null;
+function ouvrir([nom, prix, desc, photo, modele]) {
+  $('nom').textContent = nom; $('prix').textContent = prix + ' €'; $('desc').textContent = desc;
+  $('ar').hidden = true; mv = null;
+  $('note').textContent = !modele && /^[cv]-/.test(photo) ? 'Image d’illustration.' : '';
+  if (modele) {
+    const etat = el('p', { className: 'etat', textContent: 'Préparation du cocktail…' });
+    const v = mv = document.createElement('model-viewer');
+    const a = { src: modele + '.glb', 'ios-src': modele + '.usdz', alt: nom + ' en 3D', ar: '', 'ar-modes': 'webxr scene-viewer quick-look',
+      'ar-scale': 'fixed', 'ar-placement': 'floor', 'camera-controls': '', 'disable-pan': '', 'auto-rotate': '', 'auto-rotate-delay': '800',
+      'rotation-per-second': '22deg', 'interaction-prompt': 'none', 'camera-target': 'auto auto auto', 'camera-orbit': '-8deg 76deg 0.5m',
+      'min-camera-orbit': 'auto 35deg 0.25m', 'max-camera-orbit': 'auto 88deg 0.7m', 'field-of-view': '26deg', 'environment-image': 'bar.hdr',
+      'tone-mapping': 'neutral', exposure: '1.2', 'shadow-intensity': '1.2', 'shadow-softness': '.7' };
+    for (const k in a) v.setAttribute(k, a[k]);
+    v.append(el('div', { slot: 'progress-bar' }), el('span', { slot: 'ar-button' }));
+    v.addEventListener('load', () => {
+      etat.remove();
+      if (v !== mv) return;
+      $('ar').hidden = !v.canActivateAR;
+      if (!v.canActivateAR) $('note').textContent = 'Pour le voir sur votre table, ouvrez cette page avec un téléphone compatible.';
+    });
+    v.addEventListener('error', () => { etat.textContent = 'La 3D n’a pas pu se charger. Fermez et réessayez.'; });
+    v.addEventListener('ar-status', e => { if (e.detail.status === 'failed') $('note').textContent = 'La caméra n’a pas pu s’ouvrir. Autorisez-la, puis réessayez.'; });
+    scene.replaceChildren(v, etat);
+  } else scene.replaceChildren(el('img', { src: `img/${photo}.webp`, alt: nom }));
+  dlg.showModal();
+}
+$('ar').onclick = () => mv?.activateAR();
+$('fermer').onclick = () => dlg.close();
+dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+dlg.onclose = () => { if (!dlg.open) { mv = null; scene.replaceChildren(); } };
+onglets.append(...Object.keys(CARTE).map(n => el('button', { textContent: n, onclick: () => { rubrique(n); scrollTo(0, 0); } })));
+rubrique('Cocktails');
+</script>
+</body>
+</html>
