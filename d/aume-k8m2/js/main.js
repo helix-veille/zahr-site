@@ -32,7 +32,11 @@ function sharp(i){if(L.has(i)||wantL===i)return;wantL=i;const im=new Image;im.sr
 /* ---------- dessin */
 const stage=$('#stage'),cv=$('#film'),cx=cv.getContext('2d',{alpha:false});
 let W=1,H=1,tall=false;
-function size(){const r=stage.getBoundingClientRect();W=r.width;H=r.height;tall=innerWidth<=760||W/H<.9;const d=Math.min(devicePixelRatio||1,2,2200/Math.max(W,H));cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(cv.width/W,0,0,cv.height/H,0,0);cx.imageSmoothingQuality='high';dirty=true}
+/* téléphone : le sac se cale entre le titre et le bouton, au début comme à la fin */
+let zone=[null,null];
+function zones(){if(!tall){zone=[null,null];return}const o=stage.getBoundingClientRect().top,z=(a,b)=>{const h=$(a).getBoundingClientRect().bottom-o+10,k=$(b).getBoundingClientRect().top-o-10;return k-h>90?[h,k]:null};zone=[z('#top .c-row','#play'),z('#fin .s','#back')];dirty=true}
+document.fonts?.ready.then(()=>zones());
+function size(){const r=stage.getBoundingClientRect();W=r.width;H=r.height;tall=innerWidth<=760||W/H<.9;const d=Math.min(devicePixelRatio||1,2,2200/Math.max(W,H));cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(cv.width/W,0,0,cv.height/H,0,0);cx.imageSmoothingQuality='high';dirty=true;zones()}
 const strip=document.createElement('canvas'),sx=strip.getContext('2d',{willReadFrequently:false}),soft=document.createElement('canvas'),fx=soft.getContext('2d');
 function gapV(im,x,w,y0,y1,e0,e1,top){ // haut / bas
   strip.width=14;strip.height=1;const ih=im.naturalHeight,iw=im.naturalWidth;
@@ -45,7 +49,9 @@ function gapH(im,y,h,x0,x1,e0,e1,left){
   if(x1-x0>.5)cx.drawImage(strip,0,.5,1,13,x0-1,y,x1-x0+2,h);
   if(e1-e0>1){soft.width=64;soft.height=14;fx.drawImage(strip,0,0,1,14,0,0,64,14);fx.globalCompositeOperation='destination-in';const g=fx.createLinearGradient(left?0:64,0,left?64:0,0);g.addColorStop(0,'#000');g.addColorStop(.35,'rgba(0,0,0,.72)');g.addColorStop(1,'rgba(0,0,0,0)');fx.fillStyle=g;fx.fillRect(0,0,64,14);fx.globalCompositeOperation='source-over';cx.drawImage(soft,0,.5,64,13,e0,y,e1-e0,h)}}
 function place(f){
-  if(tall){let[c,sh,cy,ed]=row(TALL,f);const q=clamp(W/H-.47,0,.16)*ss(140,210,f);sh+=q;cy+=q*.45;const s=Math.max(sh,W/(H*AR)),w=W/s,h=w/AR;
+  if(tall){let[c,sh,cy,ed]=row(TALL,f);const q=clamp(W/H-.47,0,.16)*ss(140,210,f);sh+=q;cy+=q*.45;
+    const cale=(z,k,max)=>{if(!z||k<=0)return;const g=z[1]-z[0];sh=lerp(sh,Math.min(max,Math.max(sh,W*.9/(g*AR))),k);cy=lerp(cy,(z[0]+z[1])/2/H,k)};cale(zone[0],1-ss(3,15,f),1);cale(zone[1],ss(190,215,f),.95);
+    const s=Math.max(sh,W/(H*AR)),w=W/s,h=w/AR;
     return{w,h,x:clamp(W/2-c*w,W-w,0),y:clamp(cy*H-h/2,0,Math.max(0,H-h)),ed}}
   const c=row(WIDE,f)[0],k=W/H>AR?Math.max(1-ss(3,14,f),ss(206,222,f)):0,ch=Math.max(H,W/AR),h=lerp(ch,H,k),w=h*AR;
   return{w,h,x:w>=W?clamp(W/2-c*w,W-w,0):(W-w)/2,y:(H-h)/2,ed:0}}

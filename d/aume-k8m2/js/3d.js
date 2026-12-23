@@ -102,5 +102,5 @@ const sm=$('#milo');near(sm,async()=>{
 
 /* ================= cuir d'Italie : le texte s'allume mot a mot ================= */
 const ita=$('#italie');if(ita&&!calm){const p=$('.mots',ita),t=p.textContent;p.innerHTML='';const w=t.split(' ').map(x=>{const s=document.createElement('span');s.textContent=x+' ';p.append(s);return s}),h=$('h2',ita),bg=$('.istage',ita),a=$('.itx a',ita),v=seen(ita);
-  loop(v,()=>{const r=ita.getBoundingClientRect(),k=clamp(-r.top/(r.height-innerHeight),0,1),e=clamp(1-r.top/innerHeight,0,1);h.style.transform=`translateY(${(1-ss(.35,1,e))*60}px)`;h.style.opacity=ss(.3,.9,e);bg.style.setProperty('--z',1.0+.5*k);bg.style.setProperty('--k',k);const n=ss(.02,.78,k)*0+clamp((k-.03)/.75,0,1)*(w.length+4);w.forEach((s,i)=>s.style.opacity=.16+.84*clamp((n-i)/4,0,1));a.style.opacity=ss(.8,.9,k)})}
+  loop(v,()=>{const r=ita.getBoundingClientRect(),k=clamp(-r.top/(r.height-innerHeight),0,1),e=clamp(1-r.top/innerHeight,0,1);h.style.transform=`translateY(${(1-ss(.35,1,e))*(innerWidth<=760||innerWidth/innerHeight<.95?14:60)}px)`;h.style.opacity=ss(.3,.9,e);bg.style.setProperty('--z',1.0+.5*k);bg.style.setProperty('--k',k);const n=ss(.02,.78,k)*0+clamp((k-.03)/.75,0,1)*(w.length+4);w.forEach((s,i)=>s.style.opacity=.16+.84*clamp((n-i)/4,0,1));a.style.opacity=ss(.8,.9,k)})}
 
