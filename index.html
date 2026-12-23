@@ -6,6 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Villa ZAHR · Entrez dans la maison</title>
 <meta name="description" content="Visitez la villa ZAHR : galerie, garage, bureau et piscine. Chaque pièce ouvre un site ou une formule ZAHR.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zahr.fr/">
+<meta property="og:site_name" content="ZAHR Digital">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Entrez dans la villa ZAHR">
+<meta property="og:description" content="Une villa à visiter, des sites en 3D à essayer. Création de sites internet dans le Var.">
+<meta property="og:image" content="https://zahr.fr/villa/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La villa ZAHR de nuit">
+<meta name="twitter:card" content="summary_large_image">
+<script>/* liens légaux et contact : ils vivent dans la version classique */if(/^#(mentions-legales|confidentialite|cookies|cgv|remboursement|contact)$/.test(location.hash))location.replace('classique'+location.hash)</script>
 <link rel="icon" href="villa/logo-256.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -308,6 +320,11 @@
   #loader .box{text-align:center}
   #loader img{width:84px;animation:pulse 2.4s ease-in-out infinite}
   @keyframes pulse{50%{opacity:.55;transform:scale(.96)}}
+  .legal{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;font-size:12px}.legal a{color:#d9cdb2;text-decoration:none;padding:10px 0}.legal a:hover{color:var(--gold2);text-decoration:underline}
+  #loader .legal{position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom))}
+  .resto{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 24px;border-radius:999px;background:linear-gradient(160deg,#F3E3B8,#CBB27A);color:#14100a;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .25s,box-shadow .25s}
+  body.in-galerie .resto{pointer-events:auto}.resto:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(203,178,122,.4)}
+  @media(min-aspect-ratio:1/1) and (max-height:500px){[data-stop=galerie] .headline.low{transform:translate(-50%,-78%)}[data-stop=galerie] .hl-note{font-size:11px;margin-top:2px;max-width:none}.resto{margin-top:6px;min-height:40px;font-size:13px}}
   #loader .bar{width:200px;height:1px;background:rgba(255,255,255,.12);margin:26px auto 12px;position:relative;overflow:hidden}
   #loader .bar i{position:absolute;inset:0;width:0;background:var(--gold)}
   #loader p{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold2)}
@@ -592,7 +609,7 @@ body.in-hall #hall .guide{opacity:1}
     <button type="button" data-sound="on"><span class="eq"><i></i><i></i><i></i></span>Entrer avec le son</button>
     <button type="button" data-sound="off" class="mute">Entrer sans le son</button>
   </div>
-</div></div>
+</div><nav class="legal" aria-label="Informations légales"><a href="classique#mentions-legales">Mentions légales</a><a href="classique#confidentialite">Confidentialité</a></nav></div>
 
 <div id="rotate"><div>
   <div class="ph"></div>
@@ -615,7 +632,7 @@ body.in-hall #hall .guide{opacity:1}
       <a class="quad" data-quad="68,72 241,158 241,432 68,452" data-w="300" data-h="650" href="https://zahr.fr/exemples/mode/" target="_blank" rel="noopener" aria-label="Ouvrir ZAHR Streetwear"></a>
       <a class="quad" data-quad="591,110 689,110 689,260 591,260" data-w="300" data-h="460" href="https://zahr.fr/exemples/hotel.html" target="_blank" rel="noopener" aria-label="Ouvrir ZAHR Hotel"></a>
       <a class="quad" data-quad="1042,160 1212,72 1212,452 1042,436" data-w="300" data-h="650" href="https://zahr.fr/exemples/zahr-energy.html" target="_blank" rel="noopener" aria-label="Ouvrir ZAHR Energy"></a>
-      <div class="headline low" data-at="640,600"><small>01 · Les sites</small><h2>Cinq sites exemples, à visiter</h2><p class="hl-note">Ce sont des sites de démonstration créés par ZAHR. Touchez une affiche pour l’ouvrir.</p></div>
+      <div class="headline low" data-at="640,600"><small>01 · Les sites</small><h2>Six sites exemples, à visiter</h2><p class="hl-note">Ce sont des sites de démonstration créés par ZAHR. Touchez une affiche pour l’ouvrir.</p><a class="resto" href="exemples/table/?film" target="_blank" rel="noopener">Entrer au restaurant</a></div>
       <a class="tag" data-at="155,472" href="https://zahr.fr/exemples/mode/" target="_blank" rel="noopener">ZAHR Streetwear<span class="arrow">↗</span></a>
       <a class="tag" data-at="640,272" href="https://zahr.fr/exemples/hotel.html" target="_blank" rel="noopener">ZAHR Hotel<span class="arrow">↗</span></a>
       <a class="tag" data-at="1127,472" href="https://zahr.fr/exemples/zahr-energy.html" target="_blank" rel="noopener">ZAHR Energy<span class="arrow">↗</span></a>
@@ -693,7 +710,7 @@ body.in-hall #hall .guide{opacity:1}
             <ul id="lines"></ul>
             <div class="total"><span>Total estimé</span><b id="total">1 690 €</b></div>
             <div class="pay" id="pay"></div>
-            <div class="meta"><span>En ligne en une semaine</span><span id="yearly"></span><span>Devis gratuit, reçu avant tout démarrage</span></div>
+            <div class="meta"><span>En ligne en une semaine</span><span id="yearly"></span><span>Devis gratuit, reçu avant tout démarrage</span><span class="legal"><a href="classique#mentions-legales">Mentions légales</a><a href="classique#confidentialite">Confidentialité</a></span></div>
           </aside>
         </div>
       </div></div>
