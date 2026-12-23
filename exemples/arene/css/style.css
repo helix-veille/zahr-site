@@ -228,7 +228,7 @@ dl{display:flex}dt{font-weight:600;font-size:9px;letter-spacing:.18em;color:rgba
   .row{margin-left:0;padding-left:14px}
   #pid{font-size:46px}#pmeta{font-size:9.5px;letter-spacing:.05em}
   #full{display:none}
-  .backlink{padding:8px 0;margin-bottom:6px}
+  .backlink{padding:10px 14px;margin-bottom:8px;border-radius:99px;border:1px solid var(--line);background:rgba(8,15,11,.78);color:var(--cream);font-size:10px}
   .green{height:40px}.acts{margin-top:10px}.acts:not(:has(#advise:not([hidden]))){display:none}
   [data-state=seat] #panel,[data-state=ticket] #panel{bottom:120px}
   #cta{left:16px;right:16px;bottom:62px}
@@ -262,3 +262,4 @@ dl{display:flex}dt{font-weight:600;font-size:9px;letter-spacing:.18em;color:rgba
   *,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
   #flash{transition-duration:.45s!important}#flash.on{transition:none!important}
 }
+@media(max-width:374px){.brand i,.brand span{display:none}}

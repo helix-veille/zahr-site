@@ -167,7 +167,7 @@ export function buildArena(scene, blocks) {
   scene.background = new THREE.Color(FOG);
   scene.fog = new THREE.Fog(FOG, 260, 700);
   const add = (geo, mat) => { const m = new THREE.Mesh(geo, mat); scene.add(m); return m; };
-  const vc = (o = {}) => basic({ vertexColors: true, side: THREE.DoubleSide, ...o });
+  const vc = (o = {}) => basic({ vertexColors: true, side: THREE.DoubleSide, forceSinglePass: true, ...o });
 
   const bowlMat = vc();
   // Cuvette
@@ -235,7 +235,7 @@ export function buildArena(scene, blocks) {
     scene.add(m); b.mesh = m;
 
     const q = new THREE.BufferGeometry().setFromPoints([b.quad[0], b.quad[1], b.quad[2], b.quad[0], b.quad[2], b.quad[3]]);
-    const hit = new THREE.Mesh(q, basic({ color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+    const hit = new THREE.Mesh(q, basic({ color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, fog: false }));
     hit.userData.block = b; b.hit = hit; hitMeshes.push(hit); scene.add(hit);
   }
 
@@ -259,7 +259,7 @@ export function buildArena(scene, blocks) {
     const mat = new THREE.CircleGeometry(4.75 / COS8, 8, PI / 8); mat.rotateX(-PI / 2); mat.translate(0, 1.02, 0);
     add(mat, basic({ map: tex, color: new THREE.Color(0.95, 0.93, 0.87) }));
 
-    const ring = (d, a, b, c, o) => { const m = add(octLathe([[d, a], [d, b]], 1, 1, 1), basic({ color: rgb(c), side: THREE.DoubleSide, ...o })); return m; };
+    const ring = (d, a, b, c, o) => { const m = add(octLathe([[d, a], [d, b]], 1, 1, 1), basic({ color: rgb(c), side: THREE.DoubleSide, forceSinglePass: true, ...o })); return m; };
     ring(4.72, 1.05, 2.85, [0.35, 0.36, 0.33], { transparent: true, opacity: 0.28, depthWrite: false });
     ring(4.74, 2.82, 2.98, [2.2, 2.05, 1.6]);
     ring(4.95, 0.86, 0.97, [1.15, 0.9, 0.42]);
@@ -276,7 +276,7 @@ export function buildArena(scene, blocks) {
 
   // Couronne de projecteurs
   const rig = new THREE.Group(); rig.position.y = 21; scene.add(rig);
-  const beamMat = basic({ vertexColors: true, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
+  const beamMat = basic({ vertexColors: true, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, fog: false });
   {
     const dark = vc();
     rig.add(new THREE.Mesh(octLathe([[6.8, -0.3], [7.3, -0.3], [7.3, 0.3], [6.8, 0.3], [6.8, -0.3]], 0.025, 1, 1), dark));
@@ -320,7 +320,7 @@ export function buildArena(scene, blocks) {
     add(merge(bars.map(geo => ({ geo, color: [0.5, 0.46, 0.32] }))), vc());
     // parvis
     add(octLathe([[43.4, 0.06], [49.5, 0.06], [49.5, -0.1]], [0.05, 0.035, 0.03], 0.75), vc());
-    add(octLathe([[49.2, 0.1], [49.5, 0.1]], 1, 1, 1), basic({ color: new THREE.Color(1.25, 0.76, 0.28), side: THREE.DoubleSide }));
+    add(octLathe([[49.2, 0.1], [49.5, 0.1]], 1, 1, 1), basic({ color: new THREE.Color(1.25, 0.76, 0.28), side: THREE.DoubleSide, forceSinglePass: true }));
     // mâts
     const mast = [], caps = [];
     for (let i = 0; i < 4; i++) { const a = PI / 4 + i * PI / 2, x = sin(a) * 60, z = cos(a) * 60; const c = new THREE.CylinderGeometry(0.35, 0.6, 14, 8); c.translate(x, 7, z); mast.push({ geo: c, color: [0.02, 0.026, 0.022] }); caps.push([x, 14.4, z]); }
@@ -343,7 +343,7 @@ export function buildArena(scene, blocks) {
       const lg = new THREE.ShapeGeometry(line, 64);
       const line2 = petalPath(new THREE.Shape(), S, 3.2); line2.holes.push(petalPath(new THREE.Path(), S, 3.4));
       const lg2 = new THREE.ShapeGeometry(line2, 64);
-      [[fill, vc(), -1.45], [lg, basic({ color: new THREE.Color(1.15, 0.66, 0.2), side: THREE.DoubleSide }), -1.3], [lg2, basic({ color: new THREE.Color(0.07, 0.19, 0.12), side: THREE.DoubleSide }), -1.3]].forEach(([geo, mat, y]) => {
+      [[fill, vc(), -1.45], [lg, basic({ color: new THREE.Color(1.15, 0.66, 0.2), side: THREE.DoubleSide, forceSinglePass: true }), -1.3], [lg2, basic({ color: new THREE.Color(0.07, 0.19, 0.12), side: THREE.DoubleSide, forceSinglePass: true }), -1.3]].forEach(([geo, mat, y]) => {
         geo.rotateX(-PI / 2); geo.rotateY(i * PI / 2); geo.translate(0, y, 0); add(geo, mat); mat.userData.garden = true;
       });
     }

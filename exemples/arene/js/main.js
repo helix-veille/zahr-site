@@ -349,7 +349,7 @@ let last = 0, level = 1, hiddenAt = 0;
 function pin(el, v, dy) { const p = project(v); el.style.transform = `translate(${p.x.toFixed(1)}px,${(p.y + dy).toFixed(1)}px) translate(-50%,-100%)`; }
 function frame(now) {
   requestAnimationFrame(frame);
-  const dt = Math.min(opening ? 0.12 : 0.05, (now - last) / 1000 || 0); last = now; clock += dt;
+  const dt = Math.min(opening ? 0.4 : 0.05, (now - last) / 1000 || 0); last = now; clock += dt;
   if (flight) stepFlight(dt);
   const covered = viewShown && !flight;
   if (covered) hiddenAt += dt; else hiddenAt = 0;
@@ -384,7 +384,7 @@ function frame(now) {
   if (hoverBlock) pin($('#tag'), hoverBlock.anchor, 4);
   if (hoverSeat) { wp.set(hoverSeat.x, hoverSeat.y + 0.95, hoverSeat.z); pin($('#tip'), wp, -10); }
   composer.render(dt); dirty = false;
-  if (dt > 0) { slow += dt; if (++seen >= 24) { if (slow / seen > 0.026 && quality > 0.6) { quality = Math.max(0.6, quality - 0.2); resize(); } slow = seen = 0; } }
+  if (dt > 0) { slow += dt; if (++seen >= 24 || slow > 0.8) { if (slow / seen > 0.026 && quality > 0.5) { quality = Math.max(0.5, quality - (slow / seen > 0.05 ? 0.3 : 0.2)); resize(); } slow = seen = 0; } }
 }
 
 // ---------- Branchements ----------

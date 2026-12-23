@@ -51,7 +51,7 @@ export function createTicket(blocks, { gl, reduced }) {
     const beam = new THREE.Sprite(new THREE.SpriteMaterial(add({ map: glow, color: 0xffd98a }))); scene.add(beam);
     const rg = new THREE.RingGeometry(.97, 1, 8, 1, Math.PI / 8), ring = new THREE.Mesh(rg, new THREE.MeshBasicMaterial(add({ color: 0xffd084 }))); scene.add(ring);
     // feuilles d'or
-    const NF = 150, flakes = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshMatcapMaterial({ matcap, side: THREE.DoubleSide }), NF); flakes.frustumCulled = false; scene.add(flakes);
+    const NF = 150, flakes = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshMatcapMaterial({ matcap, side: THREE.DoubleSide, forceSinglePass: true }), NF); flakes.frustumCulled = false; scene.add(flakes);
     // étincelles
     const NS = 420, sp = new Float32Array(NS * 3), sc = new Float32Array(NS * 3), sg = new THREE.BufferGeometry();
     sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); sg.setAttribute('color', new THREE.BufferAttribute(sc, 3));

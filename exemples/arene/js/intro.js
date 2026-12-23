@@ -42,7 +42,7 @@ export function createIntro(scene, arena, blocks, height, tall) {
 
   const veil = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshBasicMaterial({ color: 0x020403, transparent: true, fog: false }));
   veil.rotation.x = -Math.PI / 2; veil.position.y = y0 - 80; scene.add(veil);
-  const ringMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.0, 0.36), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide });
+  const ringMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.0, 0.36), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide, forceSinglePass: true });
   const rg = new THREE.RingGeometry(0.965, 1, 8, 1, Math.PI / 8); rg.rotateX(-Math.PI / 2);
   const rings = [0, 1].map(() => { const r = new THREE.Mesh(rg, ringMat.clone()); r.position.y = 20; r.visible = false; scene.add(r); return r; });
   let pulse = 0;
