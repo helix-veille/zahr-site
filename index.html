@@ -336,21 +336,21 @@
   #resto.choix #restoEcran{opacity:1;pointer-events:auto}
   #restoEcran::before{content:"";position:absolute;inset:-22% -30%;background:radial-gradient(closest-side,rgba(243,214,140,.38),rgba(243,214,140,.16) 55%,transparent);mix-blend-mode:screen;animation:rLueur 1.9s ease-in-out infinite alternate}@keyframes rLueur{from{opacity:.15}to{opacity:1}}
   #restoMot{position:absolute;left:max(24px,5vw);bottom:max(26px,5vh);max-width:470px;opacity:0;transform:translateY(16px);transition:opacity .7s .35s,transform .7s .35s;visibility:hidden}
-  #resto.choix #restoMot{opacity:1;transform:none;visibility:visible}#resto.choix::after{content:"";position:absolute;inset:0;background:linear-gradient(75deg,rgba(11,10,8,.94) 8%,rgba(11,10,8,.55) 34%,transparent 58%);pointer-events:none}#restoMot,#restoHaut,#restoPasse,#restoSon{z-index:3}
+  #resto.choix #restoMot{opacity:1;transform:none;visibility:visible}#resto.choix::after{content:"";position:absolute;inset:0;background:linear-gradient(75deg,rgba(11,10,8,.94) 8%,rgba(11,10,8,.55) 34%,transparent 58%);pointer-events:none}#restoMot,#restoHaut{z-index:3}
   #restoMot h2{font:500 clamp(34px,4vw,60px)/1.02 "Cormorant Garamond",serif;margin:0 0 12px}#restoMot p{font-size:clamp(15px,1.15vw,18px);line-height:1.5;margin:0 0 20px;color:#E3D9C4}
   .rb{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid #D8B46C;background:rgba(11,10,8,.78);color:#F4EBD8;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}.rb.or{background:#D8B46C;color:#0B0A08}.rb:focus-visible,#restoEcran:focus-visible{outline:2px solid #F3E3B8;outline-offset:3px}@media(hover:hover){.rb:hover{background:#2C261C}.rb.or:hover{background:#F3E3B8}}
   #restoMot div{display:flex;flex-wrap:wrap;gap:12px}
   #restoPiste{position:absolute;inset:0;overflow-y:scroll;overscroll-behavior:contain;scrollbar-width:none;z-index:1;outline:0;-webkit-overflow-scrolling:touch}#restoPiste::-webkit-scrollbar{display:none}#restoPiste i{display:block}#resto.dedans #restoPiste{display:none}
   #restoMot{pointer-events:none}#resto.choix #restoMot button{pointer-events:auto}#resto.glisse #restoPlan{transition:opacity .5s .55s,left .9s cubic-bezier(.4,0,.2,1)}#resto.plonge #restoMot{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}#resto.choix::after{transition:opacity .3s}#resto.plonge::after{opacity:0}
-  #restoGeste{position:absolute;left:50%;bottom:max(84px,calc(env(safe-area-inset-bottom) + 84px));transform:translateX(-50%);z-index:3;pointer-events:none;text-align:center;font-size:16px;font-weight:600;padding:10px 20px;border-radius:22px;background:rgba(11,10,8,.72);transition:opacity .4s;white-space:nowrap}#restoGeste svg{display:block;width:26px;height:26px;margin:8px auto 0;fill:none;stroke:#D8B46C;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:rGeste 1.4s ease-in-out infinite}@keyframes rGeste{0%,100%{transform:translateY(5px)}50%{transform:translateY(-5px)}}#resto.parti #restoGeste{opacity:0}@media(max-height:500px){#restoGeste{bottom:18px}}
-  #restoPasse,#restoSon{position:absolute;bottom:max(22px,env(safe-area-inset-bottom))}#restoPasse{right:max(20px,env(safe-area-inset-right))}#restoSon{left:max(20px,env(safe-area-inset-left))}#resto.choix #restoPasse,#resto.choix #restoSon,#resto.dedans #restoPasse,#resto.dedans #restoSon,#restoSon[hidden]{display:none}
+  #restoGeste{position:absolute;left:50%;bottom:max(84px,calc(env(safe-area-inset-bottom) + 84px));transform:translateX(-50%);z-index:3;pointer-events:none;text-align:center;font-size:16px;font-weight:600;padding:10px 20px;border-radius:22px;background:rgba(11,10,8,.72);transition:opacity .4s;white-space:nowrap}#restoGeste svg{display:block;width:26px;height:26px;margin:8px auto 0;fill:none;stroke:#D8B46C;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:rGeste 1.4s ease-in-out infinite}@keyframes rGeste{0%,100%{transform:translateY(5px)}50%{transform:translateY(-5px)}}#resto.parti #restoGeste,#resto.dedans #restoGeste{opacity:0}@media(max-height:500px){#restoGeste{bottom:18px}}
+  
   #restoHaut{position:absolute;inset:0 0 auto;height:60px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:10px}#resto.dedans #restoHaut{background:#0B0A08;border-bottom:1px solid #2C261C}
   #restoHaut .rb{min-height:44px;padding:0 18px;font-size:14px}#restoHaut small{font-size:13px;text-shadow:0 1px 8px #000}
-  #restoVues{display:none;gap:4px;padding:3px;border:1px solid #4a3f2a;border-radius:999px}#resto.dedans #restoVues{display:flex}#resto.dedans #restoHaut small{display:none}#restoVues .rb{border-color:transparent;background:none;min-height:40px}#restoVues .rb[aria-pressed=true]{background:#D8B46C;color:#0B0A08}
+  #restoVues{display:flex;gap:4px;padding:3px;border:1px solid #4a3f2a;border-radius:999px;background:rgba(11,10,8,.78)}#restoDemo{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));text-align:center;font-size:13px;z-index:3;pointer-events:none;text-shadow:0 1px 8px #000;transition:opacity .3s}#resto.choix #restoDemo,#resto.dedans #restoDemo{opacity:0}@media(max-height:500px){#restoDemo{left:20px;right:auto}}#restoVues .rb{border-color:transparent;background:none;min-height:40px}#restoVues .rb[aria-pressed=true]{background:#D8B46C;color:#0B0A08}
   #restoPage{position:absolute;inset:60px 0 0;width:100%;height:calc(100% - 60px);border:0;background:#0B0A08;opacity:0;transform:scale(.72);visibility:hidden;transition:opacity .5s,transform .9s cubic-bezier(.2,.7,.2,1),visibility 0s .5s;z-index:2}
   #resto.dedans #restoPage{opacity:1;transform:none;visibility:visible;transition:opacity .55s .4s,transform .85s .3s cubic-bezier(.2,.7,.2,1)}#resto.dedans #restoPlan{opacity:0}#resto.dedans #restoMot{opacity:0;visibility:hidden;transition:opacity .2s}
   #resto.change #restoPage{opacity:0;transition:opacity .2s}
-  @media(max-aspect-ratio:1/1){#restoPlan{width:150vw;top:42%}#resto.choix #restoPlan{left:4%;width:190vw}#resto.choix::after{background:linear-gradient(0deg,#0B0A08 30%,transparent 56%)}#restoMot{right:24px;max-width:none}#restoMot .rb{flex:1 1 100%}#restoHaut .rb{padding:0 14px;font-size:13px}}
+  @media(max-aspect-ratio:1/1){#restoPlan{width:max(100vw,59.26vh);width:max(100vw,59.26lvh);aspect-ratio:16/27}#restoEcran{left:26.2%;width:61.4%}#resto.glisse #restoPlan{transition:opacity .5s .55s,top .7s cubic-bezier(.4,0,.2,1)}#resto.choix #restoPlan{top:43%}#resto.plonge #restoPlan{top:50%}#resto.choix::after{background:linear-gradient(0deg,#0B0A08 14%,rgba(11,10,8,.86) 25%,transparent 42%)}#restoMot{left:20px;right:20px;bottom:max(20px,env(safe-area-inset-bottom));max-width:none}#restoMot h2{font-size:34px;margin-bottom:6px}#restoMot p{font-size:15px;line-height:1.4;margin-bottom:14px}#restoMot div{gap:10px}#restoMot .rb{flex:1 1 40%;padding:0 10px}#restoHaut .rb{padding:0 14px;font-size:13px}#restoVues .rb{padding:0 12px}#restoGeste{bottom:max(64px,calc(env(safe-area-inset-bottom) + 64px))}}
   @media(max-height:500px) and (min-aspect-ratio:1/1){#restoMot{max-width:340px;bottom:18px}#restoMot h2{font-size:30px;margin-bottom:6px}#restoMot p{font-size:14px;margin-bottom:12px}.rb{min-height:44px;padding:0 18px;font-size:14px}#restoHaut,#resto.dedans #restoHaut{height:52px}#restoPage{inset:52px 0 0;height:calc(100% - 52px)}}
   @media(prefers-reduced-motion:reduce){#resto,#resto.ouvert,#resto *,body.au-resto #cam{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
   #loader .bar{width:200px;height:1px;background:rgba(255,255,255,.12);margin:26px auto 12px;position:relative;overflow:hidden}
@@ -771,8 +771,8 @@ body.in-hall #hall .guide{opacity:1}
   <div id="restoPiste" tabindex="0" aria-label="Glissez pour avancer dans le restaurant"><i></i></div>
   <div id="restoGeste" aria-hidden="true"><span></span><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg></div>
   <div id="restoMot"><h2>Et côté patron ?</h2><p>Sur le petit écran, une intelligence artificielle voit quelle table attend et prévient le serveur.</p><div><button type="button" class="rb or" data-vue="patron">Entrer côté patron</button><button type="button" class="rb" data-vue="carte">Choisir un plat</button></div></div>
-  <div id="restoHaut"><button type="button" class="rb" id="restoSort">Retour à la villa</button><small>Démo, restaurant fictif</small><div id="restoVues" role="group" aria-label="Changer de côté"><button type="button" class="rb" data-vue="carte">La carte</button><button type="button" class="rb" data-vue="patron">Côté patron</button></div></div>
-  <button type="button" class="rb" id="restoPasse">Passer</button>
+  <div id="restoHaut"><button type="button" class="rb" id="restoSort">Retour à la villa</button><div id="restoVues" role="group" aria-label="Changer de côté"><button type="button" class="rb" data-vue="carte">La carte</button><button type="button" class="rb" data-vue="patron">Côté patron</button></div></div>
+  <small id="restoDemo">Démo, restaurant fictif</small>
 </div>
 <audio id="music" src="villa/audio/musique.mp3" loop preload="none"></audio>
 <input type="range" id="vol" min="0" max="100" value="45" aria-label="Volume de la musique"><button type="button" id="sound" aria-label="Couper ou remettre la musique" title="Musique"><span class="eq"><i></i><i></i><i></i></span></button>
@@ -1374,13 +1374,15 @@ body.in-hall #hall .guide{opacity:1}
   // Restaurant : on y entre sans quitter la villa. C'est le doigt (ou la molette) qui fait avancer le film, puis entrer dans l'ecran
   (() => {
     const $=id=>document.getElementById(id),R=$('resto'),plan=$('restoPlan'),v=plan.querySelector('video'),im=plan.querySelector('img'),go=$('restoGo'),piste=$('restoPiste'),cale=piste.firstElementChild,B='exemples/table/';
-    const autres=[...document.body.children].filter(e=>e!==R&&!/SCRIPT|AUDIO/.test(e.tagName)),FILM=matchMedia('(pointer:coarse)').matches?2.2:2.8,PAUSE=.45,PLONGE=.8,ECRAN=[85.2,60.4,7],PLAT=[49,76,3];
+    const autres=[...document.body.children].filter(e=>e!==R&&!/SCRIPT|AUDIO/.test(e.tagName)),FILM=matchMedia('(pointer:coarse)').matches?1.8:2.8,PAUSE=.45,PLONGE=.8,debout=matchMedia('(max-aspect-ratio:1/1)'),ECRAN=()=>debout.matches?[56.5,60.4,3.6]:[85.2,60.4,7],PLAT=()=>debout.matches?[22,76,2.4]:[49,76,3];
     let page=null,ouvert=false,prete=null,charge=null,cur=0,raf=0,avant=0,suite=0,boite=null;
     $('restoGeste').firstElementChild.textContent=matchMedia('(pointer:coarse)').matches?'Glissez vers le haut pour entrer':'Faites défiler pour entrer';
     const debloquer=()=>{v.muted=true;v.play().then(()=>v.pause()).catch(()=>{})};
     // le film complet est garde en memoire : chaque image repond aussitot au doigt
-    const preparer=()=>charge??=(im.src=B+'fin.jpg',fetch(B+(matchMedia('(max-width:900px),(max-height:500px)').matches?'glisse-tel.mp4':'glisse.mp4')).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{v.src=URL.createObjectURL(b);v.load();if(ouvert)debloquer()}).catch(()=>{charge=null}));
+    const preparer=()=>charge??=(im.src=B+(debout.matches?'fin-vertical.jpg':'fin.jpg'),v.poster=B+(debout.matches?'film-vertical.jpg':'film.jpg'),fetch(B+(debout.matches?'glisse-vertical.mp4':matchMedia('(max-width:900px),(max-height:500px)').matches?'glisse-tel.mp4':'glisse.mp4')).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{v.src=URL.createObjectURL(b);v.load();if(ouvert)debloquer()}).catch(()=>{charge=null}));
     new MutationObserver(()=>{if(document.body.classList.contains('in-galerie')&&!navigator.connection?.saveData)preparer()}).observe(document.body,{attributes:true,attributeFilter:['class']});
+    // telephone tourne : on reprend le film dans le bon sens
+    debout.addEventListener('change',()=>{if(charge){charge=null;preparer()}});
     go.addEventListener('pointerenter',preparer);go.addEventListener('touchstart',preparer,{passive:true});
     const charger=()=>prete??=new Promise(ok=>{page=document.createElement('iframe');page.id='restoPage';page.title='ZAHR Table : la carte et le côté patron';page.allow='camera; fullscreen; xr-spatial-tracking';page.src=B+'?dedans';
       page.onload=()=>{const d=page.contentDocument;d.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.hash==='#patron'){e.preventDefault();e.stopPropagation();entrer('patron')}else if(a.hash==='#devis'){e.preventDefault();sortir();document.querySelector('[data-jump=end]').click()}},true);d.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.querySelector('dialog[open]'))sortir()});ok()};R.insertBefore(page,$('restoMot'))});
@@ -1401,7 +1403,7 @@ body.in-hall #hall .guide{opacity:1}
       R.classList.toggle('parti',p>.02);
       const fin=p>.985;if(fin!==R.classList.contains('choix')){R.classList.toggle('choix',fin);boite=null}
       if(fin&&!suite)suite=setTimeout(()=>{if(ouvert)caler()},450);
-      R.classList.toggle('plonge',u>.04);viserVers(ECRAN,u);
+      R.classList.toggle('plonge',u>.04);viserVers(ECRAN(),u);
       if(u>.93)return entrer('patron');
       if(cur!==but||v.seeking||(v.readyState>=1&&Math.abs(v.currentTime-p*(v.duration-.04))>.02))raf=requestAnimationFrame(pas);
     }
@@ -1412,7 +1414,7 @@ body.in-hall #hall .guide{opacity:1}
       if(!ouvert)return;const deja=R.classList.contains('dedans');
       for(const b of R.querySelectorAll('#restoVues button'))b.setAttribute('aria-pressed',b.dataset.vue===vue);
       if(deja)R.classList.add('change');
-      else{R.classList.remove('glisse');plan.offsetWidth;viserVers(vue==='patron'?ECRAN:PLAT,1)}
+      else{R.classList.remove('glisse');plan.offsetWidth;viserVers((vue==='patron'?ECRAN:PLAT)(),1)}
       await Promise.all([charger(),new Promise(ok=>setTimeout(ok,deja?200:120))]);if(!ouvert)return;
       if(!deja){page.style.pointerEvents='none';const q=page;setTimeout(()=>q.style.pointerEvents='',1000)}page.contentWindow.montrer?.(vue);R.classList.add('dedans');R.classList.remove('change');
       if(!deja)R.querySelector('#restoVues [aria-pressed=true]').focus({preventScroll:true});
@@ -1431,7 +1433,7 @@ body.in-hall #hall .guide{opacity:1}
     }
     const sortir=()=>{if(!ouvert)return;fermer();if(history.state?.resto)history.back()};
     addEventListener('popstate',()=>{if(!history.state?.resto)fermer()});
-    go.addEventListener('click',ouvrir);$('restoPasse').onclick=passer;$('restoSort').onclick=sortir;
+    go.addEventListener('click',ouvrir);$('restoSort').onclick=sortir;
     piste.addEventListener('click',e=>{if(!R.classList.contains('choix'))return;const q=$('restoEcran').getBoundingClientRect();if(e.clientX>q.left&&e.clientX<q.right&&e.clientY>q.top&&e.clientY<q.bottom)entrer('patron')});
     R.addEventListener('click',e=>{const b=e.target.closest('[data-vue]');if(b)entrer(b.dataset.vue)});R.addEventListener('keydown',e=>{if(e.key==='Escape')sortir()});
   })();
