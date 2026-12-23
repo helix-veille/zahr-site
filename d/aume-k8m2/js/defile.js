@@ -8,6 +8,9 @@ D.forEach(b=>{b.bg=hex(b.c[0])});
 /* descendre = avancer vers la droite : PAS hauteurs d'écran par sac, après une petite entrée */
 const E=.25,PAS=.07;
 
+/* la couleur du menu : posée sur le menu seul, et seulement quand elle change */
+const tete=$('#head');let encDef='',encTous=false,encVue='';
+function encre(c,t=encTous){encDef=c||encDef;encTous=t;const v=t?'#2a0f0d':encDef;if(v!==encVue){encVue=v;tete.style.setProperty('--hink',v)}}
 function start(){
 let R,Rb;try{R=new T.WebGLRenderer({canvas:$('#sacs3d'),alpha:true,antialias:true,powerPreference:'high-performance'});Rb=new T.WebGLRenderer({canvas:$('#rideau'),antialias:false,powerPreference:'high-performance'})}catch(e){root.classList.add('nogl');return}
 R.outputColorSpace=Rb.outputColorSpace=T.LinearSRGBColorSpace;R.setClearColor(0,0);R.sortObjects=true;let pr=Math.min(devicePixelRatio||1,2);
@@ -40,7 +43,7 @@ const gf=new T.PlaneGeometry(1,1,innerWidth<760?72:112,innerWidth<760?72:112),ge
 const blanc=new T.DataTexture(new Uint8Array([150,150,150,255]),1,1);blanc.needsUpdate=true;
 const mk=()=>{const u={m:{value:null},z:{value:blanc},d:{value:0},bg:{value:new T.Vector3},l:{value:new T.Vector2(-.4,.5)},o:{value:0},f:{value:0},ro:{value:1}};const me=new T.Mesh(gf,new T.ShaderMaterial({uniforms:u,vertexShader:vs,fragmentShader:fs,transparent:true,depthTest:false,depthWrite:false,side:2}));me.frustumCulled=false;me.visible=false;S.add(me);return{me,u}};
 const om=new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,uniforms:{o:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float o;void main(){float r=length(u);gl_FragColor=vec4(.05,.02,.02,o*(exp(-r*r*3.2)-.04)*step(r,1.));}'});
-const cache=new Map;function tex(src){let t=cache.get(src);if(!t){t={ok:false};cache.set(src,t);t.p=new Promise(r=>{t.t=TL.load(src,x=>{x.colorSpace=T.NoColorSpace;x.anisotropy=8;x.generateMipmaps=true;x.minFilter=T.LinearMipmapLinearFilter;x.needsUpdate=true;t.ok=true;R.initTexture(x);r()},undefined,r)})}return t}
+const cache=new Map;function tex(src){let t=cache.get(src);if(!t){t={ok:false};cache.set(src,t);t.p=new Promise(r=>{t.t=TL.load(src,x=>{x.colorSpace=T.NoColorSpace;x.anisotropy=8;x.generateMipmaps=true;x.minFilter=T.LinearMipmapLinearFilter;x.needsUpdate=true;const fin=()=>{R.initTexture(x);t.ok=true;r()};x.image.decode?x.image.decode().then(fin,fin):fin()},undefined,r)})}return t}
 const V='assets/vues/';
 D.forEach((b,i)=>{Object.assign(b,mk());b.u.bg.value.set(...b.bg);b.om=new T.Mesh(ge,om.clone());b.om.visible=false;S.add(b.om);b.k=0;b.v.forEach(v=>v.f=V+(v.f||b.id+'-'+v.n))});
 function front(b,big){const s=b.v[0].f;b.ts??=tex(s+(b.r===0?'.webp':'-s.webp'));b.tz??=tex(s+'-z.jpg');if(big)b.tb??=tex(s+'.webp');const m=b.tb?.ok?b.tb:b.ts;b.u.m.value=m.t;if(b.tz.ok)b.u.z.value=b.tz.t;return m.ok}
@@ -59,7 +62,7 @@ const yOf=i=>E+clamp(i,0,N-1)*PAS,put=(e,t)=>{if(e.textContent!==t)e.textContent
 const go=(i,smooth=true)=>toY(yOf(i),smooth);
 function prix(e,b){e.textContent='';if(b.old){const s=document.createElement('s');s.textContent=b.old;e.append(s,' ')}e.append(b.prix)}
 const bp=$('[data-prev]',st),bn=$('[data-next]',st);
-function label(i,vite){const b=D[i];if(vite){act=i;st.style.setProperty('--ink',b.c[2]);root.style.setProperty('--hink',b.c[2]);put($('#bnum'),`${i+1} / ${N}`);return}vu=i;bas.style.setProperty('--d',i<act?-1:1);act=i;st.style.setProperty('--ink',b.c[2]);st.style.setProperty('--bg',b.c[0]);root.style.setProperty('--hink',b.c[2]);put($('#bnom'),b.nom);put($('#bmat'),b.mat);prix($('#bprix'),b);put($('#bnum'),`${i+1} / ${N}`);bp.setAttribute('aria-disabled',i===0);bn.setAttribute('aria-disabled',i===N-1);for(const e of $$('[data-r]',bas)){e.classList.remove('in');e.offsetWidth;e.classList.add('in')}}
+function label(i,vite){const b=D[i];if(vite){act=i;st.style.setProperty('--ink',b.c[2]);encre(b.c[2]);put($('#bnum'),`${i+1} / ${N}`);return}vu=i;bas.style.setProperty('--d',i<act?-1:1);act=i;st.style.setProperty('--ink',b.c[2]);st.style.setProperty('--bg',b.c[0]);encre(b.c[2]);put($('#bnom'),b.nom);put($('#bmat'),b.mat);prix($('#bprix'),b);put($('#bnum'),`${i+1} / ${N}`);bp.setAttribute('aria-disabled',i===0);bn.setAttribute('aria-disabled',i===N-1);for(const e of $$('[data-r]',bas)){e.classList.remove('in');e.offsetWidth;e.classList.add('in')}}
 /* un clic : tout le descriptif */
 const fiche=i=>{const s=D[i].scr;ouvrir(D[i].id,s&&{left:s[0]-s[2]/2,top:s[1]-s[3]/2,width:s[2],height:s[3]})};
 bp.addEventListener('click',()=>go(act-1));bn.addEventListener('click',()=>go(act+1));$('#choisir').addEventListener('click',()=>fiche(act));
@@ -122,7 +125,7 @@ const f=n=>{requestAnimationFrame(f);const dt=clamp((n-prev)/1000,0,.05);prev=n;
  tt.style.opacity=1-ss(.15,.5,k);tt.style.transform=`translateY(${-k*H*.25}px)`;tt.style.visibility=k>.5?'hidden':''};requestAnimationFrame(f)}
 
 /* ================= le menu du haut ================= */
-{const mur=$('.mur'),de=$('#defile'),ro=$('#tous'),film=$('#top');let alt=scrollY;const f=()=>{const y=scrollY,q=e=>{const r=e.getBoundingClientRect();return r.top<48&&r.bottom>48},d=q(de),t=q(ro);head.classList.toggle('sur',d||t);if(t)head.style.setProperty('--hink','#2a0f0d');else head.style.removeProperty('--hink');if(Math.abs(y-alt)>5||q(mur)){head.classList.toggle('cache',!d&&!t&&!q(film)&&(y>alt||q(mur)));alt=y}else if(d||t||q(film))head.classList.remove('cache');if(t&&y>ro.offsetTop+innerHeight*.35)head.classList.add('cache')};addEventListener('scroll',f,{passive:true});f()}
+{const mur=$('.mur'),de=$('#defile'),ro=$('#tous'),film=$('#top');let alt=scrollY;const f=()=>{const y=scrollY,q=e=>{const r=e.getBoundingClientRect();return r.top<48&&r.bottom>48},d=q(de),t=q(ro);head.classList.toggle('sur',d||t);encre('',t);if(Math.abs(y-alt)>5||q(mur)){head.classList.toggle('cache',!d&&!t&&!q(film)&&(y>alt||q(mur)));alt=y}else if(d||t||q(film))head.classList.remove('cache');if(t&&y>ro.offsetTop+innerHeight*.35)head.classList.add('cache')};addEventListener('scroll',f,{passive:true});f()}
 
 /* ================= notre catalogue ================= */
 {const A=$$('#cat .cp'),F=$$('#filtres button'),L=[[41,30,27],[24,24,24,24],[27,30,41],[49,24,24],[19,19,19,19,19]];
