@@ -325,6 +325,31 @@
   .resto{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 24px;border-radius:999px;background:linear-gradient(160deg,#F3E3B8,#CBB27A);color:#14100a;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .25s,box-shadow .25s}
   body.in-galerie .resto{pointer-events:auto}.resto:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(203,178,122,.4)}
   @media(min-aspect-ratio:1/1) and (max-height:500px){[data-stop=galerie] .headline.low{transform:translate(-50%,-78%)}[data-stop=galerie] .hl-note{font-size:11px;margin-top:2px;max-width:none}.resto{margin-top:6px;min-height:40px;font-size:13px}}
+  /* le restaurant : une piece de la villa, ouverte sans changer de page */
+  #resto{position:fixed;inset:0;z-index:60;background:#0B0A08;color:#F4EBD8;visibility:hidden;opacity:0;clip-path:circle(0 at var(--ox,50%) var(--oy,80%));transition:clip-path .7s cubic-bezier(.5,0,.8,.4),opacity .4s .3s,visibility 0s .7s;overflow:hidden}
+  #resto.ouvert{visibility:visible;opacity:1;clip-path:circle(150% at var(--ox,50%) var(--oy,80%));transition:clip-path 1s cubic-bezier(.3,0,.2,1),opacity .15s}
+  body.au-resto #cam{transform:scale(1.35)!important;transition:transform 1.1s cubic-bezier(.5,0,.3,1)!important;transform-origin:50% 55%}
+  #restoPlan{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);aspect-ratio:16/9;translate:-50% -50%;transition:transform 1.15s cubic-bezier(.6,0,.25,1),opacity .5s .55s,left .9s cubic-bezier(.4,0,.2,1)}
+  #restoPlan video,#restoPlan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #restoPlan img{opacity:0;transition:opacity .9s}#resto.choix #restoPlan img{opacity:1}
+  #restoEcran{position:absolute;left:75.4%;top:41%;width:20.4%;height:42%;border:0;background:none;cursor:pointer;opacity:0;pointer-events:none;border-radius:12px}
+  #resto.choix #restoEcran{opacity:1;pointer-events:auto}
+  #restoEcran::before{content:"";position:absolute;inset:4% 6%;border-radius:10px;box-shadow:0 0 50px 8px rgba(243,214,140,.55);animation:rLueur 1.9s ease-in-out infinite alternate}@keyframes rLueur{from{opacity:.15}to{opacity:1}}
+  #restoMot{position:absolute;left:max(24px,5vw);bottom:max(26px,5vh);max-width:470px;opacity:0;transform:translateY(16px);transition:opacity .7s .35s,transform .7s .35s;visibility:hidden}
+  #resto.choix #restoMot{opacity:1;transform:none;visibility:visible}#resto.choix::after{content:"";position:absolute;inset:0;background:linear-gradient(75deg,rgba(11,10,8,.94) 8%,rgba(11,10,8,.55) 34%,transparent 58%);pointer-events:none}#restoMot,#restoHaut,#restoPasse,#restoSon{z-index:3}
+  #restoMot h2{font:500 clamp(34px,4vw,60px)/1.02 "Cormorant Garamond",serif;margin:0 0 12px}#restoMot p{font-size:clamp(15px,1.15vw,18px);line-height:1.5;margin:0 0 20px;color:#E3D9C4}
+  .rb{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid #D8B46C;background:rgba(11,10,8,.78);color:#F4EBD8;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}.rb.or{background:#D8B46C;color:#0B0A08}.rb:focus-visible,#restoEcran:focus-visible{outline:2px solid #F3E3B8;outline-offset:3px}@media(hover:hover){.rb:hover{background:#2C261C}.rb.or:hover{background:#F3E3B8}}
+  #restoMot div{display:flex;flex-wrap:wrap;gap:12px}
+  #restoPasse,#restoSon{position:absolute;bottom:max(22px,env(safe-area-inset-bottom))}#restoPasse{right:max(20px,env(safe-area-inset-right))}#restoSon{left:max(20px,env(safe-area-inset-left))}#resto.choix #restoPasse,#resto.choix #restoSon,#resto.dedans #restoPasse,#resto.dedans #restoSon,#restoSon[hidden]{display:none}
+  #restoHaut{position:absolute;inset:0 0 auto;height:60px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:10px}#resto.dedans #restoHaut{background:#0B0A08;border-bottom:1px solid #2C261C}
+  #restoHaut .rb{min-height:44px;padding:0 18px;font-size:14px}#restoHaut small{font-size:13px;text-shadow:0 1px 8px #000}
+  #restoVues{display:none;gap:4px;padding:3px;border:1px solid #4a3f2a;border-radius:999px}#resto.dedans #restoVues{display:flex}#resto.dedans #restoHaut small{display:none}#restoVues .rb{border-color:transparent;background:none;min-height:40px}#restoVues .rb[aria-pressed=true]{background:#D8B46C;color:#0B0A08}
+  #restoPage{position:absolute;inset:60px 0 0;width:100%;height:calc(100% - 60px);border:0;background:#0B0A08;opacity:0;transform:scale(.72);visibility:hidden;transition:opacity .5s,transform .9s cubic-bezier(.2,.7,.2,1),visibility 0s .5s;z-index:2}
+  #resto.dedans #restoPage{opacity:1;transform:none;visibility:visible;transition:opacity .55s .4s,transform .85s .3s cubic-bezier(.2,.7,.2,1)}#resto.dedans #restoPlan{opacity:0}#resto.dedans #restoMot{opacity:0;visibility:hidden;transition:opacity .2s}
+  #resto.change #restoPage{opacity:0;transition:opacity .2s}
+  @media(max-aspect-ratio:1/1){#restoPlan{width:150vw;top:42%}#resto.choix #restoPlan{left:4%;width:190vw}#resto.choix::after{background:linear-gradient(0deg,#0B0A08 30%,transparent 56%)}#restoMot{right:24px;max-width:none}#restoMot .rb{flex:1 1 100%}#restoHaut .rb{padding:0 14px;font-size:13px}}
+  @media(max-height:500px) and (min-aspect-ratio:1/1){#restoMot{max-width:340px;bottom:18px}#restoMot h2{font-size:30px;margin-bottom:6px}#restoMot p{font-size:14px;margin-bottom:12px}.rb{min-height:44px;padding:0 18px;font-size:14px}#restoHaut,#resto.dedans #restoHaut{height:52px}#restoPage{inset:52px 0 0;height:calc(100% - 52px)}}
+  @media(prefers-reduced-motion:reduce){#resto,#resto.ouvert,#resto *,body.au-resto #cam{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
   #loader .bar{width:200px;height:1px;background:rgba(255,255,255,.12);margin:26px auto 12px;position:relative;overflow:hidden}
   #loader .bar i{position:absolute;inset:0;width:0;background:var(--gold)}
   #loader p{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold2)}
@@ -632,7 +657,7 @@ body.in-hall #hall .guide{opacity:1}
       <a class="quad" data-quad="68,72 241,158 241,432 68,452" data-w="300" data-h="650" href="https://zahr.fr/exemples/mode/" target="_blank" rel="noopener" aria-label="Ouvrir ZAHR Streetwear"></a>
       <a class="quad" data-quad="591,110 689,110 689,260 591,260" data-w="300" data-h="460" href="https://zahr.fr/exemples/hotel.html" target="_blank" rel="noopener" aria-label="Ouvrir ZAHR Hotel"></a>
       <a class="quad" data-quad="1042,160 1212,72 1212,452 1042,436" data-w="300" data-h="650" href="https://zahr.fr/exemples/zahr-energy.html" target="_blank" rel="noopener" aria-label="Ouvrir ZAHR Energy"></a>
-      <div class="headline low" data-at="640,600"><small>01 · Les sites</small><h2>Six sites exemples, à visiter</h2><p class="hl-note">Ce sont des sites de démonstration créés par ZAHR. Touchez une affiche pour l’ouvrir.</p><a class="resto" href="exemples/table/?film" target="_blank" rel="noopener">Entrer au restaurant</a></div>
+      <div class="headline low" data-at="640,600"><small>01 · Les sites</small><h2>Six sites exemples, à visiter</h2><p class="hl-note">Ce sont des sites de démonstration créés par ZAHR. Touchez une affiche pour l’ouvrir.</p><a class="resto" id="restoGo" href="exemples/table/?film">Entrer au restaurant</a></div>
       <a class="tag" data-at="155,472" href="https://zahr.fr/exemples/mode/" target="_blank" rel="noopener">ZAHR Streetwear<span class="arrow">↗</span></a>
       <a class="tag" data-at="640,272" href="https://zahr.fr/exemples/hotel.html" target="_blank" rel="noopener">ZAHR Hotel<span class="arrow">↗</span></a>
       <a class="tag" data-at="1127,472" href="https://zahr.fr/exemples/zahr-energy.html" target="_blank" rel="noopener">ZAHR Energy<span class="arrow">↗</span></a>
@@ -738,6 +763,12 @@ body.in-hall #hall .guide{opacity:1}
 </div></div>
 <a class="side-art left" href="https://zahr.fr/exemples/mode/" target="_blank" rel="noopener"><span class="pic"><img src="villa/img/streetwear.jpg" alt="ZAHR Streetwear"></span><span class="tag">Streetwear ↗</span></a>
 <a class="side-art right" href="https://zahr.fr/exemples/zahr-energy.html" target="_blank" rel="noopener"><span class="pic"><img src="villa/img/energy.jpg" alt="ZAHR Energy"></span><span class="tag">Energy ↗</span></a>
+<div id="resto" role="dialog" aria-modal="true" aria-label="ZAHR Table, le restaurant de démonstration" inert>
+  <div id="restoPlan"><video playsinline preload="none" poster="exemples/table/film.jpg"></video><img alt="Sur la table, une pizza burrata et un petit écran qui montre la salle en direct"><button type="button" id="restoEcran" data-vue="patron" aria-label="Entrer dans l’écran, côté patron"></button></div>
+  <div id="restoMot"><h2>Et côté patron ?</h2><p>Sur le petit écran, une intelligence artificielle voit quelle table attend et prévient le serveur.</p><div><button type="button" class="rb or" data-vue="patron">Entrer côté patron</button><button type="button" class="rb" data-vue="carte">Choisir un plat</button></div></div>
+  <div id="restoHaut"><button type="button" class="rb" id="restoSort">Retour à la villa</button><small>Démo, restaurant fictif</small><div id="restoVues" role="group" aria-label="Changer de côté"><button type="button" class="rb" data-vue="carte">La carte</button><button type="button" class="rb" data-vue="patron">Côté patron</button></div></div>
+  <button type="button" class="rb" id="restoSon" hidden>Activer le son</button><button type="button" class="rb" id="restoPasse">Passer le film</button>
+</div>
 <audio id="music" src="villa/audio/musique.mp3" loop preload="none"></audio>
 <input type="range" id="vol" min="0" max="100" value="45" aria-label="Volume de la musique"><button type="button" id="sound" aria-label="Couper ou remettre la musique" title="Musique"><span class="eq"><i></i><i></i><i></i></span></button>
 <div id="demoSheet"></div><div class="zoom-ui"><button type="button" id="zoomOut">← Revenir au bureau</button><a href="villa/pilote/index.html" target="_blank" rel="noopener">Plein écran ↗</a></div>
@@ -1335,6 +1366,44 @@ body.in-hall #hall .guide{opacity:1}
   addEventListener('resize', layout); window.visualViewport?.addEventListener('resize', layout); layout();
   document.getElementById('rotateSkip').addEventListener('click', () => document.body.classList.add('portrait-ok'));
   document.fonts.ready.then(layout);
+  // Restaurant : on y entre sans quitter la villa. Le film se prepare des la galerie, la carte pendant le film
+  (() => {
+    const R=document.getElementById('resto'),plan=document.getElementById('restoPlan'),v=plan.querySelector('video'),im=plan.querySelector('img'),son=document.getElementById('restoSon'),go=document.getElementById('restoGo'),B='exemples/table/';
+    const autres=[...document.body.children].filter(e=>e!==R&&!/SCRIPT|AUDIO/.test(e.tagName));
+    let page=null,ouvert=false,prete=null;
+    const preparer=()=>{if(v.src)return;v.src=B+(matchMedia('(max-width:900px),(max-height:500px)').matches?'film-tel.mp4':'film.mp4');v.preload='auto';v.load();im.src=B+'fin.jpg'};
+    new MutationObserver(()=>{if(document.body.classList.contains('in-galerie')&&!navigator.connection?.saveData)preparer()}).observe(document.body,{attributes:true,attributeFilter:['class']});
+    go.addEventListener('pointerenter',preparer);go.addEventListener('touchstart',preparer,{passive:true});
+    const charger=()=>prete??=new Promise(ok=>{page=document.createElement('iframe');page.id='restoPage';page.title='ZAHR Table : la carte et le côté patron';page.allow='camera; fullscreen; xr-spatial-tracking';page.src=B+'?dedans';
+      page.onload=()=>{const d=page.contentDocument;d.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.hash==='#patron'){e.preventDefault();e.stopPropagation();entrer('patron')}else if(a.hash==='#devis'){e.preventDefault();sortir();document.querySelector('[data-jump=end]').click()}},true);d.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.querySelector('dialog[open]'))sortir()});ok()};R.insertBefore(page,document.getElementById('restoMot'))});
+    const choix=()=>{if(!ouvert||R.classList.contains('choix')||R.classList.contains('dedans'))return;charger();v.pause();const f=()=>{R.classList.add('choix');R.querySelector('#restoMot .or').focus({preventScroll:true})};preparer();im.decode().then(f,f)};
+    async function entrer(vue){
+      if(!ouvert)return;const deja=R.classList.contains('dedans');
+      for(const b of R.querySelectorAll('#restoVues button'))b.setAttribute('aria-pressed',b.dataset.vue===vue);
+      if(deja)R.classList.add('change');
+      else{const [x,y,k]=vue==='patron'?[85.2,60.4,7]:[49,76,3];plan.style.transformOrigin=x+'% '+y+'%';const r=plan.getBoundingClientRect();plan.style.transform=`translate(${innerWidth/2-r.left-r.width*x/100}px,${innerHeight/2-r.top-r.height*y/100}px) scale(${k})`}
+      await Promise.all([charger(),new Promise(ok=>setTimeout(ok,deja?200:250))]);if(!ouvert)return;
+      page.contentWindow.montrer?.(vue);R.classList.add('dedans');R.classList.remove('change');
+      if(!deja)R.querySelector('#restoVues [aria-pressed=true]').focus({preventScroll:true});
+    }
+    async function ouvrir(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(ouvert)return;ouvert=true;preparer();
+      const b=go.getBoundingClientRect();R.style.setProperty('--ox',b.left+b.width/2+'px');R.style.setProperty('--oy',b.top+b.height/2+'px');
+      R.inert=false;autres.forEach(x=>x.inert=true);R.classList.add('ouvert');document.body.classList.add('au-resto');document.documentElement.style.overflow='hidden';history.pushState({resto:1},'');
+      if(reduced.matches)return choix();
+      const avec=document.body.classList.contains('music-on');zahrMusicDuck(0);v.currentTime=0;v.muted=!avec;son.hidden=avec;document.getElementById('restoPasse').focus({preventScroll:true});setTimeout(charger,4000);
+      try{await v.play()}catch(_){if(!ouvert)return;v.muted=true;son.hidden=false;try{await v.play()}catch(_){choix()}}
+    }
+    function fermer(){
+      if(!ouvert)return;ouvert=false;v.pause();R.classList.remove('ouvert');document.body.classList.remove('au-resto');document.documentElement.style.overflow='';R.inert=true;autres.forEach(x=>x.inert=false);zahrMusicDuck(1);schedule();go.focus({preventScroll:true});
+      setTimeout(()=>{if(ouvert)return;R.classList.remove('choix','dedans','change');plan.style.transform='';page?.remove();page=null;prete=null},750);
+    }
+    const sortir=()=>{if(!ouvert)return;fermer();if(history.state?.resto)history.back()};
+    addEventListener('popstate',()=>{if(!history.state?.resto)fermer()});
+    go.addEventListener('click',ouvrir);v.addEventListener('ended',choix);v.addEventListener('error',()=>ouvert&&choix());
+    document.getElementById('restoPasse').onclick=choix;document.getElementById('restoSort').onclick=sortir;son.onclick=()=>{v.muted=false;son.hidden=true};
+    R.addEventListener('click',e=>{const b=e.target.closest('[data-vue]');if(b)entrer(b.dataset.vue)});R.addEventListener('keydown',e=>{if(e.key==='Escape')sortir()});
+  })();
   // Music: starts on the first gesture (browsers block sound before), fades in, can be muted
   (() => {
     const m = document.getElementById('music'), btn = document.getElementById('sound');

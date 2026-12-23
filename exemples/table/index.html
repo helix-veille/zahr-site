@@ -46,6 +46,8 @@ h1{font-size:clamp(64px,9.4vw,150px);line-height:.86}
 #cine video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}@media (max-aspect-ratio:4/3){#cine video{object-fit:contain}}
 #cine p{position:absolute;left:max(20px,env(safe-area-inset-left));top:calc(18px + env(safe-area-inset-top));font-size:14px;text-shadow:0 1px 8px #000}
 #cine .bt{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));min-height:48px;padding:0 24px;background:rgba(11,10,8,.78);color:var(--clair);border:1px solid var(--or)}#passer{right:max(20px,env(safe-area-inset-right))}#sonfilm{left:max(20px,env(safe-area-inset-left))}#sonfilm[hidden]{display:none}
+/* dans la villa : la carte et le cote patron sont deux vues */
+.dedans #accueil,.dedans nav a[href="#patron"],.v-carte #patron,.v-patron nav,.v-patron main>:not(#patron),.v-patron #passage{display:none!important}.dedans .pc .menuqr.bis{display:flex}.dedans.v-patron #patron{padding-top:clamp(14px,3.4vh,40px)!important;margin-top:0}.dedans.v-patron #patron h2{margin-top:0}@media (orientation:landscape) and (max-height:500px){.dedans.v-patron #patron{display:flex;flex-direction:column}.dedans.v-patron #patron h2{font-size:26px;margin-bottom:6px}.dedans.v-patron .pas{margin:0 0 8px}.dedans.v-patron .suite{order:1;display:flex;min-height:0;margin:14px 0 0}.dedans.v-patron .service~*{order:2}.dedans.v-patron .suite p{font-size:15px;margin:0;min-height:0}.dedans.v-patron .suite .bt{min-height:44px;margin:0}.dedans.v-patron #patron .service{display:grid;grid-template-columns:min(46vw,300px) minmax(0,1fr);gap:16px}.dedans.v-patron #cam{margin:0}.dedans.v-patron #tel{min-height:0;padding:14px;border-radius:18px}.dedans.v-patron #ia h3,.dedans.v-patron #tel h3{margin:0 0 4px;font-size:14px}.dedans.v-patron #ia p{font-size:15px}.dedans.v-patron #ia{padding-bottom:8px;margin-bottom:8px}}
 #flux,#stop,#guide{display:none}.vise #flux,.vise #stop,.vise #guide{display:block}
 #scene.vise{position:fixed;inset:0;z-index:20;width:100%;height:100dvh;max-width:none;aspect-ratio:auto}.vise #flux{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vise #cadre{inset:0;width:100%;height:100%;transform:none;aspect-ratio:auto}.vise #cadre img,.vise #b3d,.vise #prec,.vise #suiv{display:none}.vise model-viewer{opacity:1;pointer-events:auto;touch-action:none}
 #stop{position:absolute;z-index:3;right:16px;top:calc(16px + env(safe-area-inset-top));min-height:48px;padding:0 22px;background:rgba(11,10,8,.82);color:var(--clair);border:1px solid var(--or)}
@@ -159,7 +161,7 @@ body{overflow-x:clip}.intro b,.puce,.etat{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
-<script>if(new URLSearchParams(location.search).has("carte"))document.documentElement.classList.add("direct");else if(new URLSearchParams(location.search).has("film")&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("cine")</script>
+<script>if(new URLSearchParams(location.search).has("carte"))document.documentElement.classList.add("direct");else if(new URLSearchParams(location.search).has("dedans"))document.documentElement.classList.add("dedans","v-carte");else if(new URLSearchParams(location.search).has("film")&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("cine")</script>
 <div id="cine" role="dialog" aria-modal="true" aria-label="Le film : entrez au restaurant"><video playsinline preload="none" poster="film.jpg"></video><p>Démo, restaurant fictif</p><button class="bt" id="sonfilm" hidden>Activer le son</button><button class="bt" id="passer">Voir la carte</button></div>
 <header id="accueil">
   <div id="table" aria-hidden="true"><img class="vu" src="img/vide.webp" alt=""></div>
@@ -238,9 +240,10 @@ const jouer=async()=>{fini=false;R.classList.add('cine');B.forEach(e=>e.inert=tr
   try{await v.play()}catch(e){if(fini)return;v.muted=true;son.hidden=false;try{await v.play()}catch(e){if(!fini)fin()}}};
 v.onended=fin;v.onerror=()=>{if(v.getAttribute('src'))fin()};document.getElementById('passer').onclick=fin;son.onclick=()=>{v.muted=false;son.hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape')fin()});
 document.getElementById('voirfilm').onclick=e=>{retour=e.currentTarget;jouer()};if(R.classList.contains('cine'))jouer()})();
+if(document.documentElement.classList.contains('dedans'))window.montrer=v=>{const c=document.documentElement.classList;c.toggle('v-carte',v==='carte');c.toggle('v-patron',v==='patron');scrollTo({top:0,behavior:'instant'})};
 // accueil : la meme table, les plats s'y succedent
 const table=document.getElementById('table'),suite=['pizza','spritz','ramen','bistecca','framboise','sushi'];
-if(!/[?&](plat|carte)/.test(location.search)){
+if(!/[?&](plat|carte|dedans)/.test(location.search)){
   const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;let n=0;
   const servir=async()=>{const i=new Image();i.alt='';i.src='img/'+suite[n++%suite.length]+'.webp';try{await i.decode()}catch{return}
     table.append(i);i.offsetWidth;i.classList.add('vu');setTimeout(()=>{while(table.children.length>1&&table.firstChild!==i)table.firstChild.remove()},1300)};
@@ -266,11 +269,12 @@ async function viser(){
 }
 function finir(){flux?.getTracks().forEach(t=>t.stop());flux=null;$('flux').srcObject=null;scene.classList.remove('vise');if(mv){mv.setAttribute('disable-pan','');mv.cameraTarget='0m '+camera(PLATS[actuel].l).y+'m 0m';requestAnimationFrame(()=>mv&&cadrer(mv,camera(PLATS[actuel].l)))}}
 $('stop').onclick=finir;
+const DEDANS=document.documentElement.classList.contains('dedans')&&parent!==window;
 function poser(id){
   const a=document.createElement('a'),u=x=>new URL('3d/'+id+x,location.href).href;
   if(IPHONE){a.rel='ar';a.append(document.createElement('img'));a.href=u('.usdz')+'#allowsContentScaling=0'}
   else a.href='intent://arvr.google.com/scene-viewer/1.0?file='+encodeURIComponent(u('.glb'))+'&mode=ar_preferred&resizable=false&title='+encodeURIComponent(PLATS[id].nom)+'#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url='+encodeURIComponent(new URL('?plat='+id+'&camera',location.href.split(/[?#]/)[0]).href)+';end;';
-  a.style.display='none';document.body.append(a);a.click();setTimeout(()=>a.remove(),1000);
+  a.style.display='none';(DEDANS?parent.document:document).body.append(a);a.click();setTimeout(()=>a.remove(),1000);
 }
 document.querySelectorAll('.ouvrir').forEach(b=>b.onclick=()=>CAMERA?ouvrir(b.dataset.ra):poser(b.dataset.ra));
 function ouvrir(id,histoire=true){
@@ -281,7 +285,7 @@ function ouvrir(id,histoire=true){
   scene.classList.remove('pret','tourne');$('b3d').disabled=true;$('b3d').textContent='La 3D arrive…';$('pied').hidden=!DIRECT;$('qr').hidden=DIRECT||CAMERA;$('ar').textContent=CAMERA?'Voir avec ma caméra':'Ouvrir sur ma table';
   mv?.remove();mv=null;
   if(!dlg.open)dlg.showModal();document.body.classList.add('ouvert');dlg.scrollTop=0;
-  if(histoire)history.replaceState(null,'','?plat='+id+(document.documentElement.classList.contains('direct')?'&carte':''));
+  if(histoire)history.replaceState(null,'','?plat='+id+(document.documentElement.classList.contains('direct')?'&carte':DEDANS?'&dedans':''));
   charger().then(()=>{if(actuel!==id)return;monter(id,d)}).catch(()=>{$('b3d').textContent='La 3D n’a pas pu se charger. Vérifiez votre connexion.'});
 }
 function monter(id,d){
@@ -307,7 +311,7 @@ $('prec').onclick=()=>voisin(-1);$('suiv').onclick=()=>voisin(1);$('fermer').onc
 $('b3d').onclick=()=>{const t=scene.classList.toggle('tourne');$('b3d').textContent=t?'Revoir la photo':'Tourner autour en 3D';$('fond').style.transform='';if(mv){cadrer(mv,camera(PLATS[actuel].l));mv.toggleAttribute('auto-rotate',t&&!!mv.dataset.tourne)}};
 $('ar').onclick=()=>CAMERA?viser():DIRECT?poser(actuel):mv?.activateAR();
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
-dlg.onclose=()=>{finir();mv?.remove();mv=null;actuel=null;document.body.classList.remove('ouvert');history.replaceState(null,'',location.pathname+(document.documentElement.classList.contains('direct')?'?carte':''))};
+dlg.onclose=()=>{finir();mv?.remove();mv=null;actuel=null;document.body.classList.remove('ouvert');history.replaceState(null,'',location.pathname+(document.documentElement.classList.contains('direct')?'?carte':DEDANS?'?dedans':''))};
 dlg.onkeydown=e=>{if(e.target.localName==='model-viewer')return;if(e.key==='ArrowLeft')voisin(-1);if(e.key==='ArrowRight')voisin(1)};
 document.querySelectorAll('.fiche').forEach(f=>{f.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();ouvrir(f.dataset.plat)};f.addEventListener('pointerenter',charger,{once:true})});
 const nav=[...document.querySelectorAll('nav a')];
