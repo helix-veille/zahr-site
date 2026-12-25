@@ -737,14 +737,19 @@ body{background:#070B14}
 .fiche{width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:22px;background:#121826;color:var(--ink);overflow:auto;box-shadow:0 0 0 1px var(--line),0 40px 90px rgba(0,0,0,.6)}
 .fiche::backdrop{background:rgba(4,7,14,.76)}
 .fgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr)}
-.fgrid .pimg{border-radius:0;aspect-ratio:auto;min-height:400px;box-shadow:none}
+.fvis{display:flex;flex-direction:column}
+.fgrid .pimg{border-radius:0;box-shadow:none}
+.fvues{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px}
+.fvues button{padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:4/5;background:none;cursor:pointer;opacity:.6}
+.fvues button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px var(--orange)}
+.fvues img{width:100%;height:100%;object-fit:cover}
 .ftxt{padding:64px 28px 28px;display:grid;gap:14px;align-content:start}
 .ftxt h3{font-family:var(--f-cond);font-weight:600;font-size:34px;line-height:1.05}.ftxt p{color:var(--muted)}
 .ftailles{display:flex;flex-wrap:wrap;gap:8px}.ftailles span{min-width:40px;text-align:center;padding:6px 10px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line);font-weight:600}
 .fact{display:grid;gap:10px;margin-top:8px}
 .fclose{position:absolute;right:12px;top:12px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(7,11,20,.75);color:#fff;cursor:pointer;display:grid;place-items:center}
 .ctas,.act,.hero-cta{gap:12px}
-@media (max-width:760px){.snack{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}.fgrid .pimg{min-height:0;aspect-ratio:4/3}.ftxt{padding:22px 20px 24px}}
+@media (max-width:760px){.snack{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}.fgrid .pimg{aspect-ratio:1}.fvues button{aspect-ratio:1}.ftxt{padding:22px 20px 24px}}
 @media (max-width:600px){.prods{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.prod b{font-size:20px}.hero-cta .btn-g{display:inline-flex}.hero-cta .appstore{padding:8px 13px 8px 10px;gap:8px}.hero-cta .appstore b{font-size:16px}}
 </style>
 
@@ -1021,7 +1026,8 @@ body{background:#070B14}
   const IC={raquettes:'<ellipse cx="12" cy="8.5" rx="6" ry="7"/><path d="M10.5 15.3 11 22h2l.5-6.7"/><path d="M9.5 7h.01M12 7h.01M14.5 7h.01M9.5 10h.01M12 10h.01M14.5 10h.01"/>',
     vetements:'<path d="M8.5 3 3 6l2 4.5 2-1V21h10V9.5l2 1L21 6l-5.5-3a3.5 3.5 0 0 1-7 0z"/>',
     balles:'<circle cx="12" cy="12" r="9"/><path d="M5.5 5.8a9 9 0 0 1 0 12.4M18.5 5.8a9 9 0 0 0 0 12.4"/>'};
-  const visuel=a=>'<span class="pimg">'+(a.photo?'<img src="'+esc(a.photo)+'" alt="" loading="lazy">':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[a.rayon]||'')+'</svg>')+(a.badge?'<span class="pbadge">'+esc(a.badge)+'</span>':'')+'</span>';
+  const visuel=a=>'<span class="pimg">'+(a.photos.length?'<img src="'+esc(a.photos[0])+'" alt="" loading="lazy">':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[a.rayon]||'')+'</svg>')+(a.badge?'<span class="pbadge">'+esc(a.badge)+'</span>':'')+'</span>';
+  const vues=a=>a.photos.length<2?'':'<div class="fvues">'+a.photos.map((u,i)=>'<button type="button" data-u="'+esc(u)+'" aria-label="Photo '+(i+1)+' sur '+a.photos.length+'" aria-pressed="'+!i+'"><img src="'+esc(u)+'" alt=""></button>').join('')+'</div>';
   const prix=a=>a.prix?'<span class="pprix ok">'+esc(a.prix)+'</span>':'<span class="pprix">Prix au club</span>';
   const rayons=[{id:'',nom:'Tout'}].concat(C.rayons.filter(r=>C.articles.some(a=>a.rayon===r.id)));
   $('rayons').innerHTML=rayons.map(r=>'<button type="button" data-r="'+esc(r.id)+'" aria-pressed="'+!r.id+'">'+esc(r.nom)+'</button>').join('');
@@ -1031,11 +1037,13 @@ body{background:#070B14}
     document.querySelectorAll('#prods li').forEach(l=>l.hidden=!!b.dataset.r&&l.dataset.r!==b.dataset.r)});
   const f=$('fiche');
   $('prods').addEventListener('click',e=>{const b=e.target.closest('.prod');if(!b)return;const a=C.articles[b.dataset.i];
-    f.innerHTML='<button type="button" class="fclose" aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="fgrid">'+visuel(a)+'<div class="ftxt"><h3 id="fnom">'+esc(a.nom)+'</h3>'+prix(a)+'<p>'+esc(a.texte)+'</p>'
+    f.innerHTML='<button type="button" class="fclose" aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="fgrid">'+'<div class="fvis">'+visuel(a)+vues(a)+'</div><div class="ftxt"><h3 id="fnom">'+esc(a.nom)+'</h3>'+prix(a)+'<p>'+esc(a.texte)+'</p>'
       +(a.tailles.length?'<div class="ftailles">'+a.tailles.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>':'')
       +'<div class="fact"><a class="btn btn-o" href="tel:+33685849948">Appeler le club</a><a class="btn btn-line" href="mailto:junglepadel.flassans@gmail.com?subject='+encodeURIComponent('Boutique : '+a.nom)+'">Écrire au club</a></div></div></div>';
     f.showModal()});
-  f.addEventListener('click',e=>{if(e.target===f||e.target.closest('.fclose'))f.close()});
+  f.addEventListener('click',e=>{if(e.target===f||e.target.closest('.fclose'))return f.close();
+    const v=e.target.closest('.fvues button');if(!v)return;f.querySelector('.pimg img').src=v.dataset.u;
+    f.querySelectorAll('.fvues button').forEach(x=>x.setAttribute('aria-pressed',x===v))});
   $('carte').innerHTML=C.carte.map(c=>'<li><div><b>'+esc(c.nom)+'</b><span>'+esc(c.texte)+'</span></div>'+(c.prix?'<div class="num">'+esc(c.prix)+'</div>':'')+'</li>').join('');
   if(C.carte.some(c=>!c.prix))$('cnote').textContent='Carte et prix du jour au comptoir.';
 })();
