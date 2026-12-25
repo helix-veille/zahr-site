@@ -10,19 +10,16 @@ const ua = navigator.userAgent;
 const app = /Android/i.test(ua) ? 'https://play.google.com/store/apps/details?id=com.livexperience.junglepadel' : /iPhone|iPad|iPod/i.test(ua) ? 'https://apps.apple.com/fr/app/id6763499773' : '';
 if (app) $$('[data-resa]').forEach(a => a.href = app);
 
-/* ---------- ouvert ou fermé, à l'heure du club ---------- */
-{ const [h, m] = new Date().toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' }).split(':').map(Number), t = h * 60 + m;
-  $('#open').textContent = t >= 450 && t < 1350 ? 'Ouvert maintenant' : 'Fermé, 7j/7'; }
-
 /* ---------- onglets et décor selon la section ---------- */
-const tabs = $('#tabs'), pill = $('#pill'), links = $$('#tabs a'), secs = $$('main > section'), rms = $$('.rm');
-function placePill() { const on = tabs.querySelector('.on'); pill.style.width = on.offsetWidth + 'px'; pill.style.transform = `translateX(${on.offsetLeft}px)`; }
+const tabs = $('#tabs'), links = $$('#tabs a'), secs = $$('main > section'), rms = $$('.rm');
+function placePill() { $$('.tabs').forEach(t => { const on = t.querySelector('.on'), p = t.querySelector('.pill'); if (on) { p.style.width = on.offsetWidth + 'px'; p.style.transform = `translateX(${on.offsetLeft}px)`; } }); }
 let cur = null;
 function sync() {
-  const y = innerHeight * .45, s = secs.filter(x => x.getBoundingClientRect().top <= y).pop() || secs[0];
+  const y = innerHeight * .45, s = secs.filter(x => x.getBoundingClientRect().top <= y).pop() || secs[0], id = s.id === 'shooting' ? 'accueil' : s.id;
   if (s === cur) return; cur = s;
-  links.forEach(a => { const on = a.hash === '#' + s.id; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+  links.forEach(a => { const on = a.hash === '#' + id; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
   rms.forEach(r => r.classList.toggle('on', r.dataset.rm === s.dataset.room));
+  document.body.classList.toggle('in-scene', s.id === 'accueil');
   placePill(); const on = tabs.querySelector('.on');
   tabs.scrollTo({ left: on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2, behavior: RM ? 'auto' : 'smooth' });
 }
@@ -41,69 +38,76 @@ if (CAT.carte.some(c => !c.prix)) $('#cnote').textContent = 'Carte et prix du jo
 /* ---------- cabine : cartes en arc ---------- */
 const ITEMS = CAT.articles, N = ITEMS.length, NC = N * 2, HALF = N;
 const prix = it => it.prix || 'Prix au club';
-const IMGS = ITEMS.map(() => null);
-const need = i => { if (!IMGS[i]) { IMGS[i] = new Image(); IMGS[i].src = ITEMS[i].grand; } return IMGS[i]; };
+const IMGS = {};
+const need = u => { if (u && !IMGS[u]) { IMGS[u] = new Image(); IMGS[u].src = u; } return IMGS[u]; };
 const arc = $('#arc'), cards = [];
 for (let i = 0; i < NC; i++) {
-  const it = ITEMS[i % N], el = document.createElement('button');
+  // chaque article a deux cartes dans l'arc : on y met deux photos différentes
+  const it = ITEMS[i % N], el = document.createElement('button'), src = it.cartes[i < N ? 0 : it.cartes.length - 1];
   el.type = 'button'; el.className = 'card glass'; el.setAttribute('aria-label', 'Essayer : ' + it.nom);
   if (i >= N) { el.tabIndex = -1; el.setAttribute('aria-hidden', 'true'); }
-  el.innerHTML = `<span class="g"><img src="${esc(it.carte)}" alt="" draggable="false" loading="lazy"></span><span class="nm">${esc(it.nom)}</span><span class="sheen"></span>`;
+  el.innerHTML = `<span class="g"><img src="${esc(src)}" alt="" draggable="false"></span><span class="nm">${esc(it.nom)}</span><span class="sheen"></span>`;
   el.addEventListener('pointerenter', () => { if (RM) return; el.classList.remove('shine'); void el.offsetWidth; el.classList.add('shine'); });
   el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goTo(i); } });
   arc.appendChild(el); cards.push({ el, seed: i * 1.7 });
 }
-const doors = $$('#doors .card');
+
+/* ---------- rayons ---------- */
+const cats = $('#cats'), RAYONS = [...new Set(ITEMS.map(i => i.rayon))];
+RAYONS.forEach((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; if (!i) b.className = 'on'; b.setAttribute('aria-pressed', String(!i));
+  b.addEventListener('click', () => goTo(ITEMS.findIndex(x => x.rayon === n))); cats.appendChild(b); });
+function setRayon(n) { cats.querySelectorAll('button').forEach(b => { const on = b.textContent === n; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); placePill(); }
 
 let W, H, XS = [], phone, tall;
 function size() {
-  W = innerWidth; H = $('#boutique').clientHeight; phone = W < 768; tall = !phone && H > W;
-  document.documentElement.style.setProperty('--CW', (phone ? Math.min(W * .32, 170) : tall ? W * .23 : Math.min(W * .15, H * .32)).toFixed(1) + 'px');
-  XS = (phone ? [0, .345, .5, .56, .6, .62, .64] : tall ? [0, .33, .46, .53, .58, .6, .62] : [0, .235, .365, .45, .5, .53, .55]).map(v => v * W);
+  W = innerWidth; H = $('#accueil').clientHeight; phone = W < 768; tall = !phone && H > W;
+  document.documentElement.style.setProperty('--CW', (phone ? Math.min(W * .32, 170) : tall ? W * .2 : Math.min(W * .148, H * .33)).toFixed(1) + 'px');
+  XS = (phone ? [0, .345, .5, .56, .6, .62, .64] : tall ? [0, .33, .46, .53, .58, .6, .62] : [0, .215, .345, .432, .49, .52, .54]).map(v => v * W);
   placePill();
 }
 const xAt = a => { const i = Math.min(Math.floor(a), XS.length - 2), f = a - i; return XS[i] + (XS[i + 1] - XS[i]) * Math.min(f, 1); };
 
-let pos = 0, target = 0, shown = -1, sx = 0, sy = 0, tsx = 0, tsy = 0, dragging = false;
+let pos = 0, target = 0, shown = -1, dos = false, intro = RM ? 1 : 0, sx = 0, sy = 0, tsx = 0, tsy = 0, dragging = false;
 const place = (c, u, t, seed) => {
   const a = Math.abs(u), sg = Math.sign(u) || 1; let s, z, op = 1, ry;
   if (a < 1) { s = .55 + .45 * a; z = -260 * (1 - a); op = a; ry = -sg * 16 * a; }
   else { s = 1 / (1 + .3 * Math.pow(a - 1, 1.15)); z = -110 * (a - 1); ry = -sg * (16 + 9 * Math.min(2, a - 1)); }
   if (a > 3.4) op = Math.max(0, 1 - (a - 3.4) / .8);
+  const ie = 1 - Math.pow(1 - intro, 3); op *= ie;
   const bob = RM ? 0 : Math.sin(t * 1.1 + seed) * H * .006 * Math.min(1, a);
-  style(c, 'transform', `translate(${(sg * xAt(a)).toFixed(1)}px,${(bob - (1 - s) * H * .04).toFixed(1)}px) perspective(1300px) translateZ(${z.toFixed(1)}px) rotateY(${(ry + sx * 10).toFixed(2)}deg) rotateX(${(-sy * 6).toFixed(2)}deg) scale(${s.toFixed(4)})`);
+  style(c, 'transform', `translate(${(sg * xAt(a) * ie).toFixed(1)}px,${(bob - (1 - s) * H * .04).toFixed(1)}px) perspective(1300px) translateZ(${z.toFixed(1)}px) rotateY(${(ry + sx * 10).toFixed(2)}deg) rotateX(${(-sy * 6).toFixed(2)}deg) scale(${(s * (.6 + .4 * ie)).toFixed(4)})`);
   style(c, 'opacity', op.toFixed(3)); style(c, 'zIndex', a < 1 ? '1' : String(Math.round(100 - 10 * a))); style(c, 'visibility', op < .01 ? 'hidden' : 'visible');
 };
-const room = $('.room'), ghosts = $$('.ghost'), seen = new Map();
-const vis = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); go(); });
-vis.observe($('#accueil')); vis.observe($('#boutique'));
+const room = $('.room'), ghost = $('.ghost'), letters = [...ghost.children]; let seen = true;
+new IntersectionObserver(e => { seen = e[0].isIntersecting; go(); }).observe($('#accueil'));
 let raf = 0;
 const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
 function frame(now) {
-  raf = 0; const t = now / 1000, a = seen.get($('#accueil')), b = seen.get($('#boutique'));
-  if (!a && !b) return;
+  raf = 0; if (!seen) return;
+  if (intro < 1) { intro = Math.min(1, intro + .012); const k = Math.pow(1 - intro, 3); letters.forEach((l, i) => style(l, 'transform', `translateY(${(k * (60 + 30 * i)).toFixed(1)}px)`)); }
   sx += (tsx - sx) * .06; sy += (tsy - sy) * .06;
-  if (a) doors.forEach((d, i) => place(d, +d.dataset.u, t, i * 1.7));
-  if (b) {
-    if (!dragging) pos += RM ? target - pos : (target - pos) * .11;
-    cards.forEach((c, i) => place(c.el, mod(i - pos + HALF, NC) - HALF, t, c.seed));
-    if (!dragging) { const i = mod(Math.round(target), N); if (i !== shown) tryOn(i); }
-    moveCursor();
-  }
+  if (!dragging) pos += RM ? target - pos : (target - pos) * .11;
+  cards.forEach((c, i) => place(c.el, mod(i - pos + HALF, NC) - HALF, now / 1000, c.seed));
+  if (!dragging) { const i = mod(Math.round(target), N); if (i !== shown) { dos = false; tryOn(i); } }
+  moveCursor();
   style(room, 'transform', `translate3d(${(-sx * 22).toFixed(1)}px,${(-sy * 14).toFixed(1)}px,0)`);
-  ghosts.forEach(g => style(g, 'transform', `translate(calc(-50% - ${(sx * 40).toFixed(1)}px),${(-sy * 16).toFixed(1)}px)`));
+  style(ghost, 'transform', `translate(calc(-50% - ${(sx * 40).toFixed(1)}px),${(-sy * 16).toFixed(1)}px)`);
   go();
 }
 
 /* ---------- essayage : le scan ---------- */
-const mCur = $('#mCur'), mNext = $('#mNext'), grid = $('#grid'), scan = $('#scan'); let anims = [];
+const mCur = $('#mCur'), mNext = $('#mNext'), grid = $('#grid'), scan = $('#scan'), vues = $$('#vues button'); let anims = [];
 function tryOn(idx) {
-  shown = idx; const it = ITEMS[idx], url = `url("${it.grand}")`, img = need(idx);
-  need(mod(idx + 1, N)); need(mod(idx - 1, N));
-  roll($('#lnName'), it.nom); roll($('#lnPrice'), prix(it)); roll($('#lnSize'), it.tailles || 'Au club'); roll($('#lnNo'), `${idx + 1} sur ${N}`);
-  $('#thumbImg').src = it.carte;
+  const it = ITEMS[idx], src = dos ? it.dos : it.face, url = `url("${src}")`, img = need(src), changed = idx !== shown;
+  shown = idx; need(it.dos); need(ITEMS[mod(idx + 1, N)].face); need(ITEMS[mod(idx - 1, N)].face);
+  if (changed) {
+    setRayon(it.rayon); roll($('#lnName'), it.nom); roll($('#lnPrice'), prix(it) + (it.tailles ? ' · ' + it.tailles : ''));
+    $('#thumbImg').src = it.cartes[0]; $('#vues').hidden = !it.dos;
+    $('#dots').innerHTML = it.photos.map((u, i) => `<button type="button" data-i="${i}" aria-label="Photo ${i + 1} : ${esc(it.nom)}"><img src="${esc(u)}" alt=""></button>`).join('');
+  }
+  vues.forEach((b, i) => { const on = !!i === dos; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
   const start = () => {
-    if (shown !== idx) return;
+    if (shown !== idx || src !== (dos ? it.dos : it.face)) return;
     anims.forEach(a => a.cancel()); anims = [];
     const done = () => { mCur.style.backgroundImage = url; mCur.style.opacity = 1; anims.forEach(a => a.cancel()); anims = []; };
     if (RM) return done();
@@ -117,6 +121,7 @@ function tryOn(idx) {
   };
   img.complete ? start() : img.addEventListener('load', start, { once: true });
 }
+vues.forEach((b, i) => b.addEventListener('click', () => { if (dos !== !!i) { dos = !!i; tryOn(shown); } }));
 const ROLL = 'cubic-bezier(.2,.8,.2,1)';
 function roll(box, text) {
   const old = box.querySelector('span:last-child'); if (old.textContent === text) return;
@@ -140,7 +145,7 @@ stage.addEventListener('pointerup', () => { if (!dragging) return; dragging = fa
   if (moved < 6) { if (downCard) goTo(cards.findIndex(c => c.el === downCard)); } else target = Math.round(pos - vel * 3.2); });
 stage.addEventListener('pointercancel', () => { dragging = false; target = Math.round(pos); });
 $('#prev').addEventListener('click', () => step(-1)); $('#next').addEventListener('click', () => step(1));
-addEventListener('keydown', e => { if (cur && cur.id === 'boutique' && !fiche.open) { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); } });
+addEventListener('keydown', e => { if (cur && cur.id === 'accueil' && !fiche.open) { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); } });
 
 /* ---------- curseur de la cabine ---------- */
 const c = $('#cur'); let mx = 0, my = 0, cx = 0, cy = 0;
@@ -151,13 +156,20 @@ function moveCursor() { cx += (mx - cx) * .28; cy += (my - cy) * .28; style(c, '
 
 /* ---------- fiche article ---------- */
 const fiche = $('#fiche');
-$('#see').addEventListener('click', () => { const it = ITEMS[Math.max(0, shown)];
-  fiche.innerHTML = `<button type="button" class="fx" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="fg"><div><img class="fbig" src="${esc(it.photos[0])}" alt="${esc(it.nom)}">${it.photos.length > 1 ? `<div class="fv">${it.photos.map((u, i) => `<button type="button" data-u="${esc(u)}" aria-pressed="${!i}" aria-label="Photo ${i + 1} sur ${it.photos.length}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>` : ''}</div>
+function ouvre(it, k = 0) {
+  fiche.innerHTML = `<button type="button" class="fx" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="fg"><div><img class="fbig" src="${esc(it.photos[k])}" alt="${esc(it.nom)}">${it.photos.length > 1 ? `<div class="fv">${it.photos.map((u, i) => `<button type="button" data-u="${esc(u)}" aria-pressed="${i === k}" aria-label="Photo ${i + 1} sur ${it.photos.length}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>` : ''}</div>
   <div class="ft"><h3 id="fnom">${esc(it.nom)}</h3><p class="fp">${esc(prix(it))}${it.tailles ? ' · ' + esc(it.tailles) : ''}</p><p>${esc(it.texte)}</p><p>En vente à l'accueil, tous les jours de 7h30 à 22h30.</p><div class="stores"><a class="btn" href="tel:+33685849948">Appeler le club</a><a class="btn line" href="mailto:junglepadel.flassans@gmail.com?subject=${encodeURIComponent('Boutique : ' + it.nom)}">Écrire au club</a></div></div></div>`;
-  fiche.showModal(); });
+  fiche.showModal(); }
+$('#see').addEventListener('click', () => ouvre(ITEMS[Math.max(0, shown)]));
+$('#dots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ouvre(ITEMS[shown], +b.dataset.i); });
 fiche.addEventListener('click', e => { if (e.target === fiche || e.target.closest('.fx')) return fiche.close();
   const b = e.target.closest('.fv button'); if (!b) return; fiche.querySelector('.fbig').src = b.dataset.u;
   fiche.querySelectorAll('.fv button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+
+/* ---------- photos du shooting : les 16 vues, une de chaque article à tour de rôle ---------- */
+const strip = $('#strip'), LOOK = ITEMS.filter(i => i.hautes);
+for (let k = 0; k < 4; k++) LOOK.forEach(it => { const b = document.createElement('button'); b.type = 'button'; b.className = 'glass'; b.setAttribute('aria-label', `${it.nom}, photo ${k + 1}`);
+  b.innerHTML = `<img src="${esc(it.hautes[k])}" width="720" height="1280" alt="" loading="lazy"><span>${esc(it.nom)}</span>`; b.addEventListener('click', () => ouvre(it, k)); strip.appendChild(b); });
 
 addEventListener('resize', size); size(); sync(); document.fonts && document.fonts.ready.then(placePill); go();
 })();
