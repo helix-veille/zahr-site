@@ -255,6 +255,7 @@
   .incl .x{position:absolute;right:10px;top:8px;width:30px;height:30px;border:0;background:none;color:#d8cdb6;font-size:22px;cursor:pointer}
   .chip{display:flex;align-items:center;gap:12px;padding:12px 14px}
   .chip .t{flex:1}
+  
   .chip b{display:block;font-size:13.5px;font-weight:600}
   .chip em{display:block;font-style:normal;font-size:11px;color:#a99f8c;margin-top:2px}
   .chip .pr{display:block;font-size:11.5px;color:var(--gold2);margin-top:3px}
@@ -330,10 +331,9 @@
   #resto.ouvert{visibility:visible;opacity:1;clip-path:circle(150% at var(--ox,50%) var(--oy,80%));transition:clip-path 1s cubic-bezier(.3,0,.2,1),opacity .15s}
   body.au-resto #cam{transform:scale(1.35)!important;transition:transform 1.1s cubic-bezier(.5,0,.3,1)!important;transform-origin:50% 55%}
   #restoPlan{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);aspect-ratio:16/9;translate:-50% -50%;transition:transform 1.15s cubic-bezier(.6,0,.25,1),opacity .5s .55s,left .9s cubic-bezier(.4,0,.2,1)}
-  #restoPlan video,#restoPlan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  #restoPlan img{opacity:0;transition:opacity .9s}#resto.choix #restoPlan img{opacity:1}
+  #restoPlan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   #restoEcran{position:absolute;left:75.4%;top:41%;width:20.4%;height:42%;border:0;background:none;cursor:pointer;opacity:0;pointer-events:none;border-radius:12px}
-  #resto.choix #restoEcran{opacity:1;pointer-events:auto}
+  #resto.choix #restoEcran{opacity:1;pointer-events:auto}#resto.choix.plonge #restoEcran{opacity:0;pointer-events:none}
   #restoEcran::before{content:"";position:absolute;inset:-22% -30%;background:radial-gradient(closest-side,rgba(243,214,140,.38),rgba(243,214,140,.16) 55%,transparent);mix-blend-mode:screen;animation:rLueur 1.9s ease-in-out infinite alternate}@keyframes rLueur{from{opacity:.15}to{opacity:1}}
   #restoMot{position:absolute;left:max(24px,5vw);bottom:max(26px,5vh);max-width:470px;opacity:0;transform:translateY(16px);transition:opacity .7s .35s,transform .7s .35s;visibility:hidden}
   #resto.choix #restoMot{opacity:1;transform:none;visibility:visible}#resto.choix::after{content:"";position:absolute;inset:0;background:linear-gradient(75deg,rgba(11,10,8,.94) 8%,rgba(11,10,8,.55) 34%,transparent 58%);pointer-events:none}#restoMot,#restoHaut{z-index:3}
@@ -350,7 +350,7 @@
   #restoPage{position:absolute;inset:60px 0 0;width:100%;height:calc(100% - 60px);border:0;background:#0B0A08;opacity:0;transform:scale(.72);visibility:hidden;transition:opacity .5s,transform .9s cubic-bezier(.2,.7,.2,1),visibility 0s .5s;z-index:2}
   #resto.dedans #restoPage{opacity:1;transform:none;visibility:visible;transition:opacity .55s .4s,transform .85s .3s cubic-bezier(.2,.7,.2,1)}#resto.dedans #restoPlan{opacity:0}#resto.dedans #restoMot{opacity:0;visibility:hidden;transition:opacity .2s}
   #resto.change #restoPage{opacity:0;transition:opacity .2s}
-  @media(max-aspect-ratio:1/1){#restoPlan{width:max(100vw,59.26vh);width:max(100vw,59.26lvh);aspect-ratio:16/27}#restoEcran{left:26.2%;width:61.4%}#resto.glisse #restoPlan{transition:opacity .5s .55s,top .7s cubic-bezier(.4,0,.2,1)}#resto.choix #restoPlan{top:43%}#resto.plonge #restoPlan{top:50%}#resto.choix::after{background:linear-gradient(0deg,#0B0A08 14%,rgba(11,10,8,.86) 25%,transparent 42%)}#restoMot{left:20px;right:20px;bottom:max(20px,env(safe-area-inset-bottom));max-width:none}#restoMot h2{font-size:34px;margin-bottom:6px}#restoMot p{font-size:15px;line-height:1.4;margin-bottom:14px}#restoMot div{gap:10px}#restoMot .rb{flex:1 1 40%;padding:0 10px}#restoHaut .rb{padding:0 14px;font-size:13px}#restoVues .rb{padding:0 12px}#restoGeste{bottom:max(64px,calc(env(safe-area-inset-bottom) + 64px))}}
+  @media(max-aspect-ratio:1/1){#restoPlan{width:max(100vw,56.25vh);width:max(100vw,56.25lvh);aspect-ratio:9/16}#restoEcran{left:25%;width:64.6%}#resto.glisse #restoPlan{transition:opacity .5s .55s,top .7s cubic-bezier(.4,0,.2,1)}#resto.choix::after{background:linear-gradient(0deg,#0B0A08 14%,rgba(11,10,8,.86) 25%,transparent 42%)}#restoMot{left:20px;right:20px;bottom:max(20px,env(safe-area-inset-bottom));max-width:none}#restoMot h2{font-size:34px;margin-bottom:6px}#restoMot p{font-size:15px;line-height:1.4;margin-bottom:14px}#restoMot div{gap:10px}#restoMot .rb{flex:1 1 40%;padding:0 10px}#restoHaut .rb{padding:0 14px;font-size:13px}#restoVues .rb{padding:0 12px}#restoGeste{bottom:max(64px,calc(env(safe-area-inset-bottom) + 64px))}}
   @media(max-height:500px) and (min-aspect-ratio:1/1){#restoMot{max-width:340px;bottom:18px}#restoMot h2{font-size:30px;margin-bottom:6px}#restoMot p{font-size:14px;margin-bottom:12px}.rb{min-height:44px;padding:0 18px;font-size:14px}#restoHaut,#resto.dedans #restoHaut{height:52px}#restoPage{inset:52px 0 0;height:calc(100% - 52px)}}
   @media(prefers-reduced-motion:reduce){#resto,#resto.ouvert,#resto *,body.au-resto #cam{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
   #loader .bar{width:200px;height:1px;background:rgba(255,255,255,.12);margin:26px auto 12px;position:relative;overflow:hidden}
@@ -718,6 +718,8 @@ body.in-hall #hall .guide{opacity:1}
                 <button type="button" class="chip" data-add="auto"><span class="t"><b>Automatisation</b><em>Rappels, devis pré-remplis, robots</em><span class="pr">2 000 à 2 500 €</span></span><span class="plus" role="button" tabindex="0" data-more="auto" aria-label="Voir tout ce qui est compris">+</span><span class="sw"></span></button>
                 <button type="button" class="chip" data-add="veille"><span class="t"><b>Veille clients</b><em>Appels d'offres, annonces, alertes</em><span class="pr">2 000 à 2 500 €</span></span><span class="plus" role="button" tabindex="0" data-more="veille" aria-label="Voir tout ce qui est compris">+</span><span class="sw"></span></button>
                 <button type="button" class="chip" data-add="pilote"><span class="t"><b>ZAHR Pilote</b><em>Devis, factures, trésorerie, URSSAF</em><span class="pr">Sur devis</span></span><span class="plus" role="button" tabindex="0" data-more="pilote" aria-label="Voir tout ce qui est compris">+</span><span class="sw"></span></button>
+                <button type="button" class="chip" data-add="carte3d"><span class="t"><b>Carte de restaurant en 3D</b><em>Tous vos plats, posés sur la table du client</em><span class="pr">690 €</span></span><span class="plus" role="button" tabindex="0" data-more="carte3d" aria-label="Voir tout ce qui est compris">+</span><span class="sw"></span></button>
+                <button type="button" class="chip" data-add="resto"><span class="t"><b>IA caméra pour restaurant</b><em>Elle repère les tables qui attendent</em><span class="pr">Sur devis</span></span><span class="plus" role="button" tabindex="0" data-more="resto" aria-label="Voir tout ce qui est compris">+</span><span class="sw"></span></button>
               </div>
             </section>
             <section class="step" data-step="3">
@@ -767,7 +769,7 @@ body.in-hall #hall .guide{opacity:1}
 <a class="side-art left" href="https://zahr.fr/exemples/mode/" target="_blank" rel="noopener"><span class="pic"><img src="villa/img/streetwear.jpg" alt="ZAHR Streetwear"></span><span class="tag">Streetwear ↗</span></a>
 <a class="side-art right" href="https://zahr.fr/exemples/zahr-energy.html" target="_blank" rel="noopener"><span class="pic"><img src="villa/img/energy.jpg" alt="ZAHR Energy"></span><span class="tag">Energy ↗</span></a>
 <div id="resto" role="dialog" aria-modal="true" aria-label="ZAHR Table, le restaurant de démonstration" inert>
-  <div id="restoPlan"><video playsinline preload="none" muted poster="exemples/table/film.jpg"></video><img alt="Sur la table, une pizza burrata et un petit écran qui montre la salle en direct"><button type="button" id="restoEcran" data-vue="patron" aria-label="Entrer dans l’écran, côté patron"></button></div>
+  <div id="restoPlan"><video playsinline preload="none" muted poster="exemples/table/film.jpg"></video><button type="button" id="restoEcran" data-vue="patron" aria-label="Entrer dans l’écran, côté patron"></button></div>
   <div id="restoPiste" tabindex="0" aria-label="Glissez pour avancer dans le restaurant"><i></i></div>
   <div id="restoGeste" aria-hidden="true"><span></span><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg></div>
   <div id="restoMot"><h2>Et côté patron ?</h2><p>Sur le petit écran, une intelligence artificielle voit quelle table attend et prévient le serveur.</p><div><button type="button" class="rb or" data-vue="patron">Entrer côté patron</button><button type="button" class="rb" data-vue="carte">Choisir un plat</button></div></div>
@@ -1080,7 +1082,7 @@ body.in-hall #hall .guide{opacity:1}
 
   // Quote composer
   const SITES = { essentiel: ['Site Essentiel', 1200, 1200], signature: ['Site Signature', 1690, 1690], prestige: ['Site Prestige', 2490, 2490], none: ['Projet sur mesure', 0, 0] };
-  const ADDS = { logo: ['Logo et Instagram', 290, 290], auto: ['Automatisation', 2000, 2500], veille: ['Veille clients', 2000, 2500], pilote: ['ZAHR Pilote', null, null] };
+  const ADDS = { logo: ['Logo et Instagram', 290, 290], auto: ['Automatisation', 2000, 2500], veille: ['Veille clients', 2000, 2500], pilote: ['ZAHR Pilote', null, null], carte3d: ['Carte de restaurant en 3D', 690, 690], resto: ['IA caméra pour restaurant', null, null] };
   const st = { site: 'signature', adds: new Set(), step: 1 };
   const eur = n => n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' €';
   const composer = document.getElementById('devis');
@@ -1329,7 +1331,7 @@ body.in-hall #hall .guide{opacity:1}
   }
   // "+" on each quote box: opens what is included, without selecting the box
   (() => {
-    const INCL={"essentiel":["Site","Essentiel","1 200 €",["Une page, quatre sections","Design sobre, pensé d’abord pour le téléphone","Bouton de contact WhatsApp","Une série de retouches","En ligne en une semaine"],"Puis 100 €/an dès la 2ᵉ année : hébergement, sécurité et suivi."],"signature":["Site · Le plus choisi","Signature","1 690 € · ou 3 × 563 € sans frais",["Site complet en 3D et animations","Réservation complète : prestation et créneau, reçus sur WhatsApp","Fiche Google offerte (valeur 150 €)","Un mois de suivi offert (valeur 300 €)","Deux séries de retouches","En ligne en une semaine"],"Valeur 2 140 €, vous payez 1 690 €. Puis 100 €/an dès la 2ᵉ année."],"prestige":["Site","Prestige","2 490 €",["Tout le Signature","3D sur mesure : votre produit, votre objet ou votre lieu","Plusieurs pages","Rappels automatiques des rendez-vous","Fiche Google offerte et optimisée","Retouches illimitées pendant un mois","Trois mois de suivi offerts","En ligne en une semaine"],"Puis 100 €/an dès la 2ᵉ année : hébergement, sécurité et suivi."],"none":["Site","Sur mesure","Sur devis",["Plusieurs sites ou un site et un outil","Outil de gestion ou de prospection ZAHR","Logo, couleurs et visuels Instagram","Planning précis avec le devis"],"Devis gratuit, reçu avant tout démarrage."],"logo":["Option","Logo et Instagram","290 €",["Votre logo","Vos couleurs","9 visuels pour Instagram"],""],"auto":["Option","Automatisation","2 000 à 2 500 €",["Rappels automatiques","Devis pré-remplis","Robots qui font les tâches répétitives","Relances et suivis qui partent tout seuls"],""],"veille":["Option","Veille clients","2 000 à 2 500 €",["Appels d'offres, annonces et demandes repérés chaque jour","Alertes sur votre téléphone dès qu'un client a besoin de vous"],""],"pilote":["Option","ZAHR Pilote","Sur devis",["Devis et factures : créés en quelques secondes, envoyés et suivis","Trésorerie : vos entrées et vos dépenses, à jour en temps réel","URSSAF : vos déclarations préparées, sans oubli","Vos clients : fiches, historique et rendez-vous au même endroit"],"Vous pouvez l'essayer sur l'écran du bureau."]};
+    const INCL={"essentiel":["Site","Essentiel","1 200 €",["Une page, quatre sections","Design sobre, pensé d’abord pour le téléphone","Bouton de contact WhatsApp","Une série de retouches","En ligne en une semaine"],"Puis 100 €/an dès la 2ᵉ année : hébergement, sécurité et suivi."],"signature":["Site · Le plus choisi","Signature","1 690 € · ou 3 × 563 € sans frais",["Site complet en 3D et animations","Réservation complète : prestation et créneau, reçus sur WhatsApp","Fiche Google offerte (valeur 150 €)","Un mois de suivi offert (valeur 300 €)","Deux séries de retouches","En ligne en une semaine"],"Valeur 2 140 €, vous payez 1 690 €. Puis 100 €/an dès la 2ᵉ année."],"prestige":["Site","Prestige","2 490 €",["Tout le Signature","3D sur mesure : votre produit, votre objet ou votre lieu","Plusieurs pages","Rappels automatiques des rendez-vous","Fiche Google offerte et optimisée","Retouches illimitées pendant un mois","Trois mois de suivi offerts","En ligne en une semaine"],"Puis 100 €/an dès la 2ᵉ année : hébergement, sécurité et suivi."],"none":["Site","Sur mesure","Sur devis",["Plusieurs sites ou un site et un outil","Outil de gestion ou de prospection ZAHR","Logo, couleurs et visuels Instagram","Planning précis avec le devis"],"Devis gratuit, reçu avant tout démarrage."],"logo":["Option","Logo et Instagram","290 €",["Votre logo","Vos couleurs","9 visuels pour Instagram"],""],"auto":["Option","Automatisation","2 000 à 2 500 €",["Rappels automatiques","Devis pré-remplis","Robots qui font les tâches répétitives","Relances et suivis qui partent tout seuls"],""],"veille":["Option","Veille clients","2 000 à 2 500 €",["Appels d'offres, annonces et demandes repérés chaque jour","Alertes sur votre téléphone dès qu'un client a besoin de vous"],""],"pilote":["Option","ZAHR Pilote","Sur devis",["Devis et factures : créés en quelques secondes, envoyés et suivis","Trésorerie : vos entrées et vos dépenses, à jour en temps réel","URSSAF : vos déclarations préparées, sans oubli","Vos clients : fiches, historique et rendez-vous au même endroit"],"Vous pouvez l'essayer sur l'écran du bureau."],"carte3d":["Option","Carte de restaurant en 3D","690 €",["Toute votre carte en 3D, sans limite de plats","Le client voit le plat posé sur sa table, avec son téléphone","Aucune application à installer","Un QR code par table, qui ouvre directement la carte","Une série de retouches"],"Puis 100 €/an dès la 2ᵉ année : hébergement, sécurité et suivi. Démo dans la galerie : ZAHR Table."],"resto":["Option","IA caméra pour restaurant","Sur devis",["Des caméras et une IA repèrent les tables qui attendent","Le serveur est prévenu sur son téléphone","Aucune reconnaissance de visage, aucun son"],"Réglé et testé dans votre salle avant la mise en service. Démo dans la galerie : ZAHR Table, côté patron."]};
     const box=document.getElementById('incl');
     const close=()=>{box.hidden=true;document.querySelectorAll('.plus.on').forEach(m=>m.classList.remove('on'))};
     const open=el=>{const d=INCL[el.dataset.more];if(!d)return;const was=el.classList.contains('on');close();if(was)return;
@@ -1373,20 +1375,22 @@ body.in-hall #hall .guide{opacity:1}
   document.fonts.ready.then(layout);
   // Restaurant : on y entre sans quitter la villa. C'est le doigt (ou la molette) qui fait avancer le film, puis entrer dans l'ecran
   (() => {
-    const $=id=>document.getElementById(id),R=$('resto'),plan=$('restoPlan'),v=plan.querySelector('video'),im=plan.querySelector('img'),go=$('restoGo'),piste=$('restoPiste'),cale=piste.firstElementChild,B='exemples/table/';
-    const autres=[...document.body.children].filter(e=>e!==R&&!/SCRIPT|AUDIO/.test(e.tagName)),FILM=matchMedia('(pointer:coarse)').matches?1.8:2.8,PAUSE=.45,PLONGE=.8,debout=matchMedia('(max-aspect-ratio:1/1)'),ECRAN=()=>debout.matches?[56.5,60.4,3.6]:[85.2,60.4,7],PLAT=()=>debout.matches?[22,76,2.4]:[49,76,3];
-    let page=null,ouvert=false,prete=null,charge=null,cur=0,raf=0,avant=0,suite=0,boite=null;
+    const $=id=>document.getElementById(id),R=$('resto'),plan=$('restoPlan'),v=plan.querySelector('video'),go=$('restoGo'),piste=$('restoPiste'),cale=piste.firstElementChild,B='exemples/table/';
+    const autres=[...document.body.children].filter(e=>e!==R&&!/SCRIPT|AUDIO/.test(e.tagName)),FILM=matchMedia('(pointer:coarse)').matches?3.2:5,debout=matchMedia('(max-aspect-ratio:1/1)'),ECRAN=()=>debout.matches?[57,60.4,3.6]:[85.2,60.4,7],FACE=()=>debout.matches?[50,54,1.3]:[50.5,53,1.45],
+      // un seul film : TABLE = moment ou la pizza est servie, BOUT = fin de la video, le zoom dans l'ecran la termine
+      TABLE=()=>debout.matches?.78:.635,BOUT=.97,ZOOM=.86,PLAT=()=>debout.matches?[22,76,2.4]:[49,76,3];
+    let page=null,ouvert=false,prete=null,charge=null,cur=0,raf=0,avant=0,boite=null;
     $('restoGeste').firstElementChild.textContent=matchMedia('(pointer:coarse)').matches?'Glissez vers le haut pour entrer':'Faites défiler pour entrer';
     const debloquer=()=>{v.muted=true;v.play().then(()=>v.pause()).catch(()=>{})};
     // le film complet est garde en memoire : chaque image repond aussitot au doigt
-    const preparer=()=>charge??=(im.src=B+(debout.matches?'fin-vertical.jpg':'fin.jpg'),v.poster=B+(debout.matches?'film-vertical.jpg':'film.jpg'),fetch(B+(debout.matches?'glisse-vertical.mp4':matchMedia('(max-width:900px),(max-height:500px)').matches?'glisse-tel.mp4':'glisse.mp4')).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{v.src=URL.createObjectURL(b);v.load();if(ouvert)debloquer()}).catch(()=>{charge=null}));
+    const preparer=()=>charge??=(v.poster=B+(debout.matches?'film-vertical.jpg':'film.jpg'),fetch(B+(debout.matches?'film-vertical.mp4':matchMedia('(max-width:900px),(max-height:500px)').matches?'film-moyen.mp4':'film-large.mp4')).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{v.src=URL.createObjectURL(b);v.load();if(ouvert)debloquer()}).catch(()=>{charge=null}));
     new MutationObserver(()=>{if(document.body.classList.contains('in-galerie')&&!navigator.connection?.saveData)preparer()}).observe(document.body,{attributes:true,attributeFilter:['class']});
     // telephone tourne : on reprend le film dans le bon sens
     debout.addEventListener('change',()=>{if(charge){charge=null;preparer()}});
     go.addEventListener('pointerenter',preparer);go.addEventListener('touchstart',preparer,{passive:true});
     const charger=()=>prete??=new Promise(ok=>{page=document.createElement('iframe');page.id='restoPage';page.title='ZAHR Table : la carte et le côté patron';page.allow='camera; fullscreen; xr-spatial-tracking';page.src=B+'?dedans';
-      page.onload=()=>{const d=page.contentDocument;d.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.hash==='#patron'){e.preventDefault();e.stopPropagation();entrer('patron')}else if(a.hash==='#devis'){e.preventDefault();sortir();document.querySelector('[data-jump=end]').click()}},true);d.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.querySelector('dialog[open]'))sortir()});ok()};R.insertBefore(page,$('restoMot'))});
-    const vh=()=>piste.clientHeight,caler=()=>cale.style.height=(1+FILM+(suite?PAUSE+PLONGE:0))*vh()+'px';
+      page.onload=()=>{const d=page.contentDocument;d.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.hash==='#patron'){e.preventDefault();e.stopPropagation();entrer('patron')}else if(a.hash==='#devis'){e.preventDefault();sortir();document.querySelector('.chip[data-add=resto]:not(.sel)')?.click();setStep(2);document.querySelector('[data-jump=end]').click()}},true);d.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.querySelector('dialog[open]'))sortir()});ok()};R.insertBefore(page,$('restoMot'))});
+    const vh=()=>piste.clientHeight,caler=()=>cale.style.height=(1+FILM)*vh()+'px';
     // zoom vers un point de l'image : u va de 0 (image entiere) a 1 (dans l'ecran)
     function viserVers([x,y,k],u){
       if(!u){plan.style.transform='';boite=null;return}
@@ -1394,27 +1398,27 @@ body.in-hall #hall .guide{opacity:1}
       plan.style.transformOrigin=x+'% '+y+'%';const e=u*u*(3-2*u),dx=innerWidth/2-boite.left-boite.width*x/100,dy=innerHeight/2-boite.top-boite.height*y/100;
       plan.style.transform=`translate(${dx*e}px,${dy*e}px) scale(${Math.pow(k,u)})`;
     }
+    // on vise le milieu d'une image : pas de double affichage
+    const image=p=>(Math.round(p*(v.duration*30-1))+.5)/30;
     function pas(t){
       raf=0;if(!ouvert||R.classList.contains('dedans'))return;
       const dt=Math.min(60,t-avant||16),but=piste.scrollTop/vh(),e=but-cur;avant=t;
       cur=reduced.matches||Math.abs(e)<.002?but:cur+e*(1-Math.exp(-dt/85));
-      const p=Math.min(1,cur/FILM),u=Math.max(0,Math.min(1,(cur-FILM-PAUSE)/PLONGE));
-      if(v.readyState>=1&&!v.seeking){const T=p*(v.duration-.04);if(Math.abs(v.currentTime-T)>.016)v.currentTime=T}
+      const q=Math.max(0,Math.min(1,cur/FILM)),p=Math.min(1,q/BOUT),u=Math.max(0,(q-ZOOM)/(1-ZOOM));
+      if(v.readyState>=1&&!v.seeking){const T=image(p);if(Math.abs(v.currentTime-T)>.012)v.currentTime=T}
       R.classList.toggle('parti',p>.02);
-      const fin=p>.985;if(fin!==R.classList.contains('choix')){R.classList.toggle('choix',fin);boite=null}
-      if(fin&&!suite)suite=setTimeout(()=>{if(ouvert)caler()},450);
-      R.classList.toggle('plonge',u>.04);viserVers(ECRAN(),u);
-      if(u>.93)return entrer('patron');
-      if(cur!==but||v.seeking||(v.readyState>=1&&Math.abs(v.currentTime-p*(v.duration-.04))>.02))raf=requestAnimationFrame(pas);
+      const a=TABLE();R.classList.toggle('choix',p>a-.025);R.classList.toggle('plonge',p>a+(debout.matches?.085:.11));viserVers(FACE(),u);
+      if(q>.985)return entrer('patron');
+      if(cur!==but||v.seeking||(v.readyState>=1&&Math.abs(v.currentTime-image(p))>.012))raf=requestAnimationFrame(pas);
     }
     const avancer=()=>{raf||=requestAnimationFrame(pas)};
     piste.addEventListener('scroll',avancer,{passive:true});for(const n of ['loadeddata','seeked'])v.addEventListener(n,avancer);
-    addEventListener('resize',()=>{if(!ouvert)return;const q=piste.scrollTop/(vh()||1);boite=null;caler();piste.scrollTop=Math.min(cur||q,FILM)*vh();avancer()});
+    addEventListener('resize',()=>{if(!ouvert)return;const q=piste.scrollTop/(vh()||1);boite=null;caler();piste.scrollTop=(cur||q)*vh();avancer()});
     async function entrer(vue){
       if(!ouvert)return;const deja=R.classList.contains('dedans');
       for(const b of R.querySelectorAll('#restoVues button'))b.setAttribute('aria-pressed',b.dataset.vue===vue);
       if(deja)R.classList.add('change');
-      else{R.classList.remove('glisse');plan.offsetWidth;viserVers((vue==='patron'?ECRAN:PLAT)(),1)}
+      else{R.classList.remove('glisse');plan.offsetWidth;viserVers((!R.classList.contains('plonge')&&vue==='patron'?ECRAN:vue==='patron'?FACE:PLAT)(),1)}
       await Promise.all([charger(),new Promise(ok=>setTimeout(ok,deja?200:120))]);if(!ouvert)return;
       if(!deja){page.style.pointerEvents='none';const q=page;setTimeout(()=>q.style.pointerEvents='',1000)}page.contentWindow.montrer?.(vue);R.classList.add('dedans');R.classList.remove('change');
       if(!deja)R.querySelector('#restoVues [aria-pressed=true]').focus({preventScroll:true});
@@ -1423,18 +1427,18 @@ body.in-hall #hall .guide{opacity:1}
       if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(ouvert)return;ouvert=true;preparer();
       const b=go.getBoundingClientRect();R.style.setProperty('--ox',b.left+b.width/2+'px');R.style.setProperty('--oy',b.top+b.height/2+'px');
       R.inert=false;autres.forEach(x=>x.inert=true);R.classList.add('ouvert','glisse');document.body.classList.add('au-resto');document.documentElement.style.overflow='hidden';history.pushState({resto:1},'');
-      cur=0;suite=0;boite=null;caler();piste.scrollTop=0;if(v.src)debloquer();piste.focus({preventScroll:true});setTimeout(()=>ouvert&&charger(),1500);avancer();
-      if(reduced.matches)passer();
+      cur=0;boite=null;caler();piste.scrollTop=0;if(v.src)debloquer();piste.focus({preventScroll:true});charger();avancer();
+      for(const b of R.querySelectorAll('#restoVues button'))b.setAttribute('aria-pressed','false');if(reduced.matches)passer();
     }
-    const passer=()=>{cur=FILM-.25;piste.scrollTop=FILM*vh();avancer()};
+    const passer=()=>{cur=piste.scrollTop=0;piste.scrollTop=TABLE()*BOUT*FILM*vh();cur=piste.scrollTop/vh()-.01;avancer()};
     function fermer(){
-      if(!ouvert)return;ouvert=false;clearTimeout(suite);R.classList.remove('ouvert');document.body.classList.remove('au-resto');document.documentElement.style.overflow='';R.inert=true;autres.forEach(x=>x.inert=false);schedule();go.focus({preventScroll:true});
+      if(!ouvert)return;ouvert=false;R.classList.remove('ouvert');document.body.classList.remove('au-resto');document.documentElement.style.overflow='';R.inert=true;autres.forEach(x=>x.inert=false);schedule();go.focus({preventScroll:true});
       setTimeout(()=>{if(ouvert)return;R.classList.remove('choix','dedans','change','plonge','parti','glisse');plan.style.transform='';if(v.readyState)v.currentTime=0;page?.remove();page=null;prete=null},750);
     }
     const sortir=()=>{if(!ouvert)return;fermer();if(history.state?.resto)history.back()};
     addEventListener('popstate',()=>{if(!history.state?.resto)fermer()});
     go.addEventListener('click',ouvrir);$('restoSort').onclick=sortir;
-    piste.addEventListener('click',e=>{if(!R.classList.contains('choix'))return;const q=$('restoEcran').getBoundingClientRect();if(e.clientX>q.left&&e.clientX<q.right&&e.clientY>q.top&&e.clientY<q.bottom)entrer('patron')});
+    piste.addEventListener('click',e=>{if(!R.classList.contains('choix')||R.classList.contains('plonge'))return;const q=$('restoEcran').getBoundingClientRect();if(e.clientX>q.left&&e.clientX<q.right&&e.clientY>q.top&&e.clientY<q.bottom)entrer('patron')});
     R.addEventListener('click',e=>{const b=e.target.closest('[data-vue]');if(b)entrer(b.dataset.vue)});R.addEventListener('keydown',e=>{if(e.key==='Escape')sortir()});
   })();
   // Music: starts on the first gesture (browsers block sound before), fades in, can be muted
