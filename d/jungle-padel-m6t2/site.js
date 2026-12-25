@@ -158,7 +158,7 @@ function moveCursor() { cx += (mx - cx) * .28; cy += (my - cy) * .28; style(c, '
 const fiche = $('#fiche');
 function ouvre(it, k = 0) {
   fiche.innerHTML = `<button type="button" class="fx" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="fg"><div><img class="fbig" src="${esc(it.photos[k])}" alt="${esc(it.nom)}">${it.photos.length > 1 ? `<div class="fv">${it.photos.map((u, i) => `<button type="button" data-u="${esc(u)}" aria-pressed="${i === k}" aria-label="Photo ${i + 1} sur ${it.photos.length}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>` : ''}</div>
-  <div class="ft"><h3 id="fnom">${esc(it.nom)}</h3><p class="fp">${esc(prix(it))}${it.tailles ? ' · ' + esc(it.tailles) : ''}</p><p>${esc(it.texte)}</p><p>En vente à l'accueil, tous les jours de 7h30 à 22h30.</p><div class="stores"><a class="btn" href="tel:+33685849948">Appeler le club</a><a class="btn line" href="mailto:junglepadel.flassans@gmail.com?subject=${encodeURIComponent('Boutique : ' + it.nom)}">Écrire au club</a></div></div></div>`;
+  <div class="ft"><h3 id="fnom">${esc(it.nom)}</h3><p class="fp">${esc(prix(it))}${it.tailles ? ' · ' + esc(it.tailles) : ''}</p><p>${esc(it.texte)}</p><p>En vente à l'accueil du club, tous les jours.</p><div class="stores"><a class="btn" href="tel:+33685849948">Appeler le club</a><a class="btn line" href="mailto:junglepadel.flassans@gmail.com?subject=${encodeURIComponent('Boutique : ' + it.nom)}">Écrire au club</a></div></div></div>`;
   fiche.showModal(); }
 $('#see').addEventListener('click', () => ouvre(ITEMS[Math.max(0, shown)]));
 $('#dots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ouvre(ITEMS[shown], +b.dataset.i); });
@@ -171,7 +171,7 @@ $('#chaps').innerHTML = ITEMS.map((it, i) => !it.campagne ? '' : `<article class
   ${it.campagne.map(u => `<button type="button" class="gd" data-art="${i}" aria-label="${esc(it.nom)}, voir l'article"><img src="${esc(u)}" width="756" height="1344" alt="" loading="lazy"></button>`).join('')}
   <div class="cote"><div class="glass pan"><h3>${esc(it.nom)}</h3><p>${esc(it.texte)}</p><p class="fp">${esc(prix(it))}${it.tailles ? ' · ' + esc(it.tailles) : ''}</p><div class="stores"><button type="button" class="btn" data-art="${i}" aria-haspopup="dialog">Voir l'article</button></div></div>
   <div class="pt">${it.hautes.slice(0, 2).map((u, k) => `<button type="button" data-art="${i}" data-p="${k}" aria-label="${esc(it.nom)}, photo ${k + 1}"><img src="${esc(u)}" width="720" height="1280" alt="" loading="lazy"></button>`).join('')}</div></div>
-</div></article>`).join('');
+</div></article>`).join('') + `<article class="chap"><h3 class="mot" aria-hidden="true">Raquettes</h3><div class="rq">${ITEMS.map((it, i) => it.rayon !== 'Raquettes' ? '' : `<button type="button" data-art="${i}" aria-haspopup="dialog"><img src="${esc(it.photos[0])}" width="895" height="1119" alt="" loading="lazy"><span><b>${esc(it.nom)}</b>${esc(prix(it))}</span></button>`).join('')}</div></article>`;
 $$('[data-art]').forEach(b => b.addEventListener('click', () => ouvre(ITEMS[b.dataset.art], +b.dataset.p || 0)));
 
 addEventListener('resize', size); size(); sync(); document.fonts && document.fonts.ready.then(placePill); go();
