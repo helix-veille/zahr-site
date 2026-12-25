@@ -97,7 +97,7 @@ const CARTE = {
     ['Camembert cœur coulant', 17, 'Camembert croustillant au cœur coulant, pommes de terre grenailles, salade fraîche et croûtons à l’ail.', 'd-camembert'],
     ['Burger montagnard', 22, 'Pain burger, steak façon bouchère, reblochon fondant, poitrine fumée et oignons rouges. Frites nature ou au parmesan.', 'ig-montagnard2'],
     ['Grandi Mezzelune aux cèpes et truffe d’été', 24, 'Ravioles demi-lune aux cèpes et truffe d’été, sauce crémeuse aux morilles et truffe fraîchement râpée.', 'd-mezzelune'],
-    ['LUX Burger', 25, 'Pain burger, steak haché façon bouchère, cheddar affiné, oignons confits et foie gras. Frites nature ou au parmesan.', 'ig-luxburger2', 'burger'],
+    ['LUX Burger', 25, 'Pain burger, steak haché façon bouchère, cheddar affiné, oignons confits et foie gras. Frites nature ou au parmesan.', 'ig-luxburger2'],
     ['Pièce de bœuf, sauce aux morilles', 25, 'Pavé de rumsteck grillé, sauce crémeuse aux morilles et frites de patates douces.', 'd-boeuf'],
     ['Souris d’agneau confite', 32, 'Souris d’agneau lentement confite dans son jus, écrasé de pommes de terre à la provençale.', '066'],
     ['Menu enfant', 12, 'Steak haché avec frites et une boule de glace au choix.', 'd-enfant']] },
@@ -157,7 +157,8 @@ $('fermer').onclick = () => dlg.close();
 dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
 dlg.onclose = () => { if (!dlg.open) { mv = null; scene.replaceChildren(); } };
 onglets.append(...Object.keys(CARTE).map(n => el('button', { textContent: n, onclick: () => { rubrique(n); scrollTo(0, 0); } })));
-rubrique('Cocktails');
+const r = new URLSearchParams(location.search).get('r');
+rubrique(Object.hasOwn(CARTE, r) ? r : 'Cocktails');
 </script>
 </body>
 </html>
