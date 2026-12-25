@@ -30,18 +30,15 @@ window.CATALOGUE = {
       hautes: ["boutique/v/casquette-4.webp", "boutique/v/casquette-3.webp", "boutique/v/casquette-1.webp", "boutique/v/casquette-2.webp"],
       texte: "Noire, avec un filet à l'arrière et le gorille du club devant. Sur le terrain comme en dehors, on sait d'où tu viens." },
     { nom: "Raquettes adidas", rayon: "Matériel", prix: null, tailles: null,
-      face: "img/j-raquette.webp", dos: null, cartes: ["img/g-raquettes.webp"], photos: ["club-shop.jpg"],
+      face: "img/j-raquette.webp", dos: null, cartes: ["boutique/raquette-adidas.jpg"], photos: ["boutique/raquette-adidas.jpg", "club-shop.jpg"],
       texte: "Le mur de raquettes est à l'accueil. Prends-les en main et demande conseil avant de choisir." },
     { nom: "Balles adidas Speed RX", rayon: "Matériel", prix: null, tailles: null,
-      face: "img/j-balles.webp", dos: null, cartes: ["img/g-balles.webp"], photos: ["boutique/balles-adidas-speed-rx.jpg"],
+      face: "img/j-balles.webp", dos: null, cartes: ["boutique/balles-adidas-speed-rx.jpg"], photos: ["boutique/balles-adidas-speed-rx.jpg"],
       texte: "Le tube de balles neuves, à prendre au comptoir juste avant ta partie." }
   ],
   carte: [
-    { nom: "Planche charcuterie", texte: "À partager après le match", prix: null },
-    { nom: "Planche fromage", texte: "La même, version fromage", prix: null },
-    { nom: "Planche mixte", texte: "Charcuterie et fromage", prix: null },
-    { nom: "Salade à composer", texte: "Tu choisis tes ingrédients au comptoir", prix: null },
     { nom: "Softs et jus", texte: "Sodas, jus de fruits, boissons énergisantes", prix: null },
-    { nom: "Bières", texte: "À la pression, bien fraîches", prix: null }
+    { nom: "Bières", texte: "À la pression, bien fraîches", prix: null },
+    { nom: "Petite faim", texte: "Planches et salades, à demander au comptoir", prix: null }
   ]
 };
