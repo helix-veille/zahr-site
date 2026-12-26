@@ -7,7 +7,7 @@
   --sans:"Sora",system-ui,-apple-system,sans-serif;
   --disp:"Archivo","Arial Black",var(--sans);
   --ink:#111012;--orange:#F59A2C;
-  --gut:max(20px,3.4vw);--MH:min(82vh,64vw);--MH:min(82svh,64vw);--CW:200px;
+  --gut:max(20px,3.4vw);--BB:calc(max(14px,4.2vh) + 96px);--MH:min(calc((100vh - var(--BB) - 74px)*1.15),64vw);--MH:min(calc((100svh - var(--BB) - 74px)*1.15),64vw);--CW:200px;
   color-scheme:dark
 }
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -66,7 +66,8 @@ body:not(.in-scene) .top::before{opacity:1}
 .sheen{position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.5) 50%,transparent 60%);transform:translateX(-110%);pointer-events:none}
 .card.shine .sheen{animation:sheen 1s var(--ease)}@keyframes sheen{to{transform:translateX(110%)}}
 
-.model{position:absolute;left:50%;bottom:0;height:var(--MH);aspect-ratio:680/1288;transform:translateX(-50%);z-index:50;pointer-events:none}
+/* le bas du short (à 11 % du bas de l'image) se pose juste au-dessus de la barre d'achat */
+.model{position:absolute;left:50%;bottom:calc(var(--BB) - var(--MH)*.1);height:var(--MH);aspect-ratio:680/1288;transform:translateX(-50%);z-index:50;pointer-events:none}
 .model::before{content:"";position:absolute;inset:-2% -34% 10%;background:radial-gradient(closest-side,rgba(255,218,165,.62),rgba(255,218,165,0))}
 .model .fig{position:absolute;inset:0;background:center bottom/100% 100% no-repeat;filter:drop-shadow(0 24px 40px rgba(0,0,0,.4))}
 #mCur{opacity:0}#mNext{clip-path:inset(0 0 100% 0)}

@@ -54,6 +54,6 @@ window.CATALOGUE = {
   carte: [
     { nom: "Softs et jus", texte: "Sodas, jus de fruits, boissons énergisantes", prix: null },
     { nom: "Bières", texte: "À la pression, bien fraîches", prix: null },
-    { nom: "Petite faim", texte: "Planches et salades, à demander au comptoir", prix: null }
+    { nom: "Petite faim", texte: "Salades fraîches et planches, à demander au comptoir", prix: null }
   ]
 };

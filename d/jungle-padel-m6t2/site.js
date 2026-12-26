@@ -62,7 +62,7 @@ let W, H, XS = [], phone, tall;
 function size() {
   W = innerWidth; H = $('#accueil').clientHeight; phone = W < 768; tall = !phone && H > W;
   document.documentElement.style.setProperty('--CW', (phone ? Math.min(W * .32, 170) : tall ? W * .2 : Math.min(W * .148, H * .33)).toFixed(1) + 'px');
-  XS = (phone ? [0, .345, .5, .56, .6, .62, .64] : tall ? [0, .33, .46, .53, .58, .6, .62] : [0, .215, .345, .432, .49, .52, .54]).map(v => v * W);
+  XS = (phone ? [0, .345, .5, .56, .6, .62, .64] : tall ? [0, .33, .46, .53, .58, .6, .62] : [0, .236, .358, .437, .49, .52, .54]).map(v => v * W);
   placePill();
 }
 const xAt = a => { const i = Math.min(Math.floor(a), XS.length - 2), f = a - i; return XS[i] + (XS[i + 1] - XS[i]) * Math.min(f, 1); };
