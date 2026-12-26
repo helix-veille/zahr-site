@@ -193,7 +193,7 @@ footer a{text-decoration:none;padding:6px 0}footer a:hover{text-decoration:under
   .secs{display:none}.mn{display:inline-flex;align-items:center}
   .cats{top:calc(66px + env(safe-area-inset-top,0px));width:max-content}
   .cats button{padding:0 9px;font-size:12.5px}
-  .ghost{top:122px;font-size:18.4vw}
+  .ghost{top:122px;font-size:17vw}
   .rail{display:none}
   .model{bottom:122px}.arc{top:45%}
   .arw{top:auto;transform:none;bottom:148px;width:46px;height:46px}#prev{left:12px;right:auto}#next{right:12px}
