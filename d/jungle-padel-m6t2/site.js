@@ -11,24 +11,24 @@ const app = /Android/i.test(ua) ? 'https://play.google.com/store/apps/details?id
 if (app) $$('[data-resa]').forEach(a => a.href = app);
 
 /* ---------- onglets et décor selon la section ---------- */
-const tabs = $('#tabs'), links = $$('#tabs a'), secs = $$('main > section'), rms = $$('.rm');
+const tabs = $('#tabs'), links = $$('#tabs a'), secs = $$('main > section');
 function placePill() { $$('.tabs').forEach(t => { const on = t.querySelector('.on'), p = t.querySelector('.pill'); if (on) { p.style.width = on.offsetWidth + 'px'; p.style.transform = `translateX(${on.offsetLeft}px)`; } }); }
 let cur = null;
 function sync() {
   const y = innerHeight * .45, s = secs.filter(x => x.getBoundingClientRect().top <= y).pop() || secs[0], id = s.id === 'shooting' ? 'accueil' : s.id;
   if (s === cur) return; cur = s;
   links.forEach(a => { const on = a.hash === '#' + id; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
-  rms.forEach(r => r.classList.toggle('on', r.dataset.rm === s.dataset.room));
   document.body.classList.toggle('in-scene', s.id === 'accueil');
-  placePill(); const on = tabs.querySelector('.on');
-  tabs.scrollTo({ left: on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2, behavior: RM ? 'auto' : 'smooth' });
+  placePill();
 }
 addEventListener('scroll', sync, { passive: true });
 
-/* ---------- vidéos ---------- */
-$$('.vid').forEach(w => { const v = w.querySelector('video');
-  w.querySelector('.play').addEventListener('click', () => { v.controls = true; v.play().then(() => w.classList.add('on')).catch(() => {}); });
-  new IntersectionObserver(e => { if (!e[0].isIntersecting && !v.paused) v.pause(); }).observe(w); });
+/* ---------- vidéos et menu ---------- */
+const film = $('#film'), menu = $('#menu'), croix = $('.menu .fx').outerHTML;
+$$('[data-film]').forEach(b => b.addEventListener('click', () => { film.innerHTML = croix + `<video src="${b.dataset.film}" controls autoplay playsinline></video>`; film.showModal(); }));
+film.addEventListener('close', () => { film.innerHTML = ''; });
+$('#mn').addEventListener('click', () => menu.showModal());
+[film, menu].forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('.fx, .menu a')) d.close(); }));
 
 /* ---------- carte du bar ---------- */
 const CAT = window.CATALOGUE;
@@ -37,7 +37,7 @@ if (CAT.carte.some(c => !c.prix)) $('#cnote').textContent = 'Carte et prix du jo
 
 /* ---------- cabine : cartes en arc ---------- */
 const ITEMS = CAT.articles, N = ITEMS.length, NC = N * 2, HALF = N;
-const prix = it => it.prix || 'Prix au club';
+const prix = it => it.prix || 'En vente au club';
 const IMGS = {};
 const need = u => { if (u && !IMGS[u]) { IMGS[u] = new Image(); IMGS[u].src = u; } return IMGS[u]; };
 const arc = $('#arc'), cards = [];
@@ -72,7 +72,7 @@ const place = (c, u, t, seed) => {
   const a = Math.abs(u), sg = Math.sign(u) || 1; let s, z, op = 1, ry;
   if (a < 1) { s = .55 + .45 * a; z = -260 * (1 - a); op = a; ry = -sg * 16 * a; }
   else { s = 1 / (1 + .3 * Math.pow(a - 1, 1.15)); z = -110 * (a - 1); ry = -sg * (16 + 9 * Math.min(2, a - 1)); }
-  if (a > 3.4) op = Math.max(0, 1 - (a - 3.4) / .8);
+  if (a > 2.2) op = Math.max(0, 1 - (a - 2.2) / .6);
   const ie = 1 - Math.pow(1 - intro, 3); op *= ie;
   const bob = RM ? 0 : Math.sin(t * 1.1 + seed) * H * .006 * Math.min(1, a);
   style(c, 'transform', `translate(${(sg * xAt(a) * ie).toFixed(1)}px,${(bob - (1 - s) * H * .04).toFixed(1)}px) perspective(1300px) translateZ(${z.toFixed(1)}px) rotateY(${(ry + sx * 10).toFixed(2)}deg) rotateX(${(-sy * 6).toFixed(2)}deg) scale(${(s * (.6 + .4 * ie)).toFixed(4)})`);
@@ -158,7 +158,7 @@ function moveCursor() { cx += (mx - cx) * .28; cy += (my - cy) * .28; style(c, '
 const fiche = $('#fiche');
 function ouvre(it, k = 0) {
   fiche.innerHTML = `<button type="button" class="fx" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="fg"><div><img class="fbig" src="${esc(it.photos[k])}" alt="${esc(it.nom)}">${it.photos.length > 1 ? `<div class="fv">${it.photos.map((u, i) => `<button type="button" data-u="${esc(u)}" aria-pressed="${i === k}" aria-label="Photo ${i + 1} sur ${it.photos.length}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>` : ''}</div>
-  <div class="ft"><h3 id="fnom">${esc(it.nom)}</h3><p class="fp">${esc(prix(it))}${it.tailles ? ' · ' + esc(it.tailles) : ''}</p><p>${esc(it.texte)}</p><p>En vente à l'accueil du club, tous les jours.</p><div class="stores"><a class="btn" href="tel:+33685849948">Appeler le club</a><a class="btn line" href="mailto:junglepadel.flassans@gmail.com?subject=${encodeURIComponent('Boutique : ' + it.nom)}">Écrire au club</a></div></div></div>`;
+  <div class="ft"><h3 id="fnom">${esc(it.nom)}</h3>${it.prix || it.tailles ? `<p class="fp">${esc([it.prix, it.tailles].filter(Boolean).join(' · '))}</p>` : ''}<p>${esc(it.texte)}</p><p>En vente à l'accueil du club, tous les jours.${it.prix ? '' : (it.rayon === 'Raquettes' ? ' Pour le prix, appelle-nous.' : ' Pour le prix et les tailles, appelle-nous.')}</p><div class="stores"><a class="btn" href="tel:+33685849948">Appeler le club</a><a class="btn line" href="mailto:junglepadel.flassans@gmail.com?subject=${encodeURIComponent('Boutique : ' + it.nom)}">Écrire au club</a></div></div></div>`;
   fiche.showModal(); }
 $('#see').addEventListener('click', () => ouvre(ITEMS[Math.max(0, shown)]));
 $('#dots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ouvre(ITEMS[shown], +b.dataset.i); });
@@ -167,12 +167,16 @@ fiche.addEventListener('click', e => { if (e.target === fiche || e.target.closes
   fiche.querySelectorAll('.fv button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
 
 /* ---------- la collection, un chapitre par vêtement ---------- */
-$('#chaps').innerHTML = ITEMS.map((it, i) => !it.campagne ? '' : `<article class="chap${it.campagne.length < 2 ? ' solo' : ''}"><h3 class="mot" aria-hidden="true">${esc(it.rayon)}</h3><div class="cg">
-  ${it.campagne.map(u => `<button type="button" class="gd" data-art="${i}" aria-label="${esc(it.nom)}, voir l'article"><img src="${esc(u)}" width="756" height="1344" alt="" loading="lazy"></button>`).join('')}
-  <div class="cote"><div class="glass pan"><h3>${esc(it.nom)}</h3><p>${esc(it.texte)}</p><p class="fp">${esc(prix(it))}${it.tailles ? ' · ' + esc(it.tailles) : ''}</p><div class="stores"><button type="button" class="btn" data-art="${i}" aria-haspopup="dialog">Voir l'article</button></div></div>
-  <div class="pt">${it.hautes.slice(0, 2).map((u, k) => `<button type="button" data-art="${i}" data-p="${k}" aria-label="${esc(it.nom)}, photo ${k + 1}"><img src="${esc(u)}" width="720" height="1280" alt="" loading="lazy"></button>`).join('')}</div></div>
-</div></article>`).join('') + `<article class="chap"><h3 class="mot" aria-hidden="true">Raquettes</h3><div class="rq">${ITEMS.map((it, i) => it.rayon !== 'Raquettes' ? '' : `<button type="button" data-art="${i}" aria-haspopup="dialog"><img src="${esc(it.photos[0])}" width="895" height="1119" alt="" loading="lazy"><span><b>${esc(it.nom)}</b>${esc(prix(it))}</span></button>`).join('')}</div></article>`;
+const photo = (u, i, cl, n, p) => { const [f, pos] = u.split('|'); return `<button type="button"${cl} data-art="${i}"${p === undefined ? '' : ` data-p="${p}"`} aria-label="${esc(n)}, voir l'article"><img src="${esc(f)}" width="756" height="1344" alt="" loading="lazy"${pos ? ` style="object-position:${esc(pos)}"` : ''}></button>`; };
+$('#chaps').innerHTML = ITEMS.map((it, i) => !it.campagne ? '' : `<article class="chap"><h3 class="mot">${esc(it.rayon)}</h3>
+  <div class="ct"><p>${it.nom === it.rayon ? '' : `<b>${esc(it.nom)}</b>`}${esc(it.texte)}${it.prix || it.tailles ? `<span class="fp" style="display:block">${esc([it.prix, it.tailles].filter(Boolean).join(' · '))}</span>` : ''}</p><button type="button" class="btn" data-art="${i}" aria-haspopup="dialog">Voir l'article</button></div>
+  <div class="cg">${it.campagne.map(u => photo(u, i, ' class="gd"', it.nom)).join('')}<div class="pt">${(it.cote || [0, 1]).map(k => photo(it.hautes[k], i, '', it.nom, k)).join('')}</div></div></article>`).join('')
+  + `<article class="chap"><h3 class="mot">Raquettes</h3><div class="ct"><p><b>Prends-les en main</b>Elles sont sur le mur de l'accueil. Demande conseil avant de choisir, ou loue-en une pour 3 €.</p></div><div class="rq">${ITEMS.map((it, i) => it.rayon !== 'Raquettes' ? '' : `<button type="button" data-art="${i}" aria-haspopup="dialog"><span class="ph"><img src="${esc(it.photos[0])}" width="895" height="1119" alt="" loading="lazy"></span><b>${esc(it.nom.replace('Raquette adidas ', ''))}</b><small>adidas${it.prix ? ' · ' + esc(it.prix) : ''}</small></button>`).join('')}</div></article>`;
 $$('[data-art]').forEach(b => b.addEventListener('click', () => ouvre(ITEMS[b.dataset.art], +b.dataset.p || 0)));
+
+/* ---------- apparition au défilement ---------- */
+if (!RM && 'IntersectionObserver' in window) { const io = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.mot, .ct, .cg, .rq, .duo > div, .split > div, .page h2').forEach(e => { e.classList.add('rv'); io.observe(e); }); }
 
 addEventListener('resize', size); size(); sync(); document.fonts && document.fonts.ready.then(placePill); go();
 })();

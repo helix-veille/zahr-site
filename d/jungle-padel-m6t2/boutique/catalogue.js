@@ -7,18 +7,19 @@
    cartes  : une ou deux images pour les cartes qui défilent
    photos  : photos de la fiche, dans l'ordre
    hautes  : les mêmes photos au format 9:16, dans le même ordre (page collection), à omettre s'il n'y en a pas
-   campagne: grandes images de la page collection, à omettre s'il n'y en a pas */
+   campagne: les deux grandes images de la page collection ; après une barre |, la zone à garder au cadrage ("50% 88%" = vers le bas)
+   cote    : numéros des deux petites photos prises dans hautes (0 = la première), sinon les deux premières */
 window.CATALOGUE = {
   articles: [
     { nom: "Ensemble t‑shirt et short", rayon: "Ensemble", prix: null, tailles: null,
       face: "img/j-ensemble.webp", dos: "img/j-ensemble-dos.webp", cartes: ["boutique/ensemble-3.jpg", "boutique/ensemble-4.jpg"],
-      campagne: ["campagne/ensemble.webp"],
+      campagne: ["campagne/ensemble.webp|50% 30%", "boutique/v/ensemble-1.webp|50% 0%"], cote: [2, 3],
       photos: ["boutique/ensemble-1.jpg", "boutique/ensemble-2.jpg", "boutique/ensemble-4.jpg", "boutique/ensemble-3.jpg"],
       hautes: ["boutique/v/ensemble-1.webp", "boutique/v/ensemble-2.webp", "boutique/v/ensemble-4.webp", "boutique/v/ensemble-3.webp"],
       texte: "« Jungle Padel » devant, « À jamais les premiers » dans le dos, et le short assorti. Le t‑shirt et le short sont vendus ensemble." },
     { nom: "Pull à capuche", rayon: "Pull", prix: null, tailles: null,
       face: "img/j-pull.webp", dos: "img/j-pull-dos.webp", cartes: ["boutique/pull-1.jpg", "boutique/pull-2.jpg"],
-      campagne: ["campagne/gorille-pull.webp", "campagne/pull.webp"],
+      campagne: ["campagne/gorille-pull.webp|50% 88%", "campagne/pull.webp"],
       photos: ["boutique/pull-2.jpg", "boutique/pull-1.jpg", "boutique/pull-3.jpg", "boutique/pull-4.jpg"],
       hautes: ["boutique/v/pull-2.webp", "boutique/v/pull-1.webp", "boutique/v/pull-3.webp", "boutique/v/pull-4.webp"],
       texte: "Noir, avec une grande poche devant, le gorille sur le cœur et « Jungle Padel » le long de la manche. Parfait pour arriver au club, et pour rester après le match." },
@@ -30,7 +31,7 @@ window.CATALOGUE = {
       texte: "Noire, zip orange et gorille sur le cœur. Tu gardes le chaud à l'échauffement, et les bras libres." },
     { nom: "Casquette", rayon: "Casquette", prix: null, tailles: null,
       face: "img/j-casquette.webp", dos: null, cartes: ["boutique/casquette-3.jpg", "boutique/casquette-1.jpg"],
-      campagne: ["campagne/gorille-casquette.webp", "boutique/v/casquette-1.webp"],
+      campagne: ["campagne/gorille-casquette.webp|50% 40%", "boutique/v/casquette-1.webp|50% 100%"],
       photos: ["boutique/casquette-3.jpg", "boutique/casquette-2.jpg", "boutique/casquette-1.jpg"],
       hautes: ["boutique/v/casquette-3.webp", "boutique/v/casquette-2.webp", "boutique/v/casquette-1.webp"],
       texte: "Noire, avec un filet à l'arrière et le gorille du club devant. Sur le terrain comme en dehors, on sait d'où tu viens." },

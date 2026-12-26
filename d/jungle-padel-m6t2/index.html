@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Jungle Padel · Club de padel à Flassans-sur-Issole</title>
 <meta name="description" content="Jungle Padel, club de padel à Flassans-sur-Issole (Var) : 4 terrains couverts, ouvert 7j/7, créneaux de 9h à 21h30, tournois FFT, boutique, bar et snack.">
-<meta name="theme-color" content="#10151d">
+<meta name="theme-color" content="#0b0d11">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -20,13 +20,6 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="room" aria-hidden="true">
-  <div class="rm on" data-rm="court"></div>
-  <div class="rm" data-rm="salle"></div>
-  <div class="rm" data-rm="tournoi"></div>
-  <div class="rm" data-rm="snack"></div>
-</div>
-
 <header class="top">
   <a class="logo glass" href="#accueil" aria-label="Jungle Padel, accueil"><img src="img/logo.webp" alt="" width="40" height="39"></a>
   <nav class="tabs secs glass" id="tabs" aria-label="Navigation principale">
@@ -37,11 +30,13 @@
     <a href="#snack">Bar et snack</a>
     <a href="#infos">Infos</a>
   </nav>
+  <button type="button" class="mn glass" id="mn" aria-haspopup="dialog">Menu</button>
   <a class="btn" data-resa href="https://jungle-padel.mymobileapp.fr" target="_blank" rel="noopener">Réserver</a>
 </header>
 
 <main>
-<section class="scene" id="accueil" data-room="court" aria-label="La boutique : fais glisser, ou utilise les flèches">
+<section class="scene" id="accueil" aria-label="La boutique : fais glisser, ou utilise les flèches">
+  <div class="room" aria-hidden="true"></div>
   <h1 class="ghost" aria-label="Jungle Padel, club de padel et boutique à Flassans-sur-Issole"><span>J</span><span>U</span><span>N</span><span>G</span><span>L</span><span>E</span></h1>
   <div class="tabs cats glass" id="cats" role="group" aria-label="Rayons"><span class="pill"></span></div>
   <nav class="rail glass" aria-label="Le club">
@@ -51,7 +46,6 @@
     <a href="#snack" aria-label="Bar et snack" data-t="Bar et snack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1.3 12.500H7.300L6 8ZM5 8h14M12 8l1.5-5H17"/></svg></a>
     <a href="#infos" aria-label="Adresse et contact" data-t="Adresse et contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21c4.5-4.7 7-8.2 7-11.300A7 7 0 0 0 5 9.700C5 12.8 7.5 16.3 12 21Z"/><circle cx="12" cy="9.7" r="2.4"/></svg></a>
   </nav>
-  <a class="more glass" href="#terrains">Le club<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></a>
   <div class="stage" id="stage"><div class="arc" id="arc"></div></div>
   <div class="model" id="model" aria-hidden="true">
     <div class="fig" id="mCur"></div><div class="fig" id="mNext"></div><div class="grid" id="grid"></div><div class="scan" id="scan"></div>
@@ -69,131 +63,119 @@
   <noscript><p class="nojs glass">Appelle le club au 06 85 84 99 48 pour connaître les articles en vente.</p></noscript>
 </section>
 
-<section class="look" id="shooting" data-room="court" aria-labelledby="lh">
+<section class="look" id="shooting" aria-labelledby="lh">
   <button type="button" class="affiche" data-art="0" aria-haspopup="dialog">
     <img src="campagne/gorille-ensemble.webp" width="1344" height="756" loading="lazy" alt="Le gorille du club en t-shirt et short Jungle Padel, adossé au filet du terrain">
     <span class="at"><span class="big" id="lh" role="heading" aria-level="2">À jamais les premiers</span><span>L'ensemble t‑shirt et short du club</span></span>
   </button>
   <div class="chaps" id="chaps"></div>
-  <p class="wrap ia">Vêtements et raquettes réels, en vente à l'accueil. Mise en scène, retouches et gorille créés par intelligence artificielle.</p>
 </section>
 
-<section class="page" id="terrains" data-room="salle">
-  <div class="wrap">
-    <h2>4 terrains, zéro poteau</h2>
-    <p class="intro">Des terrains panoramiques couverts, un gazon bleu et un éclairage LED sans ombre. On joue par tous les temps, à midi comme à 22h.</p>
-    <div class="split">
-      <div class="vid glass">
-        <video src="visite-club.mp4" poster="visite-club.jpg" playsinline preload="none" aria-label="Vidéo : visite du club"></video>
-        <button type="button" class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Visiter le club, 2 min</button>
-      </div>
-      <div class="col">
-        <div class="glass pan">
-          <h3>Tarifs</h3>
-          <dl class="rows">
-            <div><dt>Heures creuses<small>Début de 9h à 15h30</small></dt><dd>11 €<small>par joueur</small></dd></div>
-            <div><dt>Heures pleines<small>Début de 17h à 21h30</small></dt><dd>16 €<small>par joueur</small></dd></div>
-            <div><dt>Location de raquette<small>À l'accueil</small></dt><dd>3 €<small>la raquette</small></dd></div>
-          </dl>
-        </div>
-        <div class="glass pan">
-          <h3>Ton match filmé</h3>
-          <p>Une caméra enregistre chaque terrain et le score s'affiche sur l'écran. Un beau point ? Appuie sur le boîtier « Buzz » du terrain, et retrouve-le dans l'app avec le match entier.</p>
-        </div>
-        <div class="glass pan">
-          <h3>Réserver</h3>
-          <p>Dans l'app Jungle Padel, ou <a href="https://jungle-padel.mymobileapp.fr" target="_blank" rel="noopener">en ligne depuis un ordinateur</a>.</p>
-          <div class="stores">
-            <a class="btn line" href="https://apps.apple.com/fr/app/id6763499773" target="_blank" rel="noopener">App Store</a>
-            <a class="btn line" href="https://play.google.com/store/apps/details?id=com.livexperience.junglepadel" target="_blank" rel="noopener">Google Play</a>
-          </div>
-        </div>
+<section class="page" id="terrains">
+  <div class="hero2">
+    <img src="img/terrains.webp" width="1920" height="1080" loading="lazy" alt="Un terrain panoramique couvert de Jungle Padel, gazon bleu et parois de verre">
+    <div class="wrap"><h2>4 terrains à l'abri</h2><button type="button" class="btn" data-film="visite-club.mp4" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Visiter le club, 2 min</button></div>
+  </div>
+  <div class="wrap duo">
+    <div>
+      <p class="intro">Des terrains panoramiques couverts, un gazon bleu et un éclairage LED sans ombre. On joue par tous les temps, à midi comme à 22h.</p>
+      <h3>Ton match filmé</h3>
+      <p>Une caméra enregistre chaque terrain et le score s'affiche sur l'écran. Un beau point ? Appuie sur le boîtier « Buzz » du terrain, et retrouve-le dans l'app avec le match entier.</p>
+    </div>
+    <div>
+      <dl class="rows prix">
+        <div><dt>Heures creuses<small>Début de 9h à 15h30</small></dt><dd>11 €<small>par joueur</small></dd></div>
+        <div><dt>Heures pleines<small>Début de 17h à 21h30</small></dt><dd>16 €<small>par joueur</small></dd></div>
+        <div><dt>Location de raquette<small>À l'accueil</small></dt><dd>3 €<small>la raquette</small></dd></div>
+      </dl>
+      <div class="stores">
+        <a class="btn" data-resa href="https://jungle-padel.mymobileapp.fr" target="_blank" rel="noopener">Réserver un terrain</a>
+        <a class="btn line" href="https://apps.apple.com/fr/app/id6763499773" target="_blank" rel="noopener">App Store</a>
+        <a class="btn line" href="https://play.google.com/store/apps/details?id=com.livexperience.junglepadel" target="_blank" rel="noopener">Google Play</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="page" id="tournois" data-room="tournoi">
-  <div class="wrap">
-    <h2>Des points au classement</h2>
-    <p class="intro">Des tournois homologués FFT presque chaque week-end, du premier P25 au P100. Licence FFT obligatoire, inscription dans l'app.</p>
-    <div class="split rev">
-      <div class="col">
-        <div class="glass pan">
-          <dl class="rows">
-            <div><dt>P25<small>Idéal pour un premier tournoi</small></dt></div>
-            <div><dt>P50<small>Pour les joueurs confirmés</small></dt></div>
-            <div><dt>P100<small>Le haut niveau régional</small></dt></div>
-          </dl>
-          <div class="stores">
-            <a class="btn" data-resa href="https://jungle-padel.mymobileapp.fr" target="_blank" rel="noopener">S'inscrire</a>
-            <a class="btn line" href="https://www.instagram.com/junglepadel_/" target="_blank" rel="noopener">Programme de la semaine</a>
-          </div>
-        </div>
-        <div class="glass pan">
-          <h3>Cours et stages</h3>
-          <p>Coachs diplômés, école de padel et cours collectifs dès 4 joueurs. Appelle le club pour les prochaines dates.</p>
-          <div class="stores"><a class="btn line" href="tel:+33685849948">06 85 84 99 48</a></div>
-        </div>
+<section class="page" id="tournois">
+  <div class="wrap split">
+    <div class="im"><img src="img/tournoi.webp" width="1100" height="1377" loading="lazy" alt="Une volée au filet pendant un match de padel"></div>
+    <div class="tx">
+      <h2>Des points au classement</h2>
+      <p class="intro">Des tournois homologués FFT presque chaque week-end. Licence FFT obligatoire, inscription dans l'app.</p>
+      <dl class="rows niv">
+        <div><dt>P25</dt><dd>Idéal pour un premier tournoi</dd></div>
+        <div><dt>P50</dt><dd>Pour les joueurs confirmés</dd></div>
+        <div><dt>P100</dt><dd>Le haut niveau régional</dd></div>
+      </dl>
+      <div class="stores">
+        <a class="btn" data-resa href="https://jungle-padel.mymobileapp.fr" target="_blank" rel="noopener">S'inscrire</a>
+        <a class="btn line" href="https://www.instagram.com/junglepadel_/" target="_blank" rel="noopener">Programme de la semaine</a>
+        <button type="button" class="btn line" data-film="tournoi-p25.mp4" aria-haspopup="dialog">Voir un P25 en vidéo</button>
       </div>
-      <div class="vid glass">
-        <video src="tournoi-p25.mp4" poster="tournoi-p25.jpg" playsinline preload="none" aria-label="Vidéo : un tournoi P25 au club"></video>
-        <button type="button" class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Revivre un P25</button>
-      </div>
+      <p class="cours"><b>Cours et stages.</b> Coachs diplômés, école de padel et cours collectifs dès 4 joueurs. Prochaines dates au <a href="tel:+33685849948">06 85 84 99 48</a>.</p>
     </div>
   </div>
 </section>
 
-<section class="page" id="snack" data-room="snack">
-  <div class="wrap">
-    <h2>Le match d'après se joue au bar</h2>
-    <div class="split even">
-      <div class="glass shot"><img src="boutique/comptoir-boissons.jpg" width="972" height="608" loading="lazy" alt="Le comptoir du bar de Jungle Padel et ses boissons fraîches"></div>
-      <div class="glass pan">
-        <h3>Au comptoir</h3>
-        <dl class="rows" id="carte"></dl>
-        <p class="note" id="cnote"></p>
-        <p class="note">L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
-      </div>
+<section class="page" id="snack">
+  <div class="wrap split rev">
+    <div class="tx">
+      <h2>Le match d'après se joue au bar</h2>
+      <dl class="rows niv" id="carte"></dl>
+      <p class="note" id="cnote"></p>
+      <p class="note">L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
     </div>
+    <div class="im"><img src="img/bar.webp" width="1500" height="1000" loading="lazy" alt="Boissons fraîches sur le comptoir en bois du bar"></div>
   </div>
 </section>
 
-<section class="page" id="infos" data-room="court">
+<section class="page" id="infos">
   <div class="wrap">
     <h2>Viens nous voir</h2>
-    <div class="split even">
-      <div class="glass pan">
+    <div class="duo">
+      <div>
         <dl class="rows info">
           <div><dt>Adresse</dt><dd>Quartier Peyrouas<br>83340 Flassans-sur-Issole</dd></div>
           <div><dt>Horaires</dt><dd>7j/7, premier créneau à 9h, dernier à 21h30</dd></div>
           <div><dt>Téléphone</dt><dd><a href="tel:+33685849948">06 85 84 99 48</a></dd></div>
           <div><dt>E-mail</dt><dd><a href="mailto:junglepadel.flassans@gmail.com">junglepadel.flassans<wbr>@gmail.com</a></dd></div>
-          <div><dt>Réseaux</dt><dd><a href="https://www.instagram.com/junglepadel_/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/people/Jungle-Padel/61587500034371/" target="_blank" rel="noopener">Facebook</a></dd></div>
         </dl>
         <div class="stores">
           <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jungle+Padel+Quartier+Peyrouas+83340+Flassans-sur-Issole" target="_blank" rel="noopener">Itinéraire</a>
           <a class="btn line" href="tel:+33685849948">Appeler</a>
         </div>
       </div>
-      <div class="glass pan faq">
-        <h3>Avant ta première partie</h3>
-        <details><summary>Je n'ai jamais joué, je peux venir ?</summary><p>Oui. Réserve un créneau en heures creuses et loue des raquettes à l'accueil. Pour être accompagné, prends un cours d'initiation avec un coach.</p></details>
-        <details><summary>Je peux acheter les articles en ligne ?</summary><p>Non, la boutique est au club. Repère ce qui te plaît ici, puis passe à l'accueil. Appelle avant pour vérifier qu'un article est disponible.</p></details>
-        <details><summary>Comment je récupère la vidéo de mon match ?</summary><p>Dans l'app Jungle Padel, où tu retrouves le match entier et tes buzz. Si tu ne la vois pas, demande à l'accueil.</p></details>
-        <details><summary>Faut-il une licence pour les tournois ?</summary><p>Oui, une licence FFT de l'année en cours. On peut t'aider à la prendre à l'accueil.</p></details>
-        <details><summary>Je peux annuler une réservation ?</summary><p>Passe par l'app ou appelle le club au 06 85 84 99 48.</p></details>
+      <div class="faq">
+        <details><summary>Je n'ai jamais joué, je peux venir ?</summary><p>Oui. Réserve un créneau en heures creuses et loue des raquettes à l'accueil. Pour être accompagné, prends un cours d'initiation avec un coach.</p></details>
+        <details><summary>Je peux acheter les articles en ligne ?</summary><p>Non, la boutique est au club. Repère ce qui te plaît ici, puis passe à l'accueil. Appelle avant pour vérifier qu'un article est disponible.</p></details>
+        <details><summary>Comment je récupère la vidéo de mon match ?</summary><p>Dans l'app Jungle Padel, où tu retrouves le match entier et tes buzz. Si tu ne la vois pas, demande à l'accueil.</p></details>
+        <details><summary>Faut-il une licence pour les tournois ?</summary><p>Oui, une licence FFT de l'année en cours. On peut t'aider à la prendre à l'accueil.</p></details>
+        <details><summary>Je peux annuler une réservation ?</summary><p>Passe par l'app ou appelle le club au 06 85 84 99 48.</p></details>
       </div>
     </div>
-    <footer class="glass">
-      <span>© 2026 Jungle Padel</span>
-      <nav aria-label="Pied de page"><a href="legal.html">Mentions légales</a><a href="legal.html#confidentialite">Confidentialité</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#cgv">CGV</a></nav>
-    </footer>
   </div>
 </section>
 </main>
 
+<footer>
+  <div class="wrap">
+    <div class="fh"><img src="img/logo.webp" alt="Jungle Padel" width="96" height="94" loading="lazy">
+      <nav aria-label="Le club"><a href="#accueil">Boutique</a><a href="#terrains">Terrains</a><a href="#tournois">Tournois</a><a href="#snack">Bar et snack</a><a href="#infos">Infos</a></nav>
+      <nav aria-label="Réseaux sociaux"><a href="https://www.instagram.com/junglepadel_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/people/Jungle-Padel/61587500034371/" target="_blank" rel="noopener">Facebook</a></nav>
+    </div>
+    <div class="fb"><span>© 2026 Jungle Padel</span><nav aria-label="Informations légales"><a href="legal.html">Mentions légales</a><a href="legal.html#confidentialite">Confidentialité</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#cgv">CGV</a></nav>
+      <p>Vêtements et raquettes en vente à l'accueil. Le gorille, les mises en scène et les photos d'ambiance sont créés ou retouchés par intelligence artificielle.</p></div>
+  </div>
+</footer>
+
 <dialog class="fiche" id="fiche" aria-labelledby="fnom"></dialog>
+<dialog class="film" id="film" aria-label="Vidéo"></dialog>
+<dialog class="menu" id="menu" aria-label="Menu">
+  <button type="button" class="fx" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <nav><a href="#accueil">Boutique</a><a href="#terrains">Terrains</a><a href="#tournois">Tournois</a><a href="#snack">Bar et snack</a><a href="#infos">Infos</a></nav>
+  <p><a href="tel:+33685849948">06 85 84 99 48</a><br>Quartier Peyrouas, 83340 Flassans-sur-Issole</p>
+</dialog>
 
 <script src="boutique/catalogue.js"></script>
 <script src="site.js"></script>
