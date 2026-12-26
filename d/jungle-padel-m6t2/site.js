@@ -8,7 +8,12 @@ const style = (el, k, v) => { if (el['_' + k] !== v) { el['_' + k] = v; el.style
 /* ---------- réserver : l'app du téléphone, ou la réservation en ligne sur ordinateur ---------- */
 const ua = navigator.userAgent;
 const app = /Android/i.test(ua) ? 'https://play.google.com/store/apps/details?id=com.livexperience.junglepadel' : /iPhone|iPad|iPod/i.test(ua) ? 'https://apps.apple.com/fr/app/id6763499773' : '';
-if (app) $$('[data-resa]').forEach(a => a.href = app);
+if (app) {
+  const ios = app.includes('apple');
+  $$('[data-resa]').forEach(a => a.href = app);
+  document.documentElement.classList.add(ios ? 'ios' : 'droid');
+  $('.os use').setAttribute('href', ios ? '#i-ios' : '#i-gp');
+}
 
 /* ---------- onglets et décor selon la section ---------- */
 const tabs = $('#tabs'), links = $$('#tabs a'), secs = $$('main > section');

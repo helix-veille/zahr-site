@@ -20,18 +20,20 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-ios" viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol><symbol id="i-gp" viewBox="0 0 24 24"><path fill="#FFC400" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"/><path fill="#00A9FF" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"/><path fill="#00D76F" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"/><path fill="#FF3D48" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></symbol></svg>
 <header class="top">
   <a class="logo glass" href="#accueil" aria-label="Jungle Padel, accueil"><img src="img/logo.webp" alt="" width="40" height="39"></a>
   <nav class="tabs secs glass" id="tabs" aria-label="Navigation principale">
     <span class="pill" id="pill"></span>
     <a href="#accueil" class="on">Boutique</a>
+    <a href="#appli">L'appli</a>
     <a href="#terrains">Terrains</a>
     <a href="#tournois">Tournois</a>
     <a href="#snack">Bar et snack</a>
     <a href="#infos">Infos</a>
   </nav>
   <button type="button" class="mn glass" id="mn" aria-haspopup="dialog">Menu</button>
-  <a class="btn" data-resa href="https://jungle-padel.mymobileapp.fr" target="_blank" rel="noopener">Réserver</a>
+  <a class="btn" data-resa href="https://jungle-padel.mymobileapp.fr" target="_blank" rel="noopener"><svg class="os" aria-hidden="true"><use/></svg>Réserver</a>
 </header>
 
 <main>
@@ -41,6 +43,7 @@
   <div class="tabs cats glass" id="cats" role="group" aria-label="Rayons"><span class="pill"></span></div>
   <nav class="rail glass" aria-label="Le club">
     <a class="on" href="#accueil" aria-label="Boutique" data-t="Boutique"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 3.5 4 6l-2 4.5 3.2 1.6L6.5 10v10.5h11V10l1.3 2.1L22 10.5 20 6l-4.5-2.5c-.5 1.6-1.9 2.6-3.5 2.6S9 5.1 8.5 3.5Z"/></svg></a>
+    <a href="#appli" aria-label="L'appli" data-t="L'appli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></a>
     <a href="#terrains" aria-label="Terrains et tarifs" data-t="Terrains et tarifs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7 5v14M17 5v14M7 12h10"/></svg></a>
     <a href="#tournois" aria-label="Tournois" data-t="Tournois"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H3.5c0 3 1.5 4.5 3.8 4.700M17 6h3.500c0 3-1.5 4.5-3.8 4.700M12 14v3.500M8 20.500h8"/></svg></a>
     <a href="#snack" aria-label="Bar et snack" data-t="Bar et snack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1.3 12.500H7.300L6 8ZM5 8h14M12 8l1.5-5H17"/></svg></a>
@@ -59,8 +62,24 @@
     <div class="photos"><p class="lbl">Photos</p><div class="dots" id="dots"></div></div>
     <button type="button" class="btn" id="see" aria-haspopup="dialog">Voir l'article</button>
   </div>
+  <div class="dl"><p>L'appli du club</p><a class="st ap" href="https://apps.apple.com/fr/app/id6763499773" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ios"/></svg><span><small>Télécharger dans</small> l'App Store</span></a><a class="st gp" href="https://play.google.com/store/apps/details?id=com.livexperience.junglepadel" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gp"/></svg><span><small>Disponible sur</small> Google Play</span></a></div>
   <div class="cur" id="cur" aria-hidden="true"><div class="ring"></div><div class="dot"></div><span class="t t1">ESSAYER</span><span class="t t2">GLISSER</span></div>
   <noscript><p class="nojs glass">Appelle le club au 06 85 84 99 48 pour connaître les articles en vente.</p></noscript>
+</section>
+
+<section class="appli" id="appli" aria-labelledby="ah">
+  <div class="wrap"><div class="ap-p">
+    <div class="ap-t">
+      <img src="img/apple-touch-icon.png" width="88" height="88" alt="">
+      <h2 id="ah">Le club dans ta poche</h2>
+      <p>Avec l'appli Jungle Padel, réserve ton terrain, inscris-toi aux tournois et retrouve la vidéo de tes matchs.</p>
+    </div>
+    <div class="ap-s">
+      <div><a class="st ap" href="https://apps.apple.com/fr/app/id6763499773" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ios"/></svg><span><small>Télécharger dans</small> l'App Store</span></a><img class="qr" src="img/qr-ios.svg" width="200" height="200" alt="QR code vers l'appli sur l'App Store" loading="lazy"></div>
+      <div><a class="st gp" href="https://play.google.com/store/apps/details?id=com.livexperience.junglepadel" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gp"/></svg><span><small>Disponible sur</small> Google Play</span></a><img class="qr" src="img/qr-android.svg" width="200" height="200" alt="QR code vers l'appli sur Google Play" loading="lazy"></div>
+      <p class="qn">Scanne avec l'appareil photo de ton téléphone.</p>
+    </div>
+  </div></div>
 </section>
 
 <section class="look" id="shooting" aria-labelledby="lh">
@@ -91,9 +110,8 @@
       </dl>
       <div class="stores">
         <a class="btn" data-resa href="https://jungle-padel.mymobileapp.fr" target="_blank" rel="noopener">Réserver un terrain</a>
-        <a class="btn line app" href="https://apps.apple.com/fr/app/id6763499773" target="_blank" rel="noopener">App Store</a>
-        <a class="btn line app" href="https://play.google.com/store/apps/details?id=com.livexperience.junglepadel" target="_blank" rel="noopener">Google Play</a>
       </div>
+      <div class="sts"><a class="st ap" href="https://apps.apple.com/fr/app/id6763499773" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ios"/></svg><span><small>Télécharger dans</small> l'App Store</span></a><a class="st gp" href="https://play.google.com/store/apps/details?id=com.livexperience.junglepadel" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gp"/></svg><span><small>Disponible sur</small> Google Play</span></a></div>
     </div>
   </div>
 </section>
@@ -162,9 +180,10 @@
 <footer>
   <div class="wrap">
     <div class="fh"><img src="img/logo.webp" alt="Jungle Padel" width="96" height="94" loading="lazy">
-      <nav aria-label="Le club"><a href="#accueil">Boutique</a><a href="#terrains">Terrains</a><a href="#tournois">Tournois</a><a href="#snack">Bar et snack</a><a href="#infos">Infos</a></nav>
+      <nav aria-label="Le club"><a href="#accueil">Boutique</a><a href="#appli">L'appli</a><a href="#terrains">Terrains</a><a href="#tournois">Tournois</a><a href="#snack">Bar et snack</a><a href="#infos">Infos</a></nav>
       <nav aria-label="Réseaux sociaux"><a href="https://www.instagram.com/junglepadel_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/people/Jungle-Padel/61587500034371/" target="_blank" rel="noopener">Facebook</a></nav>
     </div>
+    <div class="sts"><a class="st ap" href="https://apps.apple.com/fr/app/id6763499773" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ios"/></svg><span><small>Télécharger dans</small> l'App Store</span></a><a class="st gp" href="https://play.google.com/store/apps/details?id=com.livexperience.junglepadel" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gp"/></svg><span><small>Disponible sur</small> Google Play</span></a></div>
     <div class="fb"><span>© 2026 Jungle Padel</span><nav aria-label="Informations légales"><a href="legal.html">Mentions légales</a><a href="legal.html#confidentialite">Confidentialité</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#cgv">CGV</a></nav>
       <p>Vêtements et raquettes en vente à l'accueil. Le gorille, les mises en scène et les photos d'ambiance sont créés ou retouchés par intelligence artificielle.</p></div>
   </div>
@@ -174,7 +193,8 @@
 <dialog class="film" id="film" aria-label="Vidéo"></dialog>
 <dialog class="menu" id="menu" aria-label="Menu">
   <button type="button" class="fx" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <nav><a href="#accueil">Boutique</a><a href="#terrains">Terrains</a><a href="#tournois">Tournois</a><a href="#snack">Bar et snack</a><a href="#infos">Infos</a></nav>
+  <nav><a href="#accueil">Boutique</a><a href="#appli">L'appli</a><a href="#terrains">Terrains</a><a href="#tournois">Tournois</a><a href="#snack">Bar et snack</a><a href="#infos">Infos</a></nav>
+  <div class="sts"><a class="st ap" href="https://apps.apple.com/fr/app/id6763499773" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ios"/></svg><span><small>Télécharger dans</small> l'App Store</span></a><a class="st gp" href="https://play.google.com/store/apps/details?id=com.livexperience.junglepadel" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gp"/></svg><span><small>Disponible sur</small> Google Play</span></a></div>
   <p><a href="tel:+33685849948">06 85 84 99 48</a><br>Quartier Peyrouas, 83340 Flassans-sur-Issole</p>
 </dialog>
 
