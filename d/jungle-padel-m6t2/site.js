@@ -72,7 +72,7 @@ const place = (c, u, t, seed) => {
   const a = Math.abs(u), sg = Math.sign(u) || 1; let s, z, op = 1, ry;
   if (a < 1) { s = .55 + .45 * a; z = -260 * (1 - a); op = a; ry = -sg * 16 * a; }
   else { s = 1 / (1 + .3 * Math.pow(a - 1, 1.15)); z = -110 * (a - 1); ry = -sg * (16 + 9 * Math.min(2, a - 1)); }
-  if (a > 2.2) op = Math.max(0, 1 - (a - 2.2) / .6);
+  const fin = phone ? 1.15 : 2.2; if (a > fin) op = Math.max(0, 1 - (a - fin) / .6);
   const ie = 1 - Math.pow(1 - intro, 3); op *= ie;
   const bob = RM ? 0 : Math.sin(t * 1.1 + seed) * H * .006 * Math.min(1, a);
   style(c, 'transform', `translate(${(sg * xAt(a) * ie).toFixed(1)}px,${(bob - (1 - s) * H * .04).toFixed(1)}px) perspective(1300px) translateZ(${z.toFixed(1)}px) rotateY(${(ry + sx * 10).toFixed(2)}deg) rotateX(${(-sy * 6).toFixed(2)}deg) scale(${(s * (.6 + .4 * ie)).toFixed(4)})`);
@@ -149,7 +149,7 @@ addEventListener('keydown', e => { if (cur && cur.id === 'accueil' && !fiche.ope
 
 /* ---------- curseur de la cabine ---------- */
 const c = $('#cur'); let mx = 0, my = 0, cx = 0, cy = 0;
-addEventListener('pointermove', e => { tsx = (e.clientX / innerWidth - .5) * 2 * .5; tsy = (e.clientY / innerHeight - .5) * 2 * .5; mx = e.clientX; my = e.clientY;
+addEventListener('pointermove', e => { if (phone || e.pointerType !== 'mouse') return; tsx = (e.clientX / innerWidth - .5) * 2 * .5; tsy = (e.clientY / innerHeight - .5) * 2 * .5; mx = e.clientX; my = e.clientY;
   if (e.pointerType !== 'mouse') return; const s = e.target.closest && e.target.closest('#stage'); c.classList.toggle('in', !!s);
   const el = s && document.elementFromPoint(mx, my), k = el && el.closest('.card'); c.classList.toggle('try', !!k && !dragging); c.classList.toggle('drag', dragging || (!!s && !k)); }, { passive: true });
 function moveCursor() { cx += (mx - cx) * .28; cy += (my - cy) * .28; style(c, 'transform', `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px)`); }
