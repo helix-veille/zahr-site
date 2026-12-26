@@ -10,10 +10,16 @@ const ua = navigator.userAgent;
 const app = /Android/i.test(ua) ? 'https://play.google.com/store/apps/details?id=com.livexperience.junglepadel' : /iPhone|iPad|iPod/i.test(ua) ? 'https://apps.apple.com/fr/app/id6763499773' : '';
 if (app) {
   const ios = app.includes('apple');
-  $$('[data-resa]').forEach(a => a.href = app);
+  $$('[data-resa], [data-store]').forEach(a => { a.href = app; });
   document.documentElement.classList.add(ios ? 'ios' : 'droid');
-  $('.os use').setAttribute('href', ios ? '#i-ios' : '#i-gp');
+  $$('.os use').forEach(u => u.setAttribute('href', ios ? '#i-ios' : '#i-gp'));
 }
+$$('[data-qr]').forEach(b => b.addEventListener('click', () => {
+  $('#qr').src = `img/qr-${b.dataset.qr}.svg`; $('#qr').alt = `QR code vers l'appli sur ${b.dataset.qr === 'ios' ? "l'App Store" : 'Google Play'}`;
+  $$('[data-qr]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+}));
+// l'écran du téléphone montre les cinq prochains jours
+$('#jours').innerHTML = [0, 1, 2, 3, 4].map(i => { const d = new Date(); d.setDate(d.getDate() + i); return `<span${i === 1 ? ' class="on"' : ''}><small>${d.toLocaleDateString('fr-FR', { weekday: 'short' }).slice(0, 2)}</small>${d.getDate()}</span>`; }).join('');
 
 /* ---------- onglets et décor selon la section ---------- */
 const tabs = $('#tabs'), links = $$('#tabs a'), secs = $$('main > section');

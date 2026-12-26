@@ -32,8 +32,9 @@
     <a href="#snack">Bar et snack</a>
     <a href="#infos">Infos</a>
   </nav>
-  <button type="button" class="mn glass" id="mn" aria-haspopup="dialog">Menu</button>
-  <a class="btn" data-resa href="https://jungle-padel.mymobileapp.fr" target="_blank" rel="noopener"><svg class="os" aria-hidden="true"><use/></svg>Réserver</a>
+  <a class="btn dlm" data-store href="#appli"><svg class="os" aria-hidden="true"><use/></svg>Télécharger l'appli</a>
+  <button type="button" class="mn glass" id="mn" aria-haspopup="dialog" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  <a class="btn" data-resa href="https://jungle-padel.mymobileapp.fr" target="_blank" rel="noopener">Réserver</a>
 </header>
 
 <main>
@@ -70,15 +71,22 @@
 <section class="appli" id="appli" aria-labelledby="ah">
   <div class="wrap"><div class="ap-p">
     <div class="ap-t">
-      <img src="img/apple-touch-icon.png" width="88" height="88" alt="">
-      <h2 id="ah">Le club dans ta poche</h2>
-      <p>Avec l'appli Jungle Padel, réserve ton terrain, inscris-toi aux tournois et retrouve la vidéo de tes matchs.</p>
+      <h2 id="ah">Réserve sur l'appli</h2>
+      <p>Avec l'appli du club, réserve ton terrain, inscris-toi aux tournois et retrouve la vidéo de tes matchs.</p>
+      <a class="btn dlb" data-store href="#appli"><svg class="os" aria-hidden="true"><use/></svg>Télécharger l'appli</a>
+      <div class="ap-s"><a class="st ap" href="https://apps.apple.com/fr/app/id6763499773" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ios"/></svg><span><small>Télécharger dans</small> l'App Store</span></a><a class="st gp" href="https://play.google.com/store/apps/details?id=com.livexperience.junglepadel" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gp"/></svg><span><small>Disponible sur</small> Google Play</span></a></div>
+      <div class="scanne">
+        <img id="qr" src="img/qr-ios.svg" width="104" height="104" alt="QR code vers l'appli sur l'App Store">
+        <div><p>Ou scanne avec ton téléphone</p>
+          <div class="os-c" role="group" aria-label="Ton téléphone"><button type="button" class="on" aria-pressed="true" data-qr="ios">iPhone</button><button type="button" aria-pressed="false" data-qr="android">Android</button></div></div>
+      </div>
     </div>
-    <div class="ap-s">
-      <div><a class="st ap" href="https://apps.apple.com/fr/app/id6763499773" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ios"/></svg><span><small>Télécharger dans</small> l'App Store</span></a><img class="qr" src="img/qr-ios.svg" width="200" height="200" alt="QR code vers l'appli sur l'App Store" loading="lazy"></div>
-      <div><a class="st gp" href="https://play.google.com/store/apps/details?id=com.livexperience.junglepadel" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gp"/></svg><span><small>Disponible sur</small> Google Play</span></a><img class="qr" src="img/qr-android.svg" width="200" height="200" alt="QR code vers l'appli sur Google Play" loading="lazy"></div>
-      <p class="qn">Scanne avec l'appareil photo de ton téléphone.</p>
-    </div>
+    <div class="tel" aria-hidden="true"><div class="ecr">
+      <div class="ec-h"><img src="img/logo.webp" width="64" height="63" alt=""><b>Nouvelle réservation</b></div>
+      <div class="ec-b"><div class="jours" id="jours"></div>
+        <div class="crs"><span>9h</span><span>10h30</span><span>12h</span><span>14h</span><span>15h30</span><span>17h</span><span class="on">18h30</span><span>20h</span><span>21h30</span></div>
+        <div class="ok">Réserver 18h30</div></div>
+    </div></div>
   </div></div>
 </section>
 
