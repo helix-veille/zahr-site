@@ -8,6 +8,7 @@
    photos  : photos de la fiche, dans l'ordre
    hautes  : les mêmes photos au format 9:16, dans le même ordre (page collection), à omettre s'il n'y en a pas
    campagne: les deux grandes images de la page collection ; après une barre |, la zone à garder au cadrage ("50% 88%" = vers le bas)
+   large   : photo en largeur pour la page collection (balles)
    cote    : numéros des deux petites photos prises dans hautes (0 = la première), sinon les deux premières */
 window.CATALOGUE = {
   articles: [
@@ -35,21 +36,27 @@ window.CATALOGUE = {
       photos: ["boutique/casquette-face.jpg", "boutique/casquette-1.jpg", "boutique/casquette-2.jpg", "boutique/casquette-3.jpg"],
       hautes: ["boutique/casquette-face.jpg", "boutique/v/casquette-1.webp", "boutique/v/casquette-2.webp", "boutique/v/casquette-3.webp"],
       texte: "Noire, avec un filet à l'arrière et le gorille du club devant. Sur le terrain comme en dehors, on sait d'où tu viens." },
-    { nom: "Raquette adidas Cross It", rayon: "Raquettes", prix: null, tailles: null,
-      face: "img/j-raquette.webp", dos: null, cartes: ["boutique/raquette-adidas.jpg"], photos: ["boutique/raquette-adidas.jpg", "club-shop.jpg"],
-      texte: "Noire, touches vert citron. Elle est sur le mur de l'accueil : prends-la en main et demande conseil avant de choisir." },
-    { nom: "Raquette adidas Cross It Team", rayon: "Raquettes", prix: null, tailles: null,
-      face: "img/j-raquette-team.webp", dos: null, cartes: ["boutique/raquette-cross-it-team.jpg"], photos: ["boutique/raquette-cross-it-team.jpg", "boutique/mur-raquettes.webp"],
-      texte: "Noire brillante, touches rouges. Elle est sur le mur de l'accueil : prends-la en main et demande conseil avant de choisir." },
-    { nom: "Raquette adidas Cross It Team Light", rayon: "Raquettes", prix: null, tailles: null,
-      face: "img/j-raquette-light.webp", dos: null, cartes: ["boutique/raquette-cross-it-team-light.jpg"], photos: ["boutique/raquette-cross-it-team-light.jpg"],
-      texte: "Gris clair, touches corail. Elle est sur le mur de l'accueil : prends-la en main et demande conseil avant de choisir." },
-    { nom: "Raquette adidas Metalbone", rayon: "Raquettes", prix: null, tailles: null,
-      face: "img/j-raquette-blanche.webp", dos: null, cartes: ["boutique/raquette-metalbone.jpg"], photos: ["boutique/raquette-metalbone.jpg", "boutique/mur-raquettes.webp"],
-      texte: "Blanche, motif façon peau de serpent. Elle est sur le mur de l'accueil : prends-la en main et demande conseil avant de choisir." },
-    { nom: "Balles adidas Speed RX", rayon: "Balles", prix: "7 €", tailles: null,
-      face: "img/j-balles.webp", dos: null, cartes: ["boutique/balles-adidas-speed-rx.jpg"], photos: ["boutique/balles-adidas-speed-rx.jpg"],
-      texte: "Le tube de balles neuves, à prendre au comptoir juste avant ta partie." }
+    { nom: "Raquette adidas Metalbone", rayon: "Raquettes", prix: "350 €", tailles: null,
+      face: "img/j-raquette-metalbone-rouge.webp", dos: null, cartes: ["boutique/raquette-metalbone-rouge.jpg"], photos: ["boutique/raquette-metalbone-rouge.jpg", "boutique/mur-raquettes.webp"],
+      texte: "Cadre rouge, face en carbone tressé. Elle est sur le mur de l'accueil : prends-la en main et demande conseil avant de choisir." },
+    { nom: "Raquette adidas Metalbone CTRL", rayon: "Raquettes", prix: "350 €", tailles: null,
+      face: "img/j-raquette-metalbone-ctrl.webp", dos: null, cartes: ["boutique/raquette-metalbone-ctrl.jpg"], photos: ["boutique/raquette-metalbone-ctrl.jpg", "boutique/mur-raquettes.webp"],
+      texte: "Cadre bleu nuit, trois bandes bleu vif. Elle est sur le mur de l'accueil : prends-la en main et demande conseil avant de choisir." },
+    { nom: "Raquette adidas Metalbone Carbon", rayon: "Raquettes", prix: "250 €", tailles: null,
+      face: "img/j-raquette-metalbone-carbon.webp", dos: null, cartes: ["boutique/raquette-metalbone-carbon.jpg"], photos: ["boutique/raquette-metalbone-carbon.jpg", "boutique/mur-raquettes.webp"],
+      texte: "Noire, touches rouge sombre, grandes bandes crème. Elle est sur le mur de l'accueil : prends-la en main et demande conseil avant de choisir." },
+    { nom: "Raquette adidas Metalbone Carbon CTRL", rayon: "Raquettes", prix: "250 €", tailles: null,
+      face: "img/j-raquette-metalbone-carbon-ctrl.webp", dos: null, cartes: ["boutique/raquette-metalbone-carbon-ctrl.jpg"], photos: ["boutique/raquette-metalbone-carbon-ctrl.jpg", "boutique/mur-raquettes.webp"],
+      texte: "Noire, cadre bleu nuit, grandes bandes blanches. Elle est sur le mur de l'accueil : prends-la en main et demande conseil avant de choisir." },
+    { nom: "Raquette adidas Metalbone Team Light", rayon: "Raquettes", prix: null, tailles: null,
+      face: "img/j-raquette-metalbone-team-light.webp", dos: null, cartes: ["boutique/raquette-metalbone-team-light.jpg"], photos: ["boutique/raquette-metalbone-team-light.jpg", "boutique/mur-raquettes.webp"],
+      texte: "Bleu roi, motif violet. Elle est sur le mur de l'accueil : prends-la en main et demande conseil avant de choisir." },
+    { nom: "Balles HEAD Padel Pro+", rayon: "Balles", prix: null, tailles: null,
+      face: "img/j-balles.webp", dos: null, cartes: ["boutique/balles-head-padel-pro.jpg"], photos: ["boutique/balles-head-padel-pro.jpg"], large: "boutique/balles-head-padel-pro-large.jpg",
+      texte: "Le tube argent. À prendre au comptoir, juste avant ta partie." },
+    { nom: "Balles HEAD Padel Pro S+", rayon: "Balles", prix: null, tailles: null,
+      face: "img/j-balles.webp", dos: null, cartes: ["boutique/balles-head-padel-pro-s.jpg"], photos: ["boutique/balles-head-padel-pro-s.jpg"], large: "boutique/balles-head-padel-pro-s-large.jpg",
+      texte: "Le tube doré. À prendre au comptoir, juste avant ta partie." }
   ],
   carte: [
     { nom: "Softs et jus", texte: "Sodas, jus de fruits, boissons énergisantes", prix: null },

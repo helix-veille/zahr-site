@@ -23,7 +23,7 @@ $('#jours').innerHTML = [0, 1, 2, 3, 4].map(i => { const d = new Date(); d.setDa
 
 /* ---------- onglets et décor selon la section ---------- */
 const tabs = $('#tabs'), links = $$('#tabs a'), secs = $$('main > section');
-function placePill() { $$('.tabs').forEach(t => { const on = t.querySelector('.on'), p = t.querySelector('.pill'); if (on) { p.style.width = on.offsetWidth + 'px'; p.style.transform = `translateX(${on.offsetLeft}px)`; } }); }
+function placePill() { $$('.tabs').forEach(t => { const on = t.querySelector('.on'), p = t.querySelector('.pill'); if (on) { t.scrollTo({ left: on.offsetLeft - (t.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' }); p.style.width = on.offsetWidth + 'px'; p.style.transform = `translateX(${on.offsetLeft}px)`; } }); }
 let cur = null;
 function sync() {
   const y = innerHeight * .45, s = secs.filter(x => x.getBoundingClientRect().top <= y).pop() || secs[0], id = s.id === 'shooting' ? 'accueil' : s.id;
@@ -169,7 +169,7 @@ function moveCursor() { cx += (mx - cx) * .28; cy += (my - cy) * .28; style(c, '
 const fiche = $('#fiche');
 function ouvre(it, k = 0) {
   fiche.innerHTML = `<button type="button" class="fx" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="fg"><div><img class="fbig" src="${esc(it.photos[k])}" alt="${esc(it.nom)}">${it.photos.length > 1 ? `<div class="fv">${it.photos.map((u, i) => `<button type="button" data-u="${esc(u)}" aria-pressed="${i === k}" aria-label="Photo ${i + 1} sur ${it.photos.length}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>` : ''}</div>
-  <div class="ft"><h3 id="fnom">${esc(it.nom)}</h3><p class="dispo">Disponible au club</p>${it.prix || it.tailles ? `<p class="fp">${esc([it.prix, it.tailles].filter(Boolean).join(' · '))}</p>` : ''}<p>${esc(it.texte)}</p><p>À voir et à acheter à l'accueil, 7j/7.${it.prix ? '' : (it.rayon === 'Raquettes' ? ' Pour le prix, appelle-nous.' : ' Pour le prix et les tailles, appelle-nous.')}</p><div class="stores"><a class="btn" href="tel:+33685849948">Appeler le club</a><a class="btn line" href="mailto:junglepadel.flassans@gmail.com?subject=${encodeURIComponent('Boutique : ' + it.nom)}">Écrire au club</a></div></div></div>`;
+  <div class="ft"><h3 id="fnom">${esc(it.nom)}</h3><p class="dispo">Disponible au club</p>${it.prix || it.tailles ? `<p class="fp">${esc([it.prix, it.tailles].filter(Boolean).join(' · '))}</p>` : ''}<p>${esc(it.texte)}</p><p>À voir et à acheter à l'accueil, 7j/7.${it.prix ? '' : (/Raquettes|Balles/.test(it.rayon) ? ' Pour le prix, appelle-nous.' : ' Pour le prix et les tailles, appelle-nous.')}</p><div class="stores"><a class="btn" href="tel:+33685849948">Appeler le club</a><a class="btn line" href="mailto:junglepadel.flassans@gmail.com?subject=${encodeURIComponent('Boutique : ' + it.nom)}">Écrire au club</a></div></div></div>`;
   fiche.showModal(); }
 $('#see').addEventListener('click', () => ouvre(ITEMS[Math.max(0, shown)]));
 $('#dots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ouvre(ITEMS[shown], +b.dataset.i); });
@@ -179,10 +179,12 @@ fiche.addEventListener('click', e => { if (e.target === fiche || e.target.closes
 
 /* ---------- la collection, un chapitre par vêtement ---------- */
 const photo = (u, i, cl, n, p) => { const [f, pos] = u.split('|'); return `<button type="button"${cl} data-art="${i}"${p === undefined ? '' : ` data-p="${p}"`} aria-label="${esc(n)}, voir l'article"><img src="${esc(f)}" width="756" height="1344" alt="" loading="lazy"${pos ? ` style="object-position:${esc(pos)}"` : ''}></button>`; };
+const rail = r => ITEMS.map((it, i) => it.rayon !== r ? '' : `<button type="button" data-art="${i}" aria-haspopup="dialog"><span class="ph"><img src="${esc(it.large || it.photos[0])}" alt="" loading="lazy"></span><b>${esc(it.nom.replace(/^(Raquette adidas|Balles HEAD) /, ''))}</b><small>${r === 'Balles' ? 'HEAD' : 'adidas'}${it.prix ? ' · ' + esc(it.prix) : ''}</small></button>`).join('');
 $('#chaps').innerHTML = ITEMS.map((it, i) => !it.campagne ? '' : `<article class="chap"><h3 class="mot">${esc(it.rayon)}</h3>
   <div class="ct"><p>${it.nom === it.rayon ? '' : `<b>${esc(it.nom)}</b>`}${esc(it.texte)}${it.prix || it.tailles ? `<span class="fp" style="display:block">${esc([it.prix, it.tailles].filter(Boolean).join(' · '))}</span>` : ''}<span class="dispo">Disponible au club</span></p><button type="button" class="btn" data-art="${i}" aria-haspopup="dialog">Voir l'article</button></div>
   <div class="cg">${it.campagne.map(u => photo(u, i, ' class="gd"', it.nom)).join('')}<div class="pt">${(it.cote || [0, 1]).map(k => photo(it.hautes[k], i, '', it.nom, k)).join('')}</div></div></article>`).join('')
-  + `<article class="chap"><h3 class="mot">Raquettes</h3><div class="ct"><p><b>Prends-les en main</b>Elles sont sur le mur de l'accueil. Demande conseil avant de choisir, ou loue-en une pour 3 €.<span class="dispo">Disponibles au club</span></p></div><div class="rq">${ITEMS.map((it, i) => it.rayon !== 'Raquettes' ? '' : `<button type="button" data-art="${i}" aria-haspopup="dialog"><span class="ph"><img src="${esc(it.photos[0])}" width="895" height="1119" alt="" loading="lazy"></span><b>${esc(it.nom.replace('Raquette adidas ', ''))}</b><small>adidas${it.prix ? ' · ' + esc(it.prix) : ''}</small></button>`).join('')}</div></article>`;
+  + `<article class="chap"><h3 class="mot">Raquettes</h3><div class="ct"><p><b>Prends-les en main</b>Elles sont sur le mur de l'accueil. Demande conseil avant de choisir, ou loue-en une pour 3 €.<span class="dispo">Disponibles au club</span></p></div><div class="rq">${rail('Raquettes')}</div></article>`
+  + `<article class="chap"><h3 class="mot">Balles</h3><div class="ct"><p><b>Un tube neuf pour ta partie</b>Les tubes HEAD sont au comptoir, à côté des raquettes.<span class="dispo">Disponibles au club</span></p></div><div class="rq rb">${rail('Balles')}</div></article>`;
 $$('[data-art]').forEach(b => b.addEventListener('click', () => ouvre(ITEMS[b.dataset.art], +b.dataset.p || 0)));
 
 /* ---------- apparition au défilement ---------- */
