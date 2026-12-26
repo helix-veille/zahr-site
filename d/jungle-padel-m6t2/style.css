@@ -257,3 +257,10 @@ footer a{text-decoration:none;padding:6px 0}footer a:hover{text-decoration:under
 @media (max-width:360px){#lnPrice{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card.shine .sheen,.fiche[open]{animation:none}.rv{transition:none;opacity:1;transform:none}}
 html:has(dialog[open]){overflow:hidden}
+
+/* Tarifs */
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(44px,5vw,84px) clamp(36px,7vw,130px);margin-top:clamp(28px,4vw,56px)}
+.tgrid h3{margin:0 0 16px}.tgrid dt{min-width:0}.tgrid dt small{line-height:1.45;margin-top:3px}
+.note{margin-top:16px;font-size:15px;line-height:1.55;color:#cfd3da}.tgrid .btn{margin-top:20px}.tgrid .stores .btn{margin-top:0}
+.prix .ask{display:inline-flex;align-items:center;min-height:44px;font-family:var(--sans);font-stretch:100%;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.tgrid{grid-template-columns:minmax(0,1fr)}.tgrid .prix dd{font-size:29px}}
